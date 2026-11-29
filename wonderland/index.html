@@ -1,0 +1,238 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Alexis’ Wonder-Land</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fa;
+  --card:#ffffff;
+  --primary:#6366f1;
+  --accent:#ec4899;
+  --text:#1f2937;
+  --shadow:0 8px 32px rgba(0,0,0,.08);
+  --radius:20px;
+  --font:'Inter',sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#111827;
+    --card:#1f2937;
+    --text:#f9fafb;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);display:flex;flex-direction:column;align-items:center;padding:0 16px 80px}
+header{margin:120px 0 60px;text-align:center}
+h1{font-weight:600;font-size:clamp(28px,5vw,48px);letter-spacing:-.03em;margin:0}
+p{opacity:.7;margin:8px 0 0}
+section{width:100%;max-width:1000px;margin-bottom:60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;align-items:center}
+h3{margin:8px 0 16px;font-size:16px;font-weight:600}
+canvas{border-radius:8px;cursor:pointer;max-width:100%;touch-action:none}
+button{background:linear-gradient(135deg,var(--primary),var(--accent));border:none;color:#fff;padding:10px 20px;border-radius:var(--radius);font-size:14px;cursor:pointer;margin-top:12px}
+button:active{transform:scale(.96)}
+footer{font-size:12px;opacity:.5;margin-top:auto}
+/* prevent scroll on arrow keys */
+html,body{overflow:hidden;height:100%}
+body{overflow-y:auto}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Alexis’ Wonder-Land</h1>
+  <p>Pixel-perfect mini adventures running right in your browser.</p>
+</header>
+
+<!-- Games -->
+<section>
+  <div class="grid">
+
+    <!-- 1) Pixel-Platformer -->
+    <div class="card">
+      <h3>Pixel Runner 🐰</h3>
+      <canvas id="runner" width="280" height="160"></canvas>
+      <button onclick="startRunner()">Play</button>
+    </div>
+
+    <!-- 2) Tiny Fighter -->
+    <div class="card">
+      <h3>Pixel Fighter 🥊</h3>
+      <canvas id="fighter" width="280" height="160"></canvas>
+      <button onclick="startFighter()">Fight!</button>
+    </div>
+
+    <!-- 3) Endless Jumper -->
+    <div class="card">
+      <h3>Sky Hop 🐧</h3>
+      <canvas id="hopper" width="280" height="160"></canvas>
+      <button onclick="startHop()">Jump!</button>
+    </div>
+
+    <!-- 4) Memory Match (pixel animals) -->
+    <div class="card">
+      <h3>Animal Memory 🐱</h3>
+      <div id="mem-grid" style="display:grid;grid-template-columns:repeat(4,60px);gap:6px"></div>
+      <button onclick="startMemory()">New Game</button>
+    </div>
+
+    <!-- 5) Family Feud ESL -->
+    <div class="card">
+      <h3>Feud-ESL 🎯</h3>
+      <p id="feud-q" style="font-size:12px;margin:0 0 8px"></p>
+      <div id="feud-board" style="display:flex;flex-direction:column;gap:4px;min-height:80px;width:100%"></div>
+      <input id="feud-in" placeholder="Your guess…" style="width:100%;margin:8px 0;padding:8px;border-radius:8px;border:1px solid #ccc">
+      <button onclick="submitFeud()">Submit</button>
+      <p id="feud-score" style="font-size:12px;margin:4px 0">0 pts</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>Reach me: mail@alexisabano.com | +63 976 003 0238</footer>
+
+<script>
+/* ---- UTILS ---- */
+const $ = (s)=>document.querySelector(s);
+
+/* ---- PLATFORM RUNNER ---- */
+let ctxR, playerY, velY, onGround, obstacles, scoreR, gameR;
+const W=280, H=160, G=0.6;
+function startRunner(){
+  const c=$('#runner'); ctxR=c.getContext('2d');
+  playerY=H-40; velY=0; onGround=true; obstacles=[]; scoreR=0;
+  clearInterval(gameR);
+  gameR=setInterval(()=>{
+    // update
+    if(!onGround){velY+=G; playerY+=velY;}
+    if(playerY>H-30){playerY=H-30; onGround=true; velY=0;}
+    scoreR++;
+    if(Math.random()<.01) obstacles.push({x:W,y:H-20,w:20,h:20});
+    obstacles.forEach(o=>o.x-=3);
+    obstacles=obstacles.filter(o=>o.x+o.w>0);
+    // draw
+    ctxR.fillStyle='#fff'; ctxR.fillRect(0,0,W,H);
+    ctxR.fillStyle='#000'; ctxR.fillRect(20,playerY,15,15); // bunny
+    obstacles.forEach(o=>ctxR.fillRect(o.x,o.y,o.w,o.h));
+    ctxR.fillStyle='#ddd'; ctxR.fillRect(0,H-10,W,10);
+    ctxR.fillStyle='#000'; ctxR.fillText(scoreR,5,10);
+    // collision
+    obstacles.forEach(o=>{
+      if(20<o.x+o.w && 20+15>o.x && playerY<o.y+o.h && playerY+15>o.y)
+        {clearInterval(gameR); alert('Game Over! '+scoreR);}
+    });
+  },50);
+}
+$('#runner').addEventListener('click',()=>{if(onGround){velY=-10; onGround=false;}});
+
+/* ---- FIGHTER ---- */
+let ctxF, p1,p2,keys={},fightLoop;
+function startFighter(){
+  const c=$('#fighter'); ctxF=c.getContext('2d');
+  p1={x:50,y:H-30,w:20,h:30,hp:100}; p2={x:200,y:H-30,w:20,h:30,hp:100};
+  keys={}; fightLoop=setInterval(()=>{
+    ctxF.clearRect(0,0,W,H);
+    // input
+    if(keys['ArrowLeft']&&p1.x>0) p1.x-=3;
+    if(keys['ArrowRight']&&p1.x+p1.w<W) p1.x+=3;
+    if(keys['Space']) p2.hp-=1;
+    // AI
+    if(p2.x>p1.x) p2.x-=2; else p2.x+=2;
+    if(Math.random()<.02) p1.hp-=1;
+    // draw
+    ctxF.fillStyle='#6366f1'; ctxF.fillRect(p1.x,p1.y,p1.w,p1.h);
+    ctxF.fillStyle='#ec4899'; ctxF.fillRect(p2.x,p2.y,p2.w,p2.h);
+    ctxF.fillStyle='#000'; ctxF.fillText('P1 '+p1.hp,10,10); ctxF.fillText('P2 '+p2.hp,220,10);
+    if(p1.hp<=0||p2.hp<=0){clearInterval(fightLoop); alert(p1.hp<=0?'P2 Wins':'P1 Wins');}
+  },30);
+}
+window.addEventListener('keydown',e=>{keys[e.code]=true;e.preventDefault()});
+window.addEventListener('keyup',e=>keys[e.code]=false);
+
+/* ---- SKY HOP ---- */
+let ctxH, hopX,hopY,hopVY,platforms,hopLoop;
+function startHop(){
+  const c=$('#hopper'); ctxH=c.getContext('2d');
+  hopX=40; hopY=80; hopVY=0; platforms=[...Array(5)].map((_,i)=>({x:i*50+Math.random()*20,y:i*25,w:40,h:10}));
+  platforms.unshift({x:0,y:H-10,w:W,h:10});
+  clearInterval(hopLoop);
+  hopLoop=setInterval(()=>{
+    hopVY+=0.3; hopY+=hopVY;
+    if(hopY>H) {clearInterval(hopLoop); alert('Game Over');}
+    platforms.forEach(p=>{
+      if(hopX>p.x&&hopX<p.x+p.w&&hopY+10>p.y&&hopY+10<p.y+p.h+5){hopY=p.y-10; hopVY=-6;}
+    });
+    hopX+=2;
+    ctxH.fillStyle='#fff'; ctxH.fillRect(0,0,W,H);
+    ctxH.fillStyle='#000'; ctxH.fillRect(hopX,hopY,10,10); // penguin
+    platforms.forEach(p=>{ctxH.fillStyle='#aaa'; ctxH.fillRect(p.x,p.y,p.w,p.h)});
+  },30);
+}
+$('#hopper').addEventListener('click',()=>{hopVY=-6;});
+
+/* ---- MEMORY ---- */
+const emojis=['🐶','�','🐸','🐵','🦊','🐱','🐻','🐼'];
+let memCards,flippedMem,lockMem;
+function startMemory(){
+  memCards=[...emojis,...emojis].sort(()=>Math.random()-0.5);
+  const g=$('#mem-grid'); g.innerHTML='';
+  memCards.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.style.cssText='width:60px;height:60px;background:#ddd;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer';
+    d.dataset.idx=i; d.onclick=flipMem; g.appendChild(d);
+  });
+  flippedMem=[]; lockMem=false;
+}
+function flipMem(e){
+  const d=e.target,idx=d.dataset.idx;
+  if(lockMem||d.textContent) return;
+  d.textContent=memCards[idx]; flippedMem.push(d);
+  if(flippedMem.length===2){
+    lockMem=true;
+    setTimeout(()=>{
+      const [a,b]=flippedMem;
+      if(a.textContent!==b.textContent){a.textContent='';b.textContent='';}
+      flippedMem=[]; lockMem=false;
+      if([...$('#mem-grid').children].every(ch=>ch.textContent))alert('Memory cleared!');
+    },600);
+  }
+}
+
+/* ---- FEUD ESL ---- */
+const feudDB=[
+  {q:'Name something you lose often',a:[{txt:'Keys',pts:45},{txt:'Phone',pts:25},{txt:'Wallet',pts:15},{txt:'Mind',pts:10},{txt:'Pen',pts:5}]},
+  {q:'Name a place that’s always cold',a:[{txt:'Fridge',pts:40},{txt:'Office',pts:30},{txt:'Mountains',pts:20},{txt:'Freezer',pts:10}]}
+];
+let feudR=0, feudS=0;
+function nextFeud(){
+  const round=feudDB[feudR%feudDB.length];
+  $('#feud-q').textContent=round.q;
+  $('#feud-board').innerHTML='';
+  round.a.forEach((a,i)=>{
+    const d=document.createElement('div');
+    d.id='f'+i; d.textContent='?'; d.style.cssText='background:#ddd;padding:6px;border-radius:6px';
+    $('#feud-board').appendChild(d);
+  });
+  $('#feud-in').value='';
+}
+function submitFeud(){
+  const round=feudDB[feudR%feudDB.length], val=$('#feud-in').value.trim().toLowerCase();
+  const ans=round.a.find(a=>a.txt.toLowerCase()===val);
+  if(ans){
+    const slot=$('#f'+round.a.indexOf(ans));
+    slot.textContent=ans.txt+' ('+ans.pts+')'; feudS+=ans.pts;
+    $('#feud-score').textContent=feudS+' pts';
+  } else alert('Strike!');
+  if([...$('#feud-board').children].every(c=>c.textContent!=='?')){feudR++; nextFeud();}
+}
+nextFeud();
+</script>
+</body>
+</html>
+```
