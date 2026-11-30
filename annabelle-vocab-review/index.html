@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Annabelle Vocab Review</title>
+<style>
+:root{--ink:#1f2340;--mut:#5d6384;--bg:#f2f4ff;--card:#fff;--p:#5b5bd6;--p2:#7c7cf0;--g:#16a34a;--r:#e5484d;--o:#f59e0b;--t:#0ea5a4;--pk:#ec4899;--line:#e1e5fb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+#bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top))}
+#bar .brand{font-weight:800;letter-spacing:.2px;font-size:17px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar .brand small{display:block;font-weight:600;color:var(--mut);font-size:11px;letter-spacing:.3px}
+.chip{background:#eef0ff;border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.chip.btnc{background:var(--p);color:#fff;border-color:var(--p)}
+.wrap{max-width:940px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:26px;margin:6px 0 4px}
+h2{font-size:19px;margin:22px 0 10px}
+h3{font-size:16px;margin:14px 0 6px}
+p{margin:6px 0}
+.sub{color:var(--mut)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:0 3px 0 var(--line)}
+.btn{background:var(--p);color:#fff;border:0;border-radius:14px;padding:11px 18px;font-weight:800;box-shadow:0 4px 0 #3f3fa8;margin:4px 4px 4px 0}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3f3fa8}
+.btn.big{padding:14px 26px;font-size:17px}
+.btn.alt{background:#fff;color:var(--p);border:2px solid var(--p);box-shadow:0 4px 0 var(--line)}
+.btn.g{background:var(--g);box-shadow:0 4px 0 #0f7a37}
+.btn.o{background:var(--o);box-shadow:0 4px 0 #b97708}
+.btn.dis{opacity:.45;pointer-events:none}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.tile{position:relative;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;text-align:left;box-shadow:0 4px 0 var(--line);display:block;width:100%}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.tile .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:17px;margin-bottom:8px}
+.tile b{display:block;font-size:16px}
+.tile span.d{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.badge{position:absolute;top:10px;right:10px;background:var(--r);color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:3px 8px}
+.badge.ok{background:var(--g)}
+.hero{background:linear-gradient(135deg,#5b5bd6,#8a5bd6);color:#fff;border-radius:22px;padding:18px 18px 16px;margin-bottom:6px}
+.hero h1{margin:0 0 4px}
+.hero .sub{color:#e4e4ff}
+.focus{border-color:var(--r);box-shadow:0 4px 0 #f3b9bb}
+.q{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 4px 0 var(--line)}
+.qtop{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.qtag{background:#eef0ff;color:var(--p);font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
+.qinfo{color:var(--mut);font-size:12px}
+.qs{font-size:20px;line-height:1.5;margin:6px 0 14px}
+.qs u{text-decoration-thickness:3px;text-decoration-color:var(--p);text-underline-offset:3px;font-weight:700}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--p);text-align:center;font-weight:800;color:var(--p)}
+.blank.ok{color:var(--g);border-color:var(--g)}
+.blank.no{color:var(--r);border-color:var(--r)}
+.opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.qs{font-size:18px}}
+.opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 12px;text-align:left;font-weight:700;box-shadow:0 3px 0 var(--line);min-height:50px}
+.opt:active{transform:translateY(2px)}
+.opt.right{background:#dcfce7;border-color:var(--g)}
+.opt.wrong{background:#fee2e2;border-color:var(--r)}
+.opt.off{pointer-events:none;opacity:.75}
+.opt.right.off{opacity:1}
+.tin{display:flex;gap:8px}
+.tin input{flex:1;min-width:0;font-size:19px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-family:inherit}
+.tin input:focus{outline:none;border-color:var(--p)}
+.hintline{color:var(--mut);font-size:13px;margin-top:6px}
+.fb{border-radius:16px;padding:12px 14px;margin-top:14px}
+.fb.ok{background:#e8f9ee;border:2px solid #86d9a3}
+.fb.no{background:#fff0f0;border:2px solid #f3b3b5}
+.fbh{font-weight:900;font-size:18px;margin-bottom:4px}
+.fb.ok .fbh{color:#0f7a37}.fb.no .fbh{color:#c0262b}
+.fbw{margin:6px 0 8px}
+.fbw:before{content:"Why: ";font-weight:800}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pbar{flex:1;height:12px;background:#e4e7fb;border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--t));border-radius:99px;transition:width .3s}
+.hearts{display:flex;gap:3px}
+.hearts svg.off{opacity:.2}
+table.g{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+table.g th{background:var(--p);color:#fff;text-align:left;padding:7px 9px}
+table.g td{border:1px solid var(--line);padding:7px 9px;vertical-align:top}
+table.g tr:nth-child(even) td{background:#f8f9ff}
+.tw{overflow-x:auto}
+.good{color:var(--g);font-weight:800}.bad{color:var(--r);font-weight:800}
+.ex{background:#f6f7ff;border-left:5px solid var(--p);border-radius:8px;padding:8px 12px;margin:8px 0}
+.ex.r{border-color:var(--r);background:#fff5f5}.ex.g{border-color:var(--g);background:#f1fbf4}
+mark{background:#fff3b0;padding:0 3px;border-radius:4px}
+.be{color:#fff;background:var(--p);padding:1px 7px;border-radius:7px;font-weight:800}
+.been{color:#fff;background:var(--o);padding:1px 7px;border-radius:7px;font-weight:800}
+.being{color:#fff;background:var(--pk);padding:1px 7px;border-radius:7px;font-weight:800}
+.mach{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.mach button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;box-shadow:0 3px 0 var(--line)}
+.mach button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.steps .st{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.steps .st.open{border-style:solid;border-color:var(--p);background:#f6f7ff}
+.steps .st .hid{display:none;margin-top:6px}
+.steps .st.open .hid{display:block}
+.fc{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.fcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;min-height:96px;text-align:left;box-shadow:0 3px 0 var(--line);width:100%}
+.fcard .back{display:none}
+.fcard.flip{background:#eef0ff;border-color:var(--p)}
+.fcard.flip .front{display:none}
+.fcard.flip .back{display:block}
+.fcard .w{font-size:20px;font-weight:900;color:var(--p)}
+.fcard small{color:var(--mut)}
+.board{display:grid;gap:8px;grid-template-columns:repeat(5,1fr);margin:10px 0}
+.bt{aspect-ratio:1/1;border:0;border-radius:14px;font-weight:900;font-size:22px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18);background:var(--c,#5b5bd6)}
+.bt:active{transform:translateY(3px)}
+.bt.used{background:#d9dcee;color:#9aa0c0;box-shadow:none;pointer-events:none;font-size:14px}
+.sbd{display:flex;gap:10px}
+.sbd .pl{flex:1;border:3px solid var(--line);border-radius:16px;padding:8px 10px;background:#fff;text-align:center}
+.sbd .pl.on{border-color:var(--p);background:#eef0ff}
+.sbd .pl b{display:block;font-size:14px}
+.sbd .pl .sc{font-size:26px;font-weight:900;color:var(--p)}
+.sbd .pl small{display:block;color:var(--mut);min-height:16px}
+.banner{background:#fff8dc;border:2px solid #f3dd8a;border-radius:14px;padding:9px 12px;margin:8px 0;font-weight:700}
+.bbtns{display:flex;gap:10px;margin-top:14px}
+.bbtns button{flex:1;border:0;border-radius:18px;padding:20px 6px;font-size:22px;font-weight:900;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.bbtns button:active{transform:translateY(4px)}
+.bsent{font-size:24px;line-height:1.6;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin:8px 0}
+.tbar{height:14px;background:#e4e7fb;border-radius:99px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--o)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;min-height:48px}
+.tiles.line{background:#fff;border:2px dashed var(--p);border-radius:14px;padding:10px;min-height:66px}
+.wt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:17px;box-shadow:0 3px 0 var(--line)}
+.wt:active{transform:translateY(2px)}
+.sent{font-size:22px;line-height:2.1;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px}
+.sent .tk{cursor:pointer;padding:2px 3px;border-radius:7px}
+.sent .tk:active{background:#e6e8ff}
+.sent .tk.hit{background:#fee2e2;text-decoration:line-through}
+.sent .tk.fix{background:#dcfce7}
+.story{font-size:19px;line-height:2.2;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.gap{display:inline-block;min-width:112px;text-align:center;border-bottom:3px solid var(--p);background:#f3f4ff;border-radius:8px 8px 0 0;padding:0 8px;font-weight:800;color:var(--p);cursor:pointer;margin:0 2px}
+.gap.act{background:#ffe9a8;border-color:var(--o)}
+.gap.ok{background:#dcfce7;color:#0f7a37;border-color:var(--g)}
+.gap.no{background:#fee2e2;color:#c0262b;border-color:var(--r)}
+.mem{display:grid;gap:8px;grid-template-columns:repeat(4,1fr);margin:10px 0}
+@media(max-width:560px){.mem{grid-template-columns:repeat(3,1fr)}}
+.mc{aspect-ratio:4/3;border:0;border-radius:12px;background:var(--p);color:#fff;font-weight:900;font-size:22px;padding:4px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 3px 0 #3f3fa8}
+.mc.up{background:#fff;color:var(--ink);border:2px solid var(--p);font-size:13px;line-height:1.2;box-shadow:none}
+.mc.done{background:#dcfce7;border:2px solid var(--g);color:#0f7a37;font-size:13px;line-height:1.2;box-shadow:none;pointer-events:none}
+.boss{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.boss svg{width:86px;height:86px;flex:none}
+.boss.hit svg{animation:shk .35s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px) rotate(-6deg)}75%{transform:translateX(9px) rotate(6deg)}}
+.hp{height:16px;background:#e4e7fb;border-radius:99px;overflow:hidden;border:2px solid #cfd3f2}
+.hp i{display:block;height:100%;background:linear-gradient(90deg,#e5484d,#f59e0b);transition:width .4s}
+.res .big{font-size:56px;font-weight:900;color:var(--p);line-height:1}
+.cb{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.cb .n{width:150px;flex:none;font-weight:700}
+.cb .bar{flex:1;height:14px;background:#e4e7fb;border-radius:99px;overflow:hidden}
+.cb .bar i{display:block;height:100%;background:var(--g)}
+.cb .bar i.lo{background:var(--r)}
+.cb .bar i.mid{background:var(--o)}
+.cf{position:fixed;top:-14px;width:9px;height:14px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(540deg)}}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0}
+.chk input{width:20px;height:20px}
+.tag2{display:inline-block;background:#eef0ff;border-radius:8px;padding:1px 8px;font-size:13px;font-weight:700;color:var(--p)}
+.rowb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700}
+.seg button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.chipbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chipbank button{background:#fff;border:2px solid var(--p);color:var(--p);border-radius:999px;padding:8px 14px;font-weight:800;font-size:16px;box-shadow:0 3px 0 var(--line)}
+.chipbank button:active{transform:translateY(2px)}
+</style></head><body>
+<div id="bar"><div class="brand">Annabelle Vocab Review<small>Pooi To Middle School &middot; J3 1st Exam</small></div><span class="chip" id="stars"></span><button class="chip btnc" id="homeb">Hub</button></div>
+<div id="app"></div>
+<script>
+var BANK=[];
+var CATS={PASS:"Passive & tenses",MODAL:"Be / Been",PP:"Present perfect",PRON:"Indefinite pronouns",VOC:"Vocabulary",TRANS:"Translation",EVENT:"Charity events"};
+var EVN=["Famine fast","Dance marathon","Obstacle race","Scavenger hunt","Charity fair","Raffle","Flag day","Sponsored run"];
+function B(c,q,a,w,why,alt,u){BANK.push({id:BANK.length,c:c,q:q,a:a,w:(w==="*EV"?"*EV":w.split("|")),why:why,alt:alt?alt.split("|"):[],u:u||0});}
+
+/* ===== PASSIVE & TENSES ===== */
+B("PASS","Some of my friends (already, buy) ___ the latest iPhone 18.","have already bought","has already bought|already have bought|are already bought","Friends = plural, so have. Result now (already) = present perfect: have + V3. It is active because the friends do the buying.");
+B("PASS","The cat (rescue) ___ by the firefighters this morning.","was rescued","rescued|has rescued|was rescue","The cat receives the action (by the firefighters) = passive. This morning is finished time, so past passive: was/were + V3.");
+B("PASS","I think this time Betty (pass) ___ her English exam.","will pass","passed|is passed|will be passed","'I think' = a prediction, so will + base verb. Betty does the passing, so it is active, not passive.","is going to pass");
+B("PASS","Additional kitchen appliances (must, purchase) ___ in order to run the project smoothly.","must be purchased","must been purchased|must purchased|must be purchase","Appliances cannot buy things, so it is passive. After a modal (must) use BE + V3. 'Been' needs have/has/had in front of it, and there is none here.");
+B("PASS","The bus arrived when Tom and his parents (wait) ___ at the bus terminal.","were waiting","waited|had waited|were waited","The waiting was already in progress when the bus arrived: past continuous (were + V-ing). Tom and his parents do the waiting, so it is active.");
+B("PASS","My manager had left before I (get) ___ to the party last evening.","got","had got|was getting|get","'Had left' is the EARLIER action. The later action is simple past: got.");
+B("PASS","John's wife (her nails, polish) ___ now because they are going to celebrate their wedding anniversary.","is having her nails polished","is polishing her nails|has her nails polished|is having her nails polish","have + something + V3 means someone else does it for you. 'Now' = present continuous: is having her nails polished.","is getting her nails polished");
+B("PASS","It looks cloudy. It (rain) ___ soon.","is going to rain","will rain|rains|is raining","You can SEE evidence now (cloudy), so use be going to + base verb.");
+B("PASS","The meeting (hold) ___ by our class captains every week.","is held","holds|is holding|was held","The meeting receives the action = passive. 'Every week' = habit, so present simple passive: is/are + V3.");
+B("PASS","A virus (detect) ___ when the scientist was running tests on the computer.","was detected","detected|was detecting|has detected","The virus did not detect anything. It was found = passive. Past time = was + V3.");
+B("PASS","English (speak) ___ in many countries.","is spoken","speaks|is speaking|is speak","English receives the action = passive. A general fact = present simple passive: is + V3.");
+B("PASS","The windows (clean) ___ by the workers yesterday.","were cleaned","was cleaned|cleaned|are cleaned","Windows is plural, so were. Yesterday = past passive: were + V3.");
+B("PASS","This bridge (build) ___ in 1998.","was built","built|is built|has built","A bridge cannot build itself = passive. 1998 is past, so was built.");
+B("PASS","The homework (already, finish) ___ by the students.","has already been finished","has already finished|already was finished|have already been finished","Present perfect passive: have/has + BEEN + V3. Homework is singular, so has.");
+B("PASS","A new school (build) ___ in our town at the moment.","is being built","is built|is building|has built","'At the moment' = happening now, and the school receives the action: is + BEING + V3.");
+B("PASS","When I arrived, the cake (eat) ___ already.","had already been eaten","had already eaten|was already eaten|has already been eaten","Past perfect passive: had + BEEN + V3. The cake was eaten before I arrived.");
+B("PASS","The movie (watch) ___ by millions of people last year.","was watched","watched|is watched|has watched","Passive ('by millions of people') and finished time (last year): was + V3.");
+B("PASS","Our teacher (give) ___ us a lot of homework every day.","gives","is given|gave|give","The teacher does the action = active. Every day = present simple, and teacher = he/she, so gives.");
+B("PASS","The thief (arrest) ___ by the police soon, I believe.","will be arrested","will arrest|will been arrested|is arrested","Future passive: will + BE + V3. After will, always the plain 'be', never 'been'.");
+B("PASS","Mia (invite) ___ to the party last night, but she did not go.","was invited","invited|was inviting|has been invited","Mia receives the invitation = passive. Last night = past: was + V3.");
+
+/* ===== BE / BEEN (modal passive) ===== */
+B("MODAL","Homework (must, finish) ___ before 9 p.m.","must be finished","must been finished|must finish|must is finished","Modal + BE + V3. A modal wants the plain base form, which is 'be'.");
+B("MODAL","The rules (should, follow) ___ by everyone.","should be followed","should been followed|should follow|should being followed","Modal + BE + V3: should + be + followed.");
+B("MODAL","The project (can, complete) ___ in two days.","can be completed","can been completed|can completed|can be complete","can is a modal, so can + BE + V3.");
+B("MODAL","Food (must not, waste) ___ .","must not be wasted","must not been wasted|must not wasted|must not be waste","Negative modal still uses BE: must not + be + V3.");
+B("MODAL","The door (may, lock) ___ at night.","may be locked","may been locked|may locked|may be lock","may is a modal, so may + BE + V3.");
+B("MODAL","The report (will, send) ___ tomorrow.","will be sent","will been sent|will sent|will being sent","will + BE + V3. Never 'will been'.");
+B("MODAL","More volunteers (need to, recruit) ___ for the charity event.","need to be recruited","need to been recruited|need to recruited|need to be recruit","After 'to' the verb is in base form: need to + BE + V3.");
+B("MODAL","The room (have to, clean) ___ every day.","has to be cleaned","has to been cleaned|has to cleaned|have to be cleaned","has to + BE + V3. The room is singular, so has to.");
+B("MODAL","The window (must, break) ___ by the wind last night. (I am sure.)","must have been broken","must be broken|must been broken|must have broken","A guess about the PAST: must + HAVE + BEEN + V3. 'Been' is right here because HAVE comes first.");
+B("MODAL","The money (could, steal) ___ by the thief last night.","could have been stolen","could be stolen|could been stolen|could have stolen","Past possibility: could + HAVE + BEEN + V3.");
+B("MODAL","The tickets (should, buy) ___ last week.","should have been bought","should be bought|should been bought|should have bought","'Last week' = past, so should + HAVE + BEEN + V3.");
+B("MODAL","Smoking (must not, allow) ___ in the library.","must not be allowed","must not been allowed|must not allowed|must not be allow","Modal + BE + V3: must not + be + allowed.");
+B("MODAL","Additional workers (must, recruit) ___ to run the project smoothly.","must be recruited","must been recruited|must recruited|must be recruit","Same pattern as the worksheet question: must + BE + V3.");
+B("MODAL","Choose the correct sentence.","Extra chairs must be bought in order to run the event smoothly.","Extra chairs must been bought in order to run the event smoothly.|Extra chairs must be buy in order to run the event smoothly.|Extra chairs must bought in order to run the event smoothly.","must (modal) + be + bought (V3). The wrong ones use 'been' without HAVE, or the wrong verb form.");
+B("MODAL","Choose the correct sentence.","The tickets have been sold out.","The tickets have be sold out.|The tickets have being sold out.|The tickets has been sold out.","have + BEEN + V3 (present perfect passive). Tickets is plural, so have.");
+B("MODAL","Choose the correct sentence.","The work can be finished by Friday.","The work can been finished by Friday.|The work can finished by Friday.|The work can be finishing by Friday.","can + BE + V3.");
+
+/* ===== PRESENT PERFECT vs CONTINUOUS ===== */
+B("PP","'___ to Paris before?' (you, ever, be)","Have you ever been","Did you ever been|Are you ever been|Have you ever be","Experience question: Have + subject + ever + been (V3 of be).");
+B("PP","No, but I ___ to Belgium once. (visit)","have visited","have been visiting|visited|am visiting","A finished experience you can count (once) = present perfect simple.");
+B("PP","I ___ for my exams all morning. (study)","have been studying","have studied|studied|am studying","'All morning' shows how long the activity has gone on = present perfect continuous.");
+B("PP","I am full because I ___ three slices of pizza already. (eat)","have eaten","have been eating|ate|had eaten","Counting how many (three slices) = finished result = present perfect simple.");
+B("PP","They ___ into a new house recently. (just, move)","have just moved","have been just moving|just moved|had just moved","'Just' and 'recently' with a finished action = present perfect simple.","have moved");
+B("PP","We ___ for you since 5 pm. Where are you now? (wait)","have been waiting","have waited|waited|are waiting","'Since 5 pm' = an activity that started in the past and is still going = continuous.");
+B("PP","He is going to see the doctor later. He ___ unwell since last week. (feel)","has been feeling","feels|is feeling|felt","'Since last week' = present perfect. Feel can be simple or continuous.","has felt");
+B("PP","I ___ for a new job, however, I don't receive any offer so far. (look)","have been looking","have looked|looked|am looking","An ongoing search that is still going = continuous.");
+B("PP","He ___ his homework, so he can go out with his friends now. (finish)","has finished","has been finishing|finished|had finished","A finished result that matters now = present perfect simple.");
+B("PP","Johnny ___ for 12 hours or more. I wonder if he is in a coma. (sleep)","has been sleeping","has slept|slept|is sleeping","'12 hours or more' = long duration, still sleeping = continuous.");
+B("PP","She ___ five emails this morning. (write)","has written","has been writing|wrote|had written","A number of finished emails = present perfect simple.");
+B("PP","The kids ___ outside since lunch and they are covered in mud. (play)","have been playing","have played|played|are playing","'Since lunch' = duration up to now, and you can see the result = continuous.");
+B("PP","I ___ my keys. Can you help me look for them? (lose)","have lost","have been losing|lost|had lost","Losing is a one-time event with a result now = present perfect simple.");
+B("PP","How long ___ English? (you, learn)","have you been learning","have you learned|did you learn|are you learning","'How long' asks about duration = present perfect continuous.");
+B("PP","It ___ all day, so the streets are wet. (rain)","has been raining","has rained|rained|is raining","'All day' = duration up to now, and the result is visible = continuous.");
+B("PP","She ___ her leg, so she cannot dance now. (break)","has broken","has been breaking|broke|had broken","One finished event with a result now = simple.");
+B("PP","We ___ each other since 2015. (know)","have known","have been knowing|knew|are knowing","'Know' is a state verb. State verbs (know, like, be, have) are not used in the continuous.");
+
+/* ===== INDEFINITE PRONOUNS ===== */
+B("PRON","Yesterday I lost my new pencil case ___ in the classroom.","somewhere","anywhere|nowhere|everywhere","A positive sentence about an unknown place = some- family: somewhere.");
+B("PRON","At first nobody was in the room, and I saw ___ on my desk.","nothing","something|anything|everything","Nobody was there, so no thing at all: nothing. (Nothing has a negative meaning with a positive verb.)");
+B("PRON","Then ___ walked into the room. It was my classmate Ben!","someone","anyone|everyone|nowhere","An unknown person in a positive sentence = someone.","somebody");
+B("PRON","Did you see ___ blue on the floor?","anything","something|nothing|everything","Questions normally use any-: anything.");
+B("PRON","I can't find it ___ .","anywhere","somewhere|nowhere|everywhere","Negative sentence (can't), so use any-: anywhere. 'Nowhere' would be a double negative.");
+B("PRON","He gave me ___ from his bag.","something","anything|nothing|everything","A positive statement = some-: something.");
+B("PRON","It was my pencil case, and ___ inside was safe!","everything","something|anything|nothing","All of the things inside = every-: everything.");
+B("PRON","After that, I did not tell ___ else because the problem was solved.","anyone","someone|no one|everyone","'did not' is already negative, so use any-: anyone. 'No one' would make a double negative.","anybody");
+B("PRON","Would you like ___ to drink?","something","anything|nothing|everything","Offers and requests use some-: Would you like something...?");
+B("PRON","There isn't ___ in the fridge.","anything","something|nothing|everything","'isn't' is negative, so any-: anything. (There is nothing = There isn't anything.)");
+B("PRON","___ knows the answer. It is too difficult for all of us.","Nobody","Anybody|Somebody|Everybody","Nobody = not one person. A positive verb (knows) goes with no- words.","no one");
+B("PRON","___ in the class passed the exam, so we are all happy.","Everyone","Someone|Anyone|No one","All the people in the class = every-: everyone.","everybody");
+B("PRON","Is there ___ here who speaks Chinese?","anyone","someone|no one|everyone","A question = any-: anyone.","anybody");
+B("PRON","I have ___ to wear! My closet is empty.","nothing","anything|something|everything","Empty closet = not one thing: nothing.");
+B("PRON","She does not want to go ___ this weekend.","anywhere","somewhere|nowhere|everywhere","'does not' is negative = any-: anywhere.");
+B("PRON","Let's go ___ quiet to talk.","somewhere","anywhere|nowhere|everywhere","A place we want but have not named yet, positive sentence = somewhere.");
+B("PRON","Don't worry, ___ will be fine.","everything","something|anything|nothing","All things = everything.");
+B("PRON","I didn't hear ___ in the dark room.","anything","nothing|something|everything","'didn't' is negative, so any-: anything. Never 'didn't hear nothing'.");
+
+/* ===== VOCAB (u=1 Unit 1, u=2 Unit 2) ===== */
+function V(u,q,a,w,why,alt){B("VOC",q,a,w,why,alt,u);}
+V(1,"The team decided to <u>use</u> advanced software to speed up data analysis.","utilize","utility|usual|useless","utilize = use (more formal). Look-alike: utility = a service such as water or electricity.","utilise");
+V(1,"The weather was cold and rainy; <u>However</u>, they decided to go on a hike.","nevertheless","moreover|therefore|meanwhile","Nevertheless = However (shows a contrast). Moreover adds an idea; therefore shows a result.","nonetheless");
+V(1,"Joining a book club is an easy way to <u>get</u> basic reading skills.","acquire","inquire|require|acquit","acquire = get (a skill or knowledge). Look-alikes: inquire = ask, require = need.");
+V(1,"It is important to set <u>practical</u> goals so you do not get discouraged.","realistic","real|reality|realise","practical goals = realistic goals: goals you can really reach.");
+V(1,"I bought a <u>see-through</u> pencil case so I can find my pens easily.","transparent","transport|transfer|transform","transparent = you can see through it. Look-alikes: transport, transfer.");
+V(1,"He <u>remembered</u> meeting her at a restaurant a few years ago.","recalled","recorded|recycled|reclined","recall = remember (bring back to your mind).");
+V(1,"She was willing to <u>accept</u> new challenges with a positive mindset.","embrace","embarrass|emerge|employ","embrace = accept happily. (It also means to hug.)");
+V(1,"Traffic congestion remains a <u>more important</u> issue during rush hours.","major","minor|mayor|manner","major = more important. The opposite is minor.");
+V(1,"The agency offers guided tours; <u>Besides</u>, it has an early-bird discount.","in addition","in addiction|in contrast|instead","Besides = in addition: it adds one more point.","additionally");
+V(1,"Please <u>take</u> the rubbish <u>away</u> before leaving the house.","remove","remind|remark|renew","remove = take away. Look-alike: remind = help someone remember.");
+V(1,"His bright red jacket made him <u>noticeable</u> in the large crowd.","conspicuous","conscious|consistent|conspire","conspicuous = very easy to notice. Conscious means awake or aware.");
+V(1,"The new jacket <u>is very expensive</u>. It costs $3000.","costs an arm and a leg","is a piece of cake|breaks a leg|is on the house","The idiom 'cost an arm and a leg' = extremely expensive.","cost an arm and a leg");
+V(1,"The task is <u>very easy</u>. Even Jason can finish it within 10 minutes.","a piece of cake","a walk in the dark|a piece of paper|rocket science","'a piece of cake' (or 'a walk in the park') = very easy.","a walk in the park");
+V(1,"Learning basic English grammar takes practice, but it <u>isn't very difficult</u>.","isn't rocket science","isn't a piece of cake|isn't a blockbuster|doesn't cost an arm and a leg","'rocket science' = something very hard. 'It isn't rocket science' = it is not very difficult.","is not rocket science");
+V(1,"Harry Potter is always a <u>successful movie</u>. You must've heard about it.","blockbuster","bestseller|blockhead|block party","A blockbuster = a hugely successful movie.");
+V(2,"The career talk was very <u>useful and helpful</u> for J3 students.","constructive","constructed|construction|destructive","constructive = useful and helpful (constructive advice). The opposite is destructive.");
+V(2,"<u>Some</u> students stayed after school to finish their group project.","several","severe|seventeen|sever","several = some, a few (more than two). Severe means very serious.");
+V(2,"The diner decided to <u>buy</u> fresh seafood from the morning market.","purchase","purpose|pursue|perch","purchase = buy. Look-alikes: purpose = reason; pursue = chase.");
+V(2,"We do not have <u>enough</u> chairs for all the guests in the room.","sufficient","efficient|suffer|insufficient","sufficient = enough. Insufficient = NOT enough. Efficient = works well.");
+V(2,"The disaster would not have been <u>incapable of being avoided</u> if the driver had driven safely.","inevitable","invisible|incredible|inedible","inevitable = cannot be avoided (it will happen anyway).","unavoidable");
+V(2,"The company has to <u>find / hire</u> new workers because it is expanding.","recruit","rescue|require|refuse","recruit = find and hire new people (workers, members).");
+V(2,"We want to <u>reduce</u> the utility cost and maximise our profit.","minimise","minimum|maximise|minister","minimise = make as small as possible. The opposite is maximise.","minimize|cut down");
+V(2,"The teacher always <u>gives support to</u> me when I am sad.","supports","supposes|supplies|suppresses","support (verb) = give help or comfort. The teacher is he/she, so supports.","comforts");
+V(2,"You need time and practice to <u>get</u> skills like public speaking or coding.","acquire","inquire|require|acquit","acquire = get a skill. (Same word as Unit 1 number 3!)");
+
+/* ===== TRANSLATION PATTERNS ===== */
+B("TRANS","Translate: 你知道中國是其中一個最大的國家嗎？","Did you know that China is one of the largest countries in the world?","Did you know that China is one of the largest country in the world?|Do you know China is one of larger countries in the world?|Did you know that China is one of the most large countries in the world?","Pattern: Did you know (that) + clause, and one of + superlative + PLURAL noun (largest countries).");
+B("TRANS","Translate: 我們不應該總是依賴AI去完成我們的英文功課。","We shouldn't always rely on AI to finish our English homework.","We shouldn't always rely AI to finish our English homework.|We shouldn't always rely on AI finish our English homework.|We don't should always rely on AI to finish our English homework.","rely ON + noun, then 'to + verb' for the purpose (to finish).");
+B("TRANS","Translate: 我的英文老師每天都幫Mary和我溫習新的英文生字。","My English teacher helps Mary and me review new English words every day.","My English teacher helps Mary and I review new English words every day.|My English teacher help Mary and me review new English words every day.|My English teacher helps Mary and me reviewing new English words every day.","help + sb + do + sth (base verb: review). 'Me' is right after a verb (object). Teacher is singular, so helps.");
+B("TRANS","Translate: 為了有足夠的時間完成我的英文功課，我放學後就馬上回家。","In order to have enough time to finish my English homework, I go straight home after school.","In order have enough time to finish my English homework, I go straight home after school.|In order to have time enough finishing my English homework, I go straight home after school.|In order to have enough time finish my English homework, I go straight home after school.","In order to + do + sth, ... and have enough + noun + to do + sth. Enough goes BEFORE the noun (enough time).");
+B("TRANS","Which sentence uses 'in order to' correctly?","In order to catch the bus, she left early.","In order catch the bus, she left early.|In order to catching the bus, she left early.|In order to she catch the bus, she left early.","in order to + BASE verb.");
+B("TRANS","Which sentence uses help + sb + do + sth correctly?","She helps me practise English.","She helps me practising English.|She helps I practise English.|She help me practise English.","help + object (me) + base verb (practise). She = singular, so helps.");
+B("TRANS","Which sentence uses 'rely on' correctly?","You can rely on me.","You can rely me.|You can rely in me.|You can rely on I.","rely ON + object. After a preposition use 'me', not 'I'.");
+B("TRANS","Which sentence uses 'one of + superlative + plural noun' correctly?","Tokyo is one of the biggest cities in the world.","Tokyo is one of the biggest city in the world.|Tokyo is one of the most big cities in the world.|Tokyo is one of bigger cities in the world.","one of + the + superlative + PLURAL noun. Big becomes biggest (not 'most big').");
+B("TRANS","Which sentence uses 'have enough' correctly?","We have enough time to finish the test.","We have time enough finish the test.|We have enough time finishing the test.|We have enough of time to finish the test.","have enough + noun + to + base verb. No 'of' before the noun.");
+
+/* ===== CHARITY EVENTS ===== */
+function E(q,a,why){B("EVENT",q,a,"*EV",why);}
+E("People do not eat any food for a long time, for 30 hours! They only drink water.","Famine fast","No food for 30 hours = a famine fast.");
+E("People play loud, happy music. Everyone moves their body and dances for many hours.","Dance marathon","Dancing for hours = a dance marathon.");
+E("People run outside, but it is not easy! They must jump over big boxes, climb walls, and run through mud to win.","Obstacle race","Jumping, climbing and mud = an obstacle race.");
+E("Students work in groups. They read a list of secret items and need to find them around the school. The first group to find everything wins!","Scavenger hunt","Finding items from a list = a scavenger hunt.");
+E("People set up booths in a school or park. They sell old toys, books and yummy food. There are also some interesting games.","Charity fair","Booths that sell things and have games = a charity fair (bazaar).");
+E("People buy a small paper ticket with a lucky number. If your number matches, you win a big prize!","Raffle","Lucky-number tickets and a prize = a raffle.");
+E("Students stand on the street with a small box. They give people a small sticker (a flag) when people put coins or money in the box.","Flag day","A sticker flag for a donation = flag day.");
+E("People run fast outside on a track or road. Their family and friends give them money for every kilometre they finish.","Sponsored run","Money for each kilometre = a sponsored run.");
+
+/* ===== BE / BEEN BLITZ ===== */
+var BB=[
+["The room must ___ cleaned.","be","must is a modal. Modal + BE."],
+["She has ___ waiting for an hour.","been","has = HAVE family. have/has/had + BEEN."],
+["Chairs can ___ moved easily.","be","can is a modal. Modal + BE."],
+["They have ___ to Japan twice.","been","have + BEEN."],
+["The lights should ___ turned off.","be","should is a modal. Modal + BE."],
+["The cake had ___ eaten before we came.","been","had + BEEN."],
+["The task will ___ finished by Friday.","be","will is a modal. will + BE."],
+["It has ___ raining all day.","been","has + BEEN."],
+["Money must not ___ wasted.","be","must not + BE."],
+["The box may ___ opened now.","be","may is a modal. Modal + BE."],
+["He has ___ chosen as team leader.","been","has + BEEN + V3."],
+["The books need to ___ returned.","be","After 'to' use the base form: BE."],
+["I have never ___ so tired.","been","have + BEEN."],
+["Rules ought to ___ followed.","be","After 'to' use the base form: BE."],
+["The window could ___ broken by the wind.","be","could is a modal. Modal + BE."],
+["The window must have ___ broken by the wind.","been","must HAVE + BEEN."],
+["The kitchen appliances have ___ purchased already.","been","have + BEEN + V3."],
+["Dinner is going to ___ served soon.","be","going TO + base form: BE."],
+["This work has to ___ done today.","be","has TO + base form: BE."],
+["The thieves might have ___ caught.","been","might HAVE + BEEN."],
+["We would have ___ late without the map.","been","would HAVE + BEEN."],
+["The project can ___ finished smoothly.","be","can is a modal. Modal + BE."],
+["Tickets should have ___ booked earlier.","been","should HAVE + BEEN."],
+["The park will ___ cleaned on Sunday.","be","will + BE."],
+["A new school is ___ built in our town now.","being","is + BEING + V3: it is happening right now."],
+["The road is ___ repaired at the moment.","being","is + BEING + V3: in progress now."],
+["Our homework was ___ checked when the bell rang.","being","was + BEING + V3: in progress at that moment."]
+];
+
+/* ===== SENTENCE BUILDER ===== */
+var SB=[
+["Additional kitchen appliances must be purchased in order to run the project smoothly.","been is","Modal (must) + BE + V3. 'Been' needs have/has/had."],
+["The cat was rescued by the firefighters this morning.","is rescue","Past passive: was + V3, then by + doer."],
+["Did you know that China is one of the largest countries in the world?","country","one of + superlative + PLURAL noun."],
+["We shouldn't always rely on AI to finish our English homework.","in","rely ON, then to + base verb."],
+["My English teacher helps Mary and me review new English words every day.","I","help + sb + base verb. 'Me' is the object."],
+["In order to have enough time to finish my English homework, I go straight home after school.","of","In order to + do, and have enough + noun + to do."],
+["The meeting is held by our class captains every week.","holds","Present simple passive: is + V3."],
+["The bus arrived when Tom and his parents were waiting at the bus terminal.","waited","Past continuous: were + V-ing (in progress when the bus arrived)."],
+["John's wife is having her nails polished now.","polish","have + something + V3, now = is having."],
+["The window must have been broken by the wind.","be","must HAVE + BEEN + V3 (guess about the past)."],
+["The homework has already been finished by the students.","be","have/has + BEEN + V3."],
+["Nobody was in the room, so I saw nothing on my desk.","anything","Nobody/nothing already carry the negative meaning."],
+["A new school is being built in our town at the moment.","been","is + BEING + V3: happening now."],
+["More volunteers need to be recruited for the charity event.","been","to + BE + V3."]
+];
+
+/* ===== SPOT THE MISTAKE (sentence, wrong token index, fix) ===== */
+var SP=[
+["Additional kitchen appliances must been purchased.",4,"must be purchased","After a modal use BE, not BEEN."],
+["She has be waiting for an hour.",2,"has been waiting","have/has + BEEN (present perfect continuous)."],
+["The room should been cleaned yesterday.",3,"should have been cleaned","For the past: should + HAVE + BEEN + V3."],
+["The cat rescued by the firefighters this morning.",2,"was rescued","Passive needs was/were + V3."],
+["Everyone are happy with the result.",1,"Everyone is","every- words are singular: Everyone IS."],
+["I didn't see nothing on my desk.",3,"anything","Double negative! didn't + anything (or: I saw nothing)."],
+["The project can be finished smooth.",5,"smoothly","An adverb (smoothly) describes how the project is finished."],
+["The bus arrive when they were waiting.",2,"arrived","Past story, so past tense: arrived."],
+["John's wife is having her nails polish now.",6,"polished","have + something + V3: polished."],
+["My teacher helps me to reviewing words.",5,"review","help + sb + base verb: review."],
+["Johnny has sleeping for 12 hours.",2,"has been sleeping","Present perfect continuous: has + BEEN + V-ing."],
+["A new school is built in our town at the moment.",4,"is being built","'At the moment' = in progress: is BEING built."],
+["The tickets have be sold out already.",3,"have been sold","have + BEEN + V3."],
+["There isn't nothing in the fridge.",2,"anything","isn't is already negative, so use anything."]
+];
+
+/* ===== PENCIL-CASE STORY (gaps use BANK ids found by stem) ===== */
+var STORY=[
+"Yesterday, I lost my new pencil case ","@1"," in the classroom. At first, nobody was in the room, and I saw ","@2"," on my desk. I looked everywhere, even under the chairs, but my pencil case was nowhere to be found. Then, ","@3"," walked into the room. It was my classmate Ben! I asked him, \"Did you see ","@4"," blue on the floor? I can't find it ","@5",".\" Ben smiled and said, \"Don't worry, everyone in our group helped look for it!\" He gave me ","@6"," from his bag. It was my pencil case, and ","@7"," inside was safe! After that, I did not tell ","@8"," else because the problem was solved."];
+var STORYA=["somewhere","nothing","someone","anything","anywhere","something","everything","anyone"];
+var STORYW=[
+"A positive sentence, place unknown: some- (somewhere).",
+"Nobody was there, so I saw no thing: nothing.",
+"A person we do not know yet, positive sentence: someone.",
+"A question: any- (anything).",
+"can't is negative, so any-: anywhere.",
+"A positive statement: something.",
+"All the things inside: everything.",
+"did not is already negative, so any-: anyone."];
+</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick3(arr,not){var r=[];shuffle(arr).forEach(function(x){if(x!==not&&r.length<3)r.push(x)});return r}
+function norm(s){return String(s).toLowerCase().replace(/[‘’]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim()}
+function strip(h){return String(h).replace(/<[^>]+>/g,'')}
+var S={stars:0,miss:{},done:{},best:{}};
+try{var raw=localStorage.getItem('avr1');if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){S.stars=o.stars||0;S.miss=o.miss||{};S.done=o.done||{};S.best=o.best||{}}}}catch(e){}
+function save(){try{localStorage.setItem('avr1',JSON.stringify(S))}catch(e){}}
+function nmiss(){var n=0;for(var k in S.miss)if(S.miss[k])n++;return n}
+function updHdr(){$('stars').textContent=S.stars+' stars'}
+
+/* timers */
+var TM=[];
+function T(fn,ms){var id=setTimeout(fn,ms);TM.push(id);return id}
+function I(fn,ms){var id=setInterval(fn,ms);TM.push(id);return id}
+function clearT(){for(var i=0;i<TM.length;i++){clearTimeout(TM[i]);clearInterval(TM[i])}TM=[]}
+function view(h){clearT();$('app').innerHTML=h;try{window.scrollTo(0,0)}catch(e){}}
+
+/* sound */
+var AC=null;
+function tone(f,d,t,v){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C()}if(AC.state==='suspended'&&AC.resume)AC.resume();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=v||.07;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+function good(){tone(660,.12);T(function(){tone(880,.2)},110)}
+function bad(){tone(180,.3,'sawtooth',.05)}
+function confetti(){var c=['#5b5bd6','#16a34a','#f59e0b','#ec4899','#0ea5a4'];for(var i=0;i<44;i++){var d=document.createElement('i');d.className='cf';d.style.left=(Math.random()*100)+'vw';d.style.background=c[i%5];d.style.animationDelay=(Math.random()*.6)+'s';d.style.animationDuration=(1.6+Math.random()*1.4)+'s';document.body.appendChild(d);(function(x){setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x)},3600)})(d)}}
+var PRAISE=["Correct!","Yes! Nice one.","Right on.","You got it!","Exactly.","Spot on!"];
+var HEART='<svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 21C5 16.500 2 12.500 2 8.500 2 5.500 4.200 3.500 6.800 3.500c1.900 0 3.600 1 5.200 3 1.600-2 3.300-3 5.200-3C19.800 3.500 22 5.500 22 8.500c0 4-3 8-10 12.500z" fill="#e5484d"/></svg>';
+function hearts(n,max){var h='<div class="hearts">';for(var i=0;i<max;i++)h+=HEART.replace('<svg ','<svg '+(i>=n?'class="off" ':''));return h+'</div>'}
+
+/* ===== question engine ===== */
+function stemHtml(q){return q.replace('___','<span class="blank" id="bl">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>')}
+function canType(it){return it.a.split(' ').length<=5&&it.c!=='TRANS'&&it.c!=='EVENT'&&it.q.indexOf('Choose')<0}
+function accepted(it,v){var n=norm(v);if(!n)return false;if(n===norm(it.a))return true;for(var i=0;i<it.alt.length;i++)if(n===norm(it.alt[i]))return true;return false}
+
+function ask(el,it,o,cb){
+  o=o||{};var done=false,typed=!!o.typed,opts=[];
+  var h='<div class="q"><div class="qtop"><span class="qtag">'+CATS[it.c]+'</span>'+(o.info?'<span class="qinfo">'+o.info+'</span>':'')+'</div><div class="qs">'+stemHtml(it.q)+'</div>';
+  if(typed){h+='<div class="tin"><input id="ti" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type your answer"><button class="btn" id="tgo">Check</button></div><div class="hintline">Type the whole answer, just like on the exam.</div>'}
+  else{var w=(it.w==='*EV')?pick3(EVN,it.a):it.w;opts=shuffle([it.a].concat(w));h+='<div class="opts">';for(var i=0;i<opts.length;i++)h+='<button class="opt" data-i="'+i+'">'+esc(opts[i])+'</button>';h+='</div>'}
+  h+='<div id="fb"></div></div>';
+  el.innerHTML=h;
+  function fin(ok,given,bi){
+    if(done)return;done=true;
+    var bl=$('bl');if(bl){bl.textContent=it.a;bl.className='blank '+(ok?'ok':'no')}
+    if(typed){var ti=$('ti');if(ti)ti.disabled=true;var tg=$('tgo');if(tg)tg.className='btn dis'}
+    else{var bs=el.querySelectorAll('.opt');for(var k=0;k<bs.length;k++){bs[k].className='opt off'+(opts[k]===it.a?' right':(k===bi?' wrong':''))}}
+    if(ok){S.stars++;delete S.miss[it.id];good()}else{S.miss[it.id]=1;bad()}
+    save();updHdr();
+    var f='<div class="fb '+(ok?'ok':'no')+'"><div class="fbh">'+(ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Not quite.')+'</div>';
+    if(!ok){f+='<div>'+(given?'You said: <b>'+esc(given)+'</b><br>':'')+'Correct answer: <b>'+esc(it.a)+'</b></div>'}
+    f+='<div class="fbw">'+esc(it.why)+'</div><button class="btn big" id="nx">'+(o.next||'Next')+'</button></div>';
+    $('fb').innerHTML=f;
+    $('nx').onclick=function(){cb(ok)};
+    try{$('nx').scrollIntoView({block:'nearest'})}catch(e){}
+  }
+  if(typed){
+    var go=function(){var v=$('ti').value;if(!v.replace(/\s/g,''))return;fin(accepted(it,v),v.trim())};
+    $('tgo').onclick=go;
+    $('ti').onkeydown=function(e){if(e.key==='Enter'||e.keyCode===13)go()};
+    try{$('ti').focus()}catch(e){}
+  }else{
+    var bs=el.querySelectorAll('.opt');
+    for(var j=0;j<bs.length;j++)(function(b){b.onclick=function(){var i=+b.getAttribute('data-i');fin(opts[i]===it.a,opts[i],i)}})(bs[j]);
+  }
+}
+
+/* generic quiz runner */
+var BOSSSVG='<svg viewBox="0 0 100 100"><path d="M20 38 L28 10 L42 30 Z M80 38 L72 10 L58 30 Z" fill="#7a3fb8"/><ellipse cx="50" cy="60" rx="40" ry="36" fill="#9b5de5"/><ellipse cx="35" cy="52" rx="10" ry="12" fill="#fff"/><ellipse cx="65" cy="52" rx="10" ry="12" fill="#fff"/><circle cx="37" cy="55" r="5" fill="#1f2340"/><circle cx="63" cy="55" r="5" fill="#1f2340"/><path d="M26 42 L44 46 M74 42 L56 46" stroke="#1f2340" stroke-width="4" stroke-linecap="round"/><path d="M28 74 L36 82 L43 74 L50 82 L57 74 L64 82 L72 74" fill="#fff" stroke="#1f2340" stroke-width="3" stroke-linejoin="round"/></svg>';
+function runQuiz(cfg){
+  var items=cfg.items,n=items.length,i=0,okc=0,lives=cfg.lives||0,L=lives,cat={},missed=[];
+  function step(){
+    if(i>=n||(lives&&L<=0))return end();
+    var h='<div class="wrap"><div class="qhead"><b>'+esc(cfg.title)+'</b><div class="pbar"><i style="width:'+Math.round(i/n*100)+'%"></i></div>'+(lives?hearts(L,lives):'')+'<span class="sub">'+(i+1)+'/'+n+'</span></div>';
+    if(cfg.boss){h+='<div class="boss" id="boss">'+BOSSSVG+'<div style="flex:1"><b>Professor Passive</b><div class="hp"><i style="width:'+Math.max(0,Math.round((1-okc/n)*100))+'%"></i></div></div></div>'}
+    h+='<div id="box"></div></div>';
+    view(h);
+    var it=items[i];
+    ask($('box'),it,{typed:cfg.typedFn?cfg.typedFn(it):false,next:(i===n-1?'Finish':'Next')},function(ok){
+      var c=cat[it.c]||(cat[it.c]={t:0,k:0});c.t++;
+      if(ok){okc++;c.k++}else{missed.push(it);if(lives)L--}
+      i++;
+      if(cfg.boss&&ok){step();var b=$('boss');if(b){b.className='boss hit'}}else step();
+    });
+  }
+  function end(){
+    var done=i,pct=done?Math.round(okc/n*100):0,won=!(lives&&L<=0);
+    if(cfg.key){S.best[cfg.key]=Math.max(S.best[cfg.key]||0,pct);if(pct>=70&&won)S.done[cfg.key]=1;save()}
+    var h='<div class="wrap res"><div class="card" style="text-align:center"><div class="sub">'+esc(cfg.title)+'</div><div class="big">'+okc+' / '+n+'</div>';
+    h+='<h2 style="margin-top:6px">'+(cfg.boss?(won&&okc===n?'Professor Passive is defeated!':(won?'You survived!':'Professor Passive wins this round.')):(pct>=90?'Excellent!':pct>=70?'Nice work!':pct>=50?'Getting there. Review the red ones below.':'Good try. Study the explanations and go again.'))+'</h2></div>';
+    var ks=Object.keys(cat);
+    if(ks.length>1){h+='<div class="card"><b>By topic</b>';ks.forEach(function(k){var c=cat[k],p=Math.round(c.k/c.t*100);h+='<div class="cb"><span class="n">'+CATS[k]+'</span><span class="bar"><i class="'+(p<50?'lo':p<80?'mid':'')+'" style="width:'+p+'%"></i></span><span>'+c.k+'/'+c.t+'</span></div>'});h+='</div>'}
+    if(missed.length){h+='<div class="card"><b>Review these</b>';missed.forEach(function(m){h+='<div class="ex r"><div>'+stemHtml(m.q).replace(/<span class="blank"[^>]*>[^<]*<\/span>/,'<b>'+esc(m.a)+'</b>')+'</div><div class="sub" style="margin-top:4px">'+(m.q.indexOf('___')<0?'Answer: <b>'+esc(m.a)+'</b>. ':'')+esc(m.why)+'</div></div>'});h+='</div>'}
+    h+='<div><button class="btn" id="again">Play again</button>'+(nmiss()?'<button class="btn o" id="mdoc">Practise my mistakes ('+nmiss()+')</button>':'')+'<button class="btn alt" id="hubb">Back to hub</button></div></div>';
+    view(h);
+    $('again').onclick=function(){cfg.again?cfg.again():runQuiz(cfg)};
+    if($('mdoc'))$('mdoc').onclick=mistakes;
+    $('hubb').onclick=home;
+    if(pct>=70&&won){confetti();good()}
+  }
+  step();
+}
+function byCat(cats,u){return BANK.filter(function(b){return cats.indexOf(b.c)>=0&&(!u||b.u===u)})}
+function sample(arr,n){return shuffle(arr).slice(0,n)}
+function mistakes(){
+  var its=BANK.filter(function(b){return S.miss[b.id]});
+  if(!its.length){view('<div class="wrap"><div class="card"><h2>No mistakes saved</h2><p>Play a game or a quick check first. Anything you miss lands here so you can fix it.</p><button class="btn" id="hb">Back to hub</button></div></div>');$('hb').onclick=home;return}
+  runQuiz({title:'Mistake doctor',items:shuffle(its).slice(0,15),typedFn:function(it){return canType(it)&&Math.random()<.5}});
+}
+
+/* ===== Bamboozle ===== */
+function bamSetup(){
+  var cfg={mode:2,topic:'mix',typed:false};
+  function draw(){
+    var h='<div class="wrap"><h1>Bamboozle City</h1><p class="sub">20 tiles. Pick a tile, answer the question, and the tile does its thing. Every question is different.</p><div class="card"><b>Who is playing?</b><div class="rowb seg" id="s1"><button data-v="2" class="'+(cfg.mode===2?'on':'')+'">Annabelle vs Alexis</button><button data-v="1" class="'+(cfg.mode===1?'on':'')+'">Annabelle solo</button></div><b>Topic</b><div class="rowb seg" id="s2">';
+    [['mix','Everything'],['gram','Grammar only'],['bebeen','Be / Been + Passive'],['voc','Vocab + Events']].forEach(function(t){h+='<button data-v="'+t[0]+'" class="'+(cfg.topic===t[0]?'on':'')+'">'+t[1]+'</button>'});
+    h+='</div><label class="chk"><input type="checkbox" id="ty" '+(cfg.typed?'checked':'')+'> Type some answers (harder, like the exam)</label></div><button class="btn big g" id="go">Start</button></div>';
+    view(h);
+    var a=document.querySelectorAll('#s1 button');for(var i=0;i<a.length;i++)(function(b){b.onclick=function(){cfg.mode=+b.getAttribute('data-v');cfg.typed=$('ty').checked;draw()}})(a[i]);
+    var c=document.querySelectorAll('#s2 button');for(var j=0;j<c.length;j++)(function(b){b.onclick=function(){cfg.topic=b.getAttribute('data-v');cfg.typed=$('ty').checked;draw()}})(c[j]);
+    $('go').onclick=function(){cfg.typed=$('ty').checked;bamPlay(cfg)};
+  }
+  draw();
+}
+function bamPlay(cfg){
+  var cats={mix:['PASS','MODAL','PP','PRON','VOC','TRANS','EVENT'],gram:['PASS','MODAL','PP','PRON'],bebeen:['PASS','MODAL'],voc:['VOC','EVENT']}[cfg.topic];
+  var pool=shuffle(byCat(cats));
+  if(pool.length<20)pool=pool.concat(shuffle(byCat(['PASS','MODAL','PP','PRON','VOC'])).filter(function(b){return pool.indexOf(b)<0}));
+  var qs=pool.slice(0,20);
+  var kinds=['100','100','100','100','200','200','200','200','300','300','500','steal','steal','swap','bomb','bomb','dbl','dbl','shield','shield'];
+  var tiles=shuffle(kinds).map(function(k,ix){return {k:k,used:false,q:qs[ix],res:''}});
+  var cols=['#5b5bd6','#0ea5a4','#ec4899','#f59e0b','#16a34a','#7c3aed'];
+  var P=[{n:'Annabelle',s:0,sh:0,dbl:0}];if(cfg.mode===2)P.push({n:'Alexis',s:0,sh:0,dbl:0});
+  var turn=0,left=20,msg='';
+  function sb(){var h='<div class="sbd">';P.forEach(function(p,ix){h+='<div class="pl'+(ix===turn?' on':'')+'"><b>'+p.n+'</b><div class="sc">'+p.s+'</div><small>'+(p.sh?'Shield on ':'')+(p.dbl?'Double next':'')+'</small></div>'});return h+'</div>'}
+  function board(){
+    var h='<div class="wrap">'+sb()+(msg?'<div class="banner">'+msg+'</div>':'')+'<p class="sub" style="margin:8px 0 0"><b>'+P[turn].n+'</b>, pick a tile. '+left+' left.</p><div class="board">';
+    tiles.forEach(function(t,ix){h+='<button class="bt'+(t.used?' used':'')+'" data-i="'+ix+'" style="--c:'+cols[ix%6]+'">'+(t.used?t.res:(ix+1))+'</button>'});
+    h+='</div><button class="btn alt" id="quit">Quit</button></div>';
+    view(h);
+    var bs=document.querySelectorAll('.bt');for(var i=0;i<bs.length;i++)(function(b){b.onclick=function(){pickTile(+b.getAttribute('data-i'))}})(bs[i]);
+    $('quit').onclick=home;
+  }
+  function pickTile(ix){
+    var t=tiles[ix],it=t.q;
+    view('<div class="wrap">'+sb()+'<div id="box" style="margin-top:10px"></div></div>');
+    ask($('box'),it,{typed:cfg.typed&&canType(it)&&Math.random()<.6,next:'Continue',info:'Tile '+(ix+1)},function(ok){
+      var p=P[turn],o=P[(turn+1)%P.length],m='';
+      t.used=true;left--;
+      if(!ok){m=p.n+' missed it. The tile is gone.';t.res='x'}
+      else{
+        var mult=p.dbl?2:1;
+        if(t.k==='100'||t.k==='200'||t.k==='300'||t.k==='500'){var v=(+t.k)*mult;p.s+=v;p.dbl=0;m=p.n+' wins '+v+' points'+(mult>1?' (doubled!)':'')+'.';t.res=t.k}
+        else if(t.k==='steal'){p.s+=100*mult;p.dbl=0;t.res='steal';if(P.length>1){if(o.sh){o.sh=0;m=p.n+' got 100. '+o.n+"'s shield blocked the steal!"}else{var a=Math.min(150,o.s);o.s-=a;p.s+=a;m=p.n+' got 100 and stole '+a+' from '+o.n+'.'}}else m=p.n+' got 100.'}
+        else if(t.k==='swap'){p.s+=100*mult;p.dbl=0;t.res='swap';if(P.length>1){if(o.sh){o.sh=0;m='Swap blocked by '+o.n+"'s shield. "+p.n+' still got 100.'}else{var x=p.s;p.s=o.s;o.s=x;m=p.n+' got 100 and SWAPPED scores with '+o.n+'!'}}else m=p.n+' got 100.'}
+        else if(t.k==='bomb'){p.s+=100*mult;p.dbl=0;t.res='bomb';if(P.length>1){if(o.sh){o.sh=0;m=p.n+' got 100. Bomb blocked by shield.'}else{o.s=Math.max(0,o.s-200);m=p.n+' got 100 and BOMBED '+o.n+' for 200.'}}else m=p.n+' got 100.'}
+        else if(t.k==='dbl'){p.s+=100*mult;p.dbl=1;t.res='x2';m=p.n+' got 100. Next correct tile counts DOUBLE.'}
+        else if(t.k==='shield'){p.s+=100*mult;p.dbl=0;p.sh=1;t.res='shield';m=p.n+' got 100 and a SHIELD against the next attack.'}
+      }
+      msg=m;
+      if(left<=0)return endB();
+      turn=(turn+1)%P.length;board();
+    });
+  }
+  function endB(){
+    var h='<div class="wrap res"><div class="card" style="text-align:center"><div class="sub">Bamboozle City is over</div>';
+    if(P.length>1){var w=P[0].s===P[1].s?null:(P[0].s>P[1].s?P[0]:P[1]);h+='<div class="big">'+(w?w.n+' wins!':'A tie!')+'</div><p>Annabelle '+P[0].s+' &middot; Alexis '+P[1].s+'</p>'}
+    else h+='<div class="big">'+P[0].s+'</div><p>points</p>';
+    h+='</div><button class="btn" id="a">Play again</button>'+(nmiss()?'<button class="btn o" id="m">Practise my mistakes ('+nmiss()+')</button>':'')+'<button class="btn alt" id="h">Back to hub</button></div>';
+    view(h);confetti();good();$('a').onclick=bamSetup;if($('m'))$('m').onclick=mistakes;$('h').onclick=home;
+  }
+  board();
+}
+
+/* ===== Be / Been blitz ===== */
+function blitz(){
+  var items=shuffle(BB).slice(0,20),i=0,lives=3,streak=0,bestS=0,score=0;
+  function step(){
+    if(i>=items.length||lives<=0)return end();
+    var it=items[i],lim=Math.max(3800,8000-streak*300),t0=Date.now(),over=false;
+    var h='<div class="wrap"><div class="qhead"><b>Be or Been?</b><div class="pbar"><i style="width:'+Math.round(i/items.length*100)+'%"></i></div>'+hearts(lives,3)+'</div><div class="sub">Score '+score+' &middot; Streak '+streak+'</div><div class="bsent">'+it[0].replace('___','<span class="blank" id="bl">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>')+'</div><div class="tbar"><i id="tb"></i></div><div class="bbtns"><button data-a="be" style="background:#5b5bd6">BE</button><button data-a="been" style="background:#f59e0b">BEEN</button><button data-a="being" style="background:#ec4899">BEING</button></div><div id="fb"></div></div>';
+    view(h);
+    var iv=I(function(){var p=1-(Date.now()-t0)/lim;var tb=$('tb');if(tb)tb.style.width=Math.max(0,p*100)+'%';if(p<=0)resolve('')},80);
+    function resolve(a){
+      if(over)return;over=true;clearInterval(iv);
+      var ok=a===it[1];var bl=$('bl');if(bl){bl.textContent=it[1];bl.className='blank '+(ok?'ok':'no')}
+      var bs=document.querySelectorAll('.bbtns button');for(var k=0;k<bs.length;k++)bs[k].disabled=true;
+      if(ok){streak++;bestS=Math.max(bestS,streak);score+=10+streak*2;good();$('fb').innerHTML='<div class="fb ok"><div class="fbh">'+PRAISE[Math.floor(Math.random()*PRAISE.length)]+'</div><div>'+esc(it[2])+'</div></div>';i++;T(step,1100)}
+      else{streak=0;lives--;bad();S.stars+=0;$('fb').innerHTML='<div class="fb no"><div class="fbh">'+(a?'Not quite.':'Too slow!')+' Answer: '+it[1].toUpperCase()+'</div><div class="fbw">'+esc(it[2])+'</div><button class="btn big" id="nx">Next</button></div>';i++;$('nx').onclick=step}
+      save();updHdr();
+    }
+    var bs=document.querySelectorAll('.bbtns button');for(var k=0;k<bs.length;k++)(function(b){b.onclick=function(){resolve(b.getAttribute('data-a'))}})(bs[k]);
+  }
+  function end(){
+    S.best.blitz=Math.max(S.best.blitz||0,score);S.stars+=Math.floor(score/20);save();updHdr();
+    view('<div class="wrap res"><div class="card" style="text-align:center"><div class="sub">Be or Been?</div><div class="big">'+score+'</div><p>Best streak: <b>'+bestS+'</b> &middot; Personal best: <b>'+S.best.blitz+'</b></p><h2>'+(lives>0?'You made it through!':'Out of hearts. Read the rules again and retry.')+'</h2></div><div class="card"><b>Remember</b><div class="ex g"><span class="be">BE</span> after a modal or <i>to</i>: must be, can be, will be, need to be</div><div class="ex g"><span class="been">BEEN</span> after have / has / had: has been, must have been</div><div class="ex g"><span class="being">BEING</span> after is/are/was/were when in progress: is being built</div></div><button class="btn" id="a">Play again</button><button class="btn alt" id="h">Back to hub</button></div>');
+    $('a').onclick=blitz;$('h').onclick=home;if(lives>0)confetti();
+  }
+  step();
+}
+
+/* ===== Sentence builder ===== */
+function builder(){
+  var items=sample(SB,8),i=0,okc=0;
+  function step(){
+    if(i>=items.length)return end();
+    var it=items[i],toks=it[0].split(' '),pool=shuffle(toks.concat(it[1].split(' '))).map(function(w,ix){return {w:w,id:ix,used:false}}),line=[];
+    function draw(){
+      var h='<div class="wrap"><div class="qhead"><b>Sentence builder</b><div class="pbar"><i style="width:'+Math.round(i/items.length*100)+'%"></i></div><span class="sub">'+(i+1)+'/'+items.length+'</span></div><p class="sub">Tap the words in the right order. Careful: some tiles are decoys!</p><div class="tiles line" id="ln"></div><div class="tiles" id="pl"></div><div id="fb"></div><button class="btn g" id="ck">Check</button><button class="btn alt" id="cl">Clear</button></div>';
+      view(h);
+      $('ln').innerHTML=line.map(function(p){return '<button class="wt" data-id="'+p.id+'">'+esc(p.w)+'</button>'}).join('');
+      $('pl').innerHTML=pool.filter(function(p){return !p.used}).map(function(p){return '<button class="wt" data-id="'+p.id+'">'+esc(p.w)+'</button>'}).join('');
+      var a=document.querySelectorAll('#pl .wt');for(var k=0;k<a.length;k++)(function(b){b.onclick=function(){var p=pool[+b.getAttribute('data-id')];p.used=true;line.push(p);draw()}})(a[k]);
+      var c=document.querySelectorAll('#ln .wt');for(var m=0;m<c.length;m++)(function(b){b.onclick=function(){var id=+b.getAttribute('data-id');line=line.filter(function(p){return p.id!==id});pool[id].used=false;draw()}})(c[m]);
+      $('cl').onclick=function(){line=[];pool.forEach(function(p){p.used=false});draw()};
+      $('ck').onclick=check;
+    }
+    function check(){
+      var got=line.map(function(p){return p.w}).join(' '),ok=got===it[0];
+      if(ok){okc++;S.stars++;good()}else bad();save();updHdr();
+      var f='<div class="fb '+(ok?'ok':'no')+'"><div class="fbh">'+(ok?'Perfect sentence!':'Not quite.')+'</div>'+(ok?'':'<div>You built: <b>'+esc(got||'(nothing)')+'</b></div>')+'<div>Correct: <b>'+esc(it[0])+'</b></div><div class="fbw">'+esc(it[2])+'</div><button class="btn big" id="nx">'+(i===items.length-1?'Finish':'Next')+'</button></div>';
+      $('fb').innerHTML=f;$('ck').className='btn dis';$('cl').className='btn alt dis';
+      var ts=document.querySelectorAll('.wt');for(var k=0;k<ts.length;k++)ts[k].disabled=true;
+      $('nx').onclick=function(){i++;step()};try{$('nx').scrollIntoView({block:'nearest'})}catch(e){}
+    }
+    draw();
+  }
+  function end(){
+    view('<div class="wrap res"><div class="card" style="text-align:center"><div class="sub">Sentence builder</div><div class="big">'+okc+' / '+items.length+'</div><h2>'+(okc>=6?'Great sentence skills!':'Keep building. Read each rule and try again.')+'</h2></div><button class="btn" id="a">Play again</button><button class="btn alt" id="h">Back to hub</button></div>');
+    $('a').onclick=builder;$('h').onclick=home;if(okc>=6)confetti();
+  }
+  step();
+}
+
+/* ===== Spot the mistake ===== */
+function spot(){
+  var items=sample(SP,8),i=0,okc=0;
+  function step(){
+    if(i>=items.length)return end();
+    var it=items[i],toks=it[0].split(' '),done=false;
+    var h='<div class="wrap"><div class="qhead"><b>Spot the mistake</b><div class="pbar"><i style="width:'+Math.round(i/items.length*100)+'%"></i></div><span class="sub">'+(i+1)+'/'+items.length+'</span></div><p class="sub">One word is wrong. Tap it.</p><div class="sent" id="st">';
+    toks.forEach(function(w,ix){h+='<span class="tk" data-i="'+ix+'">'+esc(w)+'</span> '});
+    h+='</div><div id="fb"></div></div>';
+    view(h);
+    var ts=document.querySelectorAll('.tk');
+    for(var k=0;k<ts.length;k++)(function(t){t.onclick=function(){
+      if(done)return;done=true;var ix=+t.getAttribute('data-i'),ok=ix===it[1];
+      ts[it[1]].className='tk '+(ok?'fix':'hit');if(!ok)t.className='tk hit';
+      if(ok){okc++;S.stars++;good()}else bad();save();updHdr();
+      $('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><div class="fbh">'+(ok?'Found it!':'Not that one.')+'</div><div>The mistake is <b>'+esc(toks[it[1]].replace(/[.,!?]$/,''))+'</b>. Fix: <b>'+esc(it[2])+'</b></div><div class="fbw">'+esc(it[3])+'</div><button class="btn big" id="nx">'+(i===items.length-1?'Finish':'Next')+'</button></div>';
+      $('nx').onclick=function(){i++;step()};try{$('nx').scrollIntoView({block:'nearest'})}catch(e){}
+    }})(ts[k]);
+  }
+  function end(){
+    view('<div class="wrap res"><div class="card" style="text-align:center"><div class="sub">Spot the mistake</div><div class="big">'+okc+' / '+items.length+'</div><h2>'+(okc>=6?'Sharp eyes!':'Read each rule again, then retry.')+'</h2></div><button class="btn" id="a">Play again</button><button class="btn alt" id="h">Back to hub</button></div>');
+    $('a').onclick=spot;$('h').onclick=home;if(okc>=6)confetti();
+  }
+  step();
+}
+
+/* ===== Pronoun detective ===== */
+function pron(){
+  var vals=[],act=0,checked=false;
+  for(var q=0;q<8;q++)vals.push('');
+  var chips=['somewhere','nothing','someone','anything','anywhere','something','everything','anyone','nobody','everyone','nowhere','everywhere'];
+  function draw(){
+    var h='<div class="wrap"><h1>Pronoun detective</h1><p class="sub">Tap a gap, then tap the word that fits. Positive sentence? Question? Negative? That decides some-, any- or no-.</p><div class="story">',g=0;
+    STORY.forEach(function(p){
+      if(p.charAt(0)==='@'&&p.length===2){var ix=+p.charAt(1)-1;var cl='gap'+(ix===act&&!checked?' act':'')+(checked?(vals[ix]===STORYA[ix]||(ix===7&&vals[ix]==='nobody'&&false)?' ok':' no'):'');h+='<span class="'+cl+'" data-g="'+ix+'">('+(ix+1)+') '+(vals[ix]||'______')+'</span>'}
+      else h+=esc(p);
+    });
+    h+='</div><div class="chipbank">'+chips.map(function(c){return '<button data-c="'+c+'">'+c+'</button>'}).join('')+'</div><div id="fb"></div><button class="btn g" id="ck">Check my answers</button><button class="btn alt" id="rs">Reset</button></div>';
+    view(h);
+    var gs=document.querySelectorAll('.gap');for(var i=0;i<gs.length;i++)(function(e){e.onclick=function(){if(checked)return;act=+e.getAttribute('data-g');draw()}})(gs[i]);
+    var cs=document.querySelectorAll('.chipbank button');for(var j=0;j<cs.length;j++)(function(b){b.onclick=function(){if(checked)return;vals[act]=b.getAttribute('data-c');var nx=vals.indexOf('');if(nx>=0)act=nx;draw()}})(cs[j]);
+    $('rs').onclick=function(){vals=['','','','','','','',''];act=0;checked=false;draw()};
+    $('ck').onclick=function(){
+      var k=0,w='';for(var x=0;x<8;x++){var ok=vals[x]===STORYA[x]||(x===2&&vals[x]==='someone')||(x===7&&vals[x]==='anyone');if(ok)k++;else w+='<div class="ex r"><b>('+(x+1)+')</b> '+(vals[x]?'You chose <b>'+vals[x]+'</b>. ':'Empty. ')+'Answer: <b>'+STORYA[x]+'</b>. '+esc(STORYW[x])+'</div>'}
+      checked=true;S.stars+=k;save();updHdr();draw();
+      $('fb').innerHTML='<div class="fb '+(k>=7?'ok':'no')+'"><div class="fbh">'+k+' / 8 correct</div>'+w+(k===8?'<div>Perfect! Every gap fits.</div>':'')+'</div>';
+      $('ck').className='btn g dis';if(k>=7){confetti();good()}else bad();
+      try{$('fb').scrollIntoView({block:'nearest'})}catch(e){}
+    };
+  }
+  draw();
+}
+
+/* ===== Memory match (word <-> plain meaning) ===== */
+function memory(u){
+  var src=BANK.filter(function(b){return b.c==='VOC'&&(!u||b.u===u)}),use=sample(src,6),cards=[];
+  use.forEach(function(b,ix){var m=(b.q.match(/<u>([^<]+)<\/u>/)||[0,b.q])[1];cards.push({k:ix,t:b.a});cards.push({k:ix,t:m})});
+  cards=shuffle(cards);
+  var first=-1,lock=false,moves=0,found=0,state=cards.map(function(){return 0});
+  function draw(){
+    var h='<div class="wrap"><div class="qhead"><b>Word match</b><span class="sub">Match the word with its plain meaning &middot; moves: '+moves+'</span></div><div class="mem">';
+    cards.forEach(function(c,ix){h+='<button class="mc'+(state[ix]===1?' up':state[ix]===2?' done':'')+'" data-i="'+ix+'">'+(state[ix]?esc(c.t):'?')+'</button>'});
+    h+='</div><div class="rowb"><button class="btn alt" id="a">New round</button><button class="btn alt" id="h">Hub</button></div></div>';
+    view(h);
+    var bs=document.querySelectorAll('.mc');for(var i=0;i<bs.length;i++)(function(b){b.onclick=function(){flip(+b.getAttribute('data-i'))}})(bs[i]);
+    $('a').onclick=function(){memory(u)};$('h').onclick=home;
+  }
+  function flip(ix){
+    if(lock||state[ix])return;state[ix]=1;tone(520,.08);
+    if(first<0){first=ix;draw();return}
+    moves++;var a=first;first=-1;
+    if(cards[a].k===cards[ix].k){state[a]=2;state[ix]=2;found++;good();draw();if(found===6){S.stars+=6;save();updHdr();T(function(){confetti();$('app').insertAdjacentHTML('afterbegin','<div class="wrap"><div class="banner">All matched in '+moves+' moves!</div></div>')},200)}}
+    else{lock=true;bad();draw();T(function(){state[a]=0;state[ix]=0;lock=false;draw()},900)}
+  }
+  draw();
+}
+
+/* ===== exam sprint & boss ===== */
+function sprint(){
+  var its=[].concat(sample(byCat(['PASS','MODAL']),8),sample(byCat(['PP']),4),sample(byCat(['PRON']),4),sample(byCat(['VOC']),4),sample(byCat(['TRANS']),2),sample(byCat(['EVENT']),2));
+  runQuiz({title:'Exam sprint',items:its,typedFn:function(it){return canType(it)},key:'sprint',again:sprint});
+}
+function boss(){
+  var its=[].concat(sample(byCat(['MODAL']),6),sample(byCat(['PASS']),5),sample(byCat(['PP']),3),sample(byCat(['PRON']),2));
+  runQuiz({title:'Boss battle',items:shuffle(its),lives:3,boss:true,key:'boss',again:boss});
+}
+
+/* ===== learn chunks ===== */
+var MACH=[
+ {h:'must / can / should / may / will',f:'<span class="be">modal</span> + <span class="be">BE</span> + V3',ex:'Additional kitchen appliances <b>must be purchased</b>.',bad:'must been purchased',why:'A modal is bossy. The verb after it must stay in its plain base form, and the base form of is/am/are is <b>be</b>.'},
+ {h:'need to / have to / has to / going to',f:'to + <span class="be">BE</span> + V3',ex:'More volunteers <b>need to be recruited</b>.',bad:'need to been recruited',why:'After <i>to</i> the verb is in base form, so <b>be</b>.'},
+ {h:'have / has',f:'have/has + <span class="been">BEEN</span> + V3',ex:'The appliances <b>have been purchased</b>.',bad:'have be purchased',why:'Present perfect always uses <b>been</b>. HAVE is the helper that unlocks BEEN.'},
+ {h:'had',f:'had + <span class="been">BEEN</span> + V3',ex:'The cake <b>had been eaten</b> when I arrived.',bad:'had be eaten',why:'Past perfect also uses <b>been</b>.'},
+ {h:'must have / could have / should have',f:'modal + HAVE + <span class="been">BEEN</span> + V3',ex:'The window <b>must have been broken</b> by the wind.',bad:'must have be broken',why:'Past guess or regret. Look for HAVE: when HAVE is there, you can use <b>been</b>.'},
+ {h:'is / are / was / were (in progress)',f:'am/is/are/was/were + <span class="being">BEING</span> + V3',ex:'A new school <b>is being built</b>.',bad:'is be built / is been built',why:'Happening right now (or then): <b>being</b>.'},
+ {h:'simple present / past passive',f:'am/is/are/was/were + V3',ex:'The meeting <b>is held</b> every week.',bad:'is be held',why:'No extra be/been at all. Just the verb to be (is/was...) and V3.'}
+];
+function machine(){
+  var h='<div class="card focus"><h3 style="margin-top:0">The Be / Been machine</h3><p class="sub">Tap the word that comes BEFORE the verb. See what must follow.</p><div class="mach" id="mc">';
+  MACH.forEach(function(m,i){h+='<button data-i="'+i+'">'+m.h+'</button>'});
+  h+='</div><div id="mo" class="ex">Tap a button above.</div></div>';
+  return h;
+}
+function wireMachine(){
+  var bs=document.querySelectorAll('#mc button');
+  for(var i=0;i<bs.length;i++)(function(b){b.onclick=function(){
+    var m=MACH[+b.getAttribute('data-i')];
+    for(var k=0;k<bs.length;k++)bs[k].className=bs[k]===b?'on':'';
+    $('mo').className='ex g';
+    $('mo').innerHTML='<div><b>Formula:</b> '+m.f+'</div><div class="good" style="margin-top:4px">RIGHT: '+m.ex+'</div><div class="bad">WRONG: '+m.bad+'</div><div style="margin-top:4px">'+m.why+'</div>';
+  }})(bs[i]);
+}
+function solver(){
+  return '<div class="card"><h3 style="margin-top:0">Solve the tricky one with me</h3><p><mark>Additional kitchen appliances (must, purchase) ___ in order to run the project smoothly.</mark></p><div class="steps" id="stp">'+
+  '<div class="st"><b>Step 1: Who does the verb?</b><button class="btn alt" data-r="1" style="display:block;margin:8px 0 0">Reveal</button><div class="hid">Appliances do not buy things. Someone buys the appliances. So the subject <b>receives</b> the action = <b>passive</b>, and we need <b>V3</b> (purchased).</div></div>'+
+  '<div class="st"><b>Step 2: What helper is already in the sentence?</b><button class="btn alt" data-r="2" style="display:block;margin:8px 0 0">Reveal</button><div class="hid">The brackets give us <b>must</b>. Must is a <b>modal</b>. A modal is always followed by the base form, so the helper is <span class="be">BE</span>.</div></div>'+
+  '<div class="st"><b>Step 3: Build and check</b><button class="btn alt" data-r="3" style="display:block;margin:8px 0 0">Reveal</button><div class="hid"><div class="ex g"><b>must be purchased</b> = modal + BE + V3</div><div class="ex r"><b>must been purchased</b>: there is no HAVE before been, so it cannot be right.</div>Memory trick: <b>Modal&rsquo;s friend is BE. HAVE&rsquo;s friend is BEEN.</b></div></div>'+
+  '</div></div>';
+}
+function wireSteps(){var bs=document.querySelectorAll('#stp button');for(var i=0;i<bs.length;i++)(function(b){b.onclick=function(){b.parentNode.className='st open';b.style.display='none'}})(bs[i])}
+
+var CH=[
+{id:'c1',t:'Be vs Been (your tricky spot)',d:'When to use be, been, being. Starts with the worksheet question 4.',ic:'#e5484d',tag:'START HERE',cats:['MODAL'],n:8,guide:function(){return '<div class="card"><h3 style="margin-top:0">The big idea</h3><div class="ex"><span class="be">BE</span> comes after a <b>modal</b> (must, can, will, should, may) or after <b>to</b>.<br><span class="been">BEEN</span> comes only after <b>have / has / had</b>.<br><span class="being">BEING</span> is for something <b>in progress</b> (is being built).</div><p>Worksheet question 4: <mark>Additional kitchen appliances <b>must be purchased</b></mark> in order to run the project smoothly. You wrote <span class="bad">must been purchased</span>. The sentence has <b>must</b>, but no <b>have</b>, so it cannot take been.</p></div>'+machine()+solver()+'<div class="card"><h3 style="margin-top:0">Quick test: is HAVE there?</h3><table class="g"><tr><th>Sentence</th><th>HAVE?</th><th>Use</th></tr><tr><td>Appliances must ___ purchased</td><td>No</td><td><span class="be">be</span></td></tr><tr><td>Appliances have ___ purchased</td><td>Yes</td><td><span class="been">been</span></td></tr><tr><td>Appliances must have ___ purchased</td><td>Yes</td><td><span class="been">been</span></td></tr><tr><td>Appliances will ___ purchased</td><td>No</td><td><span class="be">be</span></td></tr><tr><td>Appliances are ___ purchased now</td><td>No (in progress)</td><td><span class="being">being</span></td></tr></table></div>'},
+ post:function(){wireMachine();wireSteps()},
+ extra:[['Be or Been? blitz','blitz'],['Sentence builder','builder']]},
+{id:'c2',t:'Passive voice in every tense',d:'Active or passive? Then build the verb.',ic:'#5b5bd6',cats:['PASS'],n:8,guide:function(){return '<div class="card"><h3 style="margin-top:0">Step 1: active or passive?</h3><div class="ex">Does the subject <b>DO</b> the action (active) or <b>RECEIVE</b> it (passive)? Watch for <i>by + doer</i>.</div><p>The cat <b>was rescued</b> by the firefighters. (The cat receives it.)<br>Betty <b>will pass</b> her exam. (Betty does it.)</p></div><div class="card"><h3 style="margin-top:0">Step 2: build it</h3><div class="tw"><table class="g"><tr><th>Tense</th><th>Passive</th><th>Example</th></tr><tr><td>Present simple</td><td>am/is/are + V3</td><td>The meeting <b>is held</b> every week.</td></tr><tr><td>Past simple</td><td>was/were + V3</td><td>The cat <b>was rescued</b>.</td></tr><tr><td>Future</td><td>will <span class="be">be</span> + V3</td><td>The thief <b>will be arrested</b>.</td></tr><tr><td>Modal</td><td>modal <span class="be">be</span> + V3</td><td>Appliances <b>must be purchased</b>.</td></tr><tr><td>Present continuous</td><td>is/are <span class="being">being</span> + V3</td><td>A school <b>is being built</b>.</td></tr><tr><td>Present perfect</td><td>have/has <span class="been">been</span> + V3</td><td>The homework <b>has been finished</b>.</td></tr><tr><td>Past perfect</td><td>had <span class="been">been</span> + V3</td><td>The cake <b>had been eaten</b>.</td></tr></table></div></div><div class="card"><h3 style="margin-top:0">Step 3: time clues</h3><div class="tw"><table class="g"><tr><th>Clue</th><th>Tense</th></tr><tr><td>every week, usually</td><td>present simple</td></tr><tr><td>yesterday, last year, in 1998, this morning</td><td>past simple</td></tr><tr><td>already, just, yet, since, for</td><td>present perfect</td></tr><tr><td>now, at the moment</td><td>present continuous</td></tr><tr><td>soon, tomorrow, I think...</td><td>will (or <i>be going to</i> if you can SEE it coming)</td></tr><tr><td>when ... was/were + V-ing</td><td>past continuous (in progress)</td></tr><tr><td>had left <i>before</i> I got...</td><td>past perfect for the earlier action</td></tr></table></div><div class="ex">Special: <b>have + something + V3</b> = someone does it for you. John&rsquo;s wife <b>is having her nails polished</b>.</div></div>'},extra:[['Sentence builder','builder'],['Spot the mistake','spot']]},
+{id:'c3',t:'Present perfect vs continuous',d:'Result and numbers vs duration and still going.',ic:'#0ea5a4',cats:['PP'],n:8,guide:function(){return '<div class="card"><div class="tw"><table class="g"><tr><th>Present perfect <i>simple</i></th><th>Present perfect <i>continuous</i></th></tr><tr><td>Finished result or a number<br><i>I have eaten three slices.</i></td><td>Activity still going, or just stopped<br><i>I have been studying all morning.</i></td></tr><tr><td>How many / how much / once / already / just</td><td>How long / all day / since / for</td></tr><tr><td>have/has + V3</td><td>have/has <span class="been">been</span> + V-ing</td></tr></table></div></div><div class="card"><h3 style="margin-top:0">Watch out</h3><div class="ex">State verbs (know, like, be, have) <b>do not</b> use the continuous: We <b>have known</b> each other since 2015.</div><div class="ex">Experience: <b>Have you ever been</b> to Paris? &mdash; No, but I <b>have visited</b> Belgium once.</div></div>'},extra:[['Be or Been? blitz','blitz']]},
+{id:'c4',t:'Indefinite pronouns',d:'some-, any-, no-, every-.',ic:'#f59e0b',cats:['PRON'],n:8,guide:function(){return '<div class="card"><div class="tw"><table class="g"><tr><th></th><th>some-</th><th>any-</th><th>no-</th><th>every-</th></tr><tr><td><b>things</b></td><td>something</td><td>anything</td><td>nothing</td><td>everything</td></tr><tr><td><b>people</b></td><td>someone / somebody</td><td>anyone / anybody</td><td>no one / nobody</td><td>everyone / everybody</td></tr><tr><td><b>places</b></td><td>somewhere</td><td>anywhere</td><td>nowhere</td><td>everywhere</td></tr></table></div></div><div class="card"><div class="ex"><b>some-</b>: positive sentences, and offers/requests (Would you like <u>something</u> to drink?)</div><div class="ex"><b>any-</b>: questions and negatives (Did you see <u>anything</u>? I can&rsquo;t find it <u>anywhere</u>.)</div><div class="ex"><b>no-</b>: already means NOT, so the verb stays positive (<u>Nobody</u> was there).</div><div class="ex"><b>every-</b>: all. It is singular: <u>Everyone is</u> happy.</div><div class="ex r">Never double the negative: <span class="bad">I didn&rsquo;t see nothing</span> &rarr; <span class="good">I didn&rsquo;t see anything</span> = <span class="good">I saw nothing</span>.</div></div>'},extra:[['Pronoun detective','pron']]},
+{id:'c5',t:'Vocabulary: Unit 1 (movies)',d:'15 words from the Meanings table.',ic:'#ec4899',cats:['VOC'],u:1,n:8,guide:function(){return cardsHtml(1)},post:wireCards,extra:[['Word match','mem1']]},
+{id:'c6',t:'Vocabulary: Unit 2 + charity events',d:'Meals with Love words and the 8 events.',ic:'#16a34a',cats:['VOC','EVENT'],u:2,n:8,guide:function(){return cardsHtml(2)+evHtml()},post:wireCards,extra:[['Word match','mem2']]},
+{id:'c7',t:'Translation patterns',d:'The 4 sentence patterns from page 1 and 2.',ic:'#7c3aed',cats:['TRANS'],n:8,guide:function(){return '<div class="card"><div class="ex"><b>1. Did you know (that) + clause</b> + <b>one of + superlative + plural noun</b><br>Did you know that China is <b>one of the largest countries</b> in the world?</div><div class="ex"><b>2. rely on</b><br>We shouldn&rsquo;t always <b>rely on</b> AI to finish our English homework.</div><div class="ex"><b>3. help + sb + do + sth</b><br>My English teacher <b>helps Mary and me review</b> new English words every day.</div><div class="ex"><b>4. In order to + do + sth, ... + have enough + noun + to do + sth</b><br><b>In order to have enough time to finish</b> my English homework, I go straight home after school.</div></div>'},extra:[['Sentence builder','builder']]}
+];
+function cardsHtml(u){
+  var src=BANK.filter(function(b){return b.c==='VOC'&&b.u===u});
+  var h='<div class="card"><p class="sub">Tap a card to flip it. Front = the plain meaning from the sheet. Back = the word to learn.</p><div class="fc">';
+  src.forEach(function(b){var m=(b.q.match(/<u>([^<]+)<\/u>/)||[0,''])[1];h+='<button class="fcard"><div class="front"><small>Replace:</small><div style="font-size:18px;font-weight:700">'+esc(m)+'</div><small>'+b.q.replace(/<u>/g,'<b>').replace(/<\/u>/g,'</b>')+'</small></div><div class="back"><div class="w">'+esc(b.a)+'</div><small>'+esc(b.why)+'</small></div></button>'});
+  return h+'</div></div>';
+}
+function evHtml(){
+  var h='<h2>Charity events</h2><div class="card"><p class="sub">These are my best guesses for the names. Check them against the word list on your sheet.</p><div class="fc">';
+  BANK.filter(function(b){return b.c==='EVENT'}).forEach(function(b){h+='<button class="fcard"><div class="front"><small>What event is this?</small><div>'+esc(b.q)+'</div></div><div class="back"><div class="w">'+esc(b.a)+'</div><small>'+esc(b.why)+'</small></div></button>'});
+  return h+'</div></div>';
+}
+function wireCards(){var cs=document.querySelectorAll('.fcard');for(var i=0;i<cs.length;i++)(function(c){c.onclick=function(){c.className=c.className.indexOf('flip')>=0?'fcard':'fcard flip'}})(cs[i])}
+
+function chunk(id){
+  var c=CH.filter(function(x){return x.id===id})[0];
+  var h='<div class="wrap"><h1>'+esc(c.t)+'</h1>'+c.guide()+'<h2>Quick check</h2><div class="card"><p>'+c.n+' questions with explanations. Get 70% to tick this chunk off.</p><button class="btn big g" id="qc">Start quick check</button></div>';
+  if(c.extra&&c.extra.length){h+='<h2>More practice</h2><div class="rowb">';c.extra.forEach(function(e,i){h+='<button class="btn alt" data-x="'+e[1]+'">'+e[0]+'</button>'});h+='</div>'}
+  h+='<button class="btn alt" id="hb">Back to hub</button></div>';
+  view(h);
+  if(c.post)c.post();
+  $('qc').onclick=function(){
+    var its=sample(byCat(c.cats,c.u),c.n);
+    runQuiz({title:c.t,items:its,key:c.id,again:function(){chunk(id)}});
+  };
+  var xs=document.querySelectorAll('[data-x]');for(var i=0;i<xs.length;i++)(function(b){b.onclick=function(){go(b.getAttribute('data-x'))}})(xs[i]);
+  $('hb').onclick=home;
+}
+function go(k){
+  if(k==='blitz')blitz();else if(k==='builder')builder();else if(k==='spot')spot();else if(k==='pron')pron();else if(k==='mem1')memory(1);else if(k==='mem2')memory(2);else if(k==='mem')memory(0);else if(k==='bam')bamSetup();else if(k==='sprint')sprint();else if(k==='boss')boss();else if(k==='miss')mistakes();
+}
+
+/* ===== hub ===== */
+function home(){
+  var h='<div class="wrap"><div class="hero"><h1>Hi Annabelle!</h1><div class="sub">Exam revision, made fun. Learn a chunk, then play. Every answer comes with an explanation.</div></div>';
+  h+='<h2>1. Learn in chunks</h2><div class="grid">';
+  CH.forEach(function(c,i){h+='<button class="tile'+(c.tag?' focus':'')+'" data-c="'+c.id+'">'+(S.done[c.id]?'<span class="badge ok">Done</span>':(c.tag?'<span class="badge">'+c.tag+'</span>':''))+'<div class="ic" style="background:'+c.ic+'">'+(i+1)+'</div><b>'+esc(c.t)+'</b><span class="d">'+esc(c.d)+'</span></button>'});
+  h+='</div><h2>2. Play</h2><div class="grid">';
+  var G=[['bam','Bamboozle City','20 tiles, steals, bombs, shields. You vs Alexis.','#5b5bd6','B'],['blitz','Be or Been? blitz','Beat the clock. 3 hearts.','#e5484d','?'],['builder','Sentence builder','Tap words into the right order.','#0ea5a4','S'],['spot','Spot the mistake','Tap the wrong word.','#f59e0b','!'],['pron','Pronoun detective','Fix the pencil-case story.','#ec4899','P'],['mem','Word match','Match words to plain meanings.','#16a34a','M']];
+  G.forEach(function(g){h+='<button class="tile" data-g="'+g[0]+'"><div class="ic" style="background:'+g[3]+'">'+g[4]+'</div><b>'+g[1]+'</b><span class="d">'+g[2]+'</span></button>'});
+  h+='</div><h2>3. Exam practice</h2><div class="grid">';
+  var X=[['sprint','Exam sprint','24 mixed questions in exam format, typed answers.','#1f2340','24'],['boss','Boss battle','Defeat Professor Passive. 3 hearts.','#7c3aed','HP']];
+  X.forEach(function(g){h+='<button class="tile" data-g="'+g[0]+'"><div class="ic" style="background:'+g[3]+'">'+g[4]+'</div><b>'+g[1]+'</b><span class="d">'+g[2]+'</span></button>'});
+  h+='<button class="tile" data-g="miss">'+(nmiss()?'<span class="badge">'+nmiss()+'</span>':'')+'<div class="ic" style="background:#e5484d">Rx</div><b>Mistake doctor</b><span class="d">Replay the questions you missed.</span></button>';
+  h+='</div><p class="sub" style="margin-top:22px">Safari tip: tap once to start. Your stars and mistakes are saved on this device.</p></div>';
+  view(h);
+  var a=document.querySelectorAll('[data-c]');for(var i=0;i<a.length;i++)(function(b){b.onclick=function(){chunk(b.getAttribute('data-c'))}})(a[i]);
+  var c=document.querySelectorAll('[data-g]');for(var j=0;j<c.length;j++)(function(b){b.onclick=function(){go(b.getAttribute('data-g'))}})(c[j]);
+}
+document.addEventListener('DOMContentLoaded',function(){updHdr();$('homeb').onclick=home;home()});
+window.__avr={BANK:BANK,go:go,home:home};
+})();
+</script></body></html>
