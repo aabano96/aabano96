@@ -160,6 +160,75 @@ mark{background:#fff3b0;padding:0 3px;border-radius:4px}
 .chipbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chipbank button{background:#fff;border:2px solid var(--p);color:var(--p);border-radius:999px;padding:8px 14px;font-weight:800;font-size:16px;box-shadow:0 3px 0 var(--line)}
 .chipbank button:active{transform:translateY(2px)}
+
+/* ===== fun upgrade ===== */
+body{background:#eef1ff;background-image:radial-gradient(circle at 8% 12%,#ffd9e8 0,transparent 28%),radial-gradient(circle at 92% 18%,#cfe9ff 0,transparent 30%),radial-gradient(circle at 15% 88%,#d8ffe9 0,transparent 30%),radial-gradient(circle at 90% 80%,#fff0c9 0,transparent 28%);background-attachment:fixed}
+#bar{background:linear-gradient(90deg,#5b5bd6,#a35bd6,#ec4899);color:#fff;border-bottom:0}
+#bar .brand small{color:#ffe8ff}
+#bar .chip{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.5);color:#fff}
+#bar .chip.btnc{background:#fff;color:var(--p)}
+.hero{display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,#5b5bd6,#a35bd6 55%,#ec4899);box-shadow:0 6px 0 rgba(91,91,214,.35);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero .mas{flex:none}
+.lvl{margin-top:8px}.lvl b{font-size:14px}.lvl small{color:#ffe8ff}
+.lvl .pbar{background:rgba(255,255,255,.3);margin:4px 0;height:12px}
+.lvl .pbar i{background:linear-gradient(90deg,#ffe066,#ffb400)}
+.tile.col{background-color:var(--c);background-image:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,0) 60%);color:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 5px 0 rgba(0,0,0,.22);animation:pop .45s both}
+.tile.col .d{color:rgba(255,255,255,.92)}
+.tile.col .ic{background:rgba(255,255,255,.28)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.tile.col.focus{box-shadow:0 5px 0 rgba(0,0,0,.22),0 0 0 4px #ffd43b}
+.tile.col:active{transform:translateY(3px) scale(.98);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+@media(hover:hover){.tile.col:hover{transform:translateY(-3px) rotate(-.6deg)}}
+@keyframes pop{0%{opacity:0;transform:scale(.8) translateY(14px)}100%{opacity:1;transform:none}}
+.badge{background:#fff;color:var(--r)}.badge.ok{background:#fff;color:var(--g)}
+h2{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px 16px;box-shadow:0 3px 0 var(--line)}
+.badges{display:flex;gap:10px;overflow-x:auto;padding:8px 2px}
+.bdg{flex:none;text-align:center;font-size:11px;font-weight:800;width:58px}
+.bdg span{display:block;margin-top:-2px}
+.bdg.lock{opacity:.55;filter:grayscale(1)}
+.q{border-top-width:8px}
+.q.c-PASS{border-top-color:#5b5bd6}.q.c-MODAL{border-top-color:#e5484d}.q.c-PP{border-top-color:#0ea5a4}.q.c-PRON{border-top-color:#f59e0b}.q.c-VOC{border-top-color:#ec4899}.q.c-TRANS{border-top-color:#7c3aed}.q.c-EVENT{border-top-color:#16a34a}
+.q.c-PASS .qtag{background:#e3e3ff;color:#4545c0}.q.c-MODAL .qtag{background:#ffe0e1;color:#c0262b}.q.c-PP .qtag{background:#d6f5f4;color:#0b7c7b}.q.c-PRON .qtag{background:#fff0cc;color:#9a6200}.q.c-VOC .qtag{background:#ffe0f0;color:#b3237a}.q.c-TRANS .qtag{background:#eadcff;color:#6025c5}.q.c-EVENT .qtag{background:#d9f7e3;color:#0f7a37}
+.qtop{align-items:flex-start}
+.mas{flex:none;display:inline-block;line-height:0}
+.mas.cheer svg{animation:bounce .7s}.mas.sad svg{animation:shk .4s}
+@keyframes bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+.bub{display:inline-block;position:relative;background:#fff8dc;border:2px solid #f3dd8a;border-radius:14px;padding:5px 11px;margin-top:4px;font-size:13px;font-weight:700}
+.bub.ok{background:#dcfce7;border-color:#86d9a3;color:#0f7a37}.bub.no{background:#ffe4e4;border-color:#f3b3b5;color:#c0262b}
+.fire{background:linear-gradient(135deg,#ff7a18,#ffb400);color:#fff;font-weight:900;border-radius:999px;padding:4px 10px;font-size:12px;animation:pulse .9s infinite alternate;white-space:nowrap}
+@keyframes pulse{to{transform:scale(1.12)}}
+.opts{counter-reset:o}
+.opt{position:relative;padding-left:48px}
+.opt:before{counter-increment:o;content:counter(o,upper-alpha);position:absolute;left:10px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:9px;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;background:var(--p)}
+.opt:nth-child(1){background:#f1f1ff;border-color:#d4d4fb}.opt:nth-child(1):before{background:#5b5bd6}
+.opt:nth-child(2){background:#fff1f2;border-color:#f8cdd0}.opt:nth-child(2):before{background:#e5484d}
+.opt:nth-child(3){background:#e9fbfa;border-color:#bfeceb}.opt:nth-child(3):before{background:#0ea5a4}
+.opt:nth-child(4){background:#fff8e6;border-color:#fbe3a6}.opt:nth-child(4):before{background:#f59e0b}
+.opts .opt.right{background:#c9f5d7;border-color:var(--g);animation:bounce .6s}
+.opts .opt.wrong{background:#ffd6d6;border-color:var(--r);animation:shk .4s}
+.btn{background:linear-gradient(180deg,#7070f0,#5b5bd6)}
+.btn.g{background:linear-gradient(180deg,#2fc766,#16a34a)}
+.btn.o{background:linear-gradient(180deg,#ffb52e,#f59e0b)}
+.btn.alt{background:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2340;color:#fff;font-weight:800;padding:11px 20px;border-radius:999px;z-index:100;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:tin .3s,tout .4s 1.9s forwards;max-width:90vw;text-align:center}
+@keyframes tin{from{opacity:0;transform:translate(-50%,20px)}}
+@keyframes tout{to{opacity:0;transform:translate(-50%,10px)}}
+.dzone{display:flex;justify-content:center;padding:18px 0 8px;min-height:120px}
+.dcard{touch-action:none;user-select:none;-webkit-user-select:none;background:#fff;border:3px solid var(--p);border-radius:18px;padding:16px 18px;font-size:22px;line-height:1.5;font-weight:700;box-shadow:0 6px 0 var(--line);cursor:grab;max-width:100%;position:relative;z-index:5}
+.dcard.sel{background:#fff8dc;border-color:var(--o)}
+.dcard.drag{box-shadow:0 14px 24px rgba(0,0,0,.25);transition:none}
+.dcard.okc{background:#dcfce7;border-color:var(--g)}.dcard.noc{background:#fee2e2;border-color:var(--r);animation:shk .4s}
+.binrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.bin{background:var(--c);color:#fff;border:0;border-radius:18px;padding:22px 6px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.22);font-size:22px}
+.bin b{display:block;font-size:26px;font-weight:900}.bin small{display:block;font-size:12px;opacity:.95;margin-top:2px}
+.bin.glow{animation:bounce .6s;box-shadow:0 0 0 5px #ffd43b,0 6px 0 rgba(0,0,0,.22)}
+.bin:disabled{opacity:1}
+.rarea{position:relative;height:340px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#bfe3ff,#e8f6ff 70%,#d6f5d6);border:3px solid #a8d4f5;touch-action:manipulation}
+.rb{position:absolute;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:900;font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.2);white-space:nowrap}
+.rb.pop{transition:all .25s;transform:scale(1.5);opacity:0}
+.rb.boom{transition:all .25s;transform:scale(.3) rotate(40deg);opacity:0}
+.zh{color:#4a5078;font-size:15px;margin:2px 0 10px}
+.fb .zh{margin-top:-2px}
 </style></head><body>
 <div id="bar"><div class="brand">Annabelle Vocab Review<small>Pooi To Middle School &middot; J3 1st Exam</small></div><span class="chip" id="stars"></span><button class="chip btnc" id="homeb">Hub</button></div>
 <div id="app"></div>
@@ -377,6 +446,10 @@ var STORYW=[
 "A positive statement: something.",
 "All the things inside: everything.",
 "did not is already negative, so any-: anyone."];
+var SHORT=["have + V3: finished, with a result now.", "The cat receives the action, in the past: was + V3.", "'I think' = a guess about the future: will + verb.", "Modal must + BE + V3. No 'have', so no 'been'.", "Already in progress: were + V-ing.", "The later past action: got.", "have + something + V3: is having + V3.", "You can see it coming: be going to.", "Receives the action, every week: is + V3.", "The virus was found: passive, past (was + V3).", "English receives the action: is + V3.", "Plural windows, past passive: were + V3.", "The bridge was built: passive, past.", "Present perfect passive: has + BEEN + V3.", "Happening now, passive: is + BEING + V3.", "Past perfect passive: had + BEEN + V3.", "Passive, past: was + V3.", "The teacher does it: active.", "Future passive: will + BE + V3.", "Mia receives the invitation: was + V3.", "Modal + BE + V3.", "Modal + BE + V3.", "Modal + BE + V3.", "Modal + BE + V3.", "Modal + BE + V3.", "will + BE + V3. Never 'will been'.", "to + BE + V3.", "has to + BE + V3.", "Past guess: must + HAVE + BEEN + V3.", "could + HAVE + BEEN + V3.", "should + HAVE + BEEN + V3.", "Modal + BE + V3.", "Same as the worksheet: must + BE + V3.", "must + BE + V3. 'Been' needs have/has/had.", "have + BEEN + V3.", "can + BE + V3.", "Experience question: Have you ever been...?", "Finished and counted (once): simple.", "'All morning' = how long: continuous.", "Counting (three slices): simple.", "'Just' + finished: simple.", "'Since 5 pm' and still going: continuous.", "'Since last week': present perfect.", "Still going: continuous.", "Finished, result now: simple.", "'12 hours' = a long time: continuous.", "A number of emails: simple.", "'Since lunch', still playing: continuous.", "One event, result now: simple.", "'How long' asks about time: continuous.", "'All day' and you can see the result: continuous.", "One finished event: simple.", "'Know' has no continuous form.", "Unknown place, positive sentence: somewhere.", "Nobody was there: nothing.", "Unknown person, positive sentence: someone.", "Question: any-.", "Negative (can't): any-.", "Positive sentence: something.", "All the things: everything.", "'did not' is negative: any-.", "Offer: some-.", "'isn't' is negative: any-.", "Not one person: nobody.", "All the people: everyone.", "Question: any-.", "Empty closet: nothing.", "Negative: any-.", "Positive sentence: somewhere.", "All things: everything.", "'didn't' is negative: any-.", "utilize = use (formal).", "nevertheless = however.", "acquire = get a skill.", "practical = realistic.", "transparent = see-through.", "recall = remember.", "embrace = accept happily.", "major = more important.", "besides = in addition.", "remove = take away.", "conspicuous = easy to notice.", "Idiom: very expensive.", "Idiom: very easy.", "'Rocket science' = very hard.", "blockbuster = a hit movie.", "constructive = useful and helpful.", "several = some, a few.", "purchase = buy.", "sufficient = enough.", "inevitable = cannot be avoided.", "recruit = find and hire.", "minimise = make as small as possible.", "support = give help.", "acquire = get a skill.", "one of + superlative + PLURAL noun.", "rely ON, then to + verb.", "help + sb + base verb. 'me', not 'I'.", "In order to + verb. Enough goes BEFORE the noun.", "in order to + base verb.", "help + sb + base verb.", "rely ON + me.", "one of + biggest + plural noun.", "have enough + noun + to + verb.", "No food for 30 hours.", "Dancing for hours.", "Jumping, climbing, mud.", "Finding items from a list.", "Booths, sales and games.", "Lucky-number tickets.", "A sticker for a donation.", "Money for each kilometre."];
+(function(){if(BANK.length!==SHORT.length){console.error('SHORT mismatch '+BANK.length+' vs '+SHORT.length);return}for(var i=0;i<SHORT.length;i++)BANK[i].why=SHORT[i]})();
+var ZH=["have + 過去分詞：已完成，與現在有關。", "貓是被救的，過去被動：was + V3。", "「我認為」是對未來的推測：will + 動詞原形。", "情態動詞 must + be + V3。沒有 have，所以不能用 been。", "巴士到達時正在進行：were + V-ing。", "較晚發生的過去動作：用 got。", "have + 物 + V3：請別人做 → is having + V3。", "看得到跡象：用 be going to。", "會議被舉行，每週（習慣）：is + V3。", "病毒是被發現的，被動過去：was + V3。", "English 是被使用的：is + V3。", "窗戶是複數，被動過去：were + V3。", "橋是被建造的，被動過去：was built。", "現在完成式被動：has + been + V3。", "正在進行的被動：is + being + V3。", "過去完成式被動：had + been + V3。", "被動，過去式：was + V3。", "老師是做動作的人：主動語態。", "未來被動：will + be + V3。", "Mia 是被邀請的：was + V3。", "情態動詞 + be + V3。", "情態動詞 + be + V3。", "情態動詞 + be + V3。", "情態動詞 + be + V3。", "情態動詞 + be + V3。", "will + be + V3。絕不用 will been。", "to + be + V3。", "has to + be + V3。", "對過去的推測：must + have + been + V3。", "could + have + been + V3。", "should + have + been + V3。", "情態動詞 + be + V3。", "和考卷一樣：must + be + V3。", "must + be + V3。been 前面要有 have/has/had。", "have + been + V3。", "can + be + V3。", "經驗問句：Have you ever been...?", "已完成且可數（once）：現在完成式簡單。", "「整個早上」問多久：現在完成進行式。", "有數量（三片）：現在完成式簡單。", "just + 已完成：簡單式。", "「自 5 點起」仍在進行：進行式。", "「自上週起」：現在完成式。", "仍在進行：進行式。", "已完成，影響現在：簡單式。", "「12 小時」很長的時間：進行式。", "有數量的郵件：簡單式。", "「自午餐起」仍在玩：進行式。", "一次事件，影響現在：簡單式。", "How long 問時間長度：進行式。", "「一整天」且看得到結果：進行式。", "一次已完成的事件：簡單式。", "know 沒有進行式。", "不確定的地點，肯定句：somewhere。", "沒有人在：nothing。", "不確定的人，肯定句：someone。", "疑問句：用 any-。", "否定句（can't）：用 any-。", "肯定句：something。", "所有的東西：everything。", "did not 已是否定：用 any-。", "邀請/提供：用 some-。", "isn't 已是否定：用 any-。", "一個人都沒有：nobody。", "所有的人：everyone。", "疑問句：用 any-。", "衣櫃是空的：nothing。", "否定句：用 any-。", "肯定句：somewhere。", "所有的事：everything。", "didn't 已是否定：用 any-。", "utilize = use（較正式）。", "nevertheless = however（然而）。", "acquire = 獲得（技能）。", "practical = realistic（實際的）。", "transparent = 透明的。", "recall = 想起、記得。", "embrace = 欣然接受。", "major = 更重要的。", "besides = in addition（此外）。", "remove = 移走。", "conspicuous = 顯眼的。", "慣用語：非常貴。", "慣用語：非常容易。", "rocket science = 非常難。", "blockbuster = 賣座大片。", "constructive = 有建設性的、有幫助的。", "several = 幾個。", "purchase = 購買。", "sufficient = 足夠的。", "inevitable = 無法避免的。", "recruit = 招募。", "minimise = 減到最少。", "support = 支持、給予幫助。", "acquire = 獲得（技能）。", "one of + 最高級 + 複數名詞。", "rely on，再接 to + 動詞。", "help + 人 + 動詞原形。用 me，不用 I。", "In order to + 動詞。enough 放在名詞前面。", "in order to + 動詞原形。", "help + 人 + 動詞原形。", "rely on + me。", "one of + biggest + 複數名詞。", "have enough + 名詞 + to + 動詞。", "30 小時不吃東西。", "跳舞跳好幾個小時。", "跳過、爬過、穿過泥巴。", "照清單找東西。", "攤位、義賣和遊戲。", "幸運號碼的票。", "捐錢就得到貼紙。", "每跑一公里就捐錢。"],BBZ=["must 是情態動詞：modal + be。", "has 屬於 have 家族：have/has/had + been。", "can 是情態動詞：modal + be。", "have + been。", "should：modal + be。", "had + been。", "will + be。", "has + been。", "must not + be。", "may：modal + be。", "has + been + V3。", "to 後面用原形：be。", "have + been。", "to 後面用原形：be。", "could：modal + be。", "must have + been。", "have + been + V3。", "going to + 原形：be。", "has to + 原形：be。", "might have + been。", "would have + been。", "can：modal + be。", "should have + been。", "will + be。", "is + being + V3：正在進行。", "is + being + V3：正在進行。", "was + being + V3：當時正在進行。"],SBZ=["情態動詞 (must) + be + V3。been 需要 have/has/had。", "被動過去：was + V3，再接 by + 做動作的人。", "one of + 最高級 + 複數名詞。", "rely on，再接 to + 動詞原形。", "help + 人 + 動詞原形。me 是受詞。", "In order to + 動詞，have enough + 名詞 + to + 動詞。", "現在簡單被動：is + V3。", "過去進行式：were + V-ing（巴士到時正在進行）。", "have + 物 + V3；現在 = is having。", "must have + been + V3（對過去的推測）。", "have/has + been + V3。", "Nobody/nothing 已有否定意思。", "is + being + V3：正在進行。", "to + be + V3。"],SPZ=["情態動詞後面用 be，不用 been。", "have/has + been（現在完成進行式）。", "過去用 should + have + been + V3。", "被動需要 was/were + V3。", "every- 是單數：Everyone is。", "雙重否定！didn't + anything（或 I saw nothing）。", "副詞 smoothly 修飾動詞。", "過去的故事用過去式：arrived。", "have + 物 + V3：polished。", "help + 人 + 動詞原形：review。", "現在完成進行式：has + been + V-ing。", "「此刻」正在進行：is being built。", "have + been + V3。", "isn't 已是否定，要用 anything。"];
+(function(){var i;for(i=0;i<BANK.length;i++)BANK[i].zh=ZH[i];for(i=0;i<BB.length;i++)BB[i][3]=BBZ[i];for(i=0;i<SB.length;i++)SB[i][3]=SBZ[i];for(i=0;i<SP.length;i++)SP[i][4]=SPZ[i]})();
 </script>
 <script>
 (function(){
@@ -385,12 +458,21 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function pick3(arr,not){var r=[];shuffle(arr).forEach(function(x){if(x!==not&&r.length<3)r.push(x)});return r}
 function norm(s){return String(s).toLowerCase().replace(/[‘’]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim()}
+function zh(s){return s?'<div class="zh">'+esc(s)+'</div>':''}
 function strip(h){return String(h).replace(/<[^>]+>/g,'')}
 var S={stars:0,miss:{},done:{},best:{}};
 try{var raw=localStorage.getItem('avr1');if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){S.stars=o.stars||0;S.miss=o.miss||{};S.done=o.done||{};S.best=o.best||{}}}}catch(e){}
 function save(){try{localStorage.setItem('avr1',JSON.stringify(S))}catch(e){}}
 function nmiss(){var n=0;for(var k in S.miss)if(S.miss[k])n++;return n}
-function updHdr(){$('stars').textContent=S.stars+' stars'}
+var LV=[[0,'Rookie'],[15,'Learner'],[40,'Grammar Ninja'],[80,'Passive Pro'],[140,'Be/Been Boss'],[220,'Exam Legend']];
+function lvl(){var l=0;for(var i=0;i<LV.length;i++)if(S.stars>=LV[i][0])l=i;return l}
+function updHdr(){$('stars').textContent='Lv '+(lvl()+1)+' - '+S.stars+' stars'}
+function toast(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},2300)}
+function addStar(n){var b=lvl();S.stars+=n;var l=lvl();if(l>b){toast('LEVEL UP! You are a '+LV[l][1]+'!');confetti();tone(784,.15);setTimeout(function(){tone(1046,.25)},150)}}
+var STREAK=0;
+function mascot(m,sz){sz=sz||1;var mouth=m==='sad'?'<path d="M33 66 Q40 59 47 66" fill="none" stroke="#1f2340" stroke-width="3" stroke-linecap="round"/>':(m==='cheer'?'<path d="M31 59 Q40 74 49 59 Z" fill="#1f2340"/>':'<path d="M33 61 Q40 68 47 61" fill="none" stroke="#1f2340" stroke-width="3" stroke-linecap="round"/>');var brow=m==='sad'?'<path d="M26 38 L35 41 M54 38 L45 41" stroke="#1f2340" stroke-width="3" stroke-linecap="round"/>':'';return '<svg viewBox="0 0 80 110" width="'+Math.round(52*sz)+'" height="'+Math.round(72*sz)+'"><rect x="20" y="6" width="40" height="15" rx="7" fill="#ec4899"/><rect x="20" y="21" width="40" height="8" fill="#cbd5e1"/><rect x="20" y="29" width="40" height="54" fill="#fbbf24"/><rect x="20" y="29" width="8" height="54" fill="#f59e0b"/><polygon points="20,83 60,83 40,107" fill="#f5d9a8"/><polygon points="35,99 45,99 40,107" fill="#1f2340"/><circle cx="32" cy="48" r="6" fill="#fff"/><circle cx="48" cy="48" r="6" fill="#fff"/><circle cx="'+(m==='sad'?33:33)+'" cy="'+(m==='sad'?50:49)+'" r="3" fill="#1f2340"/><circle cx="49" cy="'+(m==='sad'?50:49)+'" r="3" fill="#1f2340"/><circle cx="26" cy="60" r="4" fill="#fb7185" opacity=".6"/><circle cx="54" cy="60" r="4" fill="#fb7185" opacity=".6"/>'+brow+mouth+'</svg>'}
+var TIPS={PASS:'Active or passive? Check the time clue!',MODAL:'Is HAVE in the sentence?',PP:'Result or duration?',PRON:'Positive, question or negative?',VOC:'Which word fits the clue?',TRANS:'Check the pattern!',EVENT:'What is the big clue?'};
+var CHEER=['Yes! Nailed it!','You rock!','Grammar ninja!','Boom!','Brilliant!'],OOPS=['Oops! Read the rule.','So close!','Learn it, then beat it!','Next one is yours!'];
 
 /* timers */
 var TM=[];
@@ -416,7 +498,7 @@ function accepted(it,v){var n=norm(v);if(!n)return false;if(n===norm(it.a))retur
 
 function ask(el,it,o,cb){
   o=o||{};var done=false,typed=!!o.typed,opts=[];
-  var h='<div class="q"><div class="qtop"><span class="qtag">'+CATS[it.c]+'</span>'+(o.info?'<span class="qinfo">'+o.info+'</span>':'')+'</div><div class="qs">'+stemHtml(it.q)+'</div>';
+  var h='<div class="q c-'+it.c+'"><div class="qtop"><span class="mas" id="mas">'+mascot('idle')+'</span><div style="flex:1"><span class="qtag">'+CATS[it.c]+'</span> '+(o.info?'<span class="qinfo">'+o.info+'</span>':'')+'<div class="bub" id="bub">'+TIPS[it.c]+'</div></div>'+(STREAK>=2?'<span class="fire">Streak x'+STREAK+'</span>':'')+'</div><div class="qs">'+stemHtml(it.q)+'</div>';
   if(typed){h+='<div class="tin"><input id="ti" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type your answer"><button class="btn" id="tgo">Check</button></div><div class="hintline">Type the whole answer, just like on the exam.</div>'}
   else{var w=(it.w==='*EV')?pick3(EVN,it.a):it.w;opts=shuffle([it.a].concat(w));h+='<div class="opts">';for(var i=0;i<opts.length;i++)h+='<button class="opt" data-i="'+i+'">'+esc(opts[i])+'</button>';h+='</div>'}
   h+='<div id="fb"></div></div>';
@@ -426,11 +508,12 @@ function ask(el,it,o,cb){
     var bl=$('bl');if(bl){bl.textContent=it.a;bl.className='blank '+(ok?'ok':'no')}
     if(typed){var ti=$('ti');if(ti)ti.disabled=true;var tg=$('tgo');if(tg)tg.className='btn dis'}
     else{var bs=el.querySelectorAll('.opt');for(var k=0;k<bs.length;k++){bs[k].className='opt off'+(opts[k]===it.a?' right':(k===bi?' wrong':''))}}
-    if(ok){S.stars++;delete S.miss[it.id];good()}else{S.miss[it.id]=1;bad()}
+    if(ok){addStar(1);STREAK++;delete S.miss[it.id];good();if(STREAK===3||STREAK===5||STREAK===8||STREAK===12){toast('Streak x'+STREAK+'! You are on fire!');confetti()}}else{S.miss[it.id]=1;STREAK=0;bad()}
+    var ms=$('mas'),bb=$('bub');if(ms){ms.innerHTML=mascot(ok?'cheer':'sad');ms.className='mas '+(ok?'cheer':'sad')}if(bb){bb.textContent=ok?CHEER[Math.floor(Math.random()*CHEER.length)]:OOPS[Math.floor(Math.random()*OOPS.length)];bb.className='bub '+(ok?'ok':'no')}
     save();updHdr();
     var f='<div class="fb '+(ok?'ok':'no')+'"><div class="fbh">'+(ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Not quite.')+'</div>';
     if(!ok){f+='<div>'+(given?'You said: <b>'+esc(given)+'</b><br>':'')+'Correct answer: <b>'+esc(it.a)+'</b></div>'}
-    f+='<div class="fbw">'+esc(it.why)+'</div><button class="btn big" id="nx">'+(o.next||'Next')+'</button></div>';
+    f+='<div class="fbw">'+esc(it.why)+'</div>'+zh(it.zh)+'<button class="btn big" id="nx">'+(o.next||'Next')+'</button></div>';
     $('fb').innerHTML=f;
     $('nx').onclick=function(){cb(ok)};
     try{$('nx').scrollIntoView({block:'nearest'})}catch(e){}
@@ -471,7 +554,7 @@ function runQuiz(cfg){
     h+='<h2 style="margin-top:6px">'+(cfg.boss?(won&&okc===n?'Professor Passive is defeated!':(won?'You survived!':'Professor Passive wins this round.')):(pct>=90?'Excellent!':pct>=70?'Nice work!':pct>=50?'Getting there. Review the red ones below.':'Good try. Study the explanations and go again.'))+'</h2></div>';
     var ks=Object.keys(cat);
     if(ks.length>1){h+='<div class="card"><b>By topic</b>';ks.forEach(function(k){var c=cat[k],p=Math.round(c.k/c.t*100);h+='<div class="cb"><span class="n">'+CATS[k]+'</span><span class="bar"><i class="'+(p<50?'lo':p<80?'mid':'')+'" style="width:'+p+'%"></i></span><span>'+c.k+'/'+c.t+'</span></div>'});h+='</div>'}
-    if(missed.length){h+='<div class="card"><b>Review these</b>';missed.forEach(function(m){h+='<div class="ex r"><div>'+stemHtml(m.q).replace(/<span class="blank"[^>]*>[^<]*<\/span>/,'<b>'+esc(m.a)+'</b>')+'</div><div class="sub" style="margin-top:4px">'+(m.q.indexOf('___')<0?'Answer: <b>'+esc(m.a)+'</b>. ':'')+esc(m.why)+'</div></div>'});h+='</div>'}
+    if(missed.length){h+='<div class="card"><b>Review these</b>';missed.forEach(function(m){h+='<div class="ex r"><div>'+stemHtml(m.q).replace(/<span class="blank"[^>]*>[^<]*<\/span>/,'<b>'+esc(m.a)+'</b>')+'</div><div class="sub" style="margin-top:4px">'+(m.q.indexOf('___')<0?'Answer: <b>'+esc(m.a)+'</b>. ':'')+esc(m.why)+(m.zh?' '+esc(m.zh):'')+'</div></div>'});h+='</div>'}
     h+='<div><button class="btn" id="again">Play again</button>'+(nmiss()?'<button class="btn o" id="mdoc">Practise my mistakes ('+nmiss()+')</button>':'')+'<button class="btn alt" id="hubb">Back to hub</button></div></div>';
     view(h);
     $('again').onclick=function(){cfg.again?cfg.again():runQuiz(cfg)};
@@ -566,14 +649,14 @@ function blitz(){
       if(over)return;over=true;clearInterval(iv);
       var ok=a===it[1];var bl=$('bl');if(bl){bl.textContent=it[1];bl.className='blank '+(ok?'ok':'no')}
       var bs=document.querySelectorAll('.bbtns button');for(var k=0;k<bs.length;k++)bs[k].disabled=true;
-      if(ok){streak++;bestS=Math.max(bestS,streak);score+=10+streak*2;good();$('fb').innerHTML='<div class="fb ok"><div class="fbh">'+PRAISE[Math.floor(Math.random()*PRAISE.length)]+'</div><div>'+esc(it[2])+'</div></div>';i++;T(step,1100)}
-      else{streak=0;lives--;bad();S.stars+=0;$('fb').innerHTML='<div class="fb no"><div class="fbh">'+(a?'Not quite.':'Too slow!')+' Answer: '+it[1].toUpperCase()+'</div><div class="fbw">'+esc(it[2])+'</div><button class="btn big" id="nx">Next</button></div>';i++;$('nx').onclick=step}
+      if(ok){streak++;bestS=Math.max(bestS,streak);score+=10+streak*2;good();$('fb').innerHTML='<div class="fb ok"><div class="fbh">'+PRAISE[Math.floor(Math.random()*PRAISE.length)]+'</div><div>'+esc(it[2])+'</div>'+zh(it[3])+'</div>';i++;T(step,1100)}
+      else{streak=0;lives--;bad();$('fb').innerHTML='<div class="fb no"><div class="fbh">'+(a?'Not quite.':'Too slow!')+' Answer: '+it[1].toUpperCase()+'</div><div class="fbw">'+esc(it[2])+'</div>'+zh(it[3])+'<button class="btn big" id="nx">Next</button></div>';i++;$('nx').onclick=step}
       save();updHdr();
     }
     var bs=document.querySelectorAll('.bbtns button');for(var k=0;k<bs.length;k++)(function(b){b.onclick=function(){resolve(b.getAttribute('data-a'))}})(bs[k]);
   }
   function end(){
-    S.best.blitz=Math.max(S.best.blitz||0,score);S.stars+=Math.floor(score/20);save();updHdr();
+    S.best.blitz=Math.max(S.best.blitz||0,score);addStar(Math.floor(score/20));save();updHdr();
     view('<div class="wrap res"><div class="card" style="text-align:center"><div class="sub">Be or Been?</div><div class="big">'+score+'</div><p>Best streak: <b>'+bestS+'</b> &middot; Personal best: <b>'+S.best.blitz+'</b></p><h2>'+(lives>0?'You made it through!':'Out of hearts. Read the rules again and retry.')+'</h2></div><div class="card"><b>Remember</b><div class="ex g"><span class="be">BE</span> after a modal or <i>to</i>: must be, can be, will be, need to be</div><div class="ex g"><span class="been">BEEN</span> after have / has / had: has been, must have been</div><div class="ex g"><span class="being">BEING</span> after is/are/was/were when in progress: is being built</div></div><button class="btn" id="a">Play again</button><button class="btn alt" id="h">Back to hub</button></div>');
     $('a').onclick=blitz;$('h').onclick=home;if(lives>0)confetti();
   }
@@ -598,8 +681,8 @@ function builder(){
     }
     function check(){
       var got=line.map(function(p){return p.w}).join(' '),ok=got===it[0];
-      if(ok){okc++;S.stars++;good()}else bad();save();updHdr();
-      var f='<div class="fb '+(ok?'ok':'no')+'"><div class="fbh">'+(ok?'Perfect sentence!':'Not quite.')+'</div>'+(ok?'':'<div>You built: <b>'+esc(got||'(nothing)')+'</b></div>')+'<div>Correct: <b>'+esc(it[0])+'</b></div><div class="fbw">'+esc(it[2])+'</div><button class="btn big" id="nx">'+(i===items.length-1?'Finish':'Next')+'</button></div>';
+      if(ok){okc++;addStar(1);good()}else bad();save();updHdr();
+      var f='<div class="fb '+(ok?'ok':'no')+'"><div class="fbh">'+(ok?'Perfect sentence!':'Not quite.')+'</div>'+(ok?'':'<div>You built: <b>'+esc(got||'(nothing)')+'</b></div>')+'<div>Correct: <b>'+esc(it[0])+'</b></div><div class="fbw">'+esc(it[2])+'</div>'+zh(it[3])+'<button class="btn big" id="nx">'+(i===items.length-1?'Finish':'Next')+'</button></div>';
       $('fb').innerHTML=f;$('ck').className='btn dis';$('cl').className='btn alt dis';
       var ts=document.querySelectorAll('.wt');for(var k=0;k<ts.length;k++)ts[k].disabled=true;
       $('nx').onclick=function(){i++;step()};try{$('nx').scrollIntoView({block:'nearest'})}catch(e){}
@@ -627,8 +710,8 @@ function spot(){
     for(var k=0;k<ts.length;k++)(function(t){t.onclick=function(){
       if(done)return;done=true;var ix=+t.getAttribute('data-i'),ok=ix===it[1];
       ts[it[1]].className='tk '+(ok?'fix':'hit');if(!ok)t.className='tk hit';
-      if(ok){okc++;S.stars++;good()}else bad();save();updHdr();
-      $('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><div class="fbh">'+(ok?'Found it!':'Not that one.')+'</div><div>The mistake is <b>'+esc(toks[it[1]].replace(/[.,!?]$/,''))+'</b>. Fix: <b>'+esc(it[2])+'</b></div><div class="fbw">'+esc(it[3])+'</div><button class="btn big" id="nx">'+(i===items.length-1?'Finish':'Next')+'</button></div>';
+      if(ok){okc++;addStar(1);good()}else bad();save();updHdr();
+      $('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><div class="fbh">'+(ok?'Found it!':'Not that one.')+'</div><div>The mistake is <b>'+esc(toks[it[1]].replace(/[.,!?]$/,''))+'</b>. Fix: <b>'+esc(it[2])+'</b></div><div class="fbw">'+esc(it[3])+'</div>'+zh(it[4])+'<button class="btn big" id="nx">'+(i===items.length-1?'Finish':'Next')+'</button></div>';
       $('nx').onclick=function(){i++;step()};try{$('nx').scrollIntoView({block:'nearest'})}catch(e){}
     }})(ts[k]);
   }
@@ -657,7 +740,7 @@ function pron(){
     $('rs').onclick=function(){vals=['','','','','','','',''];act=0;checked=false;draw()};
     $('ck').onclick=function(){
       var k=0,w='';for(var x=0;x<8;x++){var ok=vals[x]===STORYA[x]||(x===2&&vals[x]==='someone')||(x===7&&vals[x]==='anyone');if(ok)k++;else w+='<div class="ex r"><b>('+(x+1)+')</b> '+(vals[x]?'You chose <b>'+vals[x]+'</b>. ':'Empty. ')+'Answer: <b>'+STORYA[x]+'</b>. '+esc(STORYW[x])+'</div>'}
-      checked=true;S.stars+=k;save();updHdr();draw();
+      checked=true;addStar(k);save();updHdr();draw();
       $('fb').innerHTML='<div class="fb '+(k>=7?'ok':'no')+'"><div class="fbh">'+k+' / 8 correct</div>'+w+(k===8?'<div>Perfect! Every gap fits.</div>':'')+'</div>';
       $('ck').className='btn g dis';if(k>=7){confetti();good()}else bad();
       try{$('fb').scrollIntoView({block:'nearest'})}catch(e){}
@@ -684,7 +767,7 @@ function memory(u){
     if(lock||state[ix])return;state[ix]=1;tone(520,.08);
     if(first<0){first=ix;draw();return}
     moves++;var a=first;first=-1;
-    if(cards[a].k===cards[ix].k){state[a]=2;state[ix]=2;found++;good();draw();if(found===6){S.stars+=6;save();updHdr();T(function(){confetti();$('app').insertAdjacentHTML('afterbegin','<div class="wrap"><div class="banner">All matched in '+moves+' moves!</div></div>')},200)}}
+    if(cards[a].k===cards[ix].k){state[a]=2;state[ix]=2;found++;good();draw();if(found===6){addStar(6);save();updHdr();T(function(){confetti();$('app').insertAdjacentHTML('afterbegin','<div class="wrap"><div class="banner">All matched in '+moves+' moves!</div></div>')},200)}}
     else{lock=true;bad();draw();T(function(){state[a]=0;state[ix]=0;lock=false;draw()},900)}
   }
   draw();
@@ -698,6 +781,91 @@ function sprint(){
 function boss(){
   var its=[].concat(sample(byCat(['MODAL']),6),sample(byCat(['PASS']),5),sample(byCat(['PP']),3),sample(byCat(['PRON']),2));
   runQuiz({title:'Boss battle',items:shuffle(its),lives:3,boss:true,key:'boss',again:boss});
+}
+
+
+function badges(){
+  var allc=['c1','c2','c3','c4','c5','c6','c7'].every(function(c){return S.done[c]});
+  var B=[['Starter','20 stars',S.stars>=20,'#f59e0b'],['Be/Been','Finish chunk 1',!!S.done.c1,'#5b5bd6'],['Boss','Beat Professor Passive',!!S.done.boss,'#7c3aed'],['Sprint','70% on Exam sprint',!!S.done.sprint,'#16a34a'],['Speedy','150 in the blitz',(S.best.blitz||0)>=150,'#e5484d'],['Master','All 7 chunks',allc,'#ec4899']];
+  var h='<div class="badges">';
+  B.forEach(function(b){h+='<div class="bdg'+(b[2]?'':' lock')+'" title="'+b[1]+'"><svg viewBox="0 0 40 40" width="46" height="46"><circle cx="20" cy="20" r="18" fill="'+(b[2]?b[3]:'#cfd3ea')+'"/><path d="M20 7l3.800 8 8.700 1.100-6.400 6 1.700 8.700L20 26.500l-7.800 4.300 1.700-8.700-6.400-6L16.200 15z" fill="#fff"/></svg><span>'+b[0]+'</span></div>'});
+  return h+'</div>';
+}
+/* ===== Sorting bins (drag or tap) ===== */
+function bins(){
+  var items=shuffle(BB).slice(0,12),i=0,okc=0;
+  function step(){
+    if(i>=items.length)return end();
+    var it=items[i],sel=false,over=false;
+    var h='<div class="wrap"><div class="qhead"><b>Sorting bins</b><div class="pbar"><i style="width:'+Math.round(i/items.length*100)+'%"></i></div><span class="sub">'+(i+1)+'/'+items.length+'</span></div><p class="sub">Drag the sentence into a bin. (Or tap the sentence, then tap a bin.)</p><div class="dzone"><div id="dc" class="dcard">'+it[0].replace('___','<span class="blank" id="bl">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>')+'</div></div><div class="binrow"><button class="bin" data-a="be" style="--c:#5b5bd6"><b>BE</b><small>after a modal or to</small></button><button class="bin" data-a="been" style="--c:#f59e0b"><b>BEEN</b><small>after have / has / had</small></button><button class="bin" data-a="being" style="--c:#ec4899"><b>BEING</b><small>in progress now</small></button></div><div id="fb"></div></div>';
+    view(h);
+    var dc=$('dc'),sx=0,sy=0,drag=false,down=false;
+    function resolve(a){
+      if(over)return;over=true;
+      var ok=a===it[1],bl=$('bl');if(bl){bl.textContent=it[1];bl.className='blank '+(ok?'ok':'no')}
+      dc.style.transform='';dc.className='dcard '+(ok?'okc':'noc');
+      var bs=document.querySelectorAll('.bin');for(var k=0;k<bs.length;k++){if(bs[k].getAttribute('data-a')===it[1])bs[k].className='bin glow';bs[k].disabled=true}
+      if(ok){okc++;addStar(1);STREAK++;good()}else{STREAK=0;bad()}
+      save();updHdr();
+      $('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><div class="fbh">'+(ok?'Right bin!':'Wrong bin. It goes in '+it[1].toUpperCase())+'</div><div class="fbw">'+esc(it[2])+'</div>'+zh(it[3])+'<button class="btn big" id="nx">'+(i===items.length-1?'Finish':'Next')+'</button></div>';
+      $('nx').onclick=function(){i++;step()};try{$('nx').scrollIntoView({block:'nearest'})}catch(e){}
+    }
+    dc.onpointerdown=function(e){if(over)return;down=true;drag=false;sx=e.clientX;sy=e.clientY;try{dc.setPointerCapture(e.pointerId)}catch(x){}};
+    dc.onpointermove=function(e){if(!down||over)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!drag&&Math.abs(dx)+Math.abs(dy)>8)drag=true;if(drag){dc.style.transform='translate('+dx+'px,'+dy+'px) scale(1.05)';dc.className='dcard drag'}};
+    dc.onpointerup=function(e){if(!down||over)return;down=false;
+      if(drag){dc.style.pointerEvents='none';var el=document.elementFromPoint(e.clientX,e.clientY);dc.style.pointerEvents='';var bn=el&&el.closest?el.closest('.bin'):null;if(bn)resolve(bn.getAttribute('data-a'));else{dc.style.transform='';dc.className='dcard'}}
+      else{sel=!sel;dc.className='dcard'+(sel?' sel':'')}};
+    dc.onpointercancel=function(){down=false;dc.style.transform='';dc.className='dcard'};
+    var bs=document.querySelectorAll('.bin');for(var k=0;k<bs.length;k++)(function(b){b.onclick=function(){if(sel)resolve(b.getAttribute('data-a'));else toast('Tap the sentence first, or drag it here')}})(bs[k]);
+  }
+  function end(){
+    view('<div class="wrap res"><div class="card" style="text-align:center"><div class="sub">Sorting bins</div><div class="big">'+okc+' / '+items.length+'</div><h2>'+(okc>=10?'Sorting champion!':'Revisit the rules, then sort again.')+'</h2></div><div class="card"><div class="ex g"><span class="be">BE</span> after a modal or <i>to</i></div><div class="ex g"><span class="been">BEEN</span> after have / has / had</div><div class="ex g"><span class="being">BEING</span> in progress</div></div><button class="btn" id="a">Play again</button><button class="btn alt" id="h">Back to hub</button></div>');
+    $('a').onclick=bins;$('h').onclick=home;if(okc>=10)confetti();
+  }
+  step();
+}
+/* ===== Vocab rain ===== */
+function rain(){
+  var tg=shuffle(byCat(['VOC'])).slice(0,10),i=0,lives=3,okc=0,objs=[],cur=null,cnt=0,pal=['#5b5bd6','#e5484d','#0ea5a4','#f59e0b','#ec4899','#16a34a','#2563eb'],busy=false;
+  function head(){var e=$('rh');if(e)e.innerHTML='<b>Vocab rain</b><div class="pbar"><i style="width:'+Math.round(i/tg.length*100)+'%"></i></div>'+hearts(lives,3)}
+  function setup(){
+    view('<div class="wrap"><div class="qhead" id="rh"></div><div class="card" style="margin:6px 0"><div class="sub" style="font-size:13px">Tap the word that can replace the underlined part:</div><div id="rq" style="font-size:18px"></div></div><div class="rarea" id="ra"></div><div id="rf"></div></div>');
+    head();next();
+    I(tick,40);
+  }
+  function next(){
+    objs.forEach(function(o){if(o.el.parentNode)o.el.parentNode.removeChild(o.el)});objs=[];busy=false;
+    if(i>=tg.length||lives<=0)return end();
+    cur=tg[i];cnt=0;$('rq').innerHTML=cur.q;$('rf').innerHTML='';head();
+    var ra=$('ra');spawn(true);
+  }
+  function spawn(correct){
+    var ra=$('ra');if(!ra||!cur)return;
+    var pool=[cur.a].concat(cur.w),txt=correct?cur.a:pool[1+Math.floor(Math.random()*(pool.length-1))];
+    var el=document.createElement('button');el.className='rb';el.textContent=txt;el.style.background=pal[Math.floor(Math.random()*pal.length)];
+    var W=ra.clientWidth,x=Math.floor(Math.random()*Math.max(10,W-140));el.style.left=x+'px';el.style.top='-44px';ra.appendChild(el);
+    var o={el:el,y:-44,ok:txt===cur.a};objs.push(o);
+    el.onclick=function(){if(busy)return;hit(o)};
+  }
+  function hit(o){
+    if(o.ok){busy=true;okc++;addStar(1);STREAK++;good();o.el.className='rb pop';save();updHdr();$('rf').innerHTML='<div class="fb ok"><div class="fbh">'+esc(cur.a)+'!</div><div class="fbw">'+esc(cur.why)+'</div>'+zh(cur.zh)+'</div>';i++;T(next,1500)}
+    else{lives--;STREAK=0;bad();o.el.className='rb boom';var el=o.el;setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},300);objs=objs.filter(function(z){return z!==o});head();if(lives<=0){busy=true;T(end,500)}}
+  }
+  var sp=0;
+  function tick(){
+    var ra=$('ra');if(!ra||busy)return;var H=ra.clientHeight;cnt++;
+    if(cnt%22===0)spawn(Math.random()<.4);
+    var speed=2.4+okc*.2;
+    for(var k=objs.length-1;k>=0;k--){var o=objs[k];o.y+=speed;o.el.style.top=o.y+'px';
+      if(o.y>H-36){if(o.el.parentNode)o.el.parentNode.removeChild(o.el);objs.splice(k,1);
+        if(o.ok){busy=true;lives--;STREAK=0;bad();head();$('rf').innerHTML='<div class="fb no"><div class="fbh">Missed! It was: '+esc(cur.a)+'</div><div class="fbw">'+esc(cur.why)+'</div>'+zh(cur.zh)+'</div>';i++;T(next,1800)}}}
+  }
+  function end(){
+    S.best.rain=Math.max(S.best.rain||0,okc);save();
+    view('<div class="wrap res"><div class="card" style="text-align:center"><div class="sub">Vocab rain</div><div class="big">'+okc+' / '+tg.length+'</div><h2>'+(lives>0&&okc>=8?'Rain master!':'Good try. Flip the vocab cards and play again.')+'</h2></div><button class="btn" id="a">Play again</button><button class="btn alt" id="h">Back to hub</button></div>');
+    $('a').onclick=rain;$('h').onclick=home;if(okc>=8)confetti();
+  }
+  setup();
 }
 
 /* ===== learn chunks ===== */
@@ -773,21 +941,22 @@ function chunk(id){
   $('hb').onclick=home;
 }
 function go(k){
-  if(k==='blitz')blitz();else if(k==='builder')builder();else if(k==='spot')spot();else if(k==='pron')pron();else if(k==='mem1')memory(1);else if(k==='mem2')memory(2);else if(k==='mem')memory(0);else if(k==='bam')bamSetup();else if(k==='sprint')sprint();else if(k==='boss')boss();else if(k==='miss')mistakes();
+  if(k==='blitz')blitz();else if(k==='builder')builder();else if(k==='spot')spot();else if(k==='pron')pron();else if(k==='mem1')memory(1);else if(k==='mem2')memory(2);else if(k==='mem')memory(0);else if(k==='bam')bamSetup();else if(k==='bins')bins();else if(k==='rain')rain();else if(k==='sprint')sprint();else if(k==='boss')boss();else if(k==='miss')mistakes();
 }
 
 /* ===== hub ===== */
 function home(){
-  var h='<div class="wrap"><div class="hero"><h1>Hi Annabelle!</h1><div class="sub">Exam revision, made fun. Learn a chunk, then play. Every answer comes with an explanation.</div></div>';
+  var l=lvl(),nx=LV[l+1],cur=LV[l][0],pr=nx?Math.round((S.stars-cur)/(nx[0]-cur)*100):100;
+  var h='<div class="wrap"><div class="hero"><div class="mas cheer">'+mascot('cheer',1.6)+'</div><div style="flex:1;min-width:0"><h1>Hi Annabelle!</h1><div class="sub">Exam revision, made fun. Learn a chunk, then play. Every answer comes with an explanation.</div><div class="lvl"><b>Level '+(l+1)+': '+LV[l][1]+'</b><div class="pbar"><i style="width:'+pr+'%"></i></div><small>'+(nx?(nx[0]-S.stars)+' stars to '+nx[1]:'Max level!')+'</small></div></div></div>'+badges();
   h+='<h2>1. Learn in chunks</h2><div class="grid">';
-  CH.forEach(function(c,i){h+='<button class="tile'+(c.tag?' focus':'')+'" data-c="'+c.id+'">'+(S.done[c.id]?'<span class="badge ok">Done</span>':(c.tag?'<span class="badge">'+c.tag+'</span>':''))+'<div class="ic" style="background:'+c.ic+'">'+(i+1)+'</div><b>'+esc(c.t)+'</b><span class="d">'+esc(c.d)+'</span></button>'});
+  CH.forEach(function(c,i){h+='<button class="tile col'+(c.tag?' focus':'')+'" style="--c:'+c.ic+';animation-delay:'+(i*45)+'ms" data-c="'+c.id+'">'+(S.done[c.id]?'<span class="badge ok">Done</span>':(c.tag?'<span class="badge">'+c.tag+'</span>':''))+'<div class="ic" style="background:'+c.ic+'">'+(i+1)+'</div><b>'+esc(c.t)+'</b><span class="d">'+esc(c.d)+'</span></button>'});
   h+='</div><h2>2. Play</h2><div class="grid">';
-  var G=[['bam','Bamboozle City','20 tiles, steals, bombs, shields. You vs Alexis.','#5b5bd6','B'],['blitz','Be or Been? blitz','Beat the clock. 3 hearts.','#e5484d','?'],['builder','Sentence builder','Tap words into the right order.','#0ea5a4','S'],['spot','Spot the mistake','Tap the wrong word.','#f59e0b','!'],['pron','Pronoun detective','Fix the pencil-case story.','#ec4899','P'],['mem','Word match','Match words to plain meanings.','#16a34a','M']];
-  G.forEach(function(g){h+='<button class="tile" data-g="'+g[0]+'"><div class="ic" style="background:'+g[3]+'">'+g[4]+'</div><b>'+g[1]+'</b><span class="d">'+g[2]+'</span></button>'});
+  var G=[['bam','Bamboozle City','20 tiles, steals, bombs, shields. You vs Alexis.','#5b5bd6','B'],['blitz','Be or Been? blitz','Beat the clock. 3 hearts.','#e5484d','?'],['builder','Sentence builder','Tap words into the right order.','#0ea5a4','S'],['spot','Spot the mistake','Tap the wrong word.','#f59e0b','!'],['pron','Pronoun detective','Fix the pencil-case story.','#ec4899','P'],['mem','Word match','Match words to plain meanings.','#16a34a','M'],['bins','Sorting bins','Drag each sentence into BE, BEEN or BEING.','#2563eb','D'],['rain','Vocab rain','Tap the right word before it falls!','#0891b2','R']];
+  G.forEach(function(g,gi){h+='<button class="tile col" style="--c:'+g[3]+';animation-delay:'+(gi*45)+'ms" data-g="'+g[0]+'"><div class="ic" style="background:'+g[3]+'">'+g[4]+'</div><b>'+g[1]+'</b><span class="d">'+g[2]+'</span></button>'});
   h+='</div><h2>3. Exam practice</h2><div class="grid">';
   var X=[['sprint','Exam sprint','24 mixed questions in exam format, typed answers.','#1f2340','24'],['boss','Boss battle','Defeat Professor Passive. 3 hearts.','#7c3aed','HP']];
-  X.forEach(function(g){h+='<button class="tile" data-g="'+g[0]+'"><div class="ic" style="background:'+g[3]+'">'+g[4]+'</div><b>'+g[1]+'</b><span class="d">'+g[2]+'</span></button>'});
-  h+='<button class="tile" data-g="miss">'+(nmiss()?'<span class="badge">'+nmiss()+'</span>':'')+'<div class="ic" style="background:#e5484d">Rx</div><b>Mistake doctor</b><span class="d">Replay the questions you missed.</span></button>';
+  X.forEach(function(g){h+='<button class="tile col" style="--c:'+g[3]+'" data-g="'+g[0]+'"><div class="ic" style="background:'+g[3]+'">'+g[4]+'</div><b>'+g[1]+'</b><span class="d">'+g[2]+'</span></button>'});
+  h+='<button class="tile col" style="--c:#e5484d" data-g="miss">'+(nmiss()?'<span class="badge">'+nmiss()+'</span>':'')+'<div class="ic" style="background:#e5484d">Rx</div><b>Mistake doctor</b><span class="d">Replay the questions you missed.</span></button>';
   h+='</div><p class="sub" style="margin-top:22px">Safari tip: tap once to start. Your stars and mistakes are saved on this device.</p></div>';
   view(h);
   var a=document.querySelectorAll('[data-c]');for(var i=0;i<a.length;i++)(function(b){b.onclick=function(){chunk(b.getAttribute('data-c'))}})(a[i]);
