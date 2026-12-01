@@ -852,7 +852,26 @@ function summary(){var tot={};res.forEach(function(r){tot[r.n]=(tot[r.n]||0)+r.s
 next()};
 /* ---- Move Like a Pet (fly, walk, run, jump, swim) ---- */
 var MV={fly:{a:"bird",cue:"Flap your arms like wings!",bg:"sky"},walk:{a:"elephant",cue:"March on the spot!",bg:"land"},run:{a:"dog",cue:"Run on the spot!",bg:"land"},jump:{a:"rabbit",cue:"Jump up high!",bg:"land"},swim:{a:"fish",cue:"Swim with your arms!",bg:"sea"}};
-var MVK=["fly","walk","run","jump","swim"],MVI=[2800,2200,1700,1300,1000,750,550],MVL=["Slow","Steady","Quick","Fast","Super fast","Lightning","Rocket"];
+var MVK=["fly","walk","run","jump","swim"],MVB=[80,96,112,130,150,170,192],MVN=[4,4,3,3,2,2,2],MVI=MVB.map(function(b,i){return Math.round(MVN[i]*60000/b)}),MVL=["Slow","Steady","Quick","Fast","Super fast","Lightning","Rocket"];
+
+/* procedural music that speeds up and rises with the level */
+var MU={on:true,run:false,bpm:80,lvl:0,next:0,beat:0,id:0,g:null,nb:null};
+function muNoise(){if(MU.nb)return MU.nb;var n=Math.floor(AC.sampleRate*.25),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;MU.nb=b;return b}
+function muOsc(type,f0,f1,t,dur,vol){var o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(MU.g);o.start(t);o.stop(t+dur+.02)}
+function muHit(t,dur,vol,f,type){var s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=muNoise();fl.type=type;fl.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(fl);fl.connect(g);g.connect(MU.g);s.start(t);s.stop(t+dur+.02)}
+function muStep(st,t){var L=MU.lvl,b=st%8,k=Math.pow(2,L/12),root=98*k,pent=[0,2,4,7,9],bass=[0,0,7,0,5,5,7,3];
+if(L<3?(b===0||b===4):(b%2===0))muOsc("sine",160,45,t,.14,.55);
+if(L>=1&&(b===2||b===6)){muHit(t,.13,.28,1800,"bandpass");muOsc("triangle",220,120,t,.08,.12)}
+if(L>=2)muHit(t,.04,b%2?.1:.05,7000,"highpass");
+if(L>=4&&b%2)muHit(t,.09,.07,9000,"highpass");
+if(b%1===0&&(L<3?b%2===0:true))muOsc("triangle",root*Math.pow(2,bass[b]/12),0,t,(60/MU.bpm)/2*.9,.28);
+var mi=(st*3+Math.floor(st/8))%5,oct=(Math.floor(st/4)%2)?2:1;if(L<3?b%2===1:true)muOsc("square",(root*4)*Math.pow(2,pent[mi]/12)*(oct===2?1:1),0,t,(60/MU.bpm)/2*.7,.045);
+if(L>=5&&b%2===0)muOsc("square",(root*8)*Math.pow(2,pent[(mi+2)%5]/12),0,t,.08,.03);
+if(L>=6&&b===0)muOsc("sawtooth",300,1500,t,(60/MU.bpm)*4,.03)}
+function muSched(){if(!MU.run)return;try{while(MU.next<AC.currentTime+.14){muStep(MU.beat%16,MU.next);MU.next+=(60/MU.bpm)/2;MU.beat++}}catch(e){}}
+function muStart(){if(!MU.on||MU.run)return;try{var C=window.AudioContext||window.webkitAudioContext;if(!AC)AC=new C();if(AC.state==="suspended"&&AC.resume)AC.resume();MU.g=AC.createGain();MU.g.gain.value=.5;MU.g.connect(AC.destination);MU.next=AC.currentTime+.05;MU.beat=0;MU.run=true;MU.id=setInterval(muSched,25)}catch(e){MU.run=false}}
+function muStop(){MU.run=false;clearInterval(MU.id);try{if(MU.g){MU.g.gain.setValueAtTime(0,AC.currentTime);MU.g.disconnect()}}catch(e){}}
+function muLevel(l){MU.lvl=l;MU.bpm=MVB[l];if(MU.run)try{muOsc("sawtooth",200,1200,AC.currentTime+.02,.5,.05)}catch(e){}}
 G.moves=function(){gateRun("Move Like a Pet",function(){var lvl=0,step=0,cur=null,playing=false,tid=0,order=[],pc=0,lead=me(),finished=false;
 function mkLevel(){if(lvl===0)order=MVK.slice();else{var o=sh(MVK.slice());if(o[0]===cur)o.push(o.shift());order=o}pc=0}
 function meter(){var h='';for(var i=0;i<MVI.length;i++)h+='<i class="'+(i<=lvl?'on':'')+'" style="height:'+(14+i*5)+'px"></i>';return h}
@@ -865,15 +884,16 @@ function show(act){cur=act;var m=MV[act],dur=Math.max(.3,MVI[lvl]/1000*.7),el=$(
 var bs=document.querySelectorAll(".mvb");for(var i=0;i<bs.length;i++)bs[i].className="mvb"+(bs[i].getAttribute("data-a")===act?" on":"");
 tone(330+MVK.indexOf(act)*90,.12);if(MVI[lvl]>=1000)say(act,.85);}
 function sceneSet(act){var sc=$("mvsc"),m=MV[act];sc.className="mvs bg-"+m.bg;sc.innerHTML=scene(act).replace(/^<div[^>]*>/,"").replace(/<\/div>$/,"")}
-function tick(){if(!playing)return;if(pc>=order.length){if(lvl>=MVI.length-1){end();return}lvl++;step=0;mkLevel();fx("Faster!","#ff7a1a",1);tone(660,.1);tone(990,.18,.1);$("mvl").textContent="Level "+(lvl+1)+": "+MVL[lvl];$("mvm").innerHTML=meter()}
+function tick(){if(!playing)return;if(pc>=order.length){if(lvl>=MVI.length-1){end();return}step=0;setLv(lvl+1);mkLevel();fx("Faster!","#ff7a1a",1)}
 var act=order[pc++];sceneSet(act);show(act);tid=tmo(tick,MVI[lvl])}
-function end(){playing=false;finished=true;give(3);fireworks(2500);confetti(60);good();say("Amazing moving! You did it!");M('<h2>Move Like a Pet</h2><div class="panel" style="text-align:center"><div class="big" style="font-size:42px">Amazing! You moved at rocket speed!</div><div class="mid">'+esc(lead.n)+' led the class. +3</div><div class="row" style="justify-content:center"><button class="btn g" onclick="G.moves()">Play again</button><button class="btn w" onclick="home()">Back to games</button></div></div>')}
-function ui(){var h='<h2>Move Like a Pet <span class="note">Copy the animal with your body. It gets faster!</span></h2><div class="row" style="margin-bottom:4px">'+whoBadge()+'<span class="mid" style="font-size:20px">is the leader</span></div><div class="mvs bg-land" id="mvsc">'+scene("walk").replace(/^<div[^>]*>/,"").replace(/<\/div>$/,"")+'</div><div class="mvt"><div class="big" id="mvw" style="font-size:48px">Ready?</div><div class="mid" id="mvc">Press START and copy the animal!</div></div><div class="row" style="justify-content:center;align-items:flex-end"><div class="mvm" id="mvm">'+meter()+'</div><span class="mid" id="mvl">Level 1: Slow</span></div><div class="row" style="justify-content:center"><button class="btn g" id="mgo" style="font-size:24px">START!</button><button class="btn w" id="mslow">Slower</button><button class="btn w" id="mfast">Faster</button><button class="btn w" onclick="nextP();G.moves()">Next leader</button></div><div class="row" style="justify-content:center">';MVK.forEach(function(k){h+='<button class="mvb" data-a="'+k+'">'+k+'</button>'});M(h+'</div>');
-$("mgo").onclick=function(){if(playing){playing=false;clearTimeout(tid);$("mgo").textContent="RESUME";$("mgo").className="btn v"}else{playing=true;$("mgo").textContent="PAUSE";$("mgo").className="btn r";if(!order.length)mkLevel();tick()}};
-$("mslow").onclick=function(){if(lvl>0){lvl--;$("mvl").textContent="Level "+(lvl+1)+": "+MVL[lvl];$("mvm").innerHTML=meter()}};
-$("mfast").onclick=function(){if(lvl<MVI.length-1){lvl++;$("mvl").textContent="Level "+(lvl+1)+": "+MVL[lvl];$("mvm").innerHTML=meter();tone(800,.1)}};
+function setLv(n,sound){lvl=Math.max(0,Math.min(MVI.length-1,n));$("mvl").textContent="Level "+(lvl+1)+": "+MVL[lvl]+"";$("mvm").innerHTML=meter();muLevel(lvl);if(sound)tone(800,.1)}
+function end(){playing=false;muStop();finished=true;give(3);fireworks(2500);confetti(60);good();say("Amazing moving! You did it!");M('<h2>Move Like a Pet</h2><div class="panel" style="text-align:center"><div class="big" style="font-size:42px">Amazing! You moved at rocket speed!</div><div class="mid">'+esc(lead.n)+' led the class. +3</div><div class="row" style="justify-content:center"><button class="btn g" onclick="G.moves()">Play again</button><button class="btn w" onclick="home()">Back to games</button></div></div>')}
+function ui(){var h='<h2>Move Like a Pet <span class="note">Copy the animal with your body. It gets faster!</span></h2><div class="row" style="margin-bottom:4px">'+whoBadge()+'<span class="mid" style="font-size:20px">is the leader</span></div><div class="mvs bg-land" id="mvsc">'+scene("walk").replace(/^<div[^>]*>/,"").replace(/<\/div>$/,"")+'</div><div class="mvt"><div class="big" id="mvw" style="font-size:48px">Ready?</div><div class="mid" id="mvc">Press START and copy the animal!</div></div><div class="row" style="justify-content:center;align-items:flex-end"><div class="mvm" id="mvm">'+meter()+'</div><span class="mid" id="mvl">Level 1: Slow</span></div><div class="row" style="justify-content:center"><button class="btn g" id="mgo" style="font-size:24px">START!</button><button class="btn w" id="mslow">Slower</button><button class="btn w" id="mfast">Faster</button><button class="btn w" id="mmu">Music: On</button><button class="btn w" onclick="nextP();G.moves()">Next leader</button></div><div class="row" style="justify-content:center">';MVK.forEach(function(k){h+='<button class="mvb" data-a="'+k+'">'+k+'</button>'});M(h+'</div>');
+$("mgo").onclick=function(){if(playing){playing=false;clearTimeout(tid);muStop();$("mgo").textContent="RESUME";$("mgo").className="btn v"}else{playing=true;$("mgo").textContent="PAUSE";$("mgo").className="btn r";if(!order.length)mkLevel();muLevel(lvl);muStart();tick()}};
+$("mslow").onclick=function(){setLv(lvl-1)};
+$("mfast").onclick=function(){setLv(lvl+1,1)};$("mmu").onclick=function(){MU.on=!MU.on;$("mmu").textContent="Music: "+(MU.on?"On":"Off");if(!MU.on)muStop();else if(playing)muStart()};
 var bs=document.querySelectorAll(".mvb");for(var i=0;i<bs.length;i++)(function(b){b.onclick=function(){var a=b.getAttribute("data-a");sceneSet(a);show(a)}})(bs[i]);
-onStop(function(){playing=false;clearTimeout(tid)})}
+onStop(function(){playing=false;clearTimeout(tid);muStop()})}
 mkLevel();ui()})};
 Object.keys(G).forEach(function(k){if(k==='roll'||k==='join'||k==='podium'||k==='zoo'||typeof G[k]!=='function')return;var o=G[k];G[k]=function(){if(!NP){G.roll();fx('Add a player first','#ff5c6c');say('Add a player first');return}return o.apply(this,arguments)}});
 document.addEventListener("DOMContentLoaded",function(){drawPl();if(NP)home();else G.roll()});
