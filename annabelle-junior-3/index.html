@@ -129,6 +129,20 @@ body.boom{animation:boom .5s}@keyframes boom{10%{transform:translate(-10px,6px)}
 .prof{display:block}
 .sc .tm{min-width:0;gap:6px}.sc .tm .pw i{display:inline-block;white-space:nowrap}
 @media(max-width:620px){.sc{gap:6px}.sc .tm{padding:6px 8px;border-width:2px}.sc .tm b{font-size:20px}.sc .tm .av{width:30px}.sc .tm .av svg{width:30px!important}.sc .tm .nm{font-size:13px}.sc .tm .pw i{font-size:10px;padding:1px 4px;margin-right:2px}.tile{font-size:22px}}
+.ck{display:inline-block;color:#fff;font-weight:900;border-radius:8px;padding:0 8px;margin:0 2px;min-width:12px;text-align:center}
+.pgm{max-width:760px;margin:0 auto}.pst{position:relative;height:min(56vh,520px);background:linear-gradient(#e0e7ff,#f5f3ff);border-radius:24px;border:3px solid var(--line);cursor:pointer;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;padding:56px 0 0;box-sizing:border-box;touch-action:manipulation}
+.pwrap{width:min(46vh,250px);height:100%;transform-origin:50% 100%}
+.bub{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fff;border:3px solid var(--p2);border-radius:16px;padding:6px 14px;font-weight:800;color:var(--p);z-index:2;max-width:90%;text-align:center}
+.tray{display:flex;gap:10px;overflow-x:auto;padding:12px 4px;-webkit-overflow-scrolling:touch}
+.tool{flex:none;width:104px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;font-family:inherit}
+.tool.on{border-color:var(--tc);background:#fff;box-shadow:0 0 0 4px rgba(0,0,0,.06),0 5px 0 var(--tc);transform:translateY(-3px)}
+.swing{position:fixed;z-index:70;pointer-events:none;transform-origin:70% 90%;animation:swg .23s ease-in forwards}@keyframes swg{0%{transform:translate(40px,-40px) rotate(60deg) scale(1.5);opacity:0}30%{opacity:1}100%{transform:translate(0,0) rotate(-20deg) scale(1.5);opacity:1}}
+.wpop{position:fixed;z-index:75;pointer-events:none;font-weight:900;font-size:34px;text-shadow:0 3px 0 #fff,0 -2px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff;transform:translate(-50%,-50%);animation:wp .9s forwards}@keyframes wp{0%{transform:translate(-50%,-30%) scale(.3) rotate(-10deg);opacity:0}25%{transform:translate(-50%,-80%) scale(1.3) rotate(4deg);opacity:1}100%{transform:translate(-50%,-190%) scale(1);opacity:0}}
+.pwrap.shake{animation:psh .5s}@keyframes psh{15%{transform:translateX(-40px) rotate(-14deg)}35%{transform:translateX(34px) rotate(12deg)}55%{transform:translateX(-22px) rotate(-7deg)}80%{transform:translateX(8px)}}
+.pwrap.squash{animation:psq .45s}@keyframes psq{20%{transform:scale(1.2,.62)}50%{transform:scale(.88,1.14)}75%{transform:scale(1.05,.97)}}
+.pwrap.bump{animation:pbp .4s}@keyframes pbp{25%{transform:translateY(24px) scale(1.06,.9)}60%{transform:translateY(-10px) scale(.97,1.03)}}
+.pwrap.wob{animation:pwb .8s}@keyframes pwb{15%{transform:rotate(-8deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+.pwrap.poof{animation:ppf .55s}@keyframes ppf{20%{transform:rotate(-22deg) translateX(-20px)}60%{transform:rotate(10deg)}}
 </style></head><body><div id="bar"><div class="brand">Annabelle: Junior 3 Learning Materials<small>Meanings, grammar, reading and story</small></div><span class="chip" id="xp">XP 0</span><button class="chip b" id="home" style="display:none">Menu</button></div><div class="wrap" id="app"></div><script>
 /* ===== DATA (from Junior 3 Learning Materials) ===== */
 var VOC=[
@@ -263,6 +277,47 @@ rewr:["Passive: object becomes subject. Tense stays the same: be + V3.","in orde
 who:["Who = subject: the next word is a VERB.","Whom = object: the next words are SUBJECT + VERB.","Tip: if you can replace it with he/she, use who. If him/her, use whom."],
 read:["Magazine article (Text 1) vs letter of proposal (Unit 2).","Answer in complete sentences. Start with the subject. Check the verb form."],
 trans:["Use the structure given in the hint.","Mind: rely ON, help + sb + do, one of + the biggest + plural noun."]};
+/* ===== chunks + mnemonics ===== */
+var CH={
+"utilize":{c:["u","ti","lize"],m:"YOU TIE a LIZard to a stick and USE it as a mop.",mean:"use (more formal)",zh:"使用,利用",d:["ty","lise"]},
+"nevertheless":{c:["never","the","less"],m:"Three tiny words: NEVER + THE + LESS. 'Never the less' = it is still true, however.",mean:"however",zh:"然而",d:["ever","more"]},
+"acquire":{c:["ac","quire"],m:"Q always needs U. A Cool QUick Reader ACQUIRES new skills.",mean:"get (skills, knowledge)",zh:"获得",d:["ak","choir"]},
+"realistic":{c:["real","is","tic"],m:"REAL + IS + TIC: what REAL IS, not a dream.",mean:"practical, sensible",zh:"现实的",d:["reel","ick"]},
+"transparent":{c:["trans","par","ent"],m:"TRANS + PARENT: your PARENT can see TRANS (through) you. No hiding!",mean:"see-through",zh:"透明的",d:["pair","ant"]},
+"recalled":{c:["re","called"],m:"RE + CALLED: your brain CALLS the memory again. (two L's: ca-LL-ed)",mean:"remembered",zh:"回想起",d:["cald","ri"]},
+"embrace":{c:["em","brace"],m:"EM + BRACE: your arms BRACE around a friend = hug / welcome.",mean:"accept with enthusiasm",zh:"拥抱,欣然接受",d:["im","brase"]},
+"major":{c:["ma","jor"],m:"MAJOR = MAJESTIC. The big, important boss.",mean:"more important, big",zh:"主要的",d:["may","jer"]},
+"in addition":{c:["in ","add","i","tion"],m:"ADD means plus (+). in ADD-I-TION = one more thing.",mean:"besides, plus",zh:"此外",d:["ed","sion"]},
+"remove":{c:["re","move"],m:"RE + MOVE: MOVE it away again.",mean:"take away",zh:"移除",d:["ree","mov"]},
+"conspicuous":{c:["con","spic","u","ous"],m:"A SPICy red pepper in a white bowl is easy to spot.",mean:"noticeable",zh:"显眼的",d:["kon","sic"]},
+"constructive":{c:["con","struct","ive"],m:"CONSTRUCTion workers build things up. Helpful!",mean:"useful and helpful",zh:"有建设性的",d:["stract","ave"]},
+"several":{c:["sev","er","al"],m:"SEVeral is close to SEVen: a few, more than two.",mean:"some (more than two)",zh:"几个",d:["sef","ar"]},
+"purchase":{c:["pur","chase"],m:"You CHASE the sale, then you BUY. PUR + CHASE.",mean:"buy",zh:"购买",d:["per","chace"]},
+"sufficient":{c:["suf","fi","cient"],m:"Two F's = Full and Fine. That is enough!",mean:"enough",zh:"足够的",d:["sue","tient"]},
+"inevitable":{c:["in","e","vit","able"],m:"You are NOT ABLE to dodge (evade) IT: IN + E + VIT + ABLE.",mean:"cannot be avoided",zh:"不可避免的",d:["ible","vet"]},
+"recruit":{c:["re","cruit"],m:"Find a new CREW: RE + CRUIT. Hire new people.",mean:"find and hire new people",zh:"招募",d:["crute","ree"]},
+"minimize":{c:["mini","mize"],m:"Make it MINI! MINI + MIZE = reduce.",mean:"reduce to the smallest amount",zh:"减到最少",d:["mine","mise"]},
+"encourages":{c:["en","cour","age","s"],m:"Put COURAGE into someone: EN + COUR + AGE + S.",mean:"gives support or courage",zh:"鼓励",d:["in","core"]},
+"blockbuster":{c:["block","buster"],m:"So many people that the whole BLOCK gets BUSTED by the line!",mean:"a very successful movie",zh:"大片",d:["blok","bister"]},
+"costs an arm and a leg":{m:"So expensive you would pay with an ARM and a LEG!",mean:"very expensive",zh:"贵得离谱"},
+"a walk in the park":{m:"As easy and relaxing as a WALK in the PARK.",mean:"very easy",zh:"轻而易举"},
+"rocket science / tricky":{m:"NOT rocket science = not hard. TRICKY = TRICK + Y: hard to figure out.",mean:"tricky = difficult",zh:"棘手的"}};
+var SPW=[];for(var k_ in CH)if(CH[k_].c)SPW.push(k_);
+var WHO2=[
+["The girl ___ bag was stolen called the police.","whose","who|whom|which","WHOSE shows ownership and is followed by a NOUN (bag).","whose 表示所属,后面接名词 bag。"],
+["I know a boy ___ father is a pilot.","whose","who|whom|which","'father' is a noun that belongs to the boy: whose.","father 属于这个男孩 → whose。"],
+["The student ___ you helped said thank you.","whom","who|whose|which","'you helped' = subject + verb, so whom.","后面是 you helped → whom。"],
+["The singer ___ songs I love is coming to town.","whose","who|whom|which","'songs' is a noun belonging to the singer: whose.","songs 属于歌手 → whose。"],
+["The woman to ___ I spoke was very polite.","whom","who|whose|which","After a preposition (to), use whom.","介词 to 后面 → whom。"],
+["Anyone ___ wants to join must sign up.","who","whom|whose|which","'wants' is a verb right after the blank: who.","后面是动词 wants → who。"],
+["The neighbours ___ house was robbed moved away.","whose","who|whom|which","'house' belongs to the neighbours: whose + noun.","house 属于邻居 → whose + 名词。"],
+["Mr. Lee, ___ I respect a lot, is my coach.","whom","who|whose|which","'I respect' = subject + verb, so whom.","后面是 I respect → whom。"],
+["The artist ___ painting won the prize is only twelve.","whose","who|whom|which","'painting' is a noun belonging to the artist: whose.","painting 属于画家 → whose。"],
+["The children ___ played outside were happy.","who","whom|whose|which","'played' is a verb right after the blank: who.","后面是动词 played → who。"]];
+WHO=WHO.concat(WHO2);
+RULES.who=["WHO = he / she. The next word is a VERB.","WHOM = him / her. The next words are SUBJECT + VERB (or it comes after a preposition: to whom).","WHOSE = belongs to. The next word is a NOUN (whose bag, whose father).","Trick: WHOM ends in M like HIM. WHOSE has S for 'stuff that is owned'."];
+RULES.spell=["Build: tap the chunks in the right order to make the word.","Missing chunk: choose the chunk that completes the word.","Type it: read the meaning, then spell the word from memory (Peek shows the chunks).","After each answer you see the chunks and a memory trick."];
+RULES.mm=["Tap a word, then tap its meaning.","Match all 6 pairs in each round.","A wrong tap costs one point, but you can keep trying."];
 /* ===== ENGINE ===== */
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -288,6 +343,9 @@ return '<svg class="mas" viewBox="0 0 80 130" style="width:'+(px||84)+'px;overfl
 function react(mood){var m=document.querySelector(".mas");if(!m)return;var p=m.parentNode;p.innerHTML=penny(mood,84);var n=p.firstChild;n.className.baseVal="mas "+(mood==="sad"?"sad":"hop")}
 /* icons (own SVG) */
 var IC={
+abc:'<svg viewBox="0 0 40 40" width="34"><text x="20" y="27" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" font-family="Arial">a-b</text></svg>',
+pair:'<svg viewBox="0 0 40 40" width="34"><rect x="4" y="8" width="13" height="10" rx="3" fill="#fff"/><rect x="23" y="22" width="13" height="10" rx="3" fill="#fff"/><path d="M17 13h4q4 0 4 4v5" stroke="#fff" stroke-width="3" fill="none"/></svg>',
+hammer:'<svg viewBox="0 0 40 40" width="34"><rect x="18" y="14" width="5" height="22" rx="2" fill="#fff"/><rect x="6" y="5" width="28" height="12" rx="5" fill="#fff"/></svg>',
 book:'<svg viewBox="0 0 40 40" width="34"><path d="M4 8q8-3 16 2v24q-8-5-16-2zM36 8q-8-3-16 2v24q8-5 16-2z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".95"/></svg>',
 list:'<svg viewBox="0 0 40 40" width="34"><g fill="#fff"><rect x="6" y="8" width="6" height="6" rx="2"/><rect x="6" y="17" width="6" height="6" rx="2"/><rect x="6" y="26" width="6" height="6" rx="2"/><rect x="16" y="9" width="18" height="4" rx="2"/><rect x="16" y="18" width="18" height="4" rx="2"/><rect x="16" y="27" width="18" height="4" rx="2"/></g></svg>',
 card:'<svg viewBox="0 0 40 40" width="34"><rect x="6" y="9" width="28" height="22" rx="4" fill="#fff"/><path d="M12 17h16M12 23h10" stroke="#5b5bd6" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -306,6 +364,8 @@ var GAMES=[
 {id:"ex1",sec:0,star:1,ic:"book",c:"#5b5bd6",title:"Meaning Test: Unit 1",desc:"Exactly like the test: a sample sentence, choose the word from the list. 15 questions.",k:"exam",set:1,rules:"voc"},
 {id:"ex2",sec:0,star:1,ic:"book",c:"#7c3aed",title:"Meaning Test: Unit 2",desc:"Same format for Unit 2 Meals with Love. 9 questions.",k:"exam",set:2,rules:"voc"},
 {id:"exa",sec:0,star:1,ic:"book",c:"#0ea5a4",title:"Meaning Test: Mixed",desc:"All 24 sentences from Unit 1 and Unit 2, one big word list.",k:"exam",set:0,rules:"voc"},
+{id:"sp",sec:0,star:1,ic:"abc",c:"#ec4899",title:"Spelling Chunks Trainer",desc:"Break words into chunks: build, find the missing chunk, or type it. Funny memory tricks included.",k:"spell",rules:"spell"},
+{id:"mm",sec:0,star:1,ic:"pair",c:"#0284c7",title:"Meaning Match",desc:"Match each word to its meaning (English and Chinese). 4 quick rounds.",k:"mmatch",rules:"mm"},
 {id:"fl1",sec:0,ic:"list",c:"#f59e0b",title:"Worksheet Fill: Unit 1",desc:"The sheet on screen: tap a word, tap the sentence. Check all at the end.",k:"fill",set:1,rules:"voc"},
 {id:"fl2",sec:0,ic:"list",c:"#f97316",title:"Worksheet Fill: Unit 2",desc:"Fill the 9 sentences from the Unit 2 word list.",k:"fill",set:2,rules:"voc"},
 {id:"fc",sec:0,ic:"card",c:"#16a34a",title:"Flashcards",desc:"Word on the front, sample sentence and meaning on the back.",k:"flash",rules:"voc"},
@@ -314,13 +374,14 @@ var GAMES=[
 {id:"pat",sec:1,ic:"cut",c:"#0ea5a4",title:"Sentence Surgeon",desc:"Label the parts: S, V, O, IO, DO, SC. 10 sentences.",k:"tag",rules:"pat"},
 {id:"phr",sec:1,ic:"swap",c:"#f59e0b",title:"Phrasal Verb Fix",desc:"Pick the right form: calm down, aims at, was brought up...",k:"mc",b:"phr",rules:"phr"},
 {id:"rewr",sec:1,ic:"fire",c:"#e5484d",title:"Rewrite Lab",desc:"Build the new sentence: passive, in order to, so that, so as not to, relative clause.",k:"tiles",b:"rewr",rules:"rewr"},
-{id:"who",sec:1,ic:"q",c:"#7c3aed",title:"Who or Whom?",desc:"Relative clauses: look at what comes after the blank.",k:"mc",b:"who",rules:"who"},
+{id:"who",sec:1,ic:"q",c:"#7c3aed",title:"Who, Whom or Whose?",desc:"Relative clauses: look at the word after the blank. 18 questions.",k:"mc",b:"who",rules:"who"},
 {id:"story",sec:2,ic:"ghost",c:"#475569",title:"The Canterville Ghost",desc:"Put the 10 events in the right order. First and last are given.",k:"order",rules:null},
 {id:"char",sec:2,ic:"heart",c:"#ec4899",title:"Charity Events Match",desc:"Match the description to the event name. 8 events.",k:"match",rules:null},
 {id:"read",sec:2,ic:"book",c:"#16a34a",title:"Meals with Love",desc:"Short answers, then build full-sentence answers.",k:"read",rules:"read"},
 {id:"trans",sec:2,ic:"trans",c:"#0ea5a4",title:"Translation Builder",desc:"Build the English sentence using the structure hint.",k:"tiles",b:"trans",rules:"trans"},
-{id:"boss",sec:3,star:1,ic:"fire",c:"#e5484d",title:"Boss: Professor Mix",desc:"15 mixed questions, 3 hearts. Meanings, tenses, phrasal verbs, who/whom, reading.",k:"boss",rules:null}];
-var SECS=["Vocabulary meanings (most marks on the test)","Grammar and sentences","Reading, story and translation","Boss battle"];
+{id:"boss",sec:3,star:1,ic:"fire",c:"#e5484d",title:"Boss: Professor Mix",desc:"15 mixed questions, 3 hearts. Meanings, tenses, phrasal verbs, who/whom, reading.",k:"boss",rules:null},
+{id:"pen",sec:4,ic:"hammer",c:"#f97316",title:"Beat Up Penny",desc:"Just for fun: bonk, tickle and splat Penny the pencil with cute tools.",k:"pencil",rules:null}];
+var SECS=["Vocabulary meanings (most marks on the test)","Grammar and sentences","Reading, story and translation","Boss battle","Break time"];
 function gameById(id){for(var i=0;i<GAMES.length;i++)if(GAMES[i].id===id)return GAMES[i]}
 function view(h){$("app").innerHTML=h;window.scrollTo(0,0);$("home").style.display=h.indexOf('id="hubflag"')>-1?"none":""}
 function stars(n){var s="";for(var i=0;i<3;i++)s+=i<n?"★":"☆";return s}
@@ -350,9 +411,12 @@ else if(g.k==="flash"){items=[{t:"flash"}]}
 else if(g.k==="read"){items=shuf(mcItems(READ_MC,"read")).concat(READ_T.map(function(a){return {t:"tiles",head:a[0],sub:"Answer in a complete sentence.",ans:a[1],dec:a[2].split(","),why:"Model answer: "+a[1],z:"完整句子作答。"}}))}
 else if(g.k==="boss"){var pool=shuf(VOC.map(vocMC)).slice(0,5).concat(pickN(mcItems(TENSE,"tense"),4),pickN(mcItems(PHR,"phr"),2),pickN(mcItems(WHO,"who"),2),pickN(mcItems(READ_MC,"read"),2));items=shuf(pool);lives=3}
 else if(g.k==="bam"){bamSetup();return}
+else if(g.k==="pencil"){pencilStart();return}
+else if(g.k==="spell"){items=spItems()}
+else if(g.k==="mmatch"){items=mmItems()}
 G={g:g,items:items,i:0,pts:0,max:0,miss:[],lives:lives,L:lives};show()}
 function show(){var it=G.items[G.i],n=G.items.length,h='<div class="qhead"><b>'+G.g.title+'</b><div class="pbar"><i style="width:'+Math.round(G.i/n*100)+'%"></i></div>'+(G.L?'<span class="hearts">'+new Array(G.L+1).join("♥")+'</span>':'')+'<span class="chip">'+(G.i+1)+'/'+n+'</span></div><div class="stage"><div id="mw">'+penny("happy",84)+'</div><div style="flex:1;min-width:0" id="box"></div></div>';view(h);
-var R={mc:rMC,exam:rExam,tiles:rTiles,tag:rTag,assign:rAssign,order:rOrder,match:rMatch,flash:rFlash};R[it.t]($("box"),it)}
+var R={mc:rMC,exam:rExam,tiles:rTiles,tag:rTag,assign:rAssign,order:rOrder,match:rMatch,flash:rFlash,sp:rSpell,mm:rMM};R[it.t]($("box"),it)}
 /* result of one item: pts earned, max pts, miss info or null */
 function judge(box,ok,pts,max,miss,fbHtml){G.pts+=pts;G.max+=max;if(ok){sOk();addXP(pts*10);react("cheer");if(pts===max)confetti(18)}else{sNo();react("sad");if(miss)G.miss.push(miss);if(G.L){G.L--;}}
 var f=document.createElement("div");f.className="fb "+(ok?"ok":"no");f.innerHTML=fbHtml;box.appendChild(f);
@@ -393,7 +457,7 @@ function fin(){var pts=Math.max(0,8-wrongN);G.pts+=pts;G.max+=8;confetti(40);rea
 draw()}
 /* Flashcards */
 function rFlash(box){var deck=shuf(VOC.slice()),i=0,first=0,again=[];
-function draw(){if(i>=deck.length){G.pts=first;G.max=deck.length;return results()}var v=deck[i];box.innerHTML='<div class="q" style="text-align:center">Card '+(i+1)+' of '+deck.length+(again.length?' &middot; Again pile: '+again.length:'')+'</div><div class="flip" id="fp"><div><div class="f">'+esc(v.a)+'</div><div class="b"><div>'+v.s+'<div style="margin-top:10px;color:var(--p);font-weight:800">'+esc(ZV[v.a])+'</div></div></div></div></div><p style="text-align:center;color:var(--mut)">Tap the card to flip.</p><p style="text-align:center"><button class="btn o" id="ag">Again</button> <button class="btn g" id="gt">Got it</button></p>';$("fp").onclick=function(){sTap();$("fp").classList.toggle("on")};
+function draw(){if(i>=deck.length){G.pts=first;G.max=deck.length;return results()}var v=deck[i];box.innerHTML='<div class="q" style="text-align:center">Card '+(i+1)+' of '+deck.length+(again.length?' &middot; Again pile: '+again.length:'')+'</div><div class="flip" id="fp"><div><div class="f">'+esc(v.a)+'</div><div class="b"><div>'+v.s+'<div style="margin-top:10px;color:var(--p);font-weight:800">'+esc(ZV[v.a])+'</div>'+(CH[v.a]&&CH[v.a].c?'<div style="margin-top:8px;font-size:20px">'+chunkHtml(v.a)+'</div>':'')+(CH[v.a]?'<div style="margin-top:6px;font-size:13.5px;color:var(--mut)">'+esc(CH[v.a].m)+'</div>':'')+'</div></div></div></div><p style="text-align:center;color:var(--mut)">Tap the card to flip.</p><p style="text-align:center"><button class="btn o" id="ag">Again</button> <button class="btn g" id="gt">Got it</button></p>';$("fp").onclick=function(){sTap();$("fp").classList.toggle("on")};
 $("gt").onclick=function(){sOk();if(!v.seen)first++;i++;draw()};$("ag").onclick=function(){sTap();v.seen=1;deck.push(v);i++;draw()}}
 draw()}
 /* ===== RESULTS ===== */
@@ -497,6 +561,89 @@ function bamEnd(){var a=BS.t[0],b=BS.t[1],w=a.s===b.s?"It's a tie!":(a.s>b.s?a.n
 var h='<div class="stage">'+(a.s>=b.s?penny("cheer",100):prof("laugh",100))+'<div style="flex:1"><h1>'+w+'</h1><div class="sc"><div class="tm"><span class="nm">'+esc(a.n)+'</span><b>'+a.s+'</b></div><div class="tm"><span class="nm">'+esc(b.n)+'</span><b>'+b.s+'</b></div></div><div class="card"><b>Annabelle answered '+a.ok+' of '+a.n_+' correctly</b> <span style="color:#f59e0b;font-size:24px">'+stars(st)+'</span></div>';
 if(G.miss.length){h+='<h2 style="margin-top:6px">Words to review</h2>';G.miss.slice(0,12).forEach(function(m){h+='<div class="mis"><div>'+esc(m.q)+'</div><div><b style="color:var(--g)">'+esc(m.a)+'</b></div><div style="color:var(--mut)">'+esc(m.w)+'</div></div>'})}
 h+='<p><button class="btn g" id="rt">Play again</button> <button class="btn l" id="hb">Menu</button></p></div></div>';view(h);if(a.s>=b.s){sWin();confetti(80)}$("rt").onclick=function(){bamSetup()};$("hb").onclick=hub;BS=null}
+
+/* ===== SPELLING TRAINER, MEANING MATCH, PENCIL PLAYGROUND ===== */
+function chunkHtml(w){var c=CH[w].c;if(!c)return '<b>'+esc(w)+'</b>';return c.map(function(x,i){return '<span class="ck" style="background:'+CHIPC[i%8]+'">'+esc(x.replace(/ $/," ").replace(/^ /," "))+'</span>'}).join("")}
+function spItems(){var ws=pickN(SPW,12),modes=["build","missing","type"],out=[];ws.forEach(function(w,i){out.push({t:"sp",mode:modes[i%3],w:w})});return shuf(out)}
+function spFb(it,ok,extra){return (ok?"<b>Correct!</b> ":"<b>Not quite.</b> The word is <b>"+esc(it.w)+"</b>. ")+(extra||"")+'<div style="margin:8px 0;font-size:22px">'+chunkHtml(it.w)+'</div><div style="font-size:15px">'+esc(CH[it.w].m)+'</div><div class="zh">'+esc(CH[it.w].mean)+" = "+esc(CH[it.w].zh)+'</div>'}
+function rSpell(box,it){var W=it.w,D=CH[W],tops='<div class="card" style="margin-top:0"><div style="font-size:14px;color:var(--mut);font-weight:700">MEANING</div><div style="font-size:22px;font-weight:800">'+esc(D.mean)+' <span style="color:var(--p)">'+esc(D.zh)+'</span></div><p style="margin:8px 0 0"><button class="chip" id="rd" style="cursor:pointer">'+SPKI+'</button> <button class="chip" id="ht" style="cursor:pointer;background:#fff3c7">Memory trick</button></p><div id="hbox" style="display:none;margin-top:8px;font-size:15px"></div></div>';
+function hint(){$("ht").onclick=function(){$("hbox").style.display="block";$("hbox").textContent=D.m;sTap()};$("rd").onclick=function(){speak(W)}}
+if(it.mode==="build"){var chs=D.c.map(function(x,i){return {w:x,i:i}}),dec=D.d.slice(0,1).map(function(x,i){return {w:x,i:50+i}}),tiles=shuf(chs.concat(dec)),put=[];
+box.innerHTML='<div class="q" style="margin:0 0 6px">Build the word from its chunks (one chunk is extra).</div>'+tops+'<div class="tiles line" id="ln" style="margin-top:8px"></div><div class="tiles" id="pl"></div><p><button class="btn g" id="ck">Check</button> <button class="btn l" id="cl">Clear</button></p>';hint();
+function draw(){$("ln").innerHTML=put.map(function(t,k){return '<button class="tl on" data-k="'+k+'">'+esc(t.w.replace(/ $/,"")) +'</button>'}).join("");$("pl").innerHTML=tiles.map(function(t){var u=put.indexOf(t)>-1;return '<button class="tl" '+(u?'style="opacity:.25;pointer-events:none"':'')+' data-i="'+t.i+'">'+esc(t.w.replace(/ $/,""))+'</button>'}).join("");
+qa($("ln"),".tl").forEach(function(b){b.onclick=function(){sTap();put.splice(+b.getAttribute("data-k"),1);draw()}});qa($("pl"),".tl").forEach(function(b){b.onclick=function(){sTap();var i=+b.getAttribute("data-i");for(var k=0;k<tiles.length;k++)if(tiles[k].i===i){put.push(tiles[k]);break}draw()}})}
+draw();$("cl").onclick=function(){put=[];draw()};
+$("ck").onclick=function(){var s=put.map(function(t){return t.w}).join(""),ok=s.replace(/ /g,"")===W.replace(/ /g,"");$("ck").className="btn dis";qa(box,".tl").forEach(function(x){x.style.pointerEvents="none"});judge(box,ok,ok?1:0,1,ok?null:{q:"Spell: "+D.mean,a:W,w:D.m},spFb(it,ok,ok?"":"You built: "+put.map(function(t){return t.w}).join("")+". "))}}
+else if(it.mode==="missing"){var ci=rnd(D.c.length),cor=D.c[ci],pool=[],seen={};seen[cor]=1;D.d.concat(SPW[rnd(SPW.length)]&&CH[SPW[rnd(SPW.length)]].c.slice()).forEach(function(x){if(x&&!seen[x]){seen[x]=1;pool.push(x)}});while(pool.length<3){var o=CH[SPW[rnd(SPW.length)]].c[0];if(!seen[o]){seen[o]=1;pool.push(o)}}
+var opts=shuf([cor].concat(pool.slice(0,3)));var sh=D.c.map(function(x,i){return i===ci?'<span class="dz" id="dz" style="min-width:70px">?</span>':'<span class="ck" style="background:'+CHIPC[i%8]+'">'+esc(x)+'</span>'}).join("");
+box.innerHTML='<div class="q" style="margin:0 0 6px">Which chunk is missing? Drag it in, or tap it.</div>'+tops+'<div class="card dzc" id="sc" style="margin-top:8px;font-size:34px;text-align:center">'+sh+'</div><div class="bank" id="bkk">'+opts.map(function(w,i){return chipHtml(w,i)}).join("")+'</div>';hint();var done=false;
+function ans(chip){if(done)return;done=true;var v=chip.getAttribute("data-v"),ok=v===cor;qa(box,".bk").forEach(function(x){x.style.pointerEvents="none"});flyTo(chip,$("dz"),function(){var d=$("dz");d.textContent=v;d.className="dz "+(ok?"ok":"no");d.classList.add(ok?"popin":"shk");qa(box,".bk").forEach(function(x){if(x.getAttribute("data-v")===cor)x.className+=" good"});chip.style.opacity="";judge(box,ok,ok?1:0,1,ok?null:{q:"Missing chunk: "+D.mean,a:W,w:D.m},spFb(it,ok,""))})}
+qa(box,".bk").forEach(function(c){c.onpointerdown=function(e){dragChip(e,c,"#sc,.dz",function(t,ch){ans(ch)},function(ch){ans(ch)})}})}
+else{var pat=D.c.map(function(x){return x.replace(/[^ ]/g,"_")}).join(" ").replace(/  +/g," ");
+box.innerHTML='<div class="q" style="margin:0 0 6px">Type the word from memory.</div>'+tops+'<div class="card" style="margin-top:8px;text-align:center"><div id="pk" style="font-size:30px;letter-spacing:4px;color:var(--mut);min-height:40px">'+W.replace(/[^ ]/g,"_").replace(/ /g,"&nbsp;&nbsp;")+'</div><p><input id="tx" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="font-size:24px;padding:8px 12px;border:3px solid var(--p2);border-radius:14px;width:80%;max-width:360px;text-align:center"></p><p><button class="btn g" id="ck">Check</button> <button class="btn o" id="pe">Peek at the chunks</button></p></div>';hint();var peeked=0;
+$("pe").onclick=function(){peeked=1;sTap();$("pk").innerHTML=D.c.map(function(x,i){return '<span class="ck" style="background:'+CHIPC[i%8]+';opacity:.8">'+esc(x.replace(/./g,"_")||"_")+'</span>'}).join("")+'<div style="font-size:14px;letter-spacing:0;margin-top:4px">'+D.c.length+" chunks</div>"};
+function go(){var v=$("tx").value.toLowerCase().replace(/\s+/g," ").trim(),ok=v===W;$("ck").className="btn dis";$("tx").disabled=true;judge(box,ok,ok?(peeked?.5:1):0,1,ok?null:{q:"Type: "+D.mean,a:W,w:D.m},spFb(it,ok,ok?(peeked?"(Peeked: half a point.) ":""):"You typed: "+esc(v)+". "))}
+$("ck").onclick=go;$("tx").onkeydown=function(e){if(e.key==="Enter"||e.keyCode===13)go()};setTimeout(function(){try{$("tx").focus()}catch(e){}},200)}}
+/* Meaning Match */
+function mmItems(){var ws=shuf(Object.keys(CH)),r=[],n=0;var parts=[ws.slice(0,6),ws.slice(6,12),ws.slice(12,18),ws.slice(18)];parts.forEach(function(p){if(p.length)r.push({t:"mm",ws:p})});return r}
+function rMM(box,it){var L=shuf(it.ws),Rr=shuf(it.ws),sel=null,done={},wr=0,total=it.ws.length;
+box.innerHTML='<div class="q">Tap a word, then tap its meaning.</div><div class="two"><div id="ds"></div><div id="nm"></div></div><div id="msg"></div>';
+function draw(){$("ds").innerHTML=L.map(function(w,i){return '<button class="mt'+(done[w]?" done":"")+(sel===w?" sel":"")+'" data-w="'+esc(w)+'" style="font-weight:900;font-size:18px">'+esc(w)+'</button>'}).join("");
+$("nm").innerHTML=Rr.map(function(w){return '<button class="mt'+(done[w]?" done":"")+'" data-m="'+esc(w)+'">'+esc(CH[w].mean)+' <span style="color:var(--p);font-weight:800">'+esc(CH[w].zh)+'</span></button>'}).join("");
+qa($("ds"),".mt").forEach(function(b){b.onclick=function(){var w=b.getAttribute("data-w");if(done[w])return;sTap();sel=w;draw()}});
+qa($("nm"),".mt").forEach(function(b){b.onclick=function(){var m=b.getAttribute("data-m");if(sel===null||done[m])return;if(m===sel){done[m]=1;sOk();var s=sel;sel=null;draw();var mm=$("msg");mm.innerHTML='<div class="ban flipin" style="background:#16a34a;color:#fff;font-size:15px">'+esc(s)+': '+esc(CH[s].m)+'</div>';if(Object.keys(done).length===total)fin()}else{sNo();wr++;b.className+=" no";react("sad");setTimeout(draw,450)}}})}
+function fin(){var pts=Math.max(0,total-wr);setTimeout(function(){judge(box,wr<=1,pts,total,wr?{q:"Meaning match round: "+wr+" wrong tap(s)",a:it.ws.join(", "),w:""}:null,"<b>Round done!</b> Wrong taps: "+wr)},900)}
+draw()}
+/* ===== PENCIL PLAYGROUND ===== */
+var PEN=null;
+function noiseBurst(d,v,f,hp){var a=ac();if(!a)return;var n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(var i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);var s=a.createBufferSource(),g=a.createGain(),fl=a.createBiquadFilter();fl.type=hp?"highpass":"lowpass";fl.frequency.value=f||1200;s.buffer=b;g.gain.value=v;s.connect(fl);fl.connect(g);g.connect(a.destination);s.start()}
+var TOOLS=[
+{id:"ham",n:"Foam hammer",c:"#ec4899",w:"BONK!",ic:'<svg viewBox="0 0 64 64" width="52"><rect x="29" y="22" width="7" height="38" rx="3" fill="#b45309"/><rect x="10" y="6" width="44" height="22" rx="9" fill="#f9a8d4" stroke="#ec4899" stroke-width="3"/><circle cx="22" cy="17" r="3" fill="#fff"/><circle cx="42" cy="17" r="3" fill="#fff"/></svg>',s:function(){tone(170,.14,"square",.18);tone(80,.22,"sine",.3,.02)},f:"ouch",lump:1},
+{id:"glv",n:"Boxing glove",c:"#e5484d",w:"POW!",ic:'<svg viewBox="0 0 64 64" width="52"><path d="M10 34q0-22 22-22 20 0 20 18 0 12-8 14v8H20v-8q-10-2-10-10z" fill="#f87171" stroke="#b91c1c" stroke-width="3"/><rect x="18" y="50" width="30" height="9" rx="3" fill="#fff" stroke="#b91c1c" stroke-width="3"/><path d="M20 28q8-6 18-2" stroke="#fecaca" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',s:function(){noiseBurst(.18,.3,900);tone(300,.25,"sawtooth",.1);tone(120,.25,"sine",.3,.03)},f:"dizzy",shake:1},
+{id:"pil",n:"Fluffy pillow",c:"#0ea5a4",w:"POOF!",ic:'<svg viewBox="0 0 64 64" width="52"><path d="M8 18q24-10 48 0 6 14 0 28-24 10-48 0-6-14 0-28z" fill="#a5f3fc" stroke="#0e7490" stroke-width="3"/><path d="M20 30q12-6 24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',s:function(){noiseBurst(.35,.22,500);tone(260,.2,"sine",.1)},f:"laugh",poof:1},
+{id:"pie",n:"Cream pie",c:"#f59e0b",w:"SPLAT!",ic:'<svg viewBox="0 0 64 64" width="52"><path d="M6 42h52l-6 14H12z" fill="#d97706" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/><path d="M8 42q2-18 24-18t24 18q-6 6-12 0-6 6-12 0-6 6-12 0-6 6-12 0z" fill="#fff" stroke="#e5e7eb" stroke-width="3"/><circle cx="32" cy="20" r="5" fill="#ef4444"/></svg>',s:function(){noiseBurst(.3,.3,700);tone(120,.3,"sine",.35)},f:"ouch",cream:1},
+{id:"fea",n:"Tickle feather",c:"#7c3aed",w:"Hehe!",ic:'<svg viewBox="0 0 64 64" width="52"><path d="M12 54Q8 20 40 8q10 24-18 44z" fill="#c4b5fd" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round"/><path d="M12 54L36 22" stroke="#6d28d9" stroke-width="3" stroke-linecap="round"/></svg>',s:function(){[700,850,780,950,820].forEach(function(f,i){tone(f,.09,"triangle",.1,i*.07)})},f:"laugh",wob:1},
+{id:"wat",n:"Water balloon",c:"#0284c7",w:"SPLASH!",ic:'<svg viewBox="0 0 64 64" width="52"><path d="M32 6Q10 28 14 42q4 14 18 14t18-14Q54 28 32 6z" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/><path d="M22 38q2 8 10 10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',s:function(){noiseBurst(.45,.25,2500,1);tone(500,.08,"sine",.1,.1);tone(420,.08,"sine",.1,.2)},f:"ouch",wet:1},
+{id:"sqk",n:"Squeaky mallet",c:"#16a34a",w:"SQUEAK!",ic:'<svg viewBox="0 0 64 64" width="52"><rect x="29" y="26" width="6" height="34" rx="3" fill="#92400e"/><rect x="8" y="6" width="48" height="24" rx="12" fill="#86efac" stroke="#15803d" stroke-width="3"/><path d="M18 18h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',s:function(){tone(1300,.09,"sine",.15);tone(1750,.12,"sine",.15,.09)},f:"ouch",lump:1,squash:1},
+{id:"shp",n:"Sharpener",c:"#475569",w:"ZZZIP!",ic:'<svg viewBox="0 0 64 64" width="52"><rect x="8" y="18" width="48" height="32" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><circle cx="26" cy="34" r="8" fill="#475569"/><path d="M40 28h10M40 40h10" stroke="#475569" stroke-width="4" stroke-linecap="round"/></svg>',s:function(){for(var i=0;i<6;i++)tone(300+i*40,.07,"sawtooth",.07,i*.05)},f:"laugh",shave:1},
+{id:"stk",n:"Sticker pack",c:"#f97316",w:"Stick!",ic:'<svg viewBox="0 0 64 64" width="52"><rect x="10" y="10" width="44" height="44" rx="8" fill="#fed7aa" stroke="#c2410c" stroke-width="3"/><path d="M32 18l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#f97316"/></svg>',s:function(){tone(900,.07,"triangle",.14);tone(1200,.1,"triangle",.14,.07)},f:"happy",stick:1}];
+function toolById(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i]}
+function pencilSvg(S){var len=S.len,bodyH=175*len,top=85,bot=top+bodyH,face=top+Math.min(bodyH,175)*.46,eyes="",mouth="";
+var f=S.face;
+if(f==="ouch"){eyes='<path d="M52 '+(face-10)+'l22 10-22 10M148 '+(face-10)+'l-22 10 22 10" stroke="#1f2340" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';mouth='<ellipse cx="100" cy="'+(face+34)+'" rx="12" ry="14" fill="#7a2030" stroke="#1f2340" stroke-width="4"/>'}
+else if(f==="dizzy"){var sp=function(cx){return '<circle cx="'+cx+'" cy="'+face+'" r="17" fill="#fff" stroke="#1f2340" stroke-width="4"/><path d="M'+cx+' '+face+'m0 0a4 4 0 1 1 5 5a9 9 0 1 1-12-9" stroke="#1f2340" stroke-width="3" fill="none" stroke-linecap="round"/>'};eyes=sp(66)+sp(134);mouth='<path d="M82 '+(face+38)+'q6-8 12 0t12 0t12 0" stroke="#1f2340" stroke-width="4" fill="none" stroke-linecap="round"/>'}
+else if(f==="laugh"){eyes='<path d="M52 '+(face+4)+'q14-20 28 0M120 '+(face+4)+'q14-20 28 0" stroke="#1f2340" stroke-width="6" fill="none" stroke-linecap="round"/>';mouth='<path d="M72 '+(face+26)+'q28 40 56 0z" fill="#7a2030" stroke="#1f2340" stroke-width="4" stroke-linejoin="round"/><path d="M84 '+(face+40)+'q16 12 32 0" fill="#f87171"/>'}
+else{eyes='<circle cx="66" cy="'+face+'" r="17" fill="#fff" stroke="#1f2340" stroke-width="4"/><circle cx="134" cy="'+face+'" r="17" fill="#fff" stroke="#1f2340" stroke-width="4"/><circle cx="68" cy="'+(face+2)+'" r="8" fill="#1f2340"/><circle cx="136" cy="'+(face+2)+'" r="8" fill="#1f2340"/><circle cx="71" cy="'+(face-2)+'" r="3" fill="#fff"/><circle cx="139" cy="'+(face-2)+'" r="3" fill="#fff"/>';mouth='<path d="M82 '+(face+34)+'q18 16 36 0" stroke="#1f2340" stroke-width="5" fill="none" stroke-linecap="round"/>'}
+var s='<svg id="psv" viewBox="0 0 200 360" style="width:100%;height:100%;overflow:visible"><defs><clipPath id="bc"><rect x="40" y="'+top+'" width="120" height="'+bodyH+'"/></clipPath></defs>';
+s+='<rect x="40" y="18" width="120" height="48" rx="16" fill="#f472b6" stroke="#1f2340" stroke-width="5"/><rect x="40" y="60" width="120" height="26" fill="#cbd5e1" stroke="#1f2340" stroke-width="5"/><path d="M40 68h120M40 78h120" stroke="#94a3b8" stroke-width="3"/>';
+s+='<rect x="40" y="'+top+'" width="120" height="'+bodyH+'" fill="#fbbf24" stroke="#1f2340" stroke-width="5"/><rect x="40" y="'+top+'" width="24" height="'+bodyH+'" fill="#f59e0b"/>';
+s+='<polygon points="40,'+bot+' 160,'+bot+' 100,'+(bot+66)+'" fill="#f5d9a8" stroke="#1f2340" stroke-width="5" stroke-linejoin="round"/><polygon points="82,'+(bot+46)+' 118,'+(bot+46)+' 100,'+(bot+66)+'" fill="#1f2340"/>';
+if(S.wet)s+='<rect x="40" y="'+top+'" width="120" height="'+bodyH+'" fill="#38bdf8" opacity=".28"/>';
+s+='<circle cx="40" cy="'+(face+24)+'" r="0"/><ellipse cx="46" cy="'+(face+28)+'" rx="0" ry="0"/><circle cx="52" cy="'+(face+34)+'" r="9" fill="#fb7185" opacity=".55"/><circle cx="148" cy="'+(face+34)+'" r="9" fill="#fb7185" opacity=".55"/>';
+s+=eyes+mouth;
+S.lumps.forEach(function(l){s+='<circle cx="'+l.x+'" cy="'+l.y+'" r="'+l.r+'" fill="#fda4af" stroke="#e11d48" stroke-width="3"/><circle cx="'+(l.x-l.r*.3)+'" cy="'+(l.y-l.r*.3)+'" r="'+(l.r*.25)+'" fill="#fff" opacity=".8"/>'});
+S.stk.forEach(function(k){var g='<g transform="translate('+k.x+' '+k.y+') rotate('+k.a+')">';if(k.t===0)g+='<path d="M0-20l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z" fill="#f97316" stroke="#fff" stroke-width="3"/>';else if(k.t===1)g+='<path d="M0 16C-26-4-20-26 0-14 20-26 26-4 0 16z" fill="#ec4899" stroke="#fff" stroke-width="3"/>';else g+='<rect x="-24" y="-9" width="48" height="18" rx="9" fill="#fcd9b6" stroke="#c2956b" stroke-width="3"/><rect x="-8" y="-9" width="16" height="18" fill="#f5b78e"/>';s+=g+'</g>'});
+if(S.cream)s+='<path d="M48 '+(face-34)+'q-10 30 4 56 4 30 18 24 8 20 24 4 18 18 30-4 22 10 28-22 14-22-2-50-30-24-102-8z" fill="#fff" stroke="#e5e7eb" stroke-width="4"/><circle cx="68" cy="'+face+'" r="6" fill="#1f2340"/><circle cx="132" cy="'+face+'" r="6" fill="#1f2340"/><circle cx="100" cy="'+(face+30)+'" r="9" fill="#ef4444"/>';
+if(S.wet){for(var i=0;i<4;i++)s+='<path d="M'+(56+i*30)+' '+(top+10)+'q-8 16 0 24t0-24z" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/>'}
+if(S.dz>0){for(var j=0;j<3;j++){var an=S.t0+j*2.1;s+='<path d="M'+(100+Math.cos(an)*62)+' '+(30+Math.sin(an)*12)+'l4 10 10 1-8 7 2 10-8-6-8 6 2-10-8-7 10-1z" fill="#fde047" stroke="#f59e0b" stroke-width="2" transform="translate(-8 -14)"/>'}}
+return s+'</svg>'}
+function newS(){return {face:"happy",len:1,lumps:[],stk:[],cream:false,wet:false,dz:0,t0:0}}
+function pencilStart(){var S=newS(),tool=TOOLS[0],hits=0,busy=false,timer=null,saying=["Hehe, go on!","Is that all you've got?","Ow, my lead!","I'm still smiling!","Tickle tickle!","I am a tough pencil!"];
+var h='<div class="qhead"><b style="font-size:22px">Beat Up Penny</b><span class="chip" id="hc">Hits: 0</span></div><div class="pgm"><div class="pst" id="pst"><div class="bub" id="bub">Pick a tool, then tap me!</div><div class="pwrap" id="pw"></div></div><div class="tray" id="tray">'+TOOLS.map(function(t){return '<button class="tool" data-t="'+t.id+'" style="--tc:'+t.c+'">'+t.ic+'<span>'+t.n+'</span></button>'}).join("")+'</div><p style="text-align:center"><button class="btn l" id="fx">Fix Penny with the eraser</button></p></div>';view(h);$("home").style.display="";
+function paint(){$("pw").innerHTML=pencilSvg(S)}function say(t){$("bub").textContent=t}
+function sel(id){tool=toolById(id);qa(document,".tool").forEach(function(b){b.className="tool"+(b.getAttribute("data-t")===id?" on":"")});sTap();say(tool.n+" ready! Tap Penny.")}
+qa(document,".tool").forEach(function(b){b.onclick=function(){sel(b.getAttribute("data-t"))}});sel("ham");paint();
+function pt(e){var sv=$("psv"),r=sv.getBoundingClientRect(),sc=Math.min(r.width/200,r.height/360),ox=r.left+(r.width-200*sc)/2,oy=r.top+(r.height-360*sc)/2;return {x:Math.max(55,Math.min(145,(e.clientX-ox)/sc)),y:Math.max(30,Math.min(300,(e.clientY-oy)/sc)),cx:e.clientX,cy:e.clientY}}
+function pop(x,y,t,c){var d=document.createElement("div");d.className="wpop";d.textContent=t;d.style.left=x+"px";d.style.top=y+"px";d.style.color=c;document.body.appendChild(d);setTimeout(function(){d.parentNode&&d.parentNode.removeChild(d)},900);for(var i=0;i<7;i++){var s=document.createElement("i");s.className="cf";s.style.left=x+"px";s.style.top=y+"px";s.style.background=["#fde047","#fff","#f9a8d4","#7dd3fc"][i%4];s.style.setProperty("--dx",(rnd(240)-120)+"px");s.style.setProperty("--dy",(rnd(200)-130)+"px");document.body.appendChild(s);(function(e){setTimeout(function(){e.parentNode&&e.parentNode.removeChild(e)},1200)})(s)}}
+$("pst").onclick=function(e){if(busy)return;ac();busy=true;var p=pt(e),t=tool,sw=document.createElement("div");sw.className="swing";sw.innerHTML=t.ic;sw.style.left=(p.cx+40)+"px";sw.style.top=(p.cy-70)+"px";document.body.appendChild(sw);
+setTimeout(function(){sw.parentNode&&sw.parentNode.removeChild(sw);hits++;$("hc").textContent="Hits: "+hits;t.s();S.face=t.f;
+if(t.lump&&S.lumps.length<6)S.lumps.push({x:p.x,y:p.y,r:10+rnd(6)});if(t.cream)S.cream=true;if(t.wet)S.wet=true;if(t.shave&&S.len>.5)S.len=Math.round((S.len-.1)*100)/100;if(t.stick&&S.stk.length<7)S.stk.push({x:p.x,y:p.y,a:rnd(60)-30,t:rnd(3)});
+if(hits%10===0){S.dz=1;S.t0=0}
+paint();var pw=$("pw");pw.className="pwrap";void pw.offsetWidth;pw.className="pwrap "+(t.shake?"shake":(t.squash?"squash":(t.wob?"wob":(t.poof?"poof":"bump"))));
+pop(p.cx,p.cy,t.w,t.c);if(t.poof||t.wet)noiseBurst(.1,.08,1500,1);
+if(hits%10===0){say("Okay okay, I surrender! You win!");sWin();confetti(50)}else say(t.shave?"Ahh, that tickles! I'm getting shorter!":saying[rnd(saying.length)]);
+clearTimeout(timer);timer=setTimeout(function(){S.face="happy";S.dz=0;paint()},1300);setTimeout(function(){busy=false},260)},230)};
+$("fx").onclick=function(){ac();tone(700,.1,"triangle",.12);tone(900,.1,"triangle",.12,.1);tone(1100,.15,"triangle",.12,.2);S=newS();paint();say("All fixed! Good as new.");react&&0;confetti(14)}}
 
 /* boot */
 $("xp").textContent="XP "+XP;hub();
