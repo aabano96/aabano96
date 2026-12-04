@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Bird Brain Academy</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#173f35;font-family:"Trebuchet MS","Avenir Next",Verdana,sans-serif;color:#1f2d2a}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;transform-origin:50% 50%;overflow:hidden;background:linear-gradient(#bfe6f2 0%,#e8f6ee 62%,#cfe8c8 100%)}
+#bg{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
+#top{position:absolute;left:0;top:0;width:1280px;height:68px;display:flex;align-items:center;gap:16px;padding:0 22px;z-index:5}
+#top h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:30px;color:#173f35;flex:1}
+.pill{background:#fff7e6;border:3px solid #173f35;border-radius:30px;padding:6px 18px;font-weight:700;font-size:22px;box-shadow:0 4px 0 #173f35}
+.btn{font-family:inherit;font-weight:700;font-size:24px;color:#fff;background:#2f7d4f;border:3px solid #173f35;border-radius:16px;padding:12px 26px;box-shadow:0 5px 0 #173f35;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #173f35}
+.btn.o{background:#f08a24}.btn.g{background:#fff7e6;color:#173f35}.btn[disabled]{opacity:.45}
+#main{position:absolute;left:0;top:68px;width:1280px;height:652px;padding:6px 28px 20px}
+.card{background:#fff7e6;border:4px solid #173f35;border-radius:22px;box-shadow:0 7px 0 #173f35}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.tile{padding:14px 16px;text-align:center;cursor:pointer;height:236px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transition:transform .12s}
+.tile:active{transform:translateY(4px)}.tile svg{height:128px;width:auto}
+.tile h2{margin:0;font-family:Georgia,serif;font-size:27px}.tile p{margin:2px 0 0;font-size:19px;color:#4a5b55}
+.tile.big{background:#ffe2a8}
+.intro{font-family:Georgia,serif;font-size:44px;margin:6px 0 0;color:#173f35}.sub{font-size:24px;margin:2px 0 8px;color:#38564c}
+.opt{display:block;width:100%;text-align:left;font-family:inherit;font-size:27px;font-weight:700;padding:14px 20px;margin:11px 0;background:#fff;border:4px solid #173f35;border-radius:16px;box-shadow:0 5px 0 #173f35;cursor:pointer;color:#1f2d2a}
+.opt:active{transform:translateY(4px);box-shadow:0 1px 0 #173f35}
+.opt.ok{background:#8fe0a5}.opt.no{background:#ffb4a8;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.q{font-family:Georgia,serif;font-size:38px;line-height:1.2;margin:0 0 8px}
+.pass{font-size:25px;line-height:1.5;padding:18px 22px}.pass span{cursor:pointer;border-radius:6px}.pass span:active,.pass span.hl{background:#ffe08a}
+.chip{display:inline-block;font-size:27px;font-weight:700;padding:10px 18px;margin:7px;background:#fff;border:4px solid #173f35;border-radius:14px;box-shadow:0 4px 0 #173f35;cursor:pointer}
+.chip.sel{background:#ffd36b}.chip.used{opacity:.3;pointer-events:none}
+.line{min-height:84px;border-bottom:5px dashed #8aa89b;margin:10px 0 18px;padding-bottom:6px}
+.dice{display:flex;gap:26px;justify-content:center;margin:6px 0 12px}
+.die{width:250px;height:250px;background:#fff;border:5px solid #173f35;border-radius:36px;box-shadow:0 9px 0 #173f35;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.die.roll{animation:wob .18s infinite}.die.lock{background:#e5ecd9}
+@keyframes wob{25%{transform:rotate(-5deg) translateY(-6px)}75%{transform:rotate(5deg) translateY(-6px)}}
+.die b{font-family:Georgia,serif;font-size:58px;color:#173f35}.die small{position:absolute;bottom:10px;font-size:16px;font-weight:700;color:#6a7f77}
+.die svg{height:170px}
+.ans{padding:12px 24px;font-size:34px;font-family:Georgia,serif;text-align:center}
+.cap{font-size:20px;font-weight:700;color:#38564c;text-transform:uppercase;letter-spacing:1px}
+.dot{cursor:pointer}.dot circle{animation:pu 1.3s infinite}@keyframes pu{50%{opacity:.55}}
+.big{font-size:34px}
+.good{font-size:30px;font-weight:700;color:#1d6d3a;margin:6px 0}
+</style></head><body><div id="stage"><svg id="bg" viewBox="0 0 1280 720"><circle cx="1130" cy="120" r="60" fill="#fff6c9"/><path d="M0 600 Q320 540 640 610 T1280 590 V720 H0Z" fill="#a9d29b"/><path d="M0 650 Q400 600 800 660 T1280 640 V720 H0Z" fill="#7fb877"/><g fill="#fff" opacity=".7"><ellipse cx="900" cy="90" rx="90" ry="22"/><ellipse cx="960" cy="72" rx="56" ry="20"/><ellipse cx="300" cy="46" rx="70" ry="16"/></g></svg>
+<div id="top"><button class="btn g" id="home" style="display:none" onclick="home()">Home</button><h1 id="ttl">Bird Brain Academy</h1><div class="pill" id="fth"></div></div><div id="main"></div></div><script>
+function $(s){return document.querySelector(s)}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(n){return Math.floor(Math.random()*n)}
+var BR='<path d="M10 178 H190" stroke="#6b4a2b" stroke-width="9" stroke-linecap="round"/>';
+var ART={
+parrot:'<svg viewBox="0 0 200 224"><path d="M30 180 H170" stroke="#6b4a2b" stroke-width="10" stroke-linecap="round"/><polygon points="80,160 62,216 88,206 100,164" fill="#e0453a"/><polygon points="92,160 92,218 114,208 114,160" fill="#2b6fd6"/><ellipse cx="98" cy="118" rx="38" ry="52" fill="#3aa655"/><ellipse cx="106" cy="128" rx="24" ry="38" fill="#86d681"/><ellipse cx="82" cy="118" rx="18" ry="40" fill="#1f7a3d"/><path d="M70 150 Q80 168 92 150Z" fill="#2b6fd6"/><circle cx="100" cy="52" r="28" fill="#3aa655"/><ellipse cx="112" cy="60" rx="12" ry="9" fill="#fff"/><circle cx="110" cy="48" r="7" fill="#fff"/><circle cx="111" cy="48" r="3.6" fill="#1b2a2a"/><path d="M120 44 Q150 42 144 70 Q138 62 124 66Z" fill="#ffcf3a" stroke="#b88a12" stroke-width="3" stroke-linejoin="round"/><ellipse cx="90" cy="178" rx="5" ry="7" fill="#f08a24"/><ellipse cx="108" cy="178" rx="5" ry="7" fill="#f08a24"/></svg>',
+penguin:'<svg viewBox="0 0 200 200"><ellipse cx="82" cy="188" rx="17" ry="8" fill="#f08a24"/><ellipse cx="120" cy="188" rx="17" ry="8" fill="#f08a24"/><ellipse cx="100" cy="122" rx="46" ry="64" fill="#22303c"/><ellipse cx="100" cy="132" rx="31" ry="50" fill="#fff"/><ellipse cx="52" cy="128" rx="11" ry="34" fill="#1a2530" transform="rotate(14 52 128)"/><ellipse cx="148" cy="128" rx="11" ry="34" fill="#1a2530" transform="rotate(-14 148 128)"/><circle cx="100" cy="58" r="31" fill="#22303c"/><ellipse cx="86" cy="62" rx="12" ry="14" fill="#fff"/><ellipse cx="114" cy="62" rx="12" ry="14" fill="#fff"/><circle cx="88" cy="62" r="4.5" fill="#111"/><circle cx="112" cy="62" r="4.5" fill="#111"/><polygon points="100,68 86,80 114,80" fill="#f08a24"/></svg>',
+owl:'<svg viewBox="0 0 200 200"><path d="M20 182 H180" stroke="#6b4a2b" stroke-width="9" stroke-linecap="round"/><ellipse cx="100" cy="124" rx="52" ry="58" fill="#8a6a4a"/><ellipse cx="100" cy="138" rx="34" ry="40" fill="#e0cba8"/><path d="M84 124 q4 6 8 0M104 132 q4 6 8 0M90 148 q4 6 8 0" stroke="#8a6a4a" stroke-width="3" fill="none"/><polygon points="58,50 66,18 88,44" fill="#6e5236"/><polygon points="142,50 134,18 112,44" fill="#6e5236"/><ellipse cx="100" cy="74" rx="50" ry="40" fill="#8a6a4a"/><circle cx="78" cy="72" r="21" fill="#fff"/><circle cx="122" cy="72" r="21" fill="#fff"/><circle cx="78" cy="72" r="14" fill="#f0a020"/><circle cx="122" cy="72" r="14" fill="#f0a020"/><circle cx="78" cy="72" r="7" fill="#1b1b1b"/><circle cx="122" cy="72" r="7" fill="#1b1b1b"/><polygon points="100,80 91,98 109,98" fill="#f0b030"/><ellipse cx="82" cy="182" rx="10" ry="5" fill="#f0b030"/><ellipse cx="118" cy="182" rx="10" ry="5" fill="#f0b030"/></svg>',
+flamingo:'<svg viewBox="0 0 200 210"><path d="M104 150 L98 202M122 150 L130 198" stroke="#e8758f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M96 200 h14M126 196 h14" stroke="#e8758f" stroke-width="5" stroke-linecap="round"/><path d="M122 92 C80 90 66 60 100 40 C112 32 120 30 124 36" stroke="#f58fa8" stroke-width="14" fill="none" stroke-linecap="round"/><ellipse cx="112" cy="120" rx="48" ry="32" fill="#f58fa8"/><ellipse cx="104" cy="120" rx="30" ry="20" fill="#ee6f90"/><path d="M150 116 L184 128 L150 134Z" fill="#f58fa8"/><circle cx="126" cy="36" r="13" fill="#f58fa8"/><path d="M134 32 Q156 34 154 52 Q144 46 134 46Z" fill="#fbe3c0" stroke="#222" stroke-width="2"/><path d="M146 38 Q154 40 154 52 Q150 48 146 46Z" fill="#222"/><circle cx="127" cy="33" r="3.5" fill="#111"/></svg>',
+eagle:'<svg viewBox="0 0 200 200"><path d="M20 182 H180" stroke="#6b4a2b" stroke-width="9" stroke-linecap="round"/><polygon points="70,160 58,198 100,190 104,160" fill="#fff"/><ellipse cx="100" cy="124" rx="44" ry="54" fill="#6b4a2b"/><ellipse cx="86" cy="124" rx="22" ry="42" fill="#4d331c"/><path d="M92 90 Q100 110 112 90" fill="#8a6a4a"/><circle cx="110" cy="62" r="29" fill="#fff"/><path d="M128 56 Q162 58 154 86 Q148 74 130 72Z" fill="#ffc83a" stroke="#a97d10" stroke-width="3" stroke-linejoin="round"/><circle cx="116" cy="54" r="6" fill="#fff" stroke="#333" stroke-width="1"/><circle cx="117" cy="54" r="3.5" fill="#111"/><path d="M96 174 l-4 8M106 174 l4 8M116 174 l-2 8" stroke="#f0b030" stroke-width="5" stroke-linecap="round"/></svg>',
+duck:'<svg viewBox="0 0 200 200"><path d="M0 164 q25 -16 50 0 t50 0 t50 0 t50 0 V200 H0Z" fill="#6cc3e6"/><polygon points="46,128 26,104 56,114" fill="#4d4034"/><ellipse cx="94" cy="132" rx="54" ry="34" fill="#a6896a"/><ellipse cx="86" cy="130" rx="32" ry="20" fill="#8a6f52"/><path d="M104 108 Q132 96 140 116" stroke="#fff" stroke-width="8" fill="none"/><circle cx="134" cy="78" r="27" fill="#1f8a4c"/><path d="M152 78 Q184 76 180 92 Q164 98 152 90Z" fill="#f2b01e" stroke="#b97f0a" stroke-width="3" stroke-linejoin="round"/><circle cx="140" cy="72" r="5" fill="#fff"/><circle cx="141" cy="72" r="3" fill="#111"/><path d="M0 164 q25 -16 50 0 t50 0 t50 0 t50 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/></svg>'
+};
+var BN=['parrot','penguin','owl','flamingo','eagle','duck'];
+var BD={
+parrot:{A:'A parrot',can:{s:"Parrots can copy people's words.",q:"Can a parrot talk?"},has:{s:"A parrot has a big curved beak.",q:"Does a parrot have a curved beak?"},lives:{s:"Parrots live in warm rainforests.",q:"Where do parrots live?"},eats:{s:"Parrots eat fruit and seeds.",q:"What do parrots eat?"},looks:{s:"A parrot has bright green and red feathers.",q:"What colour is a parrot?"}},
+penguin:{A:'A penguin',can:{s:"Penguins can swim very fast.",q:"Can a penguin swim fast?"},has:{s:"A penguin has short strong flippers.",q:"Does a penguin have flippers?"},lives:{s:"Penguins live in cold places near the sea.",q:"Where do penguins live?"},eats:{s:"Penguins eat fish and small sea animals.",q:"What do penguins eat?"},looks:{s:"A penguin is black and white.",q:"What colour is a penguin?"}},
+owl:{A:'An owl',can:{s:"Owls can see well at night.",q:"Can an owl see at night?"},has:{s:"An owl has big round eyes.",q:"Does an owl have big eyes?"},lives:{s:"Owls live in trees and old barns.",q:"Where do owls live?"},eats:{s:"Owls eat mice and insects.",q:"What do owls eat?"},looks:{s:"An owl has soft brown feathers.",q:"What colour is an owl?"}},
+flamingo:{A:'A flamingo',can:{s:"Flamingos can stand on one leg.",q:"Can a flamingo stand on one leg?"},has:{s:"A flamingo has a long thin neck.",q:"Does a flamingo have a long neck?"},lives:{s:"Flamingos live near warm lakes.",q:"Where do flamingos live?"},eats:{s:"Flamingos eat small plants and shrimp.",q:"What do flamingos eat?"},looks:{s:"A flamingo is pink and very tall.",q:"What colour is a flamingo?"}},
+eagle:{A:'An eagle',can:{s:"Eagles can fly very high.",q:"Can an eagle fly high?"},has:{s:"An eagle has sharp claws and a hooked beak.",q:"Does an eagle have sharp claws?"},lives:{s:"Eagles build big nests on tall mountains.",q:"Where do eagles build nests?"},eats:{s:"Eagles eat fish and small animals.",q:"What do eagles eat?"},looks:{s:"An eagle has a white head and brown wings.",q:"What does an eagle look like?"}},
+duck:{A:'A duck',can:{s:"Ducks can swim and fly.",q:"Can a duck swim?"},has:{s:"A duck has flat orange feet.",q:"Does a duck have flat feet?"},lives:{s:"Ducks live on lakes and rivers.",q:"Where do ducks live?"},eats:{s:"Ducks eat plants and small insects.",q:"What do ducks eat?"},looks:{s:"A duck has a yellow or orange bill.",q:"What colour is a duck's bill?"}}
+};
+var S={f:0,got:{}};
+var AC=null;
+function tone(f,d,t){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'triangle';o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+function sOk(){tone(660,.14);setTimeout(function(){tone(880,.2)},110)}
+function sNo(){tone(200,.25,'square')}
+function sRoll(){tone(300+rnd(300),.05,'square')}
+function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;window.speechSynthesis.cancel();window.speechSynthesis.speak(u)}catch(e){}}
+function fth(){$('#fth').innerHTML='Feathers: '+S.f+(S.f>=30?' &nbsp;Bird Expert!':'')}
+function title(t,h){$('#ttl').textContent=t;$('#home').style.display=h?'':'none';fth()}
+function ic(k,w){return '<span style="display:inline-block;height:'+(w||130)+'px;vertical-align:middle">'+ART[k].replace('<svg','<svg style="height:100%"')+'</span>'}
+function home(){
+title('Bird Brain Academy',false);
+var T=[['parrot','Label the Parrot','Match the body words',lab],['penguin','Can It?','Yes or no bird facts',canq],['owl','Pip the Penguin','Read the story',reading],['flamingo','Grammar Nest','Pick the best word',gram],['eagle','Sentence Nest','Build the sentence',build],['duck','Speaking Dice','Roll and say it!',dice]];
+var h='<p class="intro">Welcome to the bird hide!</p><p class="sub">Pick a game. Earn feathers. Say lots of sentences.</p><div class="tiles">';
+for(var i=0;i<T.length;i++)h+='<div class="card tile'+(i==5?' big':'')+'" onclick="go('+i+')">'+ART[T[i][0]]+'<div><h2>'+T[i][1]+'</h2><p>'+T[i][2]+'</p></div></div>';
+$('#main').innerHTML=h+'</div>';window.TL=T}
+function go(i){window.TL[i][3]()}
+function feather(){S.f++;fth()}
+/* generic quiz */
+function quiz(cfg){
+var i=0,earn=0,items=cfg.items,tried=false;
+function show(){
+var it=items[i],oi=[],k;for(k=0;k<it.o.length;k++)oi.push(k);oi=shuf(oi);tried=false;
+var left=cfg.left?cfg.left:'<div class="card" style="padding:14px;text-align:center;height:560px;display:flex;align-items:center;justify-content:center">'+ART[it.b||'owl']+'</div>';
+var h='<div style="display:flex;gap:26px"><div style="width:'+(cfg.lw||400)+'px">'+left+'</div><div style="flex:1"><div class="cap">Question '+(i+1)+' of '+items.length+'</div><p class="q">'+it.q+'</p><div id="os">';
+for(k=0;k<oi.length;k++)h+='<button class="opt" data-k="'+oi[k]+'">'+it.o[oi[k]]+'</button>';
+h+='</div><div id="fb" class="good"></div><button class="btn o" id="nx" style="display:none">'+(i==items.length-1?'Finish':'Next')+'</button></div></div>';
+$('#main').innerHTML=h;
+var bs=document.querySelectorAll('.opt');
+for(k=0;k<bs.length;k++)bs[k].onclick=function(){
+if(this.className.indexOf('ok')>-1)return;
+var a=parseInt(this.getAttribute('data-k'),10);
+if(a===it.a){this.className='opt ok';sOk();if(!tried){feather();earn++}
+$('#fb').innerHTML=(it.n||'Great job!');if(cfg.say!==false&&it.say)say(it.say);
+var all=document.querySelectorAll('.opt'),j;for(j=0;j<all.length;j++)all[j].style.pointerEvents='none';
+$('#nx').style.display='';}
+else{tried=true;this.className='opt no';sNo();$('#fb').innerHTML='Try again!'}};
+$('#nx').onclick=function(){i++;if(i<items.length)show();else end()}}
+function end(){$('#main').innerHTML='<div class="card" style="padding:40px;text-align:center;margin-top:30px"><p class="intro">Nest complete!</p><p class="big">You earned '+earn+' feathers on the first try.</p><div style="height:180px">'+ART[BN[rnd(6)]].replace('<svg','<svg style="height:100%"')+'</div><br><button class="btn" id="ag">Play again</button> &nbsp; <button class="btn o" onclick="home()">Home</button></div>';$('#ag').onclick=function(){i=0;earn=0;items=shuf(items);show()}}
+title(cfg.t,true);show()}
+/* 1 label */
+function lab(){
+title('Label the Parrot',true);
+var P=[['beak',140,60,160,84],['eye',110,46,156,24],['wing',82,116,40,116],['tail',76,204,36,210],['claw',100,180,160,204],['head',86,32,42,22]];
+var cur=null,done=0,placed={};
+var h='<div style="display:flex;gap:30px"><div class="card" style="padding:10px"><svg viewBox="0 0 200 224" style="height:560px;width:auto;display:block" id="psv"></svg></div><div style="flex:1"><p class="q">Tap a word, then tap its dot on the parrot.</p><div id="ch"></div><div id="fb" class="good"></div></div></div>';
+$('#main').innerHTML=h;
+var base=ART.parrot.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+function paint(){
+var s=base,k;for(k=0;k<P.length;k++){var p=P[k];if(placed[p[0]]){s+='<g><line x1="'+p[1]+'" y1="'+p[2]+'" x2="'+p[3]+'" y2="'+p[4]+'" stroke="#173f35" stroke-width="2"/><circle cx="'+p[1]+'" cy="'+p[2]+'" r="4" fill="#173f35"/><rect x="'+(p[3]-24)+'" y="'+(p[4]-9)+'" width="48" height="18" rx="9" fill="#173f35"/><text x="'+p[3]+'" y="'+(p[4]+4)+'" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" font-family="Trebuchet MS,Verdana">'+p[0]+'</text></g>'}else s+='<g class="dot" data-w="'+p[0]+'"><circle cx="'+p[1]+'" cy="'+p[2]+'" r="9" fill="#f08a24" stroke="#173f35" stroke-width="2.5"/></g>'}
+$('#psv').innerHTML=s;
+var ds=document.querySelectorAll('.dot');for(k=0;k<ds.length;k++)ds[k].onclick=function(){var w=this.getAttribute('data-w');
+if(!cur){$('#fb').innerHTML='Pick a word first.';return}
+if(cur===w){placed[w]=1;done++;sOk();feather();say(w);$('#fb').innerHTML='Yes! That is the '+w+'.';cur=null;paint();chips();if(done==P.length){$('#fb').innerHTML='All labelled! Say each word out loud with your partner.'}}
+else{sNo();$('#fb').innerHTML='Not that one. Try another dot.'}}}
+function chips(){var s='',k,ws=window.WS||(window.WS=shuf(P));for(k=0;k<ws.length;k++){var w=ws[k][0];s+='<span class="chip'+(placed[w]?' used':'')+(cur===w?' sel':'')+'" data-w="'+w+'">'+w+'</span>'}
+$('#ch').innerHTML=s;var cs=document.querySelectorAll('.chip');for(k=0;k<cs.length;k++)cs[k].onclick=function(){cur=this.getAttribute('data-w');say(cur);chips()}}
+window.WS=null;paint();chips()}
+/* 2 can it */
+function canq(){
+var I=[['penguin',"Can a penguin fly?",1,"No, it can't. A penguin swims instead!"],['owl',"Can an owl see at night?",0,"Yes, it can. Owls see well in the dark."],['parrot',"Can a parrot copy words?",0,"Yes, it can. Some parrots can say many words."],['flamingo',"Can a flamingo stand on one leg?",0,"Yes, it can. It stands on one leg to rest."],['duck',"Can a duck swim?",0,"Yes, it can. Ducks love water."],['eagle',"Can an eagle fly very high?",0,"Yes, it can. Eagles fly high above the mountains."],['penguin',"Can a penguin live in a hot desert?",1,"No, it can't. Penguins like cold places."],['duck',"Can a duck fly?",0,"Yes, it can. Ducks can swim and fly."],['owl',"Can an owl turn its head almost all the way round?",0,"Yes, it can! That is very cool."],['flamingo',"Can a flamingo run fast on the ground?",1,"Not really. Flamingos walk slowly in the water."]];
+var it=[],k;for(k=0;k<I.length;k++)it.push({b:I[k][0],q:I[k][1],o:["Yes, it can.","No, it can't."],a:I[k][2],n:I[k][3],say:I[k][3]});
+quiz({t:'Can It?',items:shuf(it)})}
+/* 3 reading */
+function reading(){
+var P=["Pip is a little penguin.","He lives in a cold place near the sea.","Every day, Pip watches the seagulls fly above him.","\"I want to fly too!\" he says.","He jumps off a rock and flaps his wings, but he falls into the water.","Splash!","Then something wonderful happens.","Pip finds out that he is a fantastic swimmer.","He swims faster than the fish and dives deeper than the seals.","\"Birds do not all fly in the sky,\" says Pip. \"I fly in the sea!\"","Now Pip is the happiest bird on the ice."];
+var s='';for(var k=0;k<P.length;k++)s+='<span data-i="'+k+'">'+P[k]+'</span> ';
+var left='<div class="card pass" style="height:600px;overflow:hidden"><div class="cap">Tap a sentence to hear it</div>'+s+'</div>';
+var it=[{q:"Where does Pip live?",o:["In a hot desert","In a cold place near the sea","In a tall tree"],a:1,n:"Right: he lives near the sea."},{q:"What does Pip want to do?",o:["Fly like the seagulls","Catch a big fish","Build a nest"],a:0,n:"He watches the seagulls and wants to fly."},{q:"What happens when Pip jumps off the rock?",o:["He flies away","He falls into the water","He meets a seal"],a:1,n:"Splash!"},{q:"Pip swims ______ than the fish.",o:["fast","fastest","faster"],a:2,n:"faster than = comparing two things."},{q:"Why is Pip happy at the end?",o:["He finds out that he is a great swimmer","He can fly very high","He has a new nest"],a:0,n:"He fly in the sea!"},{q:"True or false: Pip can fly in the sky.",o:["True","False"],a:1,n:"False. He flaps his wings, but he falls."},{q:"True or false: Pip dives deeper than the seals.",o:["True","False"],a:0,n:"True. He is a fantastic swimmer."}];
+for(k=0;k<it.length;k++)if(it[k].n=="He fly in the sea!")it[k].n="He can swim very well. He says: I fly in the sea!";
+quiz({t:'Pip the Penguin',items:it,left:left,lw:560});
+var sp=document.querySelectorAll('.pass span');
+for(k=0;k<sp.length;k++)sp[k].onclick=function(){say(this.textContent)};
+}
+/* 4 grammar */
+function gram(){
+var G=[['eagle',"An eagle ____ very good eyes.",["has","have","is"],0],['flamingo',"A flamingo is ____ than a duck.",["tall","taller","tallest"],1],['penguin',"Penguins ____ in the sea.",["swims","swim","swimming"],1],['duck',"There ____ three eggs in the nest.",["is","are","be"],1],['owl',"The owl sleeps in the day ____ it hunts at night.",["because","but","so"],1],['owl',"Last night, the owl ____ a mouse.",["catch","caught","catches"],1],['parrot',"Parrots ____ talk like people.",["can","are","does"],0],['duck',"Hummingbirds are the ____ birds in the world.",["small","smaller","smallest"],2],['penguin',"Penguins can't fly, ____ they can swim very well.",["because","but","or"],1],['flamingo',"____ do flamingos live? Near warm lakes.",["What","Who","Where"],2],['parrot',"My parrot ____ eat meat. It eats seeds.",["don't","doesn't","isn't"],1],['eagle',"The eagle is ____ than the duck.",["big","bigger","biggest"],1]];
+var it=[],k;for(k=0;k<G.length;k++){var g=G[k],full=g[1].replace('____',g[2][g[3]]);it.push({b:g[0],q:g[1],o:g[2],a:g[3],n:'Say it: '+full,say:full})}
+quiz({t:'Grammar Nest',items:shuf(it)})}
+/* 5 build */
+function build(){
+var L=["A parrot can copy people's words.","The penguin swims faster than the duck.","Owls hunt at night because they can see well.","There are three eggs in the nest.","Flamingos have long thin legs.","The eagle is the biggest bird on the mountain."];
+var i=0,earn=0,order=shuf([0,1,2,3,4,5]);L=order.map(function(x){return L[x]});
+title('Sentence Nest',true);
+function show(){
+var ws=L[i].split(' '),idx=shuf(ws.map(function(w,j){return j})),pl=[];
+$('#main').innerHTML='<div class="cap">Sentence '+(i+1)+' of '+L.length+'</div><p class="q">Tap the words in the right order.</p><div class="card" style="padding:14px 22px;margin:8px 0"><div class="line" id="ln"></div><div id="bk"></div></div><div id="fb" class="good"></div><button class="btn" id="ck">Check</button> &nbsp; <button class="btn g" id="cl">Clear</button> &nbsp; <button class="btn o" id="nx" style="display:none">'+(i==L.length-1?'Finish':'Next')+'</button>';
+var tried=false;
+function paint(){
+var s='',k;for(k=0;k<pl.length;k++)s+='<span class="chip" data-p="'+k+'">'+ws[pl[k]]+'</span>';$('#ln').innerHTML=s;
+s='';for(k=0;k<idx.length;k++)s+='<span class="chip'+(pl.indexOf(idx[k])>-1?' used':'')+'" data-w="'+idx[k]+'">'+ws[idx[k]]+'</span>';$('#bk').innerHTML=s;
+var a=document.querySelectorAll('#ln .chip');for(k=0;k<a.length;k++)a[k].onclick=function(){pl.splice(parseInt(this.getAttribute('data-p'),10),1);paint()};
+a=document.querySelectorAll('#bk .chip');for(k=0;k<a.length;k++)a[k].onclick=function(){var w=parseInt(this.getAttribute('data-w'),10);pl.push(w);say(ws[w]);paint()}}
+paint();
+$('#cl').onclick=function(){pl=[];paint()};
+$('#ck').onclick=function(){var t=pl.map(function(x){return ws[x]}).join(' ');
+if(t===L[i]){sOk();if(!tried){feather();earn++}$('#fb').innerHTML='Perfect! Now say it three times.';say(L[i]);$('#nx').style.display='';$('#ck').style.display='none'}
+else{tried=true;sNo();$('#fb').innerHTML=pl.length<ws.length?'Use all the words.':'Not yet. Tap a word to take it out.'}};
+$('#nx').onclick=function(){i++;if(i<L.length)show();else{$('#main').innerHTML='<div class="card" style="padding:40px;text-align:center;margin-top:30px"><p class="intro">Great building!</p><p class="big">You earned '+earn+' feathers on the first try.</p><button class="btn" onclick="build()">Play again</button> &nbsp; <button class="btn o" onclick="home()">Home</button></div>'}}}
+show()}
+/* 6 dice */
+function dice(){
+title('Speaking Dice',true);
+var TOP=['can','has','lives','eats','looks','free'],TL={can:'CAN',has:'HAS',lives:'LIVES',eats:'EATS',looks:'LOOKS',free:'FREE'},CH=[{k:'say',l:'SAY IT'},{k:'ask',l:'ASK IT'},{k:'and',l:'ADD AND'},{k:'but',l:'ADD BUT'}];
+var D={b:0,t:0,c:0},lock=[0,0,0],rolling=false,rolled=false,awarded=false,hasR=false;
+$('#main').innerHTML='<p class="sub" style="margin:0 0 4px">Roll the dice. Make a sentence with all three. Tap a die to lock it.</p><div class="dice" id="dc"></div><div class="card ans" id="rs">Press ROLL!</div><div style="text-align:center;margin-top:14px"><button class="btn o" id="rl">ROLL</button> &nbsp; <button class="btn" id="hr" disabled>Hear model</button> &nbsp; <button class="btn g" id="sa" disabled>Show answer</button> &nbsp; <button class="btn" id="dn" disabled>Said it! +1</button></div>';
+function paint(){
+var f=[ic(BN[D.b],170),'<b>'+TL[TOP[D.t]]+'</b>','<b>'+CH[D.c].l+'</b>'],cp=['BIRD','TOPIC','CHALLENGE'],s='',k;
+for(k=0;k<3;k++)s+='<div class="die'+(lock[k]?' lock':'')+(rolling&&!lock[k]?' roll':'')+'" data-d="'+k+'">'+f[k]+'<small>'+cp[k]+(lock[k]?' - LOCKED':'')+'</small></div>';
+$('#dc').innerHTML=s;var ds=document.querySelectorAll('.die');for(k=0;k<ds.length;k++)ds[k].onclick=function(){if(rolling)return;var d=parseInt(this.getAttribute('data-d'),10);lock[d]=lock[d]?0:1;paint()}}
+function model(){var b=BN[D.b],t=TOP[D.t],c=CH[D.c].k,d=BD[b];
+if(t=='free')return {h:'Say anything true about '+d.A.toLowerCase()+'.',m:d.can.s,a:null};
+var x=d[t];return {m:(c=='ask'?x.q:x.s),a:(c=='ask'?x.s:null),h:''}}
+function result(){
+var b=BN[D.b],t=TOP[D.t],c=CH[D.c].k,d=BD[b],m=model(),txt;
+var w=d.A.replace(/^An? /,'').toLowerCase();
+var tp=t=='free'?'any true fact':TL[t].toLowerCase();
+if(c=='say')txt='Say a sentence about <b>'+w+'</b> and <b>'+tp+'</b>.';
+else if(c=='ask')txt='Ask your partner a question about <b>'+w+'</b> and <b>'+tp+'</b>. Your partner answers.';
+else if(c=='and')txt='Say a sentence about the <b>'+w+'</b> (<b>'+tp+'</b>). Add <b>AND</b> + another fact.';
+else txt='Say a sentence about the <b>'+w+'</b> (<b>'+tp+'</b>). Add <b>BUT</b> to show a difference.';
+$('#rs').innerHTML=txt+'<div id="mo" style="font-size:28px;color:#1d6d3a;margin-top:8px;min-height:36px"></div>';
+$('#hr').disabled=false;$('#dn').disabled=false;$('#sa').disabled=!(c=='ask'&&m.a);awarded=false;rolled=true;window.CM=m}
+$('#rl').onclick=function(){if(rolling)return;rolling=true;$('#dn').disabled=true;$('#hr').disabled=true;$('#sa').disabled=true;if($('#mo'))$('#mo').innerHTML='';
+var n=0,iv=setInterval(function(){if(!lock[0])D.b=rnd(6);if(!lock[1])D.t=rnd(6);if(!lock[2])D.c=rnd(4);sRoll();n++;paint();if(n>=10){clearInterval(iv);rolling=false;paint();result()}},95)};
+$('#hr').onclick=function(){if(window.CM){say(window.CM.m);var e=$('#mo');if(e&&CH[D.c].k!='ask'){e.innerHTML='Model: '+window.CM.m}else if(e)e.innerHTML='Question: '+window.CM.m}};
+$('#sa').onclick=function(){var e=$('#mo');if(e&&window.CM.a){e.innerHTML='Answer: '+window.CM.a;say(window.CM.a)}};
+$('#dn').onclick=function(){if(!awarded){awarded=true;feather();sOk();$('#dn').disabled=true;var e=document.createElement('div');e.className='good';e.textContent='Nice speaking! Roll again.';$('#rs').appendChild(e)}};
+paint()}
+fth();home();
+function fit(){var s=Math.min(window.innerWidth/1280,window.innerHeight/720);$('#stage').style.transform='scale('+s+')'}
+window.addEventListener('resize',fit);fit();
+</script></body></html>
