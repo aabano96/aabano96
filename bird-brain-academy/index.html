@@ -38,7 +38,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#173f35;font-family:"T
 .big{font-size:34px}
 .good{font-size:30px;font-weight:700;color:#1d6d3a;margin:6px 0}
 </style></head><body><div id="stage"><svg id="bg" viewBox="0 0 1280 720"><circle cx="1130" cy="120" r="60" fill="#fff6c9"/><path d="M0 600 Q320 540 640 610 T1280 590 V720 H0Z" fill="#a9d29b"/><path d="M0 650 Q400 600 800 660 T1280 640 V720 H0Z" fill="#7fb877"/><g fill="#fff" opacity=".7"><ellipse cx="900" cy="90" rx="90" ry="22"/><ellipse cx="960" cy="72" rx="56" ry="20"/><ellipse cx="300" cy="46" rx="70" ry="16"/></g></svg>
-<div id="top"><button class="btn g" id="home" style="display:none" onclick="home()">Home</button><h1 id="ttl">Bird Brain Academy</h1><div class="pill" id="fth"></div></div><div id="main"></div></div><script>
+<div id="top"><button class="btn g" id="home" style="display:none" onclick="home()">Home</button><h1 id="ttl">Bird Brain Academy</h1><button class="btn g" id="lv" onclick="togLv()" style="padding:8px 20px;font-size:21px"></button><div class="pill" id="fth"></div></div><div id="main"></div></div><script>
 function $(s){return document.querySelector(s)}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(n){return Math.floor(Math.random()*n)}
@@ -53,14 +53,15 @@ duck:'<svg viewBox="0 0 200 200"><path d="M0 164 q25 -16 50 0 t50 0 t50 0 t50 0 
 };
 var BN=['parrot','penguin','owl','flamingo','eagle','duck'];
 var BD={
-parrot:{A:'A parrot',can:{s:"Parrots can copy people's words.",q:"Can a parrot talk?"},has:{s:"A parrot has a big curved beak.",q:"Does a parrot have a curved beak?"},lives:{s:"Parrots live in warm rainforests.",q:"Where do parrots live?"},eats:{s:"Parrots eat fruit and seeds.",q:"What do parrots eat?"},looks:{s:"A parrot has bright green and red feathers.",q:"What colour is a parrot?"}},
-penguin:{A:'A penguin',can:{s:"Penguins can swim very fast.",q:"Can a penguin swim fast?"},has:{s:"A penguin has short strong flippers.",q:"Does a penguin have flippers?"},lives:{s:"Penguins live in cold places near the sea.",q:"Where do penguins live?"},eats:{s:"Penguins eat fish and small sea animals.",q:"What do penguins eat?"},looks:{s:"A penguin is black and white.",q:"What colour is a penguin?"}},
-owl:{A:'An owl',can:{s:"Owls can see well at night.",q:"Can an owl see at night?"},has:{s:"An owl has big round eyes.",q:"Does an owl have big eyes?"},lives:{s:"Owls live in trees and old barns.",q:"Where do owls live?"},eats:{s:"Owls eat mice and insects.",q:"What do owls eat?"},looks:{s:"An owl has soft brown feathers.",q:"What colour is an owl?"}},
-flamingo:{A:'A flamingo',can:{s:"Flamingos can stand on one leg.",q:"Can a flamingo stand on one leg?"},has:{s:"A flamingo has a long thin neck.",q:"Does a flamingo have a long neck?"},lives:{s:"Flamingos live near warm lakes.",q:"Where do flamingos live?"},eats:{s:"Flamingos eat small plants and shrimp.",q:"What do flamingos eat?"},looks:{s:"A flamingo is pink and very tall.",q:"What colour is a flamingo?"}},
-eagle:{A:'An eagle',can:{s:"Eagles can fly very high.",q:"Can an eagle fly high?"},has:{s:"An eagle has sharp claws and a hooked beak.",q:"Does an eagle have sharp claws?"},lives:{s:"Eagles build big nests on tall mountains.",q:"Where do eagles build nests?"},eats:{s:"Eagles eat fish and small animals.",q:"What do eagles eat?"},looks:{s:"An eagle has a white head and brown wings.",q:"What does an eagle look like?"}},
-duck:{A:'A duck',can:{s:"Ducks can swim and fly.",q:"Can a duck swim?"},has:{s:"A duck has flat orange feet.",q:"Does a duck have flat feet?"},lives:{s:"Ducks live on lakes and rivers.",q:"Where do ducks live?"},eats:{s:"Ducks eat plants and small insects.",q:"What do ducks eat?"},looks:{s:"A duck has a yellow or orange bill.",q:"What colour is a duck's bill?"}}
+parrot:{bec:"Parrots have curved beaks because they eat hard seeds.",past:"Yesterday, the parrot ate some fruit and talked to me.",A:'A parrot',can:{s:"Parrots can copy people's words.",q:"Can a parrot talk?"},has:{s:"A parrot has a big curved beak.",q:"Does a parrot have a curved beak?"},lives:{s:"Parrots live in warm rainforests.",q:"Where do parrots live?"},eats:{s:"Parrots eat fruit and seeds.",q:"What do parrots eat?"},looks:{s:"A parrot has bright green and red feathers.",q:"What colour is a parrot?"}},
+penguin:{bec:"Penguins can't fly because their wings are flippers for swimming.",past:"Yesterday, the penguin swam in the cold sea and caught a fish.",A:'A penguin',can:{s:"Penguins can swim very fast.",q:"Can a penguin swim fast?"},has:{s:"A penguin has short strong flippers.",q:"Does a penguin have flippers?"},lives:{s:"Penguins live in cold places near the sea.",q:"Where do penguins live?"},eats:{s:"Penguins eat fish and small sea animals.",q:"What do penguins eat?"},looks:{s:"A penguin is black and white.",q:"What colour is a penguin?"}},
+owl:{bec:"Owls have big eyes because they hunt at night.",past:"Last night, the owl hunted a mouse in the barn.",A:'An owl',can:{s:"Owls can see well at night.",q:"Can an owl see at night?"},has:{s:"An owl has big round eyes.",q:"Does an owl have big eyes?"},lives:{s:"Owls live in trees and old barns.",q:"Where do owls live?"},eats:{s:"Owls eat mice and insects.",q:"What do owls eat?"},looks:{s:"An owl has soft brown feathers.",q:"What colour is an owl?"}},
+flamingo:{bec:"Flamingos are pink because of the food they eat.",past:"Yesterday, the flamingo stood on one leg by the lake.",A:'A flamingo',can:{s:"Flamingos can stand on one leg.",q:"Can a flamingo stand on one leg?"},has:{s:"A flamingo has a long thin neck.",q:"Does a flamingo have a long neck?"},lives:{s:"Flamingos live near warm lakes.",q:"Where do flamingos live?"},eats:{s:"Flamingos eat small plants and shrimp.",q:"What do flamingos eat?"},looks:{s:"A flamingo is pink and very tall.",q:"What colour is a flamingo?"}},
+eagle:{bec:"Eagles can see far because they have excellent eyesight.",past:"Yesterday, the eagle flew over the mountain and saw a fish.",A:'An eagle',can:{s:"Eagles can fly very high.",q:"Can an eagle fly high?"},has:{s:"An eagle has sharp claws and a hooked beak.",q:"Does an eagle have sharp claws?"},lives:{s:"Eagles build big nests on tall mountains.",q:"Where do eagles build nests?"},eats:{s:"Eagles eat fish and small animals.",q:"What do eagles eat?"},looks:{s:"An eagle has a white head and brown wings.",q:"What does an eagle look like?"}},
+duck:{bec:"Ducks stay dry because their feathers are oily.",past:"Yesterday, the duck swam on the river and ate some insects.",A:'A duck',can:{s:"Ducks can swim and fly.",q:"Can a duck swim?"},has:{s:"A duck has flat orange feet.",q:"Does a duck have flat feet?"},lives:{s:"Ducks live on lakes and rivers.",q:"Where do ducks live?"},eats:{s:"Ducks eat plants and small insects.",q:"What do ducks eat?"},looks:{s:"A duck has a yellow or orange bill.",q:"What colour is a duck's bill?"}}
 };
-var S={f:0,got:{}};
+var S={f:0,got:{},lv:0};
+function togLv(){S.lv=S.lv?0:1;home()}
 var AC=null;
 function tone(f,d,t){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'triangle';o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
 function sOk(){tone(660,.14);setTimeout(function(){tone(880,.2)},110)}
@@ -68,12 +69,12 @@ function sNo(){tone(200,.25,'square')}
 function sRoll(){tone(300+rnd(300),.05,'square')}
 function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;window.speechSynthesis.cancel();window.speechSynthesis.speak(u)}catch(e){}}
 function fth(){$('#fth').innerHTML='Feathers: '+S.f+(S.f>=30?' &nbsp;Bird Expert!':'')}
-function title(t,h){$('#ttl').textContent=t;$('#home').style.display=h?'':'none';fth()}
+function title(t,h){var lb=$('#lv');lb.style.display=h?'none':'';lb.textContent=S.lv?'Level: Challenge':'Level: Easy';$('#ttl').textContent=t;$('#home').style.display=h?'':'none';fth()}
 function ic(k,w){return '<span style="display:inline-block;height:'+(w||130)+'px;vertical-align:middle">'+ART[k].replace('<svg','<svg style="height:100%"')+'</span>'}
 function home(){
 title('Bird Brain Academy',false);
 var T=[['parrot','Label the Parrot','Match the body words',lab],['penguin','Can It?','Yes or no bird facts',canq],['owl','Pip the Penguin','Read the story',reading],['flamingo','Grammar Nest','Pick the best word',gram],['eagle','Sentence Nest','Build the sentence',build],['duck','Speaking Dice','Roll and say it!',dice]];
-var h='<p class="intro">Welcome to the bird hide!</p><p class="sub">Pick a game. Earn feathers. Say lots of sentences.</p><div class="tiles">';
+var h='<p class="intro">Welcome to the bird hide!</p><p class="sub">Pick a game. Earn feathers. Say lots of sentences. Tap Level to switch Easy / Challenge.</p><div class="tiles">';
 for(var i=0;i<T.length;i++)h+='<div class="card tile'+(i==5?' big':'')+'" onclick="go('+i+')">'+ART[T[i][0]]+'<div><h2>'+T[i][1]+'</h2><p>'+T[i][2]+'</p></div></div>';
 $('#main').innerHTML=h+'</div>';window.TL=T}
 function go(i){window.TL[i][3]()}
@@ -101,7 +102,7 @@ $('#nx').onclick=function(){i++;if(i<items.length)show();else end()}}
 function end(){$('#main').innerHTML='<div class="card" style="padding:40px;text-align:center;margin-top:30px"><p class="intro">Nest complete!</p><p class="big">You earned '+earn+' feathers on the first try.</p><div style="height:180px">'+ART[BN[rnd(6)]].replace('<svg','<svg style="height:100%"')+'</div><br><button class="btn" id="ag">Play again</button> &nbsp; <button class="btn o" onclick="home()">Home</button></div>';$('#ag').onclick=function(){i=0;earn=0;items=shuf(items);show()}}
 title(cfg.t,true);show()}
 /* 1 label */
-function lab(){
+function lab(){if(S.lv&&window.labH)return window.labH();
 title('Label the Parrot',true);
 var P=[['beak',140,60,160,84],['eye',110,46,156,24],['wing',82,116,40,116],['tail',76,204,36,210],['claw',100,180,160,204],['head',86,32,42,22]];
 var cur=null,done=0,placed={};
@@ -115,16 +116,16 @@ var ds=document.querySelectorAll('.dot');for(k=0;k<ds.length;k++)ds[k].onclick=f
 if(!cur){$('#fb').innerHTML='Pick a word first.';return}
 if(cur===w){placed[w]=1;done++;sOk();feather();say(w);$('#fb').innerHTML='Yes! That is the '+w+'.';cur=null;paint();chips();if(done==P.length){$('#fb').innerHTML='All labelled! Say each word out loud with your partner.'}}
 else{sNo();$('#fb').innerHTML='Not that one. Try another dot.'}}}
-function chips(){var s='',k,ws=window.WS||(window.WS=shuf(P));for(k=0;k<ws.length;k++){var w=ws[k][0];s+='<span class="chip'+(placed[w]?' used':'')+(cur===w?' sel':'')+'" data-w="'+w+'">'+w+'</span>'}
+function chips(){var s='',k,ws=window.WS||(window.WS=shuf(P.concat(S.lv?[['neck'],['leg'],['nest']]:[])));for(k=0;k<ws.length;k++){var w=ws[k][0];s+='<span class="chip'+(placed[w]?' used':'')+(cur===w?' sel':'')+'" data-w="'+w+'">'+w+'</span>'}
 $('#ch').innerHTML=s;var cs=document.querySelectorAll('.chip');for(k=0;k<cs.length;k++)cs[k].onclick=function(){cur=this.getAttribute('data-w');say(cur);chips()}}
 window.WS=null;paint();chips()}
 /* 2 can it */
-function canq(){
+function canq(){if(S.lv&&window.canqH)return window.canqH();
 var I=[['penguin',"Can a penguin fly?",1,"No, it can't. A penguin swims instead!"],['owl',"Can an owl see at night?",0,"Yes, it can. Owls see well in the dark."],['parrot',"Can a parrot copy words?",0,"Yes, it can. Some parrots can say many words."],['flamingo',"Can a flamingo stand on one leg?",0,"Yes, it can. It stands on one leg to rest."],['duck',"Can a duck swim?",0,"Yes, it can. Ducks love water."],['eagle',"Can an eagle fly very high?",0,"Yes, it can. Eagles fly high above the mountains."],['penguin',"Can a penguin live in a hot desert?",1,"No, it can't. Penguins like cold places."],['duck',"Can a duck fly?",0,"Yes, it can. Ducks can swim and fly."],['owl',"Can an owl turn its head almost all the way round?",0,"Yes, it can! That is very cool."],['flamingo',"Can a flamingo run fast on the ground?",1,"Not really. Flamingos walk slowly in the water."]];
 var it=[],k;for(k=0;k<I.length;k++)it.push({b:I[k][0],q:I[k][1],o:["Yes, it can.","No, it can't."],a:I[k][2],n:I[k][3],say:I[k][3]});
 quiz({t:'Can It?',items:shuf(it)})}
 /* 3 reading */
-function reading(){
+function reading(){if(S.lv&&window.readingH)return window.readingH();
 var P=["Pip is a little penguin.","He lives in a cold place near the sea.","Every day, Pip watches the seagulls fly above him.","\"I want to fly too!\" he says.","He jumps off a rock and flaps his wings, but he falls into the water.","Splash!","Then something wonderful happens.","Pip finds out that he is a fantastic swimmer.","He swims faster than the fish and dives deeper than the seals.","\"Birds do not all fly in the sky,\" says Pip. \"I fly in the sea!\"","Now Pip is the happiest bird on the ice."];
 var s='';for(var k=0;k<P.length;k++)s+='<span data-i="'+k+'">'+P[k]+'</span> ';
 var left='<div class="card pass" style="height:600px;overflow:hidden"><div class="cap">Tap a sentence to hear it</div>'+s+'</div>';
@@ -135,12 +136,12 @@ var sp=document.querySelectorAll('.pass span');
 for(k=0;k<sp.length;k++)sp[k].onclick=function(){say(this.textContent)};
 }
 /* 4 grammar */
-function gram(){
+function gram(){if(S.lv&&window.gramH)return window.gramH();
 var G=[['eagle',"An eagle ____ very good eyes.",["has","have","is"],0],['flamingo',"A flamingo is ____ than a duck.",["tall","taller","tallest"],1],['penguin',"Penguins ____ in the sea.",["swims","swim","swimming"],1],['duck',"There ____ three eggs in the nest.",["is","are","be"],1],['owl',"The owl sleeps in the day ____ it hunts at night.",["because","but","so"],1],['owl',"Last night, the owl ____ a mouse.",["catch","caught","catches"],1],['parrot',"Parrots ____ talk like people.",["can","are","does"],0],['duck',"Hummingbirds are the ____ birds in the world.",["small","smaller","smallest"],2],['penguin',"Penguins can't fly, ____ they can swim very well.",["because","but","or"],1],['flamingo',"____ do flamingos live? Near warm lakes.",["What","Who","Where"],2],['parrot',"My parrot ____ eat meat. It eats seeds.",["don't","doesn't","isn't"],1],['eagle',"The eagle is ____ than the duck.",["big","bigger","biggest"],1]];
 var it=[],k;for(k=0;k<G.length;k++){var g=G[k],full=g[1].replace('____',g[2][g[3]]);it.push({b:g[0],q:g[1],o:g[2],a:g[3],n:'Say it: '+full,say:full})}
 quiz({t:'Grammar Nest',items:shuf(it)})}
 /* 5 build */
-function build(){
+function build(){if(S.lv&&window.buildH)return window.buildH();
 var L=["A parrot can copy people's words.","The penguin swims faster than the duck.","Owls hunt at night because they can see well.","There are three eggs in the nest.","Flamingos have long thin legs.","The eagle is the biggest bird on the mountain."];
 var i=0,earn=0,order=shuf([0,1,2,3,4,5]);L=order.map(function(x){return L[x]});
 title('Sentence Nest',true);
@@ -163,7 +164,7 @@ show()}
 /* 6 dice */
 function dice(){
 title('Speaking Dice',true);
-var TOP=['can','has','lives','eats','looks','free'],TL={can:'CAN',has:'HAS',lives:'LIVES',eats:'EATS',looks:'LOOKS',free:'FREE'},CH=[{k:'say',l:'SAY IT'},{k:'ask',l:'ASK IT'},{k:'and',l:'ADD AND'},{k:'but',l:'ADD BUT'}];
+var TOP=['can','has','lives','eats','looks','free'],TL={can:'CAN',has:'HAS',lives:'LIVES',eats:'EATS',looks:'LOOKS',free:'FREE'},CH=S.lv?[{k:'bec',l:'BECAUSE'},{k:'cmp',l:'COMPARE'},{k:'past',l:'YESTERDAY'},{k:'but',l:'ADD BUT'}]:[{k:'say',l:'SAY IT'},{k:'ask',l:'ASK IT'},{k:'and',l:'ADD AND'},{k:'but',l:'ADD BUT'}],OB=0;
 var D={b:0,t:0,c:0},lock=[0,0,0],rolling=false,rolled=false,awarded=false,hasR=false;
 $('#main').innerHTML='<p class="sub" style="margin:0 0 4px">Roll the dice. Make a sentence with all three. Tap a die to lock it.</p><div class="dice" id="dc"></div><div class="card ans" id="rs">Press ROLL!</div><div style="text-align:center;margin-top:14px"><button class="btn o" id="rl">ROLL</button> &nbsp; <button class="btn" id="hr" disabled>Hear model</button> &nbsp; <button class="btn g" id="sa" disabled>Show answer</button> &nbsp; <button class="btn" id="dn" disabled>Said it! +1</button></div>';
 function paint(){
@@ -171,8 +172,8 @@ var f=[ic(BN[D.b],170),'<b>'+TL[TOP[D.t]]+'</b>','<b>'+CH[D.c].l+'</b>'],cp=['BI
 for(k=0;k<3;k++)s+='<div class="die'+(lock[k]?' lock':'')+(rolling&&!lock[k]?' roll':'')+'" data-d="'+k+'">'+f[k]+'<small>'+cp[k]+(lock[k]?' - LOCKED':'')+'</small></div>';
 $('#dc').innerHTML=s;var ds=document.querySelectorAll('.die');for(k=0;k<ds.length;k++)ds[k].onclick=function(){if(rolling)return;var d=parseInt(this.getAttribute('data-d'),10);lock[d]=lock[d]?0:1;paint()}}
 function model(){var b=BN[D.b],t=TOP[D.t],c=CH[D.c].k,d=BD[b];
-if(t=='free')return {h:'Say anything true about '+d.A.toLowerCase()+'.',m:d.can.s,a:null};
-var x=d[t];return {m:(c=='ask'?x.q:x.s),a:(c=='ask'?x.s:null),h:''}}
+if(t=='free'&&c!='bec'&&c!='past'&&c!='cmp')return {h:'Say anything true about '+d.A.toLowerCase()+'.',m:d.can.s,a:null};
+if(c=='bec')return {m:d.bec,a:null};if(c=='past')return {m:d.past,a:null};if(c=='cmp')return null;var x=d[t];return {m:(c=='ask'?x.q:x.s),a:(c=='ask'?x.s:null),h:''}}
 function result(){
 var b=BN[D.b],t=TOP[D.t],c=CH[D.c].k,d=BD[b],m=model(),txt;
 var w=d.A.replace(/^An? /,'').toLowerCase();
@@ -180,9 +181,12 @@ var tp=t=='free'?'any true fact':TL[t].toLowerCase();
 if(c=='say')txt='Say a sentence about <b>'+w+'</b> and <b>'+tp+'</b>.';
 else if(c=='ask')txt='Ask your partner a question about <b>'+w+'</b> and <b>'+tp+'</b>. Your partner answers.';
 else if(c=='and')txt='Say a sentence about the <b>'+w+'</b> (<b>'+tp+'</b>). Add <b>AND</b> + another fact.';
+else if(c=='bec')txt='Say a true sentence about the <b>'+w+'</b> with <b>BECAUSE</b>. Why does it do that?';
+else if(c=='past')txt='Say what the <b>'+w+'</b> did <b>yesterday</b>. Use the past tense. Say 2 sentences!';
+else if(c=='cmp'){OB=(D.b+1+rnd(5))%6;txt='Compare the <b>'+w+'</b> with the <b>'+BD[BN[OB]].A.replace(/^An? /,'').toLowerCase()+'</b>. Use <b>-er than</b> or <b>as ... as</b>.'}
 else txt='Say a sentence about the <b>'+w+'</b> (<b>'+tp+'</b>). Add <b>BUT</b> to show a difference.';
 $('#rs').innerHTML=txt+'<div id="mo" style="font-size:28px;color:#1d6d3a;margin-top:8px;min-height:36px"></div>';
-$('#hr').disabled=false;$('#dn').disabled=false;$('#sa').disabled=!(c=='ask'&&m.a);awarded=false;rolled=true;window.CM=m}
+$('#hr').disabled=!m;$('#dn').disabled=false;$('#sa').disabled=!(m&&c=='ask'&&m.a);awarded=false;rolled=true;window.CM=m}
 $('#rl').onclick=function(){if(rolling)return;rolling=true;$('#dn').disabled=true;$('#hr').disabled=true;$('#sa').disabled=true;if($('#mo'))$('#mo').innerHTML='';
 var n=0,iv=setInterval(function(){if(!lock[0])D.b=rnd(6);if(!lock[1])D.t=rnd(6);if(!lock[2])D.c=rnd(4);sRoll();n++;paint();if(n>=10){clearInterval(iv);rolling=false;paint();result()}},95)};
 $('#hr').onclick=function(){if(window.CM){say(window.CM.m);var e=$('#mo');if(e&&CH[D.c].k!='ask'){e.innerHTML='Model: '+window.CM.m}else if(e)e.innerHTML='Question: '+window.CM.m}};
@@ -192,4 +196,38 @@ paint()}
 fth();home();
 function fit(){var s=Math.min(window.innerWidth/1280,window.innerHeight/720);$('#stage').style.transform='scale('+s+')'}
 window.addEventListener('resize',fit);fit();
+/* ===== Challenge level ===== */
+window.canqH=function(){
+var I=[['penguin',"Penguins live at the North Pole.",1,"False. Penguins live in the south, not the North Pole."],['eagle',"An eagle can see much better than a person.",0,"True. Eagles can spot small animals from very far away."],['owl',"Owls eat only fruit.",1,"False. Owls hunt mice and insects."],['flamingo',"Flamingos are pink because of the food they eat.",0,"True. Shrimp and small plants make their feathers pink."],['duck',"A duck's feathers help to keep it dry.",0,"True. Oil on the feathers pushes the water away."],['parrot',"All birds can fly.",1,"False. Penguins and ostriches can't fly."],['parrot',"A parrot is a mammal.",1,"False. Parrots are birds. Mammals have fur."],['eagle',"Hummingbirds can fly backwards.",0,"True. They are the only birds that can do it."],['penguin',"Ostriches are the biggest birds and they can't fly.",0,"True. They run very fast instead."],['duck',"Baby birds come out of eggs.",0,"True. Parents keep the eggs warm first."]];
+var it=[],k;for(k=0;k<I.length;k++)it.push({b:I[k][0],q:I[k][1],o:["True","False"],a:I[k][2],n:I[k][3],say:I[k][3]});
+quiz({t:'True or False? (Challenge)',items:shuf(it)})};
+window.gramH=function(){
+var G=[['owl',"If the owl is hungry, it ____ hunt tonight.",["will","would","is"],0],['penguin',"The penguin ____ swimming when the seal arrived.",["was","were","is"],0],['eagle',"Mother birds ____ to feed their babies every day.",["has to","have to","having to"],1],['flamingo',"The flamingo is the ____ bird in this picture.",["tall","taller","tallest"],2],['parrot',"I have never ____ a real eagle.",["see","saw","seen"],2],['owl',"The owl, ____ lives in the barn, hunts at night.",["who","which","where"],1],['penguin',"Penguins aren't as fast ____ dolphins.",["as","than","like"],0],['duck',"You ____ give wild ducks too much bread. It isn't good for them.",["should","shouldn't","must"],1],['eagle',"The eagle flew ____ the mountain and landed on a rock.",["over","at","in"],0],['parrot',"If I ____ a bird, I would fly to the beach every day.",["am","was","were"],2],['duck',"How ____ eggs are there in the nest?",["much","many","lot"],1],['flamingo',"She asked me ____ I liked birds.",["if","that","what"],0]];
+var it=[],k;for(k=0;k<G.length;k++){var g=G[k],full=g[1].replace('____',g[2][g[3]]);it.push({b:g[0],q:g[1],o:g[2],a:g[3],n:'Say it: '+full,say:full})}
+quiz({t:'Grammar Nest (Challenge)',items:shuf(it)})};
+window.readingH=function(){
+var P=["Every autumn, millions of birds leave their homes and fly thousands of kilometres to warmer places.","This journey is called migration.","Birds migrate because the weather becomes cold and there is less food.","The Arctic tern makes the longest journey of all: it flies from the Arctic to the Antarctic and back every year, about 70,000 kilometres!","Many birds travel at night and use the stars to find their way.","Some birds, such as geese, fly in a V shape.","The bird at the front works the hardest, so the birds take turns.","When spring comes, they return home to build nests and lay eggs."];
+var s='',k;for(k=0;k<P.length;k++)s+='<span data-i="'+k+'">'+P[k]+'</span> ';
+var left='<div class="card pass" style="height:600px;overflow:hidden"><div class="cap">Why do birds migrate? Tap a sentence to hear it</div>'+s+'</div>';
+var it=[{q:"What is migration?",o:["A long trip to a warmer place","A loud bird song","A kind of nest"],a:0,n:"Migration is a long journey every year."},{q:"Why do birds migrate?",o:["They want to find new friends","It gets cold and there is less food","They are afraid of people"],a:1,n:"Cold weather means less food."},{q:"Which bird makes the longest journey?",o:["The goose","The Arctic tern","The owl"],a:1,n:"About 70,000 kilometres every year!"},{q:"How do many birds find their way at night?",o:["They follow cars","They use the stars","They ask other birds"],a:1,n:"They use the stars."},{q:"Why do geese take turns at the front?",o:["The front bird works the hardest","They like to change places for fun","The front bird is the oldest"],a:0,n:"Flying at the front is the most tiring."},{q:"Which word is closest in meaning to 'journey'?",o:["trip","nest","season"],a:0,n:"A journey is a long trip."},{q:"True or false: Birds return in spring to build nests.",o:["True","False"],a:0,n:"True. They lay eggs when they get home."},{q:"What is the best title for the text?",o:["Why Birds Fly Away and Come Back","How to Build a Nest","The Biggest Bird in the World"],a:0,n:"The text explains migration."}];
+quiz({t:'Why Birds Migrate (Challenge)',items:it,left:left,lw:560});
+var sp=document.querySelectorAll('.pass span');for(k=0;k<sp.length;k++)sp[k].onclick=function(){say(this.textContent)}};
+window.buildH=function(){
+var L=["Although penguins can't fly, they are excellent swimmers.","If it rains tomorrow, the ducks will be very happy.","The Arctic tern flies further than any other bird.","Birds migrate because the weather becomes cold and food is hard to find.","My parrot, which is green and red, can say twenty words.","Owls hunt at night, so they have large eyes and sharp hearing."];
+var i=0,earn=0;L=shuf(L);title('Sentence Nest',true);
+function show(){
+var ws=L[i].split(' '),idx=shuf(ws.map(function(w,j){return j})),pl=[];
+$('#main').innerHTML='<div class="cap">Challenge - sentence '+(i+1)+' of '+L.length+'</div><p class="q">Tap the words in the right order.</p><div class="card" style="padding:14px 22px;margin:8px 0"><div class="line" id="ln"></div><div id="bk"></div></div><div id="fb" class="good"></div><button class="btn" id="ck">Check</button> &nbsp; <button class="btn g" id="cl">Clear</button> &nbsp; <button class="btn o" id="nx" style="display:none">'+(i==L.length-1?'Finish':'Next')+'</button>';
+var tried=false;
+function paint(){var s='',k;for(k=0;k<pl.length;k++)s+='<span class="chip" data-p="'+k+'">'+ws[pl[k]]+'</span>';$('#ln').innerHTML=s;
+s='';for(k=0;k<idx.length;k++)s+='<span class="chip'+(pl.indexOf(idx[k])>-1?' used':'')+'" data-w="'+idx[k]+'">'+ws[idx[k]]+'</span>';$('#bk').innerHTML=s;
+var a=document.querySelectorAll('#ln .chip');for(k=0;k<a.length;k++)a[k].onclick=function(){pl.splice(parseInt(this.getAttribute('data-p'),10),1);paint()};
+a=document.querySelectorAll('#bk .chip');for(k=0;k<a.length;k++)a[k].onclick=function(){var w=parseInt(this.getAttribute('data-w'),10);pl.push(w);say(ws[w]);paint()}}
+paint();
+$('#cl').onclick=function(){pl=[];paint()};
+$('#ck').onclick=function(){var t=pl.map(function(x){return ws[x]}).join(' ');
+if(t===L[i]){sOk();if(!tried){feather();earn++}$('#fb').innerHTML='Perfect! Now say it three times.';say(L[i]);$('#nx').style.display='';$('#ck').style.display='none'}
+else{tried=true;sNo();$('#fb').innerHTML=pl.length<ws.length?'Use all the words.':'Not yet. Tap a word to take it out.'}};
+$('#nx').onclick=function(){i++;if(i<L.length)show();else{$('#main').innerHTML='<div class="card" style="padding:40px;text-align:center;margin-top:30px"><p class="intro">Great building!</p><p class="big">You earned '+earn+' feathers on the first try.</p><button class="btn" onclick="build()">Play again</button> &nbsp; <button class="btn o" onclick="home()">Home</button></div>'}}}
+show()};
 </script></body></html>
