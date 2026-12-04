@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Angel: Abyss Academy</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#020b1f;font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+button,input{font-family:inherit;color:inherit}button{cursor:pointer;border:0}
+#stage{position:absolute;left:50%;top:50%;transform-origin:50% 50%;overflow:hidden;background:linear-gradient(#0f7fa8 0%,#0a4f86 28%,#082c5e 60%,#040f2b 100%);transition:background 1s}
+#stage.d2{background:linear-gradient(#0b5f93,#073b73 40%,#05163a 100%)}
+#stage.d3{background:linear-gradient(#073a6e,#052455 45%,#030d26 100%)}
+#stage.d4{background:linear-gradient(#052653,#041a3e 45%,#020a1e 100%)}
+#stage.d5{background:linear-gradient(#04193d,#030f2b 50%,#01060f 100%)}
+#rays{position:absolute;left:0;top:0;width:100%;height:60%;pointer-events:none;opacity:.5}
+#rays polygon{animation:ray 7s ease-in-out infinite alternate}
+#rays polygon:nth-child(2){animation-delay:-2s}#rays polygon:nth-child(3){animation-delay:-4s}#rays polygon:nth-child(4){animation-delay:-5s}
+@keyframes ray{from{opacity:.25}to{opacity:.9}}
+#bg{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden}
+#bg i{position:absolute;bottom:-20px;border-radius:50%;border:2px solid rgba(190,240,255,.5);background:rgba(190,240,255,.08);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-820px) translateX(30px);opacity:0}}
+#bg b{position:absolute;border-radius:50%;background:#aef;opacity:.5;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+#hud{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:12px;padding:0 18px;background:rgba(2,16,44,.6);border-bottom:2px solid rgba(120,220,255,.25);z-index:5}
+#hud .ttl{font-size:22px;color:#7ff3ff;letter-spacing:.5px;white-space:nowrap}
+#hud .sp{flex:1}
+.depth{background:rgba(0,0,0,.35);border-radius:12px;padding:6px 14px;font-size:18px;color:#ffd86b;white-space:nowrap;min-width:130px;text-align:center}
+.prl{display:flex;gap:7px}
+.pr{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.6);background:rgba(255,255,255,.1)}
+.pr.on{background:radial-gradient(circle at 35% 30%,#fff,#ffd6f2 40%,#e48bd0);border-color:#fff;box-shadow:0 0 12px #ffb4ef}
+.pill{background:rgba(255,255,255,.16);border-radius:999px;padding:9px 16px;font-size:16px}
+.pill.on{background:#7ff3ff;color:#042a44}
+#scr{position:absolute;left:0;right:0;top:64px;bottom:0;padding:12px 22px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.tb{display:flex;align-items:center;gap:14px;background:rgba(6,30,70,.72);border:1.5px solid rgba(140,230,255,.3);border-radius:22px;padding:8px 16px;min-height:92px;flex:none}
+#lav{width:74px;flex:none}
+.bub{flex:1;font-size:25px;line-height:1.25}
+.zh{font-size:17px;color:#aef0ff;margin-top:3px;display:none}
+body.hz .zh{display:block}
+.spk{width:52px;height:52px;border-radius:50%;background:#2ea8ff;flex:none;display:flex;align-items:center;justify-content:center}
+.spk svg{width:27px;height:27px}
+.row{display:flex;gap:16px;flex:1;min-height:0}
+.card{background:rgba(6,30,70,.66);border:1.5px solid rgba(140,230,255,.28);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:0;position:relative}
+.btn{background:linear-gradient(#5be38f,#2fb86a);border-bottom:6px solid #1c8a4f;color:#06361d;border-radius:20px;padding:13px 26px;font-size:23px;align-self:flex-start}
+.btn.alt{background:linear-gradient(#ffd86b,#ffaa2b);border-color:#c27a00;color:#3a2200}
+.btn.blue{background:linear-gradient(#7ff3ff,#34b7e8);border-color:#1b83ad;color:#042a44}
+.btn.dis{opacity:.35;pointer-events:none}
+.btn:active{transform:translateY(3px)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{background:#fff;color:#0a2350;border-radius:18px;padding:13px 18px;font-size:23px;text-align:left;border-bottom:6px solid #b6d4f2;transition:transform .1s}
+.opt:active{transform:scale(.97)}
+.opt.ok{background:#7dedaa;border-color:#2fb86a}
+.opt.no{background:#ffb0b8;border-color:#e0505f;animation:shake .4s}
+.opt.off{pointer-events:none}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{background:rgba(0,0,0,.28);border-radius:16px;padding:10px 14px;font-size:20px;line-height:1.3}
+.fb b{color:#ffd86b}
+/* sonar */
+.sonar{position:relative;flex:1;display:flex;gap:16px;align-items:center;justify-content:center;min-height:0}
+.sring{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;border:2px solid rgba(100,255,190,.18);box-shadow:0 0 0 90px rgba(100,255,190,.03),0 0 0 180px rgba(100,255,190,.03);pointer-events:none}
+.sweep{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:conic-gradient(from 0deg,rgba(80,255,170,.28),rgba(80,255,170,0) 22%);animation:spin 4.5s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.echo{flex:1;max-width:400px;min-height:300px;justify-content:center;background:rgba(5,40,60,.78);border:2.5px solid rgba(100,255,190,.5);border-radius:26px;padding:16px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:25px;line-height:1.3;color:#e9fff6;position:relative;animation:floaty 4s ease-in-out infinite;box-shadow:0 0 22px rgba(80,255,170,.18)}
+.echo:nth-child(3){animation-delay:-1.3s}.echo:nth-child(4){animation-delay:-2.6s}
+.echo svg{width:150px;height:112px;flex:none}
+.echo.ok{background:rgba(30,150,90,.85);border-color:#9dffc6;box-shadow:0 0 40px #5dffa8;animation:none}
+.echo.no{background:rgba(160,40,60,.8);border-color:#ff9aa8;animation:shake .4s}
+.echo.dim{opacity:.35;pointer-events:none;animation:none}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* reading */
+.pass{font-size:23px;line-height:1.5;color:#effaff;overflow:hidden}
+.pass p{margin:0 0 10px}
+.vw{color:#ffd86b;border-bottom:3px dotted #ffd86b;cursor:pointer;padding:0 1px}
+.vw.seen{color:#a9ffcb;border-color:#a9ffcb}
+.qn{font-size:27px;line-height:1.3}
+.qn small{display:block;font-size:15px;color:#7ff3ff;letter-spacing:1px;margin-bottom:4px}
+.pip{display:flex;gap:6px}.pip i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.25)}.pip i.on{background:#7ff3ff;box-shadow:0 0 10px #7ff3ff}.pip i.bad{background:#ff7a8a}
+/* tiles */
+.line{display:flex;flex-wrap:wrap;gap:8px;min-height:74px;background:rgba(0,0,0,.28);border:2.5px dashed rgba(140,230,255,.5);border-radius:18px;padding:10px;align-items:center}
+.tile{background:radial-gradient(circle at 30% 25%,#fff,#d9f4ff 55%,#9fd8f3);color:#0a2350;border-radius:999px;padding:9px 18px;font-size:23px;border-bottom:5px solid #6fb2d6;box-shadow:0 4px 10px rgba(0,0,0,.25);transition:transform .12s}
+.tile:active{transform:scale(.93)}
+.tile.good{background:#7dedaa;border-color:#2fb86a}.tile.bad{background:#ffb0b8;border-color:#e0505f}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pool .tile{animation:floaty 3.4s ease-in-out infinite}.pool .tile:nth-child(2n){animation-delay:-1s}.pool .tile:nth-child(3n){animation-delay:-2s}
+.pool .tile.used{opacity:.18;pointer-events:none;animation:none}
+/* valves */
+.pipe{display:flex;flex-wrap:wrap;gap:10px;background:linear-gradient(#5a6a76,#3b4852);border:4px solid #8aa0ae;border-radius:22px;padding:16px;align-items:center;box-shadow:inset 0 0 18px rgba(0,0,0,.5)}
+.seg{background:linear-gradient(#cfd9e0,#97a8b4);color:#10202c;border-radius:12px;padding:8px 14px;font-size:25px;border-bottom:5px solid #5f7381;position:relative}
+.seg.leak{background:linear-gradient(#ffd86b,#ffaa2b);border-color:#b86f00;animation:tw .7s infinite}
+.seg.fixed{background:linear-gradient(#9ffcc4,#4fd989);border-color:#1f9a59}
+.seg.nope{animation:shake .4s;background:#ffb0b8}
+/* chests */
+.chests{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:1;min-height:0}
+.ch{background:rgba(6,30,70,.6);border:2px solid rgba(255,216,107,.4);border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:21px;padding:10px;text-align:center}
+.ch.done{border-color:#5dffa8;background:rgba(30,150,90,.35)}
+.ch svg{width:150px;height:110px}
+.ph{display:flex;flex-wrap:wrap;gap:8px}
+.phc{background:rgba(255,255,255,.16);border-radius:14px;padding:8px 14px;font-size:21px;border:2px solid transparent;color:#fff}
+.phc.hit{background:#7dedaa;color:#06361d;border-color:#2fb86a}
+.mic{background:linear-gradient(#ff7a8a,#e0405a);border-bottom:6px solid #a8203a;color:#fff;border-radius:20px;padding:13px 24px;font-size:23px;align-self:flex-start}
+.mic.rec{animation:tw .8s infinite}
+.wd{display:inline-block;background:#fff;color:#0a2350;border-radius:12px;padding:5px 11px;margin:3px;font-size:26px;border-bottom:5px solid #b6d4f2}
+.wd.bad{background:#ffb0b8}.wd.fix{background:#7dedaa}
+/* map */
+.map{flex:1;position:relative}
+.stn{position:absolute;transform:translate(-50%,-50%);text-align:center;cursor:pointer;width:190px}
+.stn .ic{width:92px;height:92px;border-radius:50%;margin:0 auto;background:radial-gradient(circle at 35% 30%,#2e90c8,#0a3a76);border:4px solid #7ff3ff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(127,243,255,.5)}
+.stn.done .ic{border-color:#ffd86b;box-shadow:0 0 30px #ffd86b}
+.stn.lock .ic{opacity:.5;filter:grayscale(.7)}
+.stn.cur .ic{animation:floaty 1.6s ease-in-out infinite}
+.stn .nm{background:rgba(0,0,0,.5);border-radius:14px;padding:4px 10px;font-size:19px;margin-top:6px}
+.stn .sub{font-size:14px;color:#aef0ff}
+.stn .got{position:absolute;right:38px;top:-6px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffb4ef);border:3px solid #fff;box-shadow:0 0 12px #ffb4ef}
+#ov{position:absolute;left:0;right:0;top:0;bottom:0;z-index:20;display:none;background:rgba(2,10,30,.93);padding:26px 40px;overflow:auto}
+#ov h2{margin:0 0 8px;color:#ffd86b}
+#ov table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.35}
+#ov td,#ov th{border-bottom:1px solid rgba(255,255,255,.2);padding:7px 9px;text-align:left;vertical-align:top}
+#ov .x{position:absolute;right:24px;top:18px}
+.pop{position:absolute;left:50%;top:48%;z-index:15;text-align:center;pointer-events:none;animation:popin 1.8s ease forwards}
+.pop div{font-size:54px;color:#ffd86b;text-shadow:0 4px 0 #04204a,0 0 30px #ffb02b}
+@keyframes popin{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}15%{transform:translate(-50%,-50%) scale(1.15);opacity:1}30%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.cf{position:absolute;width:12px;height:16px;z-index:14;pointer-events:none;animation:cf 1.3s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+.big{font-size:42px;text-align:center;line-height:1.2}
+.cert{background:linear-gradient(135deg,#fff8dc,#ffe9a8);color:#3a2400;border:8px double #d99a00;border-radius:20px;padding:16px 26px;text-align:center;flex:1.2;display:flex;flex-direction:column;justify-content:center}
+.cert h1{margin:0;font-size:36px;color:#b86f00}.cert .nm{font-size:50px;color:#c2185b;margin:6px 0}
+.bar{height:20px;border-radius:10px;background:rgba(0,0,0,.4);overflow:hidden;border:2px solid rgba(255,255,255,.4)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff5c8a,#ffb02b);transition:width .5s}
+.tk{display:flex;gap:6px}.tk svg{width:30px;height:44px}.tk .off{opacity:.2}
+.lumi{transform-origin:50% 40%;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.tent{transform-box:fill-box;transform-origin:50% 0;animation:sway 2.2s ease-in-out infinite alternate}
+.tent:nth-child(2n){animation-delay:-.8s}.tent:nth-child(3n){animation-delay:-1.4s}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.prop{transform-box:fill-box;transform-origin:50% 50%;animation:spin 0.4s linear infinite}
+.kr{transform-origin:50% 60%}
+.kr.hit{animation:krhit .5s}@keyframes krhit{20%{transform:translateX(-18px) rotate(-4deg)}60%{transform:translateX(14px) rotate(3deg)}}
+.kr.atk{animation:kratk .6s}@keyframes kratk{30%{transform:scale(1.18)}}
+body.pt #hud .ttl{display:none}body.pt #hud{gap:7px;padding:0 10px}
+body.pt .depth{min-width:0;padding:6px 8px;font-size:15px}
+body.pt .pill{padding:8px 10px;font-size:14px}body.pt .pr{width:15px;height:15px;border-width:2px}
+body.pt .row{flex-direction:column}
+body.pt .tb{min-height:78px}body.pt .bub{font-size:21px}
+body.pt .sonar{flex-direction:column}
+body.pt .echo{max-width:none;min-height:0;width:100%;flex-direction:row;font-size:21px;text-align:left}body.pt .echo svg{width:96px;height:74px}
+body.pt .opt{font-size:21px;padding:11px 14px}
+body.pt .pass{font-size:20px;line-height:1.4}
+body.pt .chests{grid-template-columns:repeat(2,1fr)}body.pt .ch svg{width:120px;height:90px}
+body.pt .stn{width:150px}body.pt .stn .ic{width:76px;height:76px}body.pt .stn .nm{font-size:16px}
+body.pt .big{font-size:32px}
+body.pt #ov{padding:20px 14px}
+body.pt .tile{font-size:20px;padding:8px 14px}
+body.pt .seg{font-size:21px}
+</style></head><body class="hz"><div id="stage"><svg id="rays" viewBox="0 0 1280 400" preserveAspectRatio="none"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8fdff" stop-opacity=".9"/><stop offset="1" stop-color="#e8fdff" stop-opacity="0"/></linearGradient></defs><polygon points="120,0 260,0 520,400 60,400" fill="url(#rg)"/><polygon points="420,0 520,0 880,400 560,400" fill="url(#rg)"/><polygon points="760,0 880,0 1220,400 900,400" fill="url(#rg)"/><polygon points="1040,0 1120,0 1280,300 1200,400" fill="url(#rg)"/></svg><div id="bg"></div><div id="hud"></div><div id="scr"></div><div id="ov"></div></div><script>
+/* ===== ART (all own SVG) ===== */
+var GID=0;
+function lumi(mood,px){var id="lg"+(GID++),eyes,mouth,extra="";
+if(mood==="cheer"){eyes='<path d="M42 54q7-11 14 0M64 54q7-11 14 0" stroke="#2a1450" stroke-width="4" fill="none" stroke-linecap="round"/>';mouth='<path d="M50 62q10 14 20 0z" fill="#5b1740" stroke="#2a1450" stroke-width="2.5" stroke-linejoin="round"/>'}
+else if(mood==="oops"){eyes='<circle cx="49" cy="53" r="6" fill="#fff" stroke="#2a1450" stroke-width="3"/><circle cx="71" cy="53" r="6" fill="#fff" stroke="#2a1450" stroke-width="3"/><circle cx="49" cy="55" r="2.6" fill="#2a1450"/><circle cx="71" cy="55" r="2.6" fill="#2a1450"/>';mouth='<path d="M52 68q8-7 16 0" stroke="#2a1450" stroke-width="3.5" fill="none" stroke-linecap="round"/>';extra='<path d="M94 38q-4 9 0 13t0-13z" fill="#aef" stroke="#4aa" stroke-width="1.5"/>'}
+else{eyes='<circle cx="49" cy="53" r="7" fill="#fff" stroke="#2a1450" stroke-width="3"/><circle cx="71" cy="53" r="7" fill="#fff" stroke="#2a1450" stroke-width="3"/><circle cx="50" cy="54" r="3.4" fill="#2a1450"/><circle cx="72" cy="54" r="3.4" fill="#2a1450"/><circle cx="51.5" cy="52.5" r="1.3" fill="#fff"/><circle cx="73.5" cy="52.5" r="1.3" fill="#fff"/>';mouth='<path d="M52 64q8 8 16 0" stroke="#2a1450" stroke-width="3.5" fill="none" stroke-linecap="round"/>'}
+var t="";[[34,76],[46,80],[60,82],[74,80],[86,76]].forEach(function(p,i){t+='<path class="tent" d="M'+p[0]+' '+p[1]+'q-10 22 0 36t0 28" stroke="url(#'+id+'t)" stroke-width="'+(i%2?6:5)+'" fill="none" stroke-linecap="round"/>'});
+return '<svg class="lumi" viewBox="0 0 120 160" style="width:'+px+'px;overflow:visible"><defs><radialGradient id="'+id+'" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#fff3fd"/><stop offset=".45" stop-color="#f6a8ef"/><stop offset="1" stop-color="#8a5cf0"/></radialGradient><linearGradient id="'+id+'t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e58cf2"/><stop offset="1" stop-color="#7fe8ff" stop-opacity=".4"/></linearGradient></defs><circle cx="60" cy="48" r="52" fill="#d68cff" opacity=".18"/>'+t+'<path d="M16 76Q14 8 60 8t44 68q-22 10-44 4-22 6-44-4z" fill="url(#'+id+')" stroke="#6a3bd0" stroke-width="3"/><circle cx="34" cy="30" r="4" fill="#fff" opacity=".8"/><circle cx="86" cy="26" r="3" fill="#fff" opacity=".7"/><circle cx="60" cy="19" r="3" fill="#fff" opacity=".8"/><circle cx="36" cy="63" r="6" fill="#ff7fc2" opacity=".5"/><circle cx="84" cy="63" r="6" fill="#ff7fc2" opacity=".5"/>'+eyes+mouth+extra+'</svg>'}
+function subSvg(px){return '<svg viewBox="0 0 220 120" style="width:'+px+'px;overflow:visible"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe36a"/><stop offset="1" stop-color="#f2a21d"/></linearGradient></defs><polygon points="30,60 4,38 4,82" fill="#ff9d1f" opacity="0"/><path d="M178 60L330 20V100z" fill="#fff6a0" opacity=".16"/><rect x="92" y="14" width="22" height="26" rx="6" fill="#d98a10" stroke="#6b4300" stroke-width="3"/><path d="M104 14V4h14" stroke="#6b4300" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="110" cy="66" rx="92" ry="40" fill="url(#sg)" stroke="#6b4300" stroke-width="4"/><path d="M40 52q60-24 140 0" stroke="#fff" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/><circle cx="70" cy="66" r="14" fill="#bfefff" stroke="#6b4300" stroke-width="4"/><circle cx="110" cy="66" r="14" fill="#bfefff" stroke="#6b4300" stroke-width="4"/><circle cx="150" cy="66" r="14" fill="#bfefff" stroke="#6b4300" stroke-width="4"/><circle cx="66" cy="62" r="4" fill="#fff"/><g transform="translate(14 66)"><g class="prop"><ellipse cx="0" cy="-14" rx="5" ry="15" fill="#6b4300"/><ellipse cx="0" cy="14" rx="5" ry="15" fill="#6b4300"/></g></g><circle cx="196" cy="62" r="7" fill="#fff6a0"/></svg>'}
+function creature(k,c){c=c||"#8af";var d="#0b2a55";
+if(k==="jelly")return '<svg viewBox="0 0 120 90"><path d="M20 44Q20 6 60 6t40 38q-20 6-40 2-20 4-40-2z" fill="'+c+'" stroke="'+d+'" stroke-width="3"/><circle cx="46" cy="28" r="4" fill="#fff" opacity=".7"/><circle cx="48" cy="34" r="3" fill="'+d+'"/><circle cx="72" cy="34" r="3" fill="'+d+'"/><path d="M28 48q-6 16 0 26M44 50q-6 16 0 30M60 50q-6 16 0 34M76 50q-6 16 0 30M92 48q-6 16 0 26" stroke="'+c+'" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+if(k==="angler")return '<svg viewBox="0 0 120 90"><path d="M64 12Q80 0 86 14" stroke="'+d+'" stroke-width="3" fill="none"/><circle cx="88" cy="16" r="9" fill="#fff6a0"/><circle cx="88" cy="16" r="15" fill="#fff6a0" opacity=".3"/><path d="M14 56Q16 24 56 26t46 30q-4 22-46 24T14 56z" fill="'+c+'" stroke="'+d+'" stroke-width="3"/><path d="M18 52l10 8 8-10 8 10 8-10" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/><circle cx="74" cy="46" r="7" fill="#fff" stroke="'+d+'" stroke-width="2.5"/><circle cx="75" cy="47" r="3" fill="'+d+'"/><path d="M100 56l14-12v26z" fill="'+c+'" stroke="'+d+'" stroke-width="3" stroke-linejoin="round"/></svg>';
+if(k==="squid")return '<svg viewBox="0 0 120 90"><path d="M36 38Q60-6 98 22 94 40 74 44q-20 4-38-6z" fill="'+c+'" stroke="'+d+'" stroke-width="3"/><circle cx="46" cy="38" r="7" fill="#fff" stroke="'+d+'" stroke-width="2.5"/><circle cx="46" cy="39" r="3" fill="'+d+'"/><path d="M30 42q-12 6-20 4M32 48q-12 12-22 14M40 50q-6 14-14 24M50 50q-2 12-4 22M60 48q2 14 8 24" stroke="'+c+'" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+if(k==="puffer")return '<svg viewBox="0 0 120 90"><circle cx="58" cy="46" r="32" fill="'+c+'" stroke="'+d+'" stroke-width="3"/><g stroke="'+d+'" stroke-width="3" stroke-linecap="round"><path d="M58 10v-8M32 20l-6-6M84 20l6-6M24 46h-8M92 46h8M32 72l-6 6M84 72l6 6"/></g><circle cx="42" cy="38" r="7" fill="#fff" stroke="'+d+'" stroke-width="2.5"/><circle cx="43" cy="39" r="3" fill="'+d+'"/><ellipse cx="34" cy="56" rx="6" ry="4" fill="'+d+'"/><path d="M90 46l22-14v28z" fill="'+c+'" stroke="'+d+'" stroke-width="3" stroke-linejoin="round"/></svg>';
+return '<svg viewBox="0 0 120 90"><path d="M10 46Q40 10 82 36l28-16v52L82 56Q40 82 10 46z" fill="'+c+'" stroke="'+d+'" stroke-width="3" stroke-linejoin="round"/><circle cx="34" cy="42" r="5" fill="#fff"/><circle cx="35" cy="43" r="2.4" fill="'+d+'"/></svg>'}
+var CK=["jelly","angler","squid","puffer","fish"],CC=["#c79bff","#ff9a6b","#ff7aa8","#ffd35a","#6fe8d0"];
+function chest(open,px){return '<svg viewBox="0 0 150 110" style="width:'+px+'px;overflow:visible"><ellipse cx="75" cy="102" rx="60" ry="8" fill="#000" opacity=".25"/>'+(open?'<g><ellipse cx="75" cy="50" rx="50" ry="24" fill="#ffe36a" opacity=".5"/><circle cx="56" cy="46" r="10" fill="#ffd23f" stroke="#b86f00" stroke-width="3"/><circle cx="78" cy="40" r="10" fill="#ffd23f" stroke="#b86f00" stroke-width="3"/><circle cx="96" cy="48" r="9" fill="#ffd23f" stroke="#b86f00" stroke-width="3"/><circle cx="76" cy="52" r="9" fill="#ffe36a" stroke="#b86f00" stroke-width="3"/></g><path d="M22 30L12 6Q75-10 138 6L128 30z" fill="#9a5b1e" stroke="#4a2a08" stroke-width="4" stroke-linejoin="round" transform="rotate(-8 22 30)"/>':'<path d="M18 52Q20 14 75 14t57 38z" fill="#a8641f" stroke="#4a2a08" stroke-width="4"/><path d="M50 16v38M100 16v38" stroke="#ffd23f" stroke-width="7"/>')+'<rect x="18" y="52" width="114" height="46" rx="8" fill="#8a4f16" stroke="#4a2a08" stroke-width="4"/><path d="M48 52v46M102 52v46" stroke="#ffd23f" stroke-width="7"/><rect x="64" y="58" width="22" height="22" rx="5" fill="#ffd23f" stroke="#b86f00" stroke-width="3"/><circle cx="75" cy="68" r="4" fill="#4a2a08"/></svg>'}
+function kraken(mood,px){var calm=mood==="calm",eye=calm?'<path d="M62 70q10-12 22 0M116 70q10-12 22 0" stroke="#2a0a4a" stroke-width="5" fill="none" stroke-linecap="round"/>':'<circle cx="74" cy="70" r="14" fill="#ffe36a" stroke="#2a0a4a" stroke-width="4"/><circle cx="126" cy="70" r="14" fill="#ffe36a" stroke="#2a0a4a" stroke-width="4"/><ellipse cx="76" cy="70" rx="4" ry="10" fill="#2a0a4a"/><ellipse cx="124" cy="70" rx="4" ry="10" fill="#2a0a4a"/><path d="M54 52l32 8M146 52l-32 8" stroke="#2a0a4a" stroke-width="6" stroke-linecap="round"/>',mouth=calm?'<path d="M82 100q18 16 36 0" stroke="#2a0a4a" stroke-width="5" fill="none" stroke-linecap="round"/>':'<path d="M80 102q20-14 40 0q-20 14-40 0z" fill="#3a0f5a" stroke="#2a0a4a" stroke-width="4"/><path d="M90 102v6M100 100v8M110 102v6" stroke="#fff" stroke-width="3"/>';
+var t="";[[44,120,-1],[64,128,-1],[86,132,-1],[114,132,1],[136,128,1],[156,120,1]].forEach(function(p,i){t+='<path d="M'+p[0]+' '+p[1]+'q'+(p[2]*-20)+' 30 '+(p[2]*10)+' 50t'+(p[2]*-6)+' 40" stroke="#7b3fc4" stroke-width="16" fill="none" stroke-linecap="round" class="tent"/>'});
+return '<svg class="kr" viewBox="0 0 200 240" style="width:'+px+'px;overflow:visible">'+t+'<path d="M28 100Q28 6 100 6t72 94q-20 36-72 36T28 100z" fill="#9a5be0" stroke="#2a0a4a" stroke-width="5"/><circle cx="72" cy="30" r="7" fill="#c89bff"/><circle cx="104" cy="22" r="5" fill="#c89bff"/><circle cx="132" cy="34" r="6" fill="#c89bff"/><circle cx="48" cy="96" r="8" fill="#ff7fc2" opacity=".5"/><circle cx="152" cy="96" r="8" fill="#ff7fc2" opacity=".5"/>'+eye+mouth+'</svg>'}
+function tank(){return '<svg viewBox="0 0 30 44"><rect x="6" y="8" width="18" height="32" rx="9" fill="#5ad0ff" stroke="#fff" stroke-width="2.5"/><rect x="11" y="2" width="8" height="8" rx="2" fill="#fff"/><path d="M10 20h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'}
+function pearl(px){return '<svg viewBox="0 0 60 60" style="width:'+px+'px"><circle cx="30" cy="30" r="26" fill="#ffb4ef" opacity=".35"/><circle cx="30" cy="30" r="20" fill="#fff0fb" stroke="#e48bd0" stroke-width="3"/><circle cx="23" cy="23" r="6" fill="#fff"/></svg>'}
+/* station icons */
+var STN=[
+{n:"Sonar Sweep",s:"Grammar",d:200,ic:'<svg viewBox="0 0 60 60" width="56"><g fill="none" stroke="#7ff3ff" stroke-width="4" stroke-linecap="round"><path d="M10 38q20-32 40 0"/><path d="M18 40q12-18 24 0"/></g><circle cx="30" cy="44" r="4" fill="#7ff3ff"/></svg>'},
+{n:"Glow Reef",s:"Reading",d:500,ic:'<svg viewBox="0 0 60 60" width="56"><path d="M12 32Q12 8 30 8t18 24q-9 4-18 1-9 3-18-1z" fill="#d6a8ff" stroke="#fff" stroke-width="2.5"/><path d="M18 36q-3 8 0 14M30 36q-3 10 0 16M42 36q-3 8 0 14" stroke="#d6a8ff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'},
+{n:"Wreck Builder",s:"Sentences",d:1000,ic:'<svg viewBox="0 0 60 60" width="56"><path d="M8 36h44l-6 14H14z" fill="#c98a4a" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 36V8l14 12-14 4" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>'},
+{n:"Valve Room",s:"Fix mistakes",d:2000,ic:'<svg viewBox="0 0 60 60" width="56"><circle cx="30" cy="30" r="16" fill="none" stroke="#ffd86b" stroke-width="5"/><path d="M30 10v40M10 30h40" stroke="#ffd86b" stroke-width="5" stroke-linecap="round"/></svg>'},
+{n:"Treasure Talk",s:"Speaking",d:3500,ic:'<svg viewBox="0 0 60 60" width="56"><rect x="8" y="26" width="44" height="24" rx="5" fill="#a8641f" stroke="#fff" stroke-width="2.5"/><path d="M8 28Q10 10 30 10t22 18z" fill="#c98a4a" stroke="#fff" stroke-width="2.5"/><rect x="25" y="30" width="10" height="10" rx="2" fill="#ffd23f"/></svg>'},
+{n:"Kraken Trench",s:"Final boss",d:6000,ic:'<svg viewBox="0 0 60 60" width="56"><path d="M10 30Q10 6 30 6t20 24q-6 10-20 10T10 30z" fill="#b57bff" stroke="#fff" stroke-width="2.5"/><circle cx="23" cy="26" r="4" fill="#ffe36a"/><circle cx="37" cy="26" r="4" fill="#ffe36a"/><path d="M14 40q-4 8 2 14M26 42q-2 8 2 14M36 42q2 8-2 14M46 40q4 8-2 14" stroke="#b57bff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'}];
+var SPK='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z" fill="#fff"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+function seabed(){return '<svg viewBox="0 0 1280 160" preserveAspectRatio="none" style="position:absolute;left:0;bottom:0;width:100%;height:140px;pointer-events:none"><path d="M0 160V90q120-30 260 0t260 10 260-20 260 10 240-20v90z" fill="#041533"/><path d="M0 160V120q160-30 320 0t320 4 320-14 320 10v40z" fill="#020c20"/><g stroke="#2fd6a0" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"><path class="tent" d="M90 140q-14-30 0-60t0-40"/><path class="tent" d="M118 140q14-30 0-50"/><path class="tent" d="M1100 140q-14-30 0-60t0-40"/><path class="tent" d="M1130 140q14-30 0-50"/></g><g fill="#ff6fa8" opacity=".8"><circle cx="420" cy="132" r="9"/><circle cx="440" cy="126" r="7"/><circle cx="800" cy="130" r="8"/></g></svg>'}
+/* ===== CORE ===== */
+var ST={name:"Angel",done:[0,0,0,0,0,0],zh:true,snd:true,acc:{}};
+var W=1280,H=720,PT=false;
+function $(s,r){return (r||document).querySelector(s)}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function rnd(n){return Math.floor(Math.random()*n)}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+var TM=[];function later(f,ms){var t=setTimeout(f,ms);TM.push(t);return t}
+function clearT(){TM.forEach(clearTimeout);TM=[]}
+var AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended"){try{AC.resume()}catch(e){}}return AC}
+function tone(f,d,ty,v,at){if(!ST.snd)return;var a=ac();if(!a)return;var t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.15,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function sfxOk(){tone(523,.14,"triangle",.17,0);tone(659,.14,"triangle",.17,.09);tone(784,.14,"triangle",.17,.18);tone(1047,.3,"triangle",.17,.27)}
+function sfxNo(){tone(260,.2,"sawtooth",.09,0);tone(200,.3,"sawtooth",.09,.14)}
+function sfxPop(){tone(700,.08,"sine",.14,0);tone(950,.08,"sine",.11,.05)}
+function sfxPing(){tone(1200,.5,"sine",.14,0);tone(1204,.5,"sine",.08,.02)}
+function sfxPearl(){[392,523,659,784,1047,1319].forEach(function(f,i){tone(f,.25,"square",.07,i*.09)})}
+var VO=null;function say(t){if(!ST.snd||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g," "));u.lang="en-US";u.rate=.85;u.pitch=1.1;var vs=speechSynthesis.getVoices();if(!VO){for(var i=0;i<vs.length;i++)if(/en[-_](US|GB)/.test(vs[i].lang)){VO=vs[i];break}}if(VO)u.voice=VO;speechSynthesis.speak(u)}catch(e){}}
+function confetti(n){var st=$("#stage"),cs=["#ffd86b","#ff8fc8","#7ff3ff","#6dffb0","#ff7a8a","#c79bff"];for(var i=0;i<(n||40);i++){var d=document.createElement("i");d.className="cf";d.style.left=(W/2+rnd(200)-100)+"px";d.style.top=(H*.4)+"px";d.style.background=cs[i%6];d.style.setProperty("--dx",(rnd(900)-450)+"px");d.style.setProperty("--dy",(rnd(500)-300)+"px");st.appendChild(d);(function(e){setTimeout(function(){e.parentNode&&e.parentNode.removeChild(e)},1400)})(d)}}
+function popText(t){var d=document.createElement("div");d.className="pop";d.innerHTML="<div>"+t+"</div>";$("#stage").appendChild(d);setTimeout(function(){d.parentNode&&d.parentNode.removeChild(d)},1900)}
+function fit(){var iw=window.innerWidth,ih=window.innerHeight;PT=ih>iw*1.05;W=PT?720:1280;H=PT?1280:720;var st=$("#stage");st.style.width=W+"px";st.style.height=H+"px";var s=Math.min(iw/W,ih/H),t="translate(-50%,-50%) scale("+s+")";st.style.transform=t;st.style.webkitTransform=t;document.body.className=(PT?"pt ":"")+(ST.zh?"hz":"")}
+function bgInit(){var b=$("#bg"),h="";for(var i=0;i<16;i++){var s=8+rnd(26);h+='<i style="left:'+rnd(100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(9+rnd(10))+'s;animation-delay:-'+rnd(14)+'s"></i>'}for(var j=0;j<30;j++){var z=2+rnd(3);h+='<b style="left:'+rnd(100)+'%;top:'+rnd(100)+'%;width:'+z+'px;height:'+z+'px;animation-delay:-'+(rnd(30)/10)+'s"></b>'}b.innerHTML=h}
+var DEPTH=0;
+function depthClass(d){var st=$("#stage");st.className=d>=5000?"d5":(d>=2500?"d4":(d>=800?"d3":(d>=300?"d2":"")))}
+function hud(){var p="";for(var i=0;i<6;i++)p+='<div class="pr'+(ST.done[i]?" on":"")+'"></div>';
+$("#hud").innerHTML='<div class="ttl">Abyss Academy</div><div class="depth">Depth '+DEPTH+' m</div><div class="prl">'+p+'</div><div class="sp"></div><button class="pill'+(ST.zh?" on":"")+'" id="hz">中文</button><button class="pill'+(ST.snd?" on":"")+'" id="hs">Sound</button><button class="pill" id="hm">Map</button><button class="pill" id="ht">Teacher</button>';
+$("#hz").onclick=function(){ST.zh=!ST.zh;fit();hud()};
+$("#hs").onclick=function(){ST.snd=!ST.snd;if(!ST.snd&&window.speechSynthesis)speechSynthesis.cancel();hud()};
+$("#hm").onclick=function(){go("map")};$("#ht").onclick=function(){teacher()}}
+function setDepth(d){DEPTH=d;depthClass(d)}
+function show(html,after){clearT();if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}$("#scr").innerHTML=html;hud();if(after)after()}
+function tb(){return '<div class="tb"><div id="lav">'+lumi("happy",74)+'</div><div class="bub"><div id="en"></div><div class="zh" id="zh"></div></div><button class="spk" id="spk">'+SPK+'</button></div>'}
+function setL(m,en,zh,nosay){var a=$("#lav");if(a)a.innerHTML=lumi(m,74);var e=$("#en");if(e)e.innerHTML=en;var z=$("#zh");if(z)z.textContent=zh||"";var s=$("#spk");if(s)s.onclick=function(){say(en)};if(!nosay)say(en)}
+function good(en,zh){sfxOk();confetti(22);setL("cheer",en||"Great job!",zh||"太棒了!")}
+function bad(en,zh){sfxNo();setL("oops",en||"Try again!",zh||"再试一次!")}
+function pearlGet(i,next){ST.done[i]=1;hud();sfxPearl();confetti(70);popText("PEARL COLLECTED!");setL("cheer","You earned a pearl. Back to the dive map!","获得一颗珍珠!回到潜水地图。");later(function(){if(ST.done.join("")==="111111")go("cert");else go("map")},2400)}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,REC=null;
+function canListen(){return !!SR}
+function listen(onres,onend){try{stopListen();REC=new SR();REC.lang="en-US";REC.interimResults=true;REC.continuous=false;REC.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+" ";onres(t.trim())};REC.onend=function(){REC=null;onend&&onend()};REC.onerror=function(){};REC.start();return true}catch(x){return false}}
+function stopListen(){try{REC&&REC.stop()}catch(e){}REC=null}
+function norm(s){return s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim()}
+function matchWords(target,heard){var h=" "+norm(heard)+" ",ws=norm(target).split(" "),n=0,out=[];ws.forEach(function(w){var ok=h.indexOf(" "+w+" ")>-1;if(ok)n++;out.push([w,ok])});return {pct:Math.round(100*n/ws.length),w:out}}
+var SCN={};
+function go(n){$("#ov").style.display="none";stopListen();SCN[n]()}
+var PLAN=[["Dive briefing","2 min","Meet Lumi, set the explorer name, preview the six stations."],["Sonar Sweep","5 min","Tap the one correct sentence. Wrong echoes show a short hint, so let her correct herself first. Targets: present perfect, passive, 1st conditional, superlatives, past continuous, relative clauses, must be."],["Glow Reef","6 min","Read aloud together, tap the gold words for meanings, then 6 questions: detail, vocabulary in context, inference, true / false / not given."],["Wreck Builder","5 min","Build 5 longer sentences. Ask her to say the finished sentence aloud. Chest opens on success."],["Valve Room","5 min","Find the faulty chunk, then pick the fix. Ask WHY it is wrong before she chooses."],["Treasure Talk","5 min","Three speaking chests with sentence frames plus one shadow-reading chest (mic, or you confirm)."],["Kraken Trench","4 min","Mixed boss, 3 oxygen tanks, 8 questions. If she runs out, she resurfaces and tries a fresh set. No timers."]];
+function teacher(){var o=$("#ov"),h='<button class="pill x" id="cx">Close</button><h2>Teacher plan: Abyss Academy (about 30 minutes)</h2><table><tr><th>Mission</th><th>Time</th><th>Notes</th></tr>';PLAN.forEach(function(p){h+='<tr><td><b>'+p[0]+'</b></td><td>'+p[1]+'</td><td>'+p[2]+'</td></tr>'});h+='</table><p style="font-size:16px;line-height:1.4;color:#aef0ff">Tips: the Chinese toggle (top bar) hides or shows hints. Speech reading uses the browser microphone where available (Chrome works best); otherwise you confirm. Safari and real smartboard behaviour is untested.</p>';o.innerHTML=h;o.style.display="block";$("#cx").onclick=function(){o.style.display="none"}}
+/* ===== MISSIONS ===== */
+var NODE_L=[[9,24],[27,58],[45,26],[63,62],[80,28],[90,72]],NODE_P=[[28,8],[70,24],[28,40],[70,56],[28,71],[66,88]];
+function cur(){for(var i=0;i<6;i++)if(!ST.done[i])return i;return 5}
+var SC_NAMES=["sonar","reef","wreck","valve","talk","boss"];
+SCN.map=function(){setDepth(DEPTH>0?DEPTH:0);var N=PT?NODE_P:NODE_L,c=cur(),pts=N.map(function(p){return p[0]+","+p[1]}).join(" ");
+var h=tb()+'<div class="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:100%"><polyline points="'+pts+'" fill="none" stroke="#7ff3ff" stroke-width="2" stroke-dasharray="4 4" opacity=".5" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg>';
+STN.forEach(function(s,i){var p=N[i];h+='<div class="stn'+(ST.done[i]?" done":"")+(i===c?" cur":"")+'" data-i="'+i+'" style="left:'+p[0]+'%;top:'+p[1]+'%"><div class="ic">'+s.ic+'</div>'+(ST.done[i]?'<div class="got"></div>':'')+'<div class="nm">'+(i+1)+'. '+s.n+'</div><div class="sub">'+s.s+' &middot; '+s.d+' m</div></div>'});
+h+='<div style="position:absolute;left:'+(N[c][0]+(PT?9:5))+'%;top:'+(N[c][1]-(PT?9:12))+'%;pointer-events:none">'+subSvg(PT?120:150)+'</div></div>'+seabed();
+show(h,function(){setL(ST.done.join("")==="111111"?"cheer":"happy",ST.done.join("")==="111111"?"Every pearl is yours! Open the certificate.":"Tap a glowing station to start the next dive.",ST.done.join("")==="111111"?"所有珍珠都收集到了!":"点一个发光的站点开始下潜。");
+qa(".stn").forEach(function(e){e.onclick=function(){ac();sfxPop();go(SC_NAMES[+e.getAttribute("data-i")])}})})};
+SCN.intro=function(){setDepth(0);var h='<div class="row" style="align-items:stretch"><div class="card" style="flex:1;align-items:center;justify-content:center;gap:14px;overflow:hidden"><div style="display:flex;align-items:flex-end;gap:10px">'+lumi("cheer",PT?150:200)+subSvg(PT?200:260)+'</div></div><div class="card" style="flex:1.1;justify-content:center;gap:12px"><div class="big" style="text-align:left;font-size:'+(PT?32:46)+'px;color:#7ff3ff">Abyss Academy</div><div style="font-size:'+(PT?21:26)+'px;line-height:1.35">Welcome, explorer! I am Lumi. Six stations lie between us and the Kraken Trench. Collect a pearl at each one.</div><div class="zh">欢迎,探险家!我是 Lumi。收集 6 颗珍珠,挑战深海。</div><div style="display:flex;align-items:center;gap:10px;font-size:22px">Explorer name: <input id="nm" value="'+ST.name+'" maxlength="14" style="font-size:24px;padding:7px 12px;border-radius:14px;border:3px solid #7ff3ff;background:#04204a;width:200px"></div><button class="btn" id="dv">Dive!</button></div></div>'+seabed();
+show(h,function(){$("#dv").onclick=function(){ac();var v=$("#nm").value.replace(/[<>&"]/g,"").trim();if(v)ST.name=v;sfxPop();go("map")}})};
+/* ---- 1 SONAR ---- */
+var SONAR=[
+{ok:"The submarine has already reached 3,000 metres.",bad:["The submarine already reaches 3,000 metres yesterday.","The submarine have already reached 3,000 metres."],why:"Present perfect: has / have + past participle. 'Submarine' is singular, so use has.",zh:"现在完成时: has + 过去分词。submarine 是单数。"},
+{ok:"The new species was discovered by a young scientist.",bad:["The new species discovered by a young scientist.","The new species was discover by a young scientist."],why:"Passive voice: was / were + past participle (discovered).",zh:"被动语态: was + 过去分词。"},
+{ok:"If we turn on the lights, the fish will swim away.",bad:["If we will turn on the lights, the fish swim away.","If we turned on the lights, the fish will swim away."],why:"First conditional: If + present simple, will + verb.",zh:"第一条件句: If + 一般现在时, will + 动词。"},
+{ok:"The anglerfish is one of the strangest animals in the ocean.",bad:["The anglerfish is one of the most strange animal in the ocean.","The anglerfish is one of the strangest animal in the ocean."],why:"'one of the' + superlative + PLURAL noun (animals).",zh:"one of the + 最高级 + 复数名词。"},
+{ok:"While we were diving, a giant squid appeared.",bad:["While we dived, a giant squid was appearing.","While we were dive, a giant squid appeared."],why:"Past continuous (were diving) for the longer action; past simple (appeared) for the sudden one.",zh:"持续的动作用过去进行时,突然发生的用一般过去时。"},
+{ok:"The jellyfish that glows in the dark is called a comb jelly.",bad:["The jellyfish who glow in the dark called a comb jelly.","The jellyfish what glows in the dark is called a comb jelly."],why:"Use 'that' or 'which' for animals and things. 'Is called' is passive.",zh:"指动物/物用 that 或 which; is called 是被动。"},
+{ok:"That light must be a fish, because nothing else glows like that.",bad:["That light must to be a fish, because nothing else glows like that.","That light can be a fish, because nothing else glows like that."],why:"'must be' means you are sure. There is no 'to' after must.",zh:"must be 表示肯定推测; must 后面不加 to。"}];
+SCN.sonar=function(){setDepth(200);var i=0,first=0;
+function round(){var R=SONAR[i],opts=shuf([R.ok].concat(R.bad)),done=false,tries=0;
+var h=tb()+'<div class="sonar"><div class="sweep"></div><div class="sring"></div>'+opts.map(function(o,k){var kk=(i+k*2)%5;return '<button class="echo" data-t="'+(o===R.ok?1:0)+'">'+creature(CK[kk],CC[kk])+'<span>'+o+'</span></button>'}).join("")+'</div><div style="display:flex;align-items:center;gap:14px;flex:none"><div class="pip">'+SONAR.map(function(x,j){return '<i class="'+(j<i?"on":"")+'"></i>'}).join("")+'</div><div style="flex:1"></div><button class="btn dis" id="nx">'+(i===SONAR.length-1?"Finish":"Next ping")+'</button></div>';
+show(h,function(){setL("happy","Ping "+(i+1)+" of "+SONAR.length+". Which echo is the correct sentence?","第 "+(i+1)+" 次声呐。哪一句是正确的?",i>0);sfxPing();
+qa(".echo").forEach(function(b){b.onclick=function(){if(done)return;ac();if(b.getAttribute("data-t")==="1"){done=true;if(!tries)first++;b.className="echo ok";qa(".echo").forEach(function(x){if(x!==b)x.className+=" dim"});good("Correct! "+R.why,R.zh);$("#nx").className="btn";say(R.ok)}else{tries++;b.className="echo no";bad("Not this one. Hint: "+R.why.split(".")[0]+".","提示: "+R.zh)}}});
+$("#nx").onclick=function(){i++;if(i<SONAR.length)round();else{ST.acc.sonar=first+"/"+SONAR.length;pearlGet(0)}}})}
+round()};
+/* ---- 2 READING ---- */
+var PASS=["Most of the ocean is dark. Sunlight can only reach about 200 metres below the surface, and deeper than 1,000 metres there is no sunlight at all. This part is called the midnight zone. But it is not completely black, because many animals there can make their own light. Scientists call this bioluminescence.","The anglerfish has a glowing lure that hangs in front of its mouth. Small fish swim closer to look at the light, and then the anglerfish catches them. Other animals use light to hide. Some squid glow on their bellies so that predators looking up cannot see their shadows. A few creatures even throw out clouds of glowing liquid when they are attacked, which gives them time to escape.","About three quarters of the animals in the deep ocean can make light. Yet we have explored only a tiny part of this mysterious world."];
+var VW={bioluminescence:"making light inside a living thing",lure:"something that attracts animals",predators:"animals that hunt other animals",escape:"get away from danger",mysterious:"strange and not fully known"};
+var RQ=[
+{k:"DETAIL",q:"Why does an anglerfish have a glowing lure?",o:["To make small fish come closer","To warn other anglerfish","To find its way home"],a:0,why:"Small fish swim closer to look at the light, and then the anglerfish catches them."},
+{k:"VOCABULARY",q:"In the text, what does 'lure' mean?",o:["Something that attracts animals","A very large fish","A cloud of liquid"],a:0,why:"A lure pulls animals closer so they can be caught."},
+{k:"INFERENCE",q:"Why do some squid glow on their bellies?",o:["So predators below cannot see their shadows","So they can read in the dark","So they look bigger than whales"],a:0,why:"The light on the belly hides the shadow when a predator looks up."},
+{k:"TRUE, FALSE OR NOT GIVEN",q:"Scientists have already explored most of the deep ocean.",o:["True","False","Not given"],a:1,why:"The text says we have explored only a tiny part."},
+{k:"TRUE, FALSE OR NOT GIVEN",q:"Some deep-sea animals glow to find a partner.",o:["True","False","Not given"],a:2,why:"The text gives other reasons, but never mentions finding a partner."},
+{k:"MAIN IDEA",q:"What is the best title for the text?",o:["Light in the Dark Ocean","How to Build a Submarine","The Life of the Shark"],a:0,why:"The whole text is about deep-sea animals that make their own light."}];
+function passHtml(){var s=PASS.map(function(p){return "<p>"+p+"</p>"}).join("");Object.keys(VW).forEach(function(w){s=s.replace(new RegExp("\\b"+w+"\\b"),'<span class="vw" data-w="'+w+'">'+w+'</span>')});return s}
+SCN.reef=function(){setDepth(500);
+function read(){show(tb()+'<div class="card pass" style="flex:1">'+passHtml()+'</div><div style="display:flex;gap:12px;flex:none"><button class="btn blue" id="rd">Read aloud</button><button class="btn" id="go">I am ready: questions</button></div>',function(){setL("happy","Read the story. Tap the gold words to learn them.","读短文。点金色单词看意思。");
+qa(".vw").forEach(function(e){e.onclick=function(){var w=e.getAttribute("data-w");e.className="vw seen";sfxPop();setL("happy","<b>"+w+"</b> = "+VW[w],"",true);say(w+". "+VW[w])}});
+$("#rd").onclick=function(){say(PASS.join(" "))};$("#go").onclick=function(){quiz()}})}
+function quiz(){var i=0,score=0,res=[];function q(){var Q=RQ[i],done=false;
+show(tb()+'<div class="row"><div class="card" style="flex:1;justify-content:center"><div class="qn"><small>'+Q.k+' &middot; '+(i+1)+' / '+RQ.length+'</small>'+Q.q+'</div><div class="pip">'+RQ.map(function(x,j){return '<i class="'+(res[j]===1?"on":(res[j]===0?"bad":""))+'"></i>'}).join("")+'</div><div style="display:flex;gap:10px"><button class="btn blue" id="pk" style="font-size:18px;padding:9px 18px">Peek at the text</button></div></div><div class="card" style="flex:1;justify-content:center"><div class="opts">'+Q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o+'</button>'}).join("")+'</div><button class="btn dis" id="nx">'+(i===RQ.length-1?"Finish":"Next")+'</button></div></div>',function(){setL("happy","Question "+(i+1)+". Think, then tap.","第 "+(i+1)+" 题。",true);
+$("#pk").onclick=function(){var o=$("#ov");o.innerHTML='<button class="pill x" id="cx">Close</button><h2>The text</h2><div class="pass">'+PASS.map(function(p){return "<p>"+p+"</p>"}).join("")+'</div>';o.style.display="block";$("#cx").onclick=function(){o.style.display="none"}};
+qa(".opt").forEach(function(b){b.onclick=function(){if(done)return;done=true;var k=+b.getAttribute("data-k"),ok=k===Q.a;qa(".opt").forEach(function(x){x.className+=" off"});qa(".opt")[Q.a].className="opt ok off";if(!ok)b.className="opt no off";res[i]=ok?1:0;if(ok){score++;good("Yes! "+Q.why,"答对了!")}else bad("Not quite. "+Q.why,"不对。再读一读。");$("#nx").className="btn"}});
+$("#nx").onclick=function(){i++;if(i<RQ.length)q();else{ST.acc.reef=score+"/"+RQ.length;pearlGet(1)}}})}q()}
+read()};
+/* ---- 3 WRECK BUILDER ---- */
+var WRK=[
+{w:"If I could explore the deep sea, I would take a camera.",c:"Imaginary situation: what would you do?",z:"假设的情况:你会做什么?"},
+{w:"The map that we found was drawn by a pirate.",c:"Relative clause + passive voice.",z:"定语从句 + 被动语态。"},
+{w:"We have been searching for the wreck since early morning.",c:"An action that started in the past and is still going.",z:"从早上开始、一直持续到现在的动作。"},
+{w:"She asked me whether the submarine was safe.",c:"A reported (indirect) question.",z:"间接引语中的疑问句。"},
+{w:"The deeper you dive, the colder it gets.",c:"Two things change together.",z:"两件事同时变化: 越...越...。"}];
+SCN.wreck=function(){setDepth(1000);var i=0,got=0;
+function round(){var R=WRK[i],words=R.w.split(" "),tiles=shuf(words.map(function(w,k){return {w:w,k:k}})),put=[],hints=0,done=false;
+show(tb()+'<div class="card" style="flex:none;gap:8px"><div style="font-size:20px;color:#7ff3ff">CLUE: '+R.c+' <span class="zh" style="display:inline;margin-left:6px">'+R.z+'</span></div><div class="line" id="ln"></div></div><div class="card" style="flex:1;justify-content:center"><div class="pool" id="pl"></div></div><div style="display:flex;gap:12px;align-items:center;flex:none"><button class="btn" id="ck">Check</button><button class="btn blue" id="cl">Clear</button><button class="btn alt" id="hn">Hint</button><div style="flex:1"></div><div style="font-size:19px;color:#ffd86b">Chest '+(i+1)+' of '+WRK.length+'</div><div id="chv">'+chest(false,70)+'</div></div>',function(){setL("happy","Tap the bubbles in order to build the sentence.","按顺序点气泡,拼出句子。",i>0);
+function draw(){$("#ln").innerHTML=put.map(function(t,k){var c=done?" good":"";return '<button class="tile'+c+'" data-k="'+k+'">'+t.w+'</button>'}).join("")||'<span style="opacity:.5;font-size:20px">Your sentence goes here...</span>';
+$("#pl").innerHTML=tiles.map(function(t){return '<button class="tile'+(put.indexOf(t)>-1?" used":"")+'" data-i="'+t.k+'">'+t.w+'</button>'}).join("");
+qa("#ln .tile").forEach(function(b){b.onclick=function(){if(done)return;sfxPop();put.splice(+b.getAttribute("data-k"),1);draw()}});
+qa("#pl .tile").forEach(function(b){b.onclick=function(){if(done)return;sfxPop();var k=+b.getAttribute("data-i");for(var j=0;j<tiles.length;j++)if(tiles[j].k===k){put.push(tiles[j]);break}draw()}})}
+draw();$("#cl").onclick=function(){if(!done){put=[];draw()}};
+$("#hn").onclick=function(){if(done)return;hints++;setL("happy","The sentence starts with: <b>"+words.slice(0,2).join(" ")+"</b>","句子开头: "+words.slice(0,2).join(" "))};
+$("#ck").onclick=function(){if(done)return;var s=put.map(function(t){return t.w}).join(" ");if(s===R.w){done=true;if(!hints)got++;draw();$("#chv").innerHTML=chest(true,84);good("The chest opens! Read your sentence aloud.","宝箱打开了!大声读出句子。");say(R.w);$("#ck").className="btn dis";var b=document.createElement("button");b.className="btn alt";b.textContent=i===WRK.length-1?"Finish":"Next chest";b.onclick=function(){i++;if(i<WRK.length)round();else{ST.acc.wreck=got+"/"+WRK.length+" without hints";pearlGet(2)}};$("#ck").parentNode.insertBefore(b,$("#ck").nextSibling)}
+else{bad("Not yet. Green bubbles are in the right place.","还没对。绿色的位置是正确的。");var ln=qa("#ln .tile");ln.forEach(function(t,k){t.className="tile "+(put[k]&&put[k].w===words[k]?"good":"bad")});later(draw,1400)}}})}
+round()};
+/* ---- 4 VALVES ---- */
+var VAL=[
+{s:["The submarine","are","heading towards","the coral reef."],b:1,f:["is","be","were"],e:"Singular subject: the submarine IS heading.",z:"主语是单数。"},
+{s:["We","have visited","the trench","last summer."],b:1,f:["visited","visit","are visiting"],e:"'Last summer' is a finished time, so use the past simple.",z:"last summer 是过去的具体时间,用一般过去时。"},
+{s:["If it rains tomorrow,","we would","cancel","the dive."],b:1,f:["will","have","did"],e:"First conditional: if + present, will + verb.",z:"第一条件句用 will。"},
+{s:["This is","the most deepest","part","of the ocean."],b:1,f:["the deepest","the more deep","most deep"],e:"Short adjectives take -est. Never 'most' + -est.",z:"短形容词用 -est,不要再加 most。"},
+{s:["The photographer","which","took the picture","won a prize."],b:1,f:["who","whom","what"],e:"A person doing the action: WHO.",z:"指人且做主语: who。"},
+{s:["The guide","gave us","a lot of informations","about the trench."],b:2,f:["a lot of information","a lot of an information","many informations"],e:"'Information' is uncountable. It has no plural.",z:"information 是不可数名词。"}];
+SCN.valve=function(){setDepth(2000);var i=0,fixedN=0;
+function round(){var V=VAL[i],fixed=false,stage=0,mist=0;
+var h=tb()+'<div class="card" style="flex:none;gap:12px"><div style="font-size:20px;color:#ffd86b">VALVE '+(i+1)+' of '+VAL.length+' &middot; Tap the part of the sentence with the mistake.</div><div class="pipe" id="pp">'+V.s.map(function(c,k){return '<button class="seg" data-k="'+k+'">'+c+'</button>'}).join("")+'</div></div><div class="card" style="flex:1;justify-content:center"><div class="opts" id="op" style="display:none"></div><div class="fb" id="fbx" style="display:none"></div></div><div style="display:flex;gap:14px;align-items:center;flex:none"><div class="bar" style="width:240px"><i style="width:'+Math.round(i/VAL.length*100)+'%"></i></div><span style="font-size:18px">Pressure repaired</span><div style="flex:1"></div><button class="btn dis" id="nx">'+(i===VAL.length-1?"Finish":"Next valve")+'</button></div>';
+show(h,function(){setL("happy","A pipe is leaking! Find the mistake.","水管漏水了!找出错误。",i>0);
+qa(".seg").forEach(function(b){b.onclick=function(){if(fixed||stage!==0)return;var k=+b.getAttribute("data-k");if(k===V.b){stage=1;b.className="seg leak";sfxPing();setL("happy","Yes, that part is wrong. Now choose the fix.","对,这里有错。现在选择正确的改法。");var o=$("#op");o.style.display="flex";o.innerHTML=shuf(V.f).map(function(f){return '<button class="opt" data-f="'+f+'">'+f+'</button>'}).join("");
+qa(".opt").forEach(function(ob){ob.onclick=function(){if(fixed)return;var ok=ob.getAttribute("data-f")===V.f[0];if(ok){fixed=true;fixedN++;ob.className="opt ok off";b.className="seg fixed";b.textContent=V.f[0];$("#fbx").style.display="block";$("#fbx").innerHTML="<b>Fixed!</b> "+V.e;good("Pressure is stable.",V.z);say(V.s.map(function(c,j){return j===V.b?V.f[0]:c}).join(" "));$("#nx").className="btn";qa(".opt").forEach(function(x){x.className+=" off"})}else{ob.className="opt no";bad("Not that one. Try another fix.","换一个再试。")}}})}
+else{mist++;b.className="seg nope";later(function(){b.className="seg"},500);bad("That part is correct. Look again!","这部分是对的,再找找。")}}});
+$("#nx").onclick=function(){i++;if(i<VAL.length)round();else{ST.acc.valve=fixedN+"/"+VAL.length;pearlGet(3)}}})}
+round()};
+/* ---- 5 TREASURE TALK ---- */
+var CHS=[
+{t:"Under the sea",q:"If you could live under the sea for one week, what would you do?",f:["If I lived under the sea, I would...","The first thing I would do is...","I would feel ... because...","One problem might be..."]},
+{t:"Strange animal",q:"Describe the strangest animal you have ever seen, or invent a new deep-sea animal.",f:["It looks like...","It has ..., which...","It is the ... animal I have ever seen.","It lives ... because..."]},
+{t:"Dark place",q:"Have you ever been somewhere dark or scary? What happened?",f:["Last year, I...","While I was ..., suddenly...","I had never ... before.","In the end, I..."]},
+{t:"Shadow reading",q:"Read this sentence aloud clearly:",r:"Deep beneath the waves, bright creatures glow where sunlight never goes."}];
+SCN.talk=function(){setDepth(3500);var dn=[0,0,0,0];
+function grid(){show(tb()+'<div class="chests">'+CHS.map(function(c,i){return '<button class="ch'+(dn[i]?" done":"")+'" data-i="'+i+'">'+chest(!!dn[i],150)+'<b>'+c.t+'</b></button>'}).join("")+'</div>',function(){var all=dn.join("")==="1111";setL(all?"cheer":"happy",all?"All chests opened! Great speaking.":"Choose a treasure chest to talk about.",all?"全部宝箱都打开了!":"选一个宝箱来说话。");
+if(all){var b=document.createElement("button");b.className="btn alt";b.textContent="Collect the pearl";b.onclick=function(){pearlGet(4)};$("#scr").appendChild(b)}
+qa(".ch").forEach(function(e){e.onclick=function(){sfxPop();open(+e.getAttribute("data-i"))}})})}
+function open(i){var C=CHS[i];
+if(C.r){show(tb()+'<div class="card" style="flex:1;justify-content:center;gap:12px"><div style="font-size:20px;color:#7ff3ff">'+C.t.toUpperCase()+'</div><div style="font-size:'+(PT?30:36)+'px;line-height:1.3;color:#fff">'+C.r+'</div><div id="rs" style="min-height:64px"></div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn blue" id="lis">Listen first</button><button class="mic" id="mic">Speak</button><button class="btn alt" id="ok">Teacher: that was clear</button><button class="btn blue" id="bk">Back</button></div></div>',function(){setL("happy","Listen first, then read it with me. Slowly and clearly!","先听,再慢慢清楚地读一遍。");
+$("#lis").onclick=function(){say(C.r)};$("#bk").onclick=grid;$("#ok").onclick=function(){dn[i]=1;good("Beautiful reading!","读得真好!");later(grid,1300)};
+var rs=$("#rs"),mic=$("#mic");if(!canListen()){mic.style.display="none";rs.innerHTML='<span style="font-size:17px;color:#aef0ff">No microphone check on this browser. Teacher listens and taps the green button.</span>'}
+else{var on=false;mic.onclick=function(){if(on){stopListen();return}on=true;mic.className="mic rec";mic.textContent="Listening...";listen(function(t){var m=matchWords(C.r,t);rs.innerHTML=m.w.map(function(x){return '<span class="wd'+(x[1]?" fix":" bad")+'" style="font-size:22px">'+x[0]+'</span>'}).join("")+'<div style="font-size:18px">'+m.pct+'% matched</div>';if(m.pct>=70){dn[i]=1;good("Excellent! "+m.pct+"% matched.","太棒了!");later(grid,1800)}},function(){on=false;mic.className="mic";mic.textContent="Speak"})}}})}
+else{show(tb()+'<div class="card" style="flex:1;justify-content:center;gap:14px"><div style="font-size:20px;color:#7ff3ff">'+C.t.toUpperCase()+'</div><div style="font-size:'+(PT?28:34)+'px;line-height:1.3">'+C.q+'</div><div style="font-size:18px;color:#ffd86b">Use these sentence starters (tap each one you use):</div><div class="ph">'+C.f.map(function(f,k){return '<button class="phc" data-k="'+k+'">'+f+'</button>'}).join("")+'</div><div style="display:flex;gap:12px"><button class="btn alt" id="ok">Teacher: great answer</button><button class="btn blue" id="bk">Back</button></div></div>',function(){setL("happy","Answer in at least three sentences. Try the starters!","至少说三句话,试试这些句型!");
+qa(".phc").forEach(function(b){b.onclick=function(){b.className="phc hit";sfxPop();say(b.textContent.replace("...",""))}});$("#bk").onclick=grid;$("#ok").onclick=function(){dn[i]=1;good("Wonderful answer!","回答得真棒!");later(grid,1300)}})}}
+grid()};
+/* ---- 6 KRAKEN ---- */
+var BQ=[
+{q:"By the time we arrived, the whale ___ already left.",o:["had","has","was"],a:0,why:"Past perfect: had + past participle, for the earlier past action."},
+{q:"If I ___ a submarine, I would explore every ocean.",o:["had","have","will have"],a:0,why:"Second conditional: if + past simple, would + verb."},
+{q:"The treasure ___ by divers last year.",o:["was found","found","has finding"],a:0,why:"Passive past: was + past participle."},
+{q:"Which word means an animal that hunts other animals?",o:["predator","lure","species"],a:0,why:"A predator hunts other animals."},
+{q:"Bioluminescence is when living things ___.",o:["make their own light","swim very fast","change colour in the sun"],a:0,why:"Bio = life, lumen = light."},
+{q:"She asked me ___ I had ever seen a giant squid.",o:["whether","that","what"],a:0,why:"Reported yes/no questions use whether or if."},
+{q:"The deeper we went, ___ it became.",o:["the colder","colder","more cold"],a:0,why:"The + comparative, the + comparative."},
+{q:"I wish I ___ swim like a dolphin.",o:["could","can","will"],a:0,why:"'I wish' + past form for an unreal wish."},
+{q:"This is the photo ___ I took at the reef.",o:["that","who","whose"],a:0,why:"Use that or which for things."},
+{q:"Lumi, ___ glows in the dark, is my guide.",o:["which","who","whom"],a:0,why:"A non-person subject takes which."},
+{q:"The anglerfish uses its light to ___.",o:["attract small fish","hide its shadow","scare sharks"],a:0,why:"The glowing lure attracts small fish."},
+{q:"That sound ___ be a whale. It is too loud for a fish!",o:["must","mustn't","has to to"],a:0,why:"'must be' = I am sure."}];
+SCN.boss=function(){setDepth(6000);var lives=3,hp=8,qs=[],i=0;
+function reset(){qs=shuf(BQ).slice(0,8);i=0;lives=3;hp=8}
+function tanks(){var s="";for(var k=0;k<3;k++)s+='<span class="'+(k<lives?"":"off")+'">'+tank()+'</span>';return s}
+function round(){var Q=BQ.indexOf(qs[i])>-1?qs[i]:qs[i],done=false,opts=shuf(Q.o.map(function(o,k){return {o:o,c:k===Q.a}}));
+show(tb()+'<div class="row"><div class="card" style="flex:1;align-items:center;justify-content:center;gap:8px;overflow:hidden"><div id="kr">'+kraken("angry",PT?170:230)+'</div><div class="bar" style="width:80%"><i id="hp" style="width:'+Math.round(hp/8*100)+'%"></i></div><div style="display:flex;align-items:center;gap:10px;font-size:18px">Oxygen <div class="tk">'+tanks()+'</div></div></div><div class="card" style="flex:1;justify-content:center"><div class="qn"><small>KRAKEN QUESTION '+(i+1)+' of 8</small>'+Q.q.replace("___","<b style='color:#ffd86b'>_____</b>")+'</div><div class="opts">'+opts.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o.o+'</button>'}).join("")+'</div></div></div>',function(){setL("happy",i===0?"The Kraken guards the trench! Answer to calm it down. You have 3 oxygen tanks.":"Next question!",i===0?"海怪守着海沟!答对题目让它平静。你有 3 个氧气瓶。":"下一题!",i>0);
+qa(".opt").forEach(function(b){b.onclick=function(){if(done)return;done=true;var ok=opts[+b.getAttribute("data-k")].c;qa(".opt").forEach(function(x,k){x.className+=" off";if(opts[k].c)x.className="opt ok off"});if(ok){hp--;$("#hp").style.width=Math.round(hp/8*100)+"%";var k=$("#kr").firstChild;k.setAttribute("class","kr hit");good("Direct hit! "+Q.why,"命中!");next()}else{b.className="opt no off";lives--;var k2=$("#kr").firstChild;k2.setAttribute("class","kr atk");bad("Oh no, an oxygen tank is gone! "+Q.why,"糟糕,少了一个氧气瓶!");next()}}})})
+function next(){later(function(){if(hp<=0){win()}else if(lives<=0){lose()}else{i++;round()}},2300)}}
+function win(){show(tb()+'<div class="row"><div class="card" style="flex:1;align-items:center;justify-content:center">'+kraken("calm",PT?200:260)+'</div><div class="card" style="flex:1;justify-content:center;gap:14px"><div class="big" style="color:#ffd86b">The Kraken is calm!</div><div style="font-size:24px;line-height:1.3">You answered every challenge. The trench is open.</div><button class="btn alt" id="pl">Collect the final pearl</button></div></div>',function(){ST.acc.boss="Won with "+lives+" tanks left";good("You calmed the Kraken!","你让海怪平静下来了!");confetti(80);$("#pl").onclick=function(){pearlGet(5)}})}
+function lose(){show(tb()+'<div class="row"><div class="card" style="flex:1;align-items:center;justify-content:center">'+kraken("angry",PT?170:230)+'</div><div class="card" style="flex:1;justify-content:center;gap:14px"><div class="big">Out of oxygen!</div><div style="font-size:24px;line-height:1.3">Surface, take a breath and try again with new questions.</div><button class="btn" id="rt">Dive again</button></div></div>',function(){setL("happy","Do not worry. Explorers try again!","别担心,探险家会再试一次!");$("#rt").onclick=function(){reset();round()}})}
+reset();round()};
+/* ---- CERT ---- */
+SCN.cert=function(){setDepth(6000);var a=ST.acc,d=new Date().toLocaleDateString();
+show('<div class="row"><div class="cert"><div style="font-size:18px;letter-spacing:3px">ABYSS ACADEMY</div><h1>Deep-Sea Explorer</h1><div style="font-size:18px">This certificate is awarded to</div><div class="nm">'+ST.name+'</div><div style="font-size:19px">for collecting all six pearls and calming the Kraken.</div><div style="margin-top:8px;font-size:15px">'+d+'</div></div><div class="card" style="flex:1;justify-content:center;gap:8px"><div style="font-size:22px;color:#ffd86b">Mission report</div><div class="fb">Sonar Sweep (first try): <b>'+(a.sonar||"-")+'</b></div><div class="fb">Glow Reef questions: <b>'+(a.reef||"-")+'</b></div><div class="fb">Wreck Builder: <b>'+(a.wreck||"-")+'</b></div><div class="fb">Valve Room: <b>'+(a.valve||"-")+'</b></div><div class="fb">Kraken Trench: <b>'+(a.boss||"-")+'</b></div><button class="btn blue" id="mp">Back to the map</button></div></div>'+seabed(),function(){sfxPearl();confetti(100);$("#mp").onclick=function(){go("map")}})};
+/* boot */
+window.addEventListener("resize",fit);fit();bgInit();SCN.intro();
+
+</script></body></html>
