@@ -51,7 +51,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#02030d;font-family:"T
 #bot{position:absolute;left:30px;top:540px;width:930px;display:flex;gap:16px;align-items:center}
 #walk{margin-left:auto}
 #exp{position:absolute;left:30px;top:458px;width:930px;min-height:120px;padding:14px 24px;background:rgba(0,0,0,.55);border:3px solid #35e07a;border-radius:22px;display:none;font-size:23px;line-height:1.25}
-#exp.on{display:block}#exp b{color:#7cffa8}
+#exp.on{display:block}#exp.wr{font-size:20px;line-height:1.3;top:452px}#exp b{color:#7cffa8}
 #lad{position:absolute;left:990px;top:14px;width:260px;display:flex;flex-direction:column-reverse;gap:3px}
 .rg{height:42px;display:flex;align-items:center;padding:0 14px;font-weight:900;font-size:20px;border-radius:8px;background:rgba(10,20,90,.65);color:#ff9d2e}
 .rg span{width:34px;color:#8aa0e8;font-size:16px}.rg.safe{color:#fff}.rg.cur{background:linear-gradient(#ff9d2e,#c25a00);color:#1a0d00}.rg.cur span{color:#1a0d00}.rg.done{color:#35e07a}
@@ -264,6 +264,109 @@ var RR=[
 [15,"A buyer asks to move settlement to tomorrow. Best response?","Pass it to the agent and both conveyancers, as all parties must agree and PEXA needs rebooking","Agree yourself","Move it alone","Ignore it","Settlement changes need everyone's agreement.","calendar"]
 ];
 RR.forEach(function(r){ADD('re',r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7])});
+var WHY=[
+["The purchaser is the buyer, not the seller.","A mortgagee is the lender who holds a mortgage over the property.","A lessee is a tenant under a lease, not a seller."],
+["The vendor is the seller.","A lessor is a landlord in a lease, not a buyer.","A trustee manages assets for others and is not the buyer in a sale."],
+["There is no job called a valuation agent behind these letters.","Vendor adviser is not what VA stands for.","VA stands for virtual assistant, not a verified agent."],
+["A tenant's application is a rental form, not a property being marketed.","A council notice is an official letter, not a listing.","A bank loan is finance, not a property."],
+["The owner is the landlord or vendor, not the person renting.","The buyer purchases the property rather than renting it.","The agent works for the owner and does not rent the property."],
+["The lessee is the tenant, not the landlord.","A vendor sells property rather than leasing it.","A mortgagor is a borrower who gives a mortgage over property."],
+["Printing the contract is an early step, not settlement.","An inspection happens before the purchase, not at settlement.","A deposit is not refunded at settlement; it goes towards the price."],
+["A strata report describes the shared parts of a building, not the agent's authority.","A land tax notice is a tax bill from the state.","A settlement statement lists the final figures after the sale."],
+["Commission is paid by the vendor, not charged to the buyer as a tax.","A bank loan fee is charged by a lender, not the agent.","A council charge is rates, not payment for selling."],
+["The agent's fee is commission, which is separate from the buyer's deposit.","A bank loan is borrowed money, not the buyer's own deposit.","A council charge is rates, not a deposit."],
+["A private sale is negotiated, not an open bidding event.","An inspection is a viewing, not a sale method.","A valuation estimates worth and does not sell the property."],
+["Weekly rent is payment for living there, not security held for the lease.","The agent's fee is separate from the bond.","A loan is borrowed money, not a security deposit."],
+["Land tax is a yearly state tax on land ownership.","Council rates fund local services.","A strata levy covers shared building costs."],
+["The buyer's lawyer acts for the buyer, not the vendor.","A tenant has no part in a sale contract.","A bank teller does not draft contracts."],
+["A listing website advertises properties; PEXA does not.","A loan comparison tool helps choose a lender, not settle a sale.","Council rates are paid in other ways, not via PEXA."],
+["The price is set by the vendor with the agent's advice.","Showing buyers through homes is the agent's job.","Collecting rent belongs to the property manager."],
+["Contract management agreement is not what CMA means in sales.","Council maintenance account is unrelated to pricing.","Client mail archive is not a sales term."],
+["There is no tax called General Sales Tax in Australia.","Government Stamp Tax is not the name of GST.","GST does not stand for Goods Settlement Tax."],
+["Contracts are signed after viewing, not at the open home.","Settlement is a later, separate step.","Rent is paid by tenants, not at an open home."],
+["Buying at auction describes the method of sale, not the stage of the building.","Deposit rules do not define off-the-plan.","It is about the stage of the building, not who the seller is."],
+["A lease is a rental agreement, not a form of ownership.","A mortgage is a loan, not ownership of a unit.","Land tax is a tax, not a type of title."],
+["Settlement is the last step, not the first.","Settlement cannot come before the contract exists.","Exchange makes the contract binding, so it follows the offer."],
+["Keys cannot be released before settlement is confirmed.","Confirmation comes after settlement, not before it.","Settlement happens on the day, so keys are not held for a week."],
+["Privacy duties apply every day, not only on weekdays.","Privacy applies to buyers, tenants and landlords as well.","The duty is not optional."],
+["Lease terms need written agreement from the owner, so you cannot change them yourself.","Ignoring the request is unhelpful; pass it on.","The owner decides through the manager, so you cannot just refuse."],
+["A lease is for renting, not for selling.","An invoice asks for payment and is not the sale contract.","A council notice is an official letter, not an agreement."],
+["A rates notice is a bill and does not prove ownership.","A utility bill shows services, not ownership.","An agency agreement appoints the agent, not the owner of the land."],
+["A mortgage is a loan secured on property.","A rent increase is a notice to tenants.","An auction bid is an offer to buy."],
+["1% is far too low for a standard NSW deposit.","25% is much higher than the usual deposit.","Deposits are normally a percentage, not a flat $1,000."],
+["The agent's personal account must never hold trust money.","The vendor does not get the deposit until settlement.","Operating funds must stay separate from trust money."],
+["Showing homes is an agent task.","Collecting rent is property management.","Commission is agreed between vendor and agent, not set by the buyer's solicitor."],
+["The purchaser pays the price, while the vendor pays the agent.","Banks do not pay commission.","The tenant is not part of the sale."],
+["Booking blindly could fail if banks and PEXA are closed.","A public holiday does not cancel the sale.","A weekend is also not a business day."],
+["The buyer is the purchaser.","A tenant rents the property.","The agent does not hold a mortgage."],
+["A rental listing is a different idea.","A property with tenants is not vacant.","Unsold does not describe vacancy at settlement."],
+["24 hours is much shorter than the standard period.","14 days is longer than the standard period.","NSW private treaty contracts generally do have a cooling-off period."],
+["$17,000 leaves out the GST.","$18,000 does not match 2% plus 10% GST.","$19,550 is an incorrect calculation."],
+["GST is 10%, not 5%.","GST is 10%, not 15%.","Commission is taxable, so GST applies."],
+["$15,150 only adds 1%.","$16,000 adds the wrong amount.","$15,500 adds about 3%, not 10%."],
+["$12,500 is about 2.1%, not 2.5%.","$1,500 is only 0.25%.","$24,000 is 4%, not 2.5%."],
+["A deposit is paid by the buyer, not out of proceeds.","Profit is not a payment to a third party.","Rent is paid to the landlord."],
+["Any agency selling describes an open listing.","Buyers do not choose the vendor's agent.","The agent earns commission when the property sells."],
+["A landlord's personal account must not hold the bond.","Bonds cannot be kept in the agency's operating account.","The bond is not returned to the tenant at the start of the lease."],
+["$100 is only 1%.","GST is 10% of the fee, not the full amount.","$1,100 is a wrong calculation."],
+["A list of agents is not a ledger.","A council document is unrelated.","A bond receipt shows only the bond."],
+["Eviction requires the proper legal process.","Ignoring arrears can cost the owner money.","Changing locks is not allowed."],
+["Desktops are not secure client storage.","Personal email is not secure.","Paper in a car can be lost or stolen."],
+["Open homes are unrelated to PEXA.","Cooling-off is unrelated to PEXA times.","A bank holiday is a date, not a cut-off time."],
+["A buyer's loan funds the purchase, it is not the vendor's proceeds.","Agency profit is separate from sale proceeds.","A deposit refund is not sale proceeds."],
+["Section 66W is a NSW certificate.","Section 10.7 is a NSW planning certificate.","Form 6 is not the Victorian vendor statement."],
+["Adjustments do not change the sale price.","Contract wording is not adjusted at settlement.","Agent bonuses are not settlement adjustments."],
+["The VA cannot approve access.","A neighbour has no authority.","Early access always needs the vendor's consent."],
+["Cancelled is the opposite of unconditional.","Paying a deposit does not make a contract unconditional.","A price change is not what unconditional means."],
+["Agent fees are not land tax.","Buyers pay transfer duty at settlement, not land tax.","A bond is a rental deposit, not a tax."],
+["Tenants do not buy the property.","Councils do not order pest inspections for buyers.","Banks may want valuations, but pest reports are ordered by the buyer."],
+["The VA cannot change legal wording.","Banks do not edit contracts.","The postman has no role in contracts."],
+["Waiting lets the deadline pass, which can cost the buyer or vendor.","Only the parties or their lawyers can end a contract.","Refunding a deposit is not the VA's decision."],
+["Never release keys without confirmed settlement.","A delay does not cancel the sale.","Staying silent leaves the agent unaware of the problem."],
+["Bond lodgement is required much sooner than the lease end.","One year is far too long.","Lodging is required, not optional."],
+["$6,000 is the agency's 30%.","$10,000 is 50%.","$15,000 is 75%."],
+["The agent cannot keep the deposit.","It is not returned automatically.","Banks are not entitled to the deposit."],
+["A workspace is not a chat group.","Rental portals handle tenancies.","A bank app is not PEXA."],
+["Contracts are private and must not be public.","A text photo is not secure.","Refusing a vendor is unhelpful."],
+["Names must match before exchange.","White-out is not an acceptable correction.","Sending it as is risks problems with the title."],
+["$6,800 is 40%, not 60%.","$11,220 adds GST incorrectly.","$17,000 is the full commission."],
+["Not all bills are allowed to be paid from trust money.","Ignoring it leaves the bill unpaid.","Moving money to cover it breaches trust rules."],
+["It is not a lunch budget.","A rental ad is marketing.","A listing sheet describes a property."],
+["$17,000 leaves out the GST.","$1,700 is only the GST.","$20,000 is not the right total."],
+["A tax is charged by government.","A rent increase is a notice to tenants.","A bond is a rental deposit."],
+["Guessing risks recording money against the wrong property.","Deleting the transfer loses the record.","Spending trust money is a breach."],
+["Full payment is made at settlement, not exchange.","Keys are handed over at settlement.","Title transfer happens at settlement."],
+["Trust deposits must stay out of operating funds.","The vendor is paid at settlement, not before.","Trust receipts must be recorded promptly."],
+["A rent roll is not an ID list.","A book of forms is not a rent roll.","Councils do not keep rent rolls."],
+["Backdating is dishonest.","Deleting hides the issue.","Sending it still breaks the honesty rule."],
+["The auction date is not an adjustment date.","Lease signing is a different date.","The listing date is not used for adjustments."],
+["A login is not authority.","Finance approval belongs to the buyer.","Councils do not authorise sales."],
+["Vacant possession is about occupancy.","A sunset clause deals with completion dates.","A deposit bond replaces a cash deposit."],
+["$1,700 is only 10% of $17,000.","$2,000 is not 20%.","$340 is just 2%."],
+["Bonds are not paid from operating funds.","Ignoring leaves the tenant waiting.","The agent cannot keep the bond."],
+["A phone number alone is not a valid tax invoice.","The buyer's name alone is not enough.","Invoices must show details."],
+["It does not stand for a bank note.","It is not an agent name.","ABN is Australian Business Number, not annual."],
+["Rent is not cancelled by a sale.","Tenants do not pay double.","The agent cannot keep the rent."],
+["5 business days is a private treaty period.","14 days does not apply at auction.","48 hours is not a standard period."],
+["BAS is not a bank summary.","It is not a buyer form.","It is not an agency schedule."],
+["Buyers do not have to keep paying after the date.","Moving in is not allowed.","Losing the deposit would be unfair."],
+["Keeping client money is a breach.","Spending it is a breach.","Donating it is not allowed."],
+["Established homes are input-taxed, so there is no GST on the price.","GST is not only for buyers.","Commission is not GST-free."],
+["Printing receipts is not reconciliation.","Deleting files is not reconciliation.","Paying late is not reconciliation."],
+["Bank statements are not attached to the contract.","Invoices and photos are not prescribed documents.","Tenant documents are not part of a sale contract."],
+["Releasing keys before funds is wrong.","Deposits are not refunded to the vendor.","The VA cannot cancel the contract."],
+["The vendor is paid last, after costs and payouts.","Agents are paid from proceeds, not before.","The buyer's funds pay the price."],
+["The VA cannot release trust money.","The agent alone cannot release trust money.","The tenant has no role."],
+["BAS does not file contracts.","BAS does not register title.","BAS does not pay rent."],
+["Ignoring the change is risky.","Deleting the old file loses records.","The bank needs the right details, but the agent comes first."],
+["Section 10.7 is a planning certificate.","Section 603 is a rates certificate.","Section 32 is a Victorian statement."],
+["Reconciliation is regular, not only at tax time.","Differences must be investigated, not ignored.","Merging breaches trust rules."],
+["It is not normal practice.","There is no Friday rule.","It is not a tax deduction."],
+["It is not a rent notice.","It is not a cooling-off notice.","It is not an auction rule."],
+["Time is of the essence means strict, not flexible.","The date is not cancelled.","The deposit is not simply refunded."],
+["The VA cannot agree alone.","Moving the date alone is not allowed.","Ignoring the request wastes time."]
+];
+(function(){var n=0;CATS.re.Q.forEach(function(a){a.forEach(function(q){q.w=WHY[n++]})})})();
 function ICON(n){
 var P={
 ark:'<path d="M8 62h84l-12 22H20z" fill="#8a5a2b"/><rect x="34" y="38" width="32" height="24" fill="#d9a35c"/><path d="M30 38l20-16 20 16z" fill="#a8541f"/><path d="M8 34a42 42 0 0 1 84 0" fill="none" stroke="#ff5b5b" stroke-width="4"/><path d="M14 34a36 36 0 0 1 72 0" fill="none" stroke="#ffd34a" stroke-width="4"/><path d="M20 34a30 30 0 0 1 60 0" fill="none" stroke="#4ad87a" stroke-width="4"/><path d="M0 86q12-8 25 0t25 0t25 0t25 0v14H0z" fill="#2a8ae0"/>',
@@ -343,7 +446,7 @@ $('#cats').innerHTML=h;var c=document.querySelectorAll('.cat'),i;for(i=0;i<c.len
 function loadSeen(k){var s={};try{s=JSON.parse(localStorage.getItem('bq_seen_'+k)||'{}')}catch(e){}return s}
 function saveSeen(k,s){try{localStorage.setItem('bq_seen_'+k,JSON.stringify(s))}catch(e){}}
 function pickUnseen(seen,lv,n){var a=seen[lv]||[],pool=[],j;for(j=0;j<n;j++)if(a.indexOf(j)<0)pool.push(j);if(!pool.length){a=[];pool=[];for(j=0;j<n;j++)pool.push(j)}var c=pool[rnd(pool.length)];a.push(c);seen[lv]=a;return c}
-function start(k){var C=CATS[k],qs=[],i;var seen=loadSeen(k);for(i=0;i<15;i++){var p=C.Q[i],pi=pickUnseen(seen,i,p.length),q=p[pi],idx=shuf([0,1,2,3]);qs.push({q:q.q,o:idx.map(function(j){return q.o[j]}),a:idx.indexOf(0),e:q.e,art:q.art})}
+function start(k){var C=CATS[k],qs=[],i;var seen=loadSeen(k);for(i=0;i<15;i++){var p=C.Q[i],pi=pickUnseen(seen,i,p.length),q=p[pi],idx=shuf([0,1,2,3]);qs.push({q:q.q,w:idx.map(function(j){return j>0&&q.w?q.w[j-1]:null}),o:idx.map(function(j){return q.o[j]}),a:idx.indexOf(0),e:q.e,art:q.art})}
 saveSeen(k,seen);G={k:k,C:C,qs:qs,i:0,lf:{f:0,a:0,p:0},sel:-1,busy:false,gone:[]};cur={playing:true};show('s1');$('#cc').innerHTML='<b>'+C.name+'</b>';
 $('#life').innerHTML='<div class="lf" id="l5" title="50:50">50:50</div><div class="lf" id="la" title="Ask the Audience"><svg viewBox="0 0 40 40"><g fill="#ffd34a"><rect x="4" y="22" width="7" height="14"/><rect x="15" y="10" width="7" height="26"/><rect x="26" y="16" width="7" height="20"/></g></svg></div><div class="lf" id="lp" title="Phone a Friend"><svg viewBox="0 0 40 40"><path d="M8 10q-2 12 10 22q6 4 10 0l4-4q2-2 0-4l-6-4q-2-1-4 1l-2 2q-4-2-8-8l2-2q2-2 1-4l-4-6q-2-2-4-1z" fill="#ffd34a"/></svg></div>';
 $('#l5').onclick=function(){useLife('f')};$('#la').onclick=function(){useLife('a')};$('#lp').onclick=function(){useLife('p')};
@@ -360,7 +463,7 @@ function pick(i){if(G.busy)return;G.sel=i;var a=document.querySelectorAll('.an')
 $('#yes').onclick=function(){lock()};$('#no').onclick=function(){G.sel=-1;$('#conf').className='';for(var k=0;k<4;k++)a[k].className='an'+(G.gone.indexOf(k)>-1?' gone':'')}}
 function lock(){G.busy=true;$('#conf').className='';$('#bot').style.display='none';var a=document.querySelectorAll('.an'),k;for(k=0;k<4;k++)a[k].className+=' lock';sfx('lock');var q=G.qs[G.i];
 setTimeout(function(){a[q.a].className='an ok';if(G.sel==q.a){sfx('ok');confetti(45);var last=G.i==14;var e=$('#exp');e.className='on';e.innerHTML='<b>Correct!</b> '+q.e+'<br><br><button class="btn" id="nx">'+(last?'Claim the prize!':'Next question')+'</button>';$('#nx').onclick=function(){if(last)end('win',LADDER[14]);else{G.i++;ask()}}}
-else{a[G.sel].className='an bad';sfx('bad');var s=0,j;for(j=0;j<SAFE.length;j++)if(G.i>SAFE[j])s=LADDER[SAFE[j]];var e2=$('#exp');e2.className='on';e2.style.borderColor='#ff5a5a';e2.innerHTML='<b style="color:#ff9a9a">Not quite.</b> '+q.e+'<br><br><button class="btn" id="nx">Continue</button>';$('#nx').onclick=function(){e2.style.borderColor='#35e07a';end('lose',s)}}},2400)}
+else{a[G.sel].className='an bad';sfx('bad');var s=0,j;for(j=0;j<SAFE.length;j++)if(G.i>SAFE[j])s=LADDER[SAFE[j]];var e2=$('#exp');e2.className='on wr';e2.style.borderColor='#ff5a5a';var ch=q.o[G.sel],why=q.w&&q.w[G.sel]?'<b style="color:#ff9a9a">Why not "'+ch+'"?</b> '+q.w[G.sel]+'<br>':'';e2.innerHTML=why+'<b style="color:#7cffa8">Correct answer: '+q.o[q.a]+'.</b> '+q.e+'<br><br><button class="btn" id="nx">Continue</button>';$('#nx').onclick=function(){e2.style.borderColor='#35e07a';end('lose',s)}}},2400)}
 function closeOv(){var o=document.querySelectorAll('.ov'),i;for(i=0;i<o.length;i++)o[i].className='ov'}
 function useLife(t){if(G.busy||G.lf[t])return;var q=G.qs[G.i];G.lf[t]=1;sfx('life');
 if(t=='f'){$('#l5').className='lf used';var w=[],i;for(i=0;i<4;i++)if(i!=q.a)w.push(i);w=shuf(w);G.gone=[w[0],w[1]];var a=document.querySelectorAll('.an');for(i=0;i<2;i++)a[G.gone[i]].className='an gone';if(G.sel>-1&&G.gone.indexOf(G.sel)>-1){G.sel=-1;$('#conf').className=''}}
