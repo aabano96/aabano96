@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>The Big Question</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#02030d;font-family:"Trebuchet MS","Avenir Next",Verdana,sans-serif;color:#fff}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;transform-origin:50% 50%;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#14246e 0%,#0a1240 45%,#04061c 100%)}
+.beam{position:absolute;top:-80px;width:260px;height:900px;background:linear-gradient(rgba(120,170,255,.28),rgba(120,170,255,0));transform-origin:50% 0;pointer-events:none;filter:blur(6px);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+.b1{left:120px;animation:sw1 7s ease-in-out infinite}.b2{left:900px;animation:sw2 8s ease-in-out infinite}.b3{left:520px;opacity:.6;animation:sw1 11s ease-in-out infinite reverse}
+@keyframes sw1{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(20deg)}}@keyframes sw2{0%,100%{transform:rotate(26deg)}50%{transform:rotate(-18deg)}}
+.floor{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(255,255,255,0),rgba(70,110,255,.22));border-top:2px solid rgba(120,160,255,.25)}
+.scr{position:absolute;inset:0;display:none}.scr.on{display:block}
+.gold{background:linear-gradient(#ffe38a,#f2a81e 55%,#b9770c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#logo{position:absolute;left:0;right:0;top:34px;text-align:center}
+#logo h1{margin:0;font-family:Georgia,serif;font-size:84px;letter-spacing:6px;font-weight:900;filter:drop-shadow(0 6px 0 #5a3500) drop-shadow(0 0 24px rgba(255,190,60,.55))}
+#logo p{margin:6px 0 0;font-size:26px;color:#a8c4ff;letter-spacing:3px}
+.cats{position:absolute;left:0;right:0;top:200px;display:flex;justify-content:center;gap:50px}
+.cat{width:470px;height:410px;cursor:pointer;border:4px solid #ffcf4a;border-radius:26px;background:linear-gradient(#162a8a,#0a1450);box-shadow:0 0 0 4px #0a1450,0 0 36px rgba(255,200,80,.35),0 12px 0 #000;overflow:hidden;position:relative;transition:transform .15s}
+.cat:hover{transform:translateY(-6px) scale(1.02)}.cat:active{transform:translateY(2px)}
+.cat svg{display:block;width:100%;height:250px}
+.cat h2{margin:12px 20px 0;font-family:Georgia,serif;font-size:34px;color:#ffe38a}
+.cat p{margin:4px 20px;font-size:21px;color:#b8cbff}
+.cat .go{position:absolute;right:18px;bottom:14px;font-weight:900;font-size:22px;background:#ff8a1f;border-radius:30px;padding:8px 22px;box-shadow:0 4px 0 #8a4300}
+#mus{position:absolute;left:30px;bottom:16px;z-index:30;font-size:20px;font-weight:800;color:#fff;background:rgba(0,0,0,.45);border:3px solid #ffcf4a;border-radius:30px;padding:8px 20px;cursor:pointer}
+#hub{position:absolute;left:20px;top:16px;z-index:30;font-size:18px;font-weight:800;color:#fff;background:rgba(0,0,0,.45);border:3px solid #6f86d6;border-radius:30px;padding:8px 18px;text-decoration:none}
+/* game */
+#top2{position:absolute;left:30px;top:16px;display:flex;gap:12px;align-items:center}
+.chip{background:rgba(0,0,0,.5);border:3px solid #6f86d6;border-radius:30px;padding:6px 18px;font-weight:800;font-size:20px}
+.chip b{color:#ffcf4a}
+#life{position:absolute;left:640px;top:12px;display:flex;gap:16px}
+.lf{width:92px;height:56px;border-radius:50%/50%;border:4px solid #ffcf4a;background:linear-gradient(#1a2fa0,#0a1450);box-shadow:0 0 14px rgba(255,200,80,.4);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:21px;cursor:pointer;position:relative}
+.lf svg{width:34px;height:34px}.lf.used{opacity:.4;pointer-events:none;filter:grayscale(1)}
+.lf.used::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:5px;background:#ff3b3b;transform:rotate(-30deg);border-radius:4px}
+#qwrap{position:absolute;left:30px;top:90px;width:930px}
+#art{position:absolute;left:0;top:0;width:128px;height:128px;border:4px solid #ffcf4a;border-radius:22px;background:radial-gradient(#2d46c8,#0a1450);box-shadow:0 0 22px rgba(255,200,80,.3)}
+#art svg{width:100%;height:100%}
+#qbox{position:absolute;left:148px;top:0;width:782px;height:128px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 38px;font-size:28px;font-weight:700;line-height:1.2;background:linear-gradient(#1c2fa6,#0b1658);clip-path:polygon(3% 0,97% 0,100% 50%,97% 100%,3% 100%,0 50%)}
+#qbox.s{font-size:24px}#qbox.xs{font-size:21px}
+#qwrapb{position:absolute;left:148px;top:0;width:782px;height:128px;background:linear-gradient(#ffe38a,#c98a14);clip-path:polygon(3% 0,97% 0,100% 50%,97% 100%,3% 100%,0 50%);transform:scale(1.012)}
+#ans{position:absolute;left:30px;top:250px;width:930px;display:grid;grid-template-columns:1fr 1fr;gap:20px 26px}
+.an{position:relative;height:92px;cursor:pointer;background:linear-gradient(#ffe38a,#c98a14);clip-path:polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%);transition:transform .1s}
+.an i{position:absolute;inset:4px;background:linear-gradient(#1c2fa6,#0b1658);clip-path:polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%);display:flex;align-items:center;padding:0 48px 0 28px;font-style:normal;font-size:23px;font-weight:700;line-height:1.1}
+.an i em{color:#ff9d2e;font-style:normal;font-weight:900;margin-right:14px;font-size:26px}
+.an:hover{transform:scale(1.015)}.an:active{transform:scale(.98)}
+.an.sel{background:linear-gradient(#fff,#ff9d2e)}.an.sel i{background:linear-gradient(#ff9d2e,#c25a00);color:#1a0d00}.an.sel i em{color:#1a0d00}
+.an.ok{background:#fff}.an.ok i{background:linear-gradient(#35e07a,#0a8a3a);color:#fff;animation:fl .35s 4}.an.ok i em{color:#fff}
+.an.bad i{background:linear-gradient(#ff5a5a,#a01616)}.an.bad i em{color:#fff}
+.an.gone{opacity:.12;pointer-events:none}.an.lock{pointer-events:none}
+@keyframes fl{50%{filter:brightness(1.8)}}
+#conf{position:absolute;left:30px;top:456px;width:930px;height:58px;display:none;align-items:center;justify-content:center;gap:22px;font-size:24px;font-weight:800}
+#conf.on{display:flex}
+.btn{font-family:inherit;font-weight:900;font-size:24px;color:#fff;background:linear-gradient(#ffa13a,#e0620a);border:3px solid #ffe3a0;border-radius:40px;padding:10px 34px;box-shadow:0 5px 0 #7a3600;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #7a3600}.btn.g{background:linear-gradient(#35e07a,#0a8a3a);box-shadow:0 5px 0 #05501f}.btn.r{background:linear-gradient(#ff5a5a,#a01616);box-shadow:0 5px 0 #5a0a0a}.btn.k{background:linear-gradient(#3a4a9a,#1c2a6a);box-shadow:0 5px 0 #0a1040}
+#bot{position:absolute;left:30px;top:540px;width:930px;display:flex;gap:16px;align-items:center}
+#walk{margin-left:auto}
+#exp{position:absolute;left:30px;top:458px;width:930px;min-height:120px;padding:14px 24px;background:rgba(0,0,0,.55);border:3px solid #35e07a;border-radius:22px;display:none;font-size:23px;line-height:1.25}
+#exp.on{display:block}#exp b{color:#7cffa8}
+#lad{position:absolute;left:990px;top:14px;width:260px;display:flex;flex-direction:column-reverse;gap:3px}
+.rg{height:42px;display:flex;align-items:center;padding:0 14px;font-weight:900;font-size:20px;border-radius:8px;background:rgba(10,20,90,.65);color:#ff9d2e}
+.rg span{width:34px;color:#8aa0e8;font-size:16px}.rg.safe{color:#fff}.rg.cur{background:linear-gradient(#ff9d2e,#c25a00);color:#1a0d00}.rg.cur span{color:#1a0d00}.rg.done{color:#35e07a}
+.ov{position:absolute;inset:0;background:rgba(2,4,20,.78);display:none;z-index:40;align-items:center;justify-content:center}.ov.on{display:flex}
+.pn{width:760px;padding:26px 34px;background:linear-gradient(#162a8a,#0a1450);border:4px solid #ffcf4a;border-radius:26px;box-shadow:0 0 40px rgba(255,200,80,.4);text-align:center}
+.pn h3{margin:0 0 14px;font-family:Georgia,serif;font-size:36px;color:#ffe38a}
+#bars{display:flex;gap:30px;justify-content:center;align-items:flex-end;height:240px;margin:6px 0 10px}
+.bar{width:100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar div{width:100%;background:linear-gradient(#ffa13a,#e0620a);border-radius:10px 10px 0 0;transition:height 1.2s;height:0;min-height:0}
+.bar b{font-size:24px;margin-top:6px;color:#ffe38a}.bar u{text-decoration:none;font-weight:900;margin-bottom:4px}
+#phn{font-size:26px;line-height:1.3;min-height:150px;text-align:left}
+#fin{position:absolute;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 40%,rgba(20,36,110,.96),rgba(2,4,20,.97));display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+#fin.on{display:flex}#fin h1{font-family:Georgia,serif;font-size:76px;margin:0}#fin .amt{font-size:110px;font-weight:900;margin:6px 0 4px;font-family:Georgia,serif;filter:drop-shadow(0 6px 0 #5a3500)}#fin p{font-size:28px;color:#b8cbff;margin:4px 0 22px;max-width:900px}
+#cv{position:absolute;inset:0;pointer-events:none;z-index:60}
+</style></head><body><div id="stage"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="floor"></div>
+<a id="hub" href="/">&lt; Classroom</a><div id="mus">Music: ON</div>
+<div class="scr on" id="s0"><div id="logo"><h1 class="gold">THE BIG QUESTION</h1><p>15 QUESTIONS &middot; 3 LIFELINES &middot; ONE BIG PRIZE</p></div><div class="cats" id="cats"></div></div>
+<div class="scr" id="s1"><div id="top2"><div class="chip" id="cc"></div><div class="chip" id="qn"></div></div><div id="life"></div><div id="qwrap"><div id="art"></div><div id="qwrapb"></div><div id="qbox"></div></div><div id="ans"></div><div id="conf"><span>Final answer?</span><button class="btn g" id="yes">Final answer</button><button class="btn k" id="no">Change</button></div><div id="exp"></div><div id="bot"><button class="btn r" id="walk"></button></div><div id="lad"></div></div>
+<div class="ov" id="ovA"><div class="pn"><h3>Ask the Audience</h3><div id="bars"></div><button class="btn" onclick="closeOv()">Thanks!</button></div></div>
+<div class="ov" id="ovP"><div class="pn"><h3 id="pt">Phone a Friend</h3><div id="phn"></div><button class="btn" id="pb" onclick="closeOv()" style="margin-top:10px">Thanks!</button></div></div>
+<div class="ov" id="ovW"><div class="pn"><h3>Walk away?</h3><p style="font-size:26px;margin:0 0 18px" id="wt"></p><button class="btn g" id="wy">Take the money</button> &nbsp; <button class="btn k" onclick="closeOv()">Keep playing</button></div></div>
+<div id="fin"><h1 class="gold" id="ft"></h1><div class="amt gold" id="fa"></div><p id="fp"></p><div><button class="btn g" id="fagain">Play again</button> &nbsp; <button class="btn k" id="fcat">Change category</button></div></div>
+<canvas id="cv" width="1280" height="720"></canvas>
+</div><script>
+var CATS={
+bible:{name:'Bible Trivia',tag:'From easy to really hard',contact:'Pastor Mike',aud:'The Church Crowd',def:'cross',
+Q:[
+[{q:'Who built the ark to survive the great flood?',o:['Noah','Moses','Abraham','Joseph'],e:'Noah built the ark by God\'s command. (Genesis 6-8)',art:'ark'},{q:'Who was the first man God created?',o:['Adam','Cain','Seth','Enoch'],e:'Adam was formed from the dust of the ground. (Genesis 2)',art:'tree'}],
+[{q:'In which garden did Adam and Eve first live?',o:['Eden','Gethsemane','Babylon','Gilgal'],e:'The garden of Eden. (Genesis 2)',art:'tree'},{q:'Which brother did Cain kill?',o:['Abel','Seth','Esau','Aaron'],e:'Cain killed his brother Abel. (Genesis 4)',art:'stone'}],
+[{q:'Who was swallowed by a great fish after running away from God\'s call?',o:['Jonah','Peter','Elijah','Paul'],e:'Jonah was in the fish for three days and three nights. (Jonah 1-2)',art:'fish'},{q:'Who led the Israelites through the Red Sea?',o:['Moses','Joshua','Aaron','Caleb'],e:'God parted the sea through Moses. (Exodus 14)',art:'fish'}],
+[{q:'How many disciples did Jesus choose to follow him closely?',o:['12','7','10','70'],e:'Jesus chose twelve apostles. (Luke 6:13)',art:'cross'},{q:'Who was the mother of Jesus?',o:['Mary','Martha','Elizabeth','Ruth'],e:'Mary, a young woman of Nazareth. (Luke 1)',art:'cross'}],
+[{q:'Which young shepherd defeated the giant Goliath?',o:['David','Saul','Jonathan','Samson'],e:'David used a sling and a stone. (1 Samuel 17)',art:'stone'},{q:'Who was Ruth\'s mother-in-law?',o:['Naomi','Orpah','Hannah','Deborah'],e:'Naomi. Ruth said: "Where you go I will go." (Ruth 1)',art:'book'}],
+[{q:'Who was thrown into a den of lions for praying to God?',o:['Daniel','Joseph','Shadrach','Elisha'],e:'Daniel, and God shut the lions\' mouths. (Daniel 6)',art:'lion'},{q:'On which mountain did Moses receive the Ten Commandments?',o:['Sinai','Carmel','Zion','Olives'],e:'Mount Sinai. (Exodus 19-20)',art:'scroll'}],
+[{q:'What was the first miracle of Jesus recorded in John\'s Gospel?',o:['Turning water into wine','Walking on water','Healing a blind man','Feeding the 5,000'],e:'At the wedding in Cana. (John 2)',art:'wine'},{q:'Which Gospel was written by a doctor?',o:['Luke','Mark','John','Matthew'],e:'Luke the physician wrote Luke and Acts. (Colossians 4:14)',art:'book'}],
+[{q:'Which book of the Bible comes right after Psalms?',o:['Proverbs','Job','Isaiah','Ecclesiastes'],e:'Psalms, then Proverbs, then Ecclesiastes.',art:'book'},{q:'Who was the first Christian martyr?',o:['Stephen','James','Paul','Philip'],e:'Stephen was stoned in Jerusalem. (Acts 7)',art:'stone'}],
+[{q:'Who was the mother of the prophet Samuel?',o:['Hannah','Ruth','Naomi','Rachel'],e:'Hannah prayed for a son and dedicated him to God. (1 Samuel 1)',art:'crown'},{q:'Who was the mother of John the Baptist?',o:['Elizabeth','Anna','Mary','Salome'],e:'Elizabeth, the cousin of Mary. (Luke 1)',art:'crown'}],
+[{q:'Which prophet was taken up to heaven in a whirlwind with chariots of fire?',o:['Elijah','Elisha','Isaiah','Ezekiel'],e:'Elijah, and Elisha received his cloak. (2 Kings 2)',art:'flame'},{q:'Which king asked God for wisdom instead of riches?',o:['Solomon','David','Hezekiah','Josiah'],e:'Solomon at Gibeon. (1 Kings 3)',art:'crown'}],
+[{q:'Who was chosen by lot to replace Judas Iscariot as an apostle?',o:['Matthias','Barnabas','Silas','Timothy'],e:'Matthias. (Acts 1:26)',art:'dice'},{q:'Who was the high priest when Jesus was put on trial?',o:['Caiaphas','Annas Jr.','Gamaliel','Eli'],e:'Caiaphas, the high priest that year. (Matthew 26)',art:'scroll'}],
+[{q:'Which prophetess judged Israel from under a palm tree and worked with Barak?',o:['Deborah','Huldah','Miriam','Jael'],e:'Deborah. (Judges 4:4-5)',art:'palm'},{q:'Who was Jeremiah\'s faithful scribe?',o:['Baruch','Ezra','Nehemiah','Mordecai'],e:'Baruch wrote down Jeremiah\'s words. (Jeremiah 36)',art:'scroll'}],
+[{q:'Which left-handed judge killed the Moabite king Eglon?',o:['Ehud','Gideon','Othniel','Shamgar'],e:'Ehud. (Judges 3:15-21)',art:'scroll'},{q:'Which prophet was told to marry a woman named Gomer?',o:['Hosea','Joel','Amos','Micah'],e:'Hosea, as a picture of God\'s faithful love. (Hosea 1)',art:'book'}],
+[{q:'Which king of Babylon saw mysterious writing on the wall at a feast?',o:['Belshazzar','Nebuchadnezzar','Darius','Cyrus'],e:'Belshazzar, and Daniel read the message. (Daniel 5)',art:'hand'},{q:'Which Gentile soldier\'s household was the first to hear the gospel from Peter?',o:['Cornelius','Julius','Festus','Felix'],e:'Cornelius the centurion at Caesarea. (Acts 10)',art:'cross'}],
+[{q:'Which king of Israel reigned for only seven days?',o:['Zimri','Elah','Shallum','Omri'],e:'Zimri, who burned the palace over himself. (1 Kings 16:15-18)',art:'crown'},{q:'Who wrote down Paul\'s letter to the Romans as his scribe?',o:['Tertius','Silas','Tychicus','Timothy'],e:'Tertius, who greets the readers himself. (Romans 16:22)',art:'scroll'}]
+]},
+re:{name:'Real Estate VA',tag:'Contracts, settlement and commissions: Australian case studies',contact:'Sarah (Agency Manager)',aud:'The Sales Team',def:'house',
+Q:[
+[{q:'In a property sale, what is the seller called in the contract?',o:['Vendor','Purchaser','Mortgagee','Lessee'],e:'The seller is the vendor. The buyer is the purchaser.',art:'house'},{q:'What is the buyer called in a contract of sale?',o:['Purchaser','Vendor','Lessor','Trustee'],e:'The buyer is the purchaser.',art:'house'}],
+[{q:'Which document appoints an agent to sell a property for the owner?',o:['Agency agreement','Strata report','Land tax notice','Settlement statement'],e:'The agency (or listing) agreement sets the agent\'s authority, fees and term.',art:'doc'},{q:'What is agent commission?',o:['A fee for selling, usually a percentage of the sale price','A tax paid by the buyer','A bank loan fee','A council charge'],e:'Commission is negotiated and set out in the agency agreement.',art:'dollar'}],
+[{q:'Your conveyancer says settlement will happen on PEXA. What is PEXA?',o:['An online platform for electronic settlements and lodgement','A property listing website','A bank loan comparison tool','A council rates payment portal'],e:'PEXA lets lawyers, conveyancers and banks settle and lodge digitally.',art:'doc'},{q:'What does a conveyancer do?',o:['Handles the legal work of transferring property','Sets the sale price','Shows buyers through homes','Collects the rent'],e:'A conveyancer (or solicitor) manages the legal transfer of ownership.',art:'stamp'}],
+[{q:'Case study: the offer is accepted on Monday. Which is the usual order of a sale?',o:['Offer accepted, contract prepared and signed, exchange, settlement','Settlement, exchange, offer, contract','Contract, settlement, offer, exchange','Exchange, offer, settlement, contract'],e:'Offer, contract, exchange (binding), then settlement.',art:'steps'},{q:'Case study: settlement day. Which order is right?',o:['Settlement completes on PEXA, conveyancers confirm, agent releases the keys','Keys released, then settlement, then confirmation','Confirmation, keys, then settlement','Keys first, settlement next week'],e:'Never release keys until settlement is confirmed.',art:'key'}],
+[{q:'In NSW, the standard deposit on a contract for sale is usually...',o:['10% of the price','1% of the price','25% of the price','A flat $1,000'],e:'10% is the usual deposit in NSW and Victoria.',art:'dollar'},{q:'Where is the buyer\'s deposit normally held until settlement?',o:['In a trust account','In the agent\'s personal account','In the vendor\'s everyday account','In the agency\'s operating account'],e:'Deposits are held as trust money until settlement or as the contract directs.',art:'dollar'}],
+[{q:'Case study: a NSW buyer signs a private treaty contract on Monday. The standard cooling-off period is...',o:['5 business days','24 hours','14 days','None'],e:'NSW residential contracts usually have a 5 business day cooling-off period.',art:'calendar'},{q:'Case study: a home sells for $850,000. The agent charges 2% plus GST. What is the total commission invoice?',o:['$18,700','$17,000','$18,000','$19,550'],e:'2% of $850,000 is $17,000, plus 10% GST of $1,700 gives $18,700.',art:'dollar'}],
+[{q:'A new tenant pays a rental bond. Where must it be lodged?',o:['With the state or territory bond authority','In the landlord\'s personal account','In the agency\'s operating account','Back with the tenant'],e:'Bonds are held by the state or territory authority, not by the agent.',art:'key'},{q:'Commission is $10,000 excluding GST. How much GST is added?',o:['$1,000','$100','$10,000','$1,100'],e:'GST is 10% of the price, so $1,000.',art:'dollar'}],
+[{q:'In Victoria, which document must a vendor give the buyer before the contract is signed?',o:['Section 32 vendor statement','Section 66W certificate','Section 10.7 certificate','Form 6'],e:'The Section 32 statement discloses title, rates, zoning and more.',art:'doc'},{q:'On a settlement statement, what are adjustments?',o:['Rates and water charges split between vendor and buyer to the settlement date','Changes to the sale price','Edits to the contract wording','Agent bonus payments'],e:'Council rates, water and similar charges are apportioned fairly.',art:'doc'}],
+[{q:'Case study: the buyer\'s finance clause expires Friday, but the loan isn\'t approved. Your first move as contracts VA?',o:['Alert the agent and conveyancer now and check the clause for extension or notice rules','Wait until after Friday','Cancel the contract yourself','Refund the deposit yourself'],e:'Deadlines matter. Flag it early so a written extension or notice can be sent in time.',art:'calendar'},{q:'Case study: on settlement day PEXA shows the buyer\'s funds have not arrived. You should...',o:['Alert the agent and chase the buyer\'s conveyancer. Do not release keys','Release the keys anyway','Tell the vendor the sale is cancelled','Wait until tomorrow without telling anyone'],e:'Keys stay put until settlement is confirmed.',art:'key'}],
+[{q:'Case study: the contract says "Jon Smith" but the buyer\'s ID says "John Smith". Before exchange you should...',o:['Flag it so it is corrected and re-signed or initialled','Leave it and fix after settlement','Correct it with white-out','Send it as is'],e:'Names must match the ID and the title transfer. Fix it before exchange.',art:'stamp'},{q:'Case study: commission is $17,000 ex GST and the agent\'s split is 60%. What is the agent\'s share?',o:['$10,200','$6,800','$11,220','$17,000'],e:'60% of $17,000 is $10,200.',art:'dollar'}],
+[{q:'What is exchange of contracts in a NSW sale?',o:['The signed counterparts are swapped, making the contract binding','The buyer pays the full price','The keys are handed over','Title moves at the Land Registry'],e:'After exchange the contract is binding, with cooling-off rights as applicable.',art:'handshake'},{q:'Case study: the buyer\'s deposit arrives by transfer. What do you do?',o:['Record it in the trust ledger, issue a receipt and keep it out of operating funds','Move it to the operating account','Pay it straight to the vendor','Leave it unrecorded until settlement'],e:'Trust money must be receipted and recorded promptly, and kept separate.',art:'dollar'}],
+[{q:'Which special condition lets a buyer withdraw if an inspection finds major defects?',o:['Subject to building and pest inspection','Vacant possession','Sunset clause','Deposit bond'],e:'A building and pest condition lets the buyer walk away or renegotiate.',art:'house'},{q:'Case study: a partner agency referred the buyer and is owed a 20% referral fee on $17,000 commission. What is the fee?',o:['$3,400','$1,700','$2,000','$340'],e:'20% of $17,000 is $3,400.',art:'handshake'}],
+[{q:'Case study: a buyer wins at auction and asks for their cooling-off rights. You say...',o:['Generally no cooling-off applies to a sale at auction','5 business days','14 days','48 hours'],e:'Auction sales generally have no statutory cooling-off period.',art:'gavel'},{q:'Accounting VA question: what does BAS stand for?',o:['Business Activity Statement','Bank Account Summary','Buyer Approval Sheet','Basic Agency Schedule'],e:'The BAS reports GST and other tax obligations to the ATO.',art:'doc'}],
+[{q:'A NSW contract is being prepared. Which pair of documents is normally attached for the buyer?',o:['Section 10.7 planning certificate and title search','Buyer\'s bank statement and ID','Agent\'s invoice and photos','Tenant references and bond receipt'],e:'Prescribed documents include the title, a planning certificate and a sewer diagram.',art:'doc'},{q:'Case study: settlement fails because the buyer is short of funds. What is your first step?',o:['Alert the agent and the vendor\'s solicitor straight away, and hold the keys','Release the keys and wait','Refund the vendor\'s deposit','Cancel the contract yourself'],e:'The vendor\'s solicitor decides the next step, which may include a notice to complete.',art:'gavel'}],
+[{q:'In NSW, which certificate lets a buyer waive their cooling-off period?',o:['Section 66W certificate','Section 10.7 certificate','Section 603 certificate','Section 32 statement'],e:'A solicitor signs the s66W certificate to waive cooling-off.',art:'stamp'},{q:'Trust account reconciliation. Which statement is correct?',o:['It is done regularly, matched to the ledger and bank statement, and differences are chased at once','It is only done at tax time','Differences can be ignored if small','Operating and trust funds may be merged'],e:'Regular reconciliation protects clients\' money and keeps the agency compliant.',art:'stamp'}]
+]}};
+var LADDER=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
+var SAFE=[4,9];
+function ICON(n){
+var P={
+ark:'<path d="M8 62h84l-12 22H20z" fill="#8a5a2b"/><rect x="34" y="38" width="32" height="24" fill="#d9a35c"/><path d="M30 38l20-16 20 16z" fill="#a8541f"/><path d="M8 34a42 42 0 0 1 84 0" fill="none" stroke="#ff5b5b" stroke-width="4"/><path d="M14 34a36 36 0 0 1 72 0" fill="none" stroke="#ffd34a" stroke-width="4"/><path d="M20 34a30 30 0 0 1 60 0" fill="none" stroke="#4ad87a" stroke-width="4"/><path d="M0 86q12-8 25 0t25 0t25 0t25 0v14H0z" fill="#2a8ae0"/>',
+tree:'<rect x="44" y="52" width="12" height="40" fill="#7a4a1f"/><circle cx="50" cy="38" r="28" fill="#2fae5a"/><circle cx="38" cy="30" r="14" fill="#47c874"/><circle cx="60" cy="44" r="6" fill="#e83a3a"/><circle cx="40" cy="48" r="6" fill="#e83a3a"/>',
+fish:'<ellipse cx="46" cy="52" rx="34" ry="22" fill="#4aa8ff"/><path d="M76 52l20-18v36z" fill="#2f7fd0"/><circle cx="30" cy="46" r="4" fill="#fff"/><circle cx="30" cy="46" r="2" fill="#000"/><path d="M0 84q12-8 25 0t25 0t25 0t25 0v16H0z" fill="#1f5fb0"/>',
+lion:'<circle cx="50" cy="50" r="40" fill="#e28a1f"/><circle cx="50" cy="52" r="26" fill="#f3c26a"/><circle cx="40" cy="46" r="4" fill="#222"/><circle cx="60" cy="46" r="4" fill="#222"/><path d="M44 58h12l-6 8z" fill="#7a3a1a"/><path d="M36 70q14 10 28 0" stroke="#7a3a1a" stroke-width="3" fill="none"/>',
+stone:'<path d="M14 80q30-70 72-60" stroke="#c9a46a" stroke-width="5" fill="none"/><circle cx="52" cy="48" r="14" fill="#a8b2c4" stroke="#6a7488" stroke-width="3"/>',
+wine:'<path d="M28 16h44l-4 30q-4 14-18 14T32 46z" fill="#e8f0ff"/><path d="M31 32h38l-2 14q-4 12-17 12t-17-12z" fill="#b0123a"/><rect x="47" y="60" width="6" height="24" fill="#cfd8f0"/><ellipse cx="50" cy="86" rx="20" ry="5" fill="#cfd8f0"/>',
+book:'<path d="M8 22q22-8 42 4v62q-20-12-42-4z" fill="#f6efd8" stroke="#a8791f" stroke-width="3"/><path d="M92 22q-22-8-42 4v62q20-12 42-4z" fill="#fff8e3" stroke="#a8791f" stroke-width="3"/><path d="M18 36q12-3 24 3M18 48q12-3 24 3M58 39q12-6 24-3M58 51q12-6 24-3" stroke="#b9a070" stroke-width="3" fill="none"/>',
+flame:'<path d="M50 6c6 18 28 28 28 52a28 28 0 0 1-56 0c0-12 6-18 12-26 2 10 8 12 10 12-4-14 0-28 6-38z" fill="#ff7a1a"/><path d="M50 40c4 12 16 16 16 32a16 16 0 0 1-32 0c0-8 4-12 8-18 2 6 6 8 6 8-2-8 0-16 2-22z" fill="#ffd34a"/>',
+dice:'<rect x="16" y="16" width="68" height="68" rx="12" fill="#fff" stroke="#8a8aa8" stroke-width="3"/><g fill="#1a1a3a"><circle cx="34" cy="34" r="6"/><circle cx="66" cy="34" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="34" cy="66" r="6"/><circle cx="66" cy="66" r="6"/></g>',
+palm:'<path d="M48 90q4-30-2-56" stroke="#8a5a2b" stroke-width="8" fill="none"/><path d="M46 34q-26-4-36 14q20-12 36-8zM46 34q-16-22-36-18q24 4 36 18zM46 34q10-24 38-20q-24 6-38 20zM46 34q26-6 44 12q-24-12-44-12z" fill="#2fae5a"/>',
+hand:'<rect x="6" y="20" width="88" height="64" fill="#8a6a50"/><path d="M6 44h88M6 64h88M30 20v24M60 20v24M45 44v20M75 44v20" stroke="#5a4030" stroke-width="3"/><path d="M22 36q10-12 22 0t22 0t22 0" stroke="#7cf0ff" stroke-width="5" fill="none"/>',
+crown:'<path d="M14 72l-6-40 26 20 16-30 16 30 26-20-6 40z" fill="#ffc83a" stroke="#a8730f" stroke-width="3"/><circle cx="50" cy="22" r="5" fill="#e83a3a"/><circle cx="12" cy="32" r="5" fill="#e83a3a"/><circle cx="88" cy="32" r="5" fill="#e83a3a"/><rect x="14" y="72" width="72" height="10" fill="#e0a020"/>',
+cross:'<g stroke="#ffe38a" stroke-width="3" opacity=".7"><path d="M50 50L50 0M50 50L100 20M50 50L0 20M50 50L100 70M50 50L0 70"/></g><rect x="42" y="16" width="16" height="70" rx="3" fill="#ffd34a"/><rect x="22" y="36" width="56" height="16" rx="3" fill="#ffd34a"/>',
+scroll:'<rect x="20" y="18" width="60" height="64" fill="#f6efd8"/><ellipse cx="20" cy="50" rx="7" ry="32" fill="#d9c28a"/><ellipse cx="80" cy="50" rx="7" ry="32" fill="#d9c28a"/><path d="M30 34h40M30 46h40M30 58h30" stroke="#a8861f" stroke-width="3"/>',
+house:'<path d="M8 48L50 12l42 36z" fill="#d94a3a"/><rect x="18" y="48" width="64" height="40" fill="#f6e3b8"/><rect x="42" y="60" width="16" height="28" fill="#8a5a2b"/><rect x="24" y="56" width="12" height="12" fill="#7cc8ff"/><rect x="64" y="56" width="12" height="12" fill="#7cc8ff"/>',
+key:'<circle cx="30" cy="40" r="20" fill="none" stroke="#ffd34a" stroke-width="9"/><path d="M48 48l40 36M70 70l-8 8M80 80l-8 8" stroke="#ffd34a" stroke-width="9" stroke-linecap="round"/>',
+doc:'<rect x="20" y="8" width="60" height="84" rx="5" fill="#fff"/><path d="M30 26h40M30 38h40M30 50h28" stroke="#9ab" stroke-width="4"/><path d="M30 76q8-14 12 0t14-2" stroke="#e0620a" stroke-width="4" fill="none"/>',
+gavel:'<rect x="14" y="22" width="44" height="22" rx="5" transform="rotate(35 36 33)" fill="#a8672b"/><rect x="40" y="46" width="12" height="46" rx="4" transform="rotate(35 46 69)" fill="#7a4a1f"/><rect x="50" y="84" width="46" height="8" rx="3" fill="#6a3a14"/>',
+handshake:'<path d="M6 40l24-12 20 8 20-8 24 12-14 28-16 6-16-8-16 8-16-6z" fill="#f3c9a0" stroke="#a87a50" stroke-width="3"/><path d="M34 48l14 12M52 44l16 16" stroke="#a87a50" stroke-width="3"/>',
+calendar:'<rect x="10" y="16" width="80" height="72" rx="8" fill="#fff"/><rect x="10" y="16" width="80" height="20" rx="8" fill="#e83a3a"/><g fill="#8a99c8"><rect x="20" y="46" width="12" height="10"/><rect x="44" y="46" width="12" height="10"/><rect x="68" y="46" width="12" height="10"/><rect x="20" y="66" width="12" height="10"/><rect x="44" y="66" width="12" height="10" fill="#e83a3a"/><rect x="68" y="66" width="12" height="10"/></g>',
+dollar:'<circle cx="50" cy="50" r="40" fill="#ffc83a" stroke="#a8730f" stroke-width="5"/><text x="50" y="68" font-size="54" font-weight="900" font-family="Georgia" text-anchor="middle" fill="#8a5a0a">$</text>',
+stamp:'<rect x="36" y="8" width="28" height="36" rx="6" fill="#d94a3a"/><rect x="26" y="44" width="48" height="16" rx="4" fill="#a8301f"/><rect x="14" y="66" width="72" height="14" rx="4" fill="#3a4a9a"/><path d="M26 90h48" stroke="#ffd34a" stroke-width="4"/>',
+steps:'<path d="M8 90v-16h22v-16h22v-16h22v-16h18v64z" fill="#ffd34a" stroke="#a8730f" stroke-width="3"/><path d="M62 12l14-10 8 14z" fill="#35e07a"/>'
+};
+return '<svg viewBox="0 0 100 100">'+(P[n]||P.cross)+'</svg>';
+}
+function CATART(k){
+if(k=='bible')return '<svg viewBox="0 0 470 250"><defs><radialGradient id="g1" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#162a8a"/></radialGradient></defs><rect width="470" height="250" fill="url(#g1)"/><g stroke="#fff3c0" stroke-width="3" opacity=".55"><path d="M235 120L235 0M235 120L350 0M235 120L120 0M235 120L470 40M235 120L0 40M235 120L470 120M235 120L0 120"/></g><g fill="#fff"><circle cx="60" cy="40" r="2.5"/><circle cx="420" cy="60" r="2.5"/><circle cx="110" cy="90" r="2"/><circle cx="380" cy="30" r="2"/></g><path d="M110 210q60-26 125 0q65-26 125 0v30H110z" fill="#e8d8a0"/><path d="M118 130q58-22 117 6v92q-58-28-117-6z" fill="#f6efd8" stroke="#a8791f" stroke-width="4"/><path d="M352 130q-58-22-117 6v92q58-28 117-6z" fill="#fff8e3" stroke="#a8791f" stroke-width="4"/><path d="M140 154q40-12 76 2M140 174q40-12 76 2M254 156q36-14 76-2M254 176q36-14 76-2" stroke="#b9a070" stroke-width="4" fill="none"/><path d="M200 80q12-30 36-26q-4-14 12-12q-4 14 10 18q30-10 40 10q-26 6-34 16q-30 16-64-6z" fill="#fff" stroke="#c8d8ff" stroke-width="2"/><circle cx="262" cy="48" r="2.5" fill="#222"/><path d="M270 50l10 4-10 2z" fill="#ffa030"/></svg>';
+return '<svg viewBox="0 0 470 250"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9d4a"/><stop offset=".6" stop-color="#ffd7a0"/><stop offset="1" stop-color="#7fb0ff"/></linearGradient></defs><rect width="470" height="250" fill="url(#g2)"/><circle cx="390" cy="70" r="34" fill="#fff3b0"/><g fill="#3a4a8a"><rect x="20" y="130" width="40" height="90"/><rect x="66" y="110" width="30" height="110"/><rect x="380" y="120" width="44" height="100"/><rect x="430" y="150" width="30" height="70"/></g><rect y="212" width="470" height="38" fill="#4aa84a"/><path d="M120 150L235 70l115 80z" fill="#d94a3a"/><rect x="138" y="150" width="194" height="66" fill="#f6e3b8"/><rect x="218" y="168" width="34" height="48" fill="#8a5a2b"/><rect x="156" y="164" width="38" height="30" fill="#7cc8ff" stroke="#fff" stroke-width="3"/><rect x="276" y="164" width="38" height="30" fill="#7cc8ff" stroke="#fff" stroke-width="3"/><rect x="60" y="150" width="6" height="70" fill="#7a4a1f"/><rect x="30" y="150" width="68" height="34" rx="4" fill="#fff" stroke="#d94a3a" stroke-width="4"/><text x="64" y="174" font-size="20" font-weight="900" font-family="Trebuchet MS" text-anchor="middle" fill="#d94a3a">SOLD</text><g transform="translate(396 176)"><circle cx="12" cy="12" r="12" fill="none" stroke="#ffd34a" stroke-width="6"/><path d="M22 18l32 22M44 36l-5 6M52 42l-5 6" stroke="#ffd34a" stroke-width="6" stroke-linecap="round"/></g></svg>';
+}
+function $(s){return document.querySelector(s)}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(n){return Math.floor(Math.random()*n)}
+function money(n){return '$'+n.toLocaleString('en-US')}
+/* ---------- audio ---------- */
+var AC=null,MG=null,MUSIC=true,trk=null,nextT=0,stp=0,tmr=null,NB=null,lvl=0;
+function A(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.9;MG.connect(AC.destination);var l=AC.sampleRate*.2,b=AC.createBuffer(1,l,AC.sampleRate),d=b.getChannelData(0);for(var i=0;i<l;i++)d[i]=Math.random()*2-1;NB=b}if(AC.state=='suspended')AC.resume()}catch(e){}}
+function nt(f,t,d,ty,v,f2){if(!AC)return;var o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.05)}
+function hat(t,v){if(!AC)return;var s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();s.buffer=NB;f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(f);f.connect(g);g.connect(MG);s.start(t);s.stop(t+.06)}
+function mf(m){return 440*Math.pow(2,(m-69)/12)}
+var MEN=[57,60,64,69,64,60,67,64,59,62,67,71,67,62,64,60];
+function stepDur(){return trk=='menu'?60/104/2:60/(78+lvl*3)/2}
+function play(s,t){
+var v=.08;
+if(trk=='menu'){var m=MEN[s%16];nt(mf(m),t,.35,'triangle',.09);if(s%8==0){nt(mf(45),t,1.6,'sawtooth',.045);nt(mf(52),t,1.6,'triangle',.05)}if(s%4==2)nt(mf(m+12),t,.25,'sine',.04);if(s%2==1)hat(t,.03)}
+else if(trk=='game'){var root=[45,45,43,41][Math.floor(s/16)%4];
+if(s%4==0)nt(mf(root-12),t,.5,'sine',.2,mf(root-12)*.9);
+if(s%16==0){nt(mf(root),t,2.4,'sawtooth',.03);nt(mf(root+3),t,2.4,'sawtooth',.026);nt(mf(root+7),t,2.4,'triangle',.04)}
+if(s%8==6)nt(mf(root+24),t,.9,'sine',.03);
+if(lvl>=3&&s%2==1)hat(t,.025+lvl*.003);
+if(lvl>=7&&s%8==4)nt(mf(root+12),t,.18,'square',.03);
+if(lvl>=11&&s%4==3)nt(mf(root+19),t,.12,'square',.025)}
+}
+function sched(){if(!AC||!trk||!MUSIC)return;while(nextT<AC.currentTime+.35){play(stp,nextT);nextT+=stepDur();stp++}}
+function track(n){A();trk=n;stp=0;if(AC)nextT=AC.currentTime+.1;if(!tmr)tmr=setInterval(sched,120)}
+function stopMus(){trk=null}
+function setMus(on){MUSIC=on;$('#mus').textContent='Music: '+(on?'ON':'OFF');if(on&&!trk&&cur)track(cur.playing?'game':'menu')}
+function sfx(k){if(!AC)return;var t=AC.currentTime;
+if(k=='lock'){nt(90,t,.5,'sine',.3,40);nt(200,t,.6,'sawtooth',.05,900)}
+else if(k=='ok'){[523,659,784,1047,1319].forEach(function(f,i){nt(f,t+i*.08,.5,'triangle',.14)});nt(262,t,1,'sawtooth',.05)}
+else if(k=='bad'){nt(220,t,.9,'sawtooth',.16,70);nt(165,t,.9,'square',.08,55)}
+else if(k=='win'){[523,659,784,1047,784,1047,1319,1568].forEach(function(f,i){nt(f,t+i*.15,.6,'triangle',.16);nt(f/2,t+i*.15,.6,'sawtooth',.05)})}
+else if(k=='life'){nt(300,t,.5,'sine',.15,1500);nt(900,t+.2,.3,'triangle',.1,1800)}
+else if(k=='pick'){nt(660,t,.12,'square',.07)}
+else if(k=='ring'){for(var i=0;i<3;i++){nt(880,t+i*.5,.12,'square',.07);nt(1040,t+i*.5+.15,.12,'square',.07)}}}
+/* ---------- confetti ---------- */
+var CP=[],cvT=null;
+function confetti(n){var c=$('#cv'),x=c.getContext('2d'),cl=['#ffd34a','#ff7a1a','#35e07a','#4ad8ff','#fff','#ff5a8a'];for(var i=0;i<n;i++)CP.push({x:Math.random()*1280,y:-20-Math.random()*300,vx:Math.random()*4-2,vy:2+Math.random()*4,r:5+Math.random()*7,c:cl[rnd(6)],a:Math.random()*6,va:Math.random()*.3-.15});
+if(!cvT)cvT=setInterval(function(){x.clearRect(0,0,1280,720);for(var i=CP.length-1;i>=0;i--){var p=CP[i];p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();if(p.y>740)CP.splice(i,1)}if(!CP.length){clearInterval(cvT);cvT=null;x.clearRect(0,0,1280,720)}},33)}
+/* ---------- game ---------- */
+var cur=null,G=null;
+function show(id){$('#hub').style.display=id=='s0'?'':'none';var s=document.querySelectorAll('.scr'),i;for(i=0;i<s.length;i++)s[i].className='scr'+(s[i].id==id?' on':'')}
+function menu(){$('#fin').className='';if(cur)cur.playing=false;show('s0');var h='',k;for(k in CATS){h+='<div class="cat" data-k="'+k+'">'+CATART(k)+'<h2>'+CATS[k].name+'</h2><p>'+CATS[k].tag+'</p><span class="go">PLAY</span></div>'}
+$('#cats').innerHTML=h;var c=document.querySelectorAll('.cat'),i;for(i=0;i<c.length;i++)c[i].onclick=function(){A();start(this.getAttribute('data-k'))};if(AC&&MUSIC)track('menu')}
+function start(k){var C=CATS[k],qs=[],i;for(i=0;i<15;i++){var p=C.Q[i],q=p[rnd(p.length)],idx=shuf([0,1,2,3]);qs.push({q:q.q,o:idx.map(function(j){return q.o[j]}),a:idx.indexOf(0),e:q.e,art:q.art})}
+G={k:k,C:C,qs:qs,i:0,lf:{f:0,a:0,p:0},sel:-1,busy:false,gone:[]};cur={playing:true};show('s1');$('#cc').innerHTML='<b>'+C.name+'</b>';
+$('#life').innerHTML='<div class="lf" id="l5" title="50:50">50:50</div><div class="lf" id="la" title="Ask the Audience"><svg viewBox="0 0 40 40"><g fill="#ffd34a"><rect x="4" y="22" width="7" height="14"/><rect x="15" y="10" width="7" height="26"/><rect x="26" y="16" width="7" height="20"/></g></svg></div><div class="lf" id="lp" title="Phone a Friend"><svg viewBox="0 0 40 40"><path d="M8 10q-2 12 10 22q6 4 10 0l4-4q2-2 0-4l-6-4q-2-1-4 1l-2 2q-4-2-8-8l2-2q2-2 1-4l-4-6q-2-2-4-1z" fill="#ffd34a"/></svg></div>';
+$('#l5').onclick=function(){useLife('f')};$('#la').onclick=function(){useLife('a')};$('#lp').onclick=function(){useLife('p')};
+track('game');lvl=0;ladder();ask()}
+function ladder(){var h='',i;for(i=0;i<15;i++){var c='rg'+(SAFE.indexOf(i)>-1?' safe':'')+(i==G.i?' cur':'')+(i<G.i?' done':'');h+='<div class="'+c+'"><span>'+(i+1)+'</span>'+money(LADDER[i])+'</div>'}$('#lad').innerHTML=h}
+function ask(){var q=G.qs[G.i];G.sel=-1;G.busy=false;lvl=G.i;$('#qn').innerHTML='Question <b>'+(G.i+1)+'</b> for <b>'+money(LADDER[G.i])+'</b>';
+$('#art').innerHTML=ICON(q.art||G.C.def);var b=$('#qbox');b.textContent=q.q;b.className=q.q.length>150?'xs':(q.q.length>85?'s':'');
+var h='',L=['A','B','C','D'],i;for(i=0;i<4;i++)h+='<div class="an" data-i="'+i+'"><i><em>'+L[i]+':</em>'+q.o[i]+'</i></div>';$('#ans').innerHTML=h;
+var a=document.querySelectorAll('.an');for(i=0;i<a.length;i++)a[i].onclick=function(){pick(parseInt(this.getAttribute('data-i'),10))};
+$('#conf').className='';$('#exp').className='';$('#bot').style.display='flex';
+var w=G.i==0?0:LADDER[G.i-1];$('#walk').textContent='Walk away with '+money(w);$('#walk').style.display=G.i==0?'none':'';$('#walk').onclick=function(){$('#wt').textContent='Take '+money(w)+' and stop here?';$('#ovW').className='ov on';$('#wy').onclick=function(){closeOv();end('walk',w)}};
+ladder();sfx('pick')}
+function pick(i){if(G.busy)return;G.sel=i;var a=document.querySelectorAll('.an'),k;for(k=0;k<4;k++)a[k].className='an'+(k==i?' sel':'')+(G.gone.indexOf(k)>-1?' gone':'');$('#conf').className='on';sfx('pick');
+$('#yes').onclick=function(){lock()};$('#no').onclick=function(){G.sel=-1;$('#conf').className='';for(var k=0;k<4;k++)a[k].className='an'+(G.gone.indexOf(k)>-1?' gone':'')}}
+function lock(){G.busy=true;$('#conf').className='';$('#bot').style.display='none';var a=document.querySelectorAll('.an'),k;for(k=0;k<4;k++)a[k].className+=' lock';sfx('lock');var q=G.qs[G.i];
+setTimeout(function(){a[q.a].className='an ok';if(G.sel==q.a){sfx('ok');confetti(45);var last=G.i==14;var e=$('#exp');e.className='on';e.innerHTML='<b>Correct!</b> '+q.e+'<br><br><button class="btn" id="nx">'+(last?'Claim the prize!':'Next question')+'</button>';$('#nx').onclick=function(){if(last)end('win',LADDER[14]);else{G.i++;ask()}}}
+else{a[G.sel].className='an bad';sfx('bad');var s=0,j;for(j=0;j<SAFE.length;j++)if(G.i>SAFE[j])s=LADDER[SAFE[j]];var e2=$('#exp');e2.className='on';e2.style.borderColor='#ff5a5a';e2.innerHTML='<b style="color:#ff9a9a">Not quite.</b> '+q.e+'<br><br><button class="btn" id="nx">Continue</button>';$('#nx').onclick=function(){e2.style.borderColor='#35e07a';end('lose',s)}}},2400)}
+function closeOv(){var o=document.querySelectorAll('.ov'),i;for(i=0;i<o.length;i++)o[i].className='ov'}
+function useLife(t){if(G.busy||G.lf[t])return;var q=G.qs[G.i];G.lf[t]=1;sfx('life');
+if(t=='f'){$('#l5').className='lf used';var w=[],i;for(i=0;i<4;i++)if(i!=q.a)w.push(i);w=shuf(w);G.gone=[w[0],w[1]];var a=document.querySelectorAll('.an');for(i=0;i<2;i++)a[G.gone[i]].className='an gone';if(G.sel>-1&&G.gone.indexOf(G.sel)>-1){G.sel=-1;$('#conf').className=''}}
+if(t=='a'){$('#la').className='lf used';var acc=Math.max(.35,.92-G.i*.045),sh=[0,0,0,0],i2,left=100,alive=[];for(i2=0;i2<4;i2++)if(G.gone.indexOf(i2)<0)alive.push(i2);var c=Math.round(acc*100+rnd(8)-4);if(c>97)c=97;sh[q.a]=c;var oth=alive.filter(function(x){return x!=q.a});var r=100-c;oth.forEach(function(x,n){var v=n==oth.length-1?r:Math.round(r*(Math.random()*.7));if(v>r)v=r;sh[x]=v;r-=v});
+var h='',L=['A','B','C','D'];for(i2=0;i2<4;i2++)h+='<div class="bar"><u>'+sh[i2]+'%</u><div data-h="'+(sh[i2]*2.0)+'"></div><b>'+L[i2]+'</b></div>';$('#bars').innerHTML=h;$('#ovA').className='ov on';setTimeout(function(){var d=document.querySelectorAll('.bar div'),k;for(k=0;k<d.length;k++)d[k].style.height=d[k].getAttribute('data-h')+'px'},60)}
+if(t=='p'){$('#lp').className='lf used';$('#pt').textContent='Calling '+G.C.contact+'...';$('#phn').innerHTML='';$('#pb').style.display='none';$('#ovP').className='ov on';sfx('ring');var good=Math.random()<Math.max(.4,.95-G.i*.05),alive2=[0,1,2,3].filter(function(x){return G.gone.indexOf(x)<0}),pickI=good?q.a:shuf(alive2.filter(function(x){return x!=q.a}))[0],L2=['A','B','C','D'];var sure=good&&G.i<8;
+var msg=sure?'"Oh, I know this one! It\'s <b>'+L2[pickI]+'</b>. I\'m pretty sure."':(good?'"Hmm... let me think. I\'d go with <b>'+L2[pickI]+'</b>, maybe 70% sure."':'"Tough one. My gut says <b>'+L2[pickI]+'</b>, but I\'m not certain. Sorry!"');
+setTimeout(function(){$('#pt').textContent=G.C.contact+' is on the line';$('#phn').innerHTML='"Hi! Okay, reading the question..."'},1800);setTimeout(function(){$('#phn').innerHTML=msg;$('#pb').style.display=''},3800)}}
+function end(how,amt){cur.playing=false;stopMus();var f=$('#fin');f.className='on';
+if(how=='win'){$('#ft').textContent='GRAND CHAMPION!';sfx('win');confetti(260);setTimeout(function(){confetti(200)},1500);$('#fp').textContent='You answered all 15 questions and won the top prize. Fantastic!'}
+else if(how=='walk'){$('#ft').textContent='SMART MOVE!';sfx('ok');$('#fp').textContent='You walked away at question '+(G.i+1)+'.'}
+else{$('#ft').textContent=amt>0?'GOOD GAME!':'BETTER LUCK NEXT TIME';$('#fp').textContent=amt>0?'You fell back to your safe amount.':'Try again. Every round is a little different.'}
+$('#fa').textContent=money(amt);$('#fagain').onclick=function(){f.className='';start(G.k)};$('#fcat').onclick=function(){menu()}}
+$('#mus').onclick=function(){A();setMus(!MUSIC)};
+document.addEventListener('pointerdown',function f(){A();if(MUSIC&&!trk&&!cur.playing)track('menu')},false);
+cur={playing:false};
+function fit(){var s=Math.min(window.innerWidth/1280,window.innerHeight/720);$('#stage').style.transform='scale('+s+')'}
+window.addEventListener('resize',fit);fit();menu();
+</script></body></html>
