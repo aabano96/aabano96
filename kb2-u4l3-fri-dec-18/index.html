@@ -321,6 +321,42 @@ h1.big{font-size:clamp(30px,6vw,58px);margin:6px 0 0;text-align:center;letter-sp
 .hsPick img{height:70px}.hsPick.on{border-color:#fde047;transform:scale(1.08)}
 .hsAsk{font-size:clamp(26px,4vw,44px)!important}
 .row.center{justify-content:center}
+.mxpick{background:rgba(255,255,255,.12);border-radius:20px;padding:10px 14px;margin-bottom:10px}
+.mxlab{color:#fff;font-weight:900;font-size:clamp(16px,2.2vw,22px);margin:4px 0}
+.mxrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+.mxb{background:#fff;color:var(--ink);border-radius:16px;padding:8px 14px;font-weight:900;font-size:clamp(16px,2vw,22px);display:flex;align-items:center;gap:8px;border:4px solid transparent;transition:transform .15s}
+.mxb span{font-size:1.6em}.mxb.on{border-color:#fde047;transform:scale(1.08);box-shadow:0 0 0 4px rgba(253,224,71,.4)}
+.mxstage{display:flex;justify-content:center}
+.mxart{width:min(100%,760px);aspect-ratio:3/2;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);animation:pop .5s;max-height:56vh}
+.mxswirl{height:220px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:90px}
+.mxswirl span{animation:mxSpin .9s ease-in}.mxswirl span:last-child{animation-direction:reverse}
+@keyframes mxSpin{to{transform:rotate(720deg) scale(.1)}}
+.mxinfo{text-align:center;color:#fff}
+.mxname{font-size:clamp(30px,5vw,56px);font-weight:900;color:#fde047;text-shadow:0 3px 0 rgba(0,0,0,.3);margin-top:8px}
+.mxread{font-size:clamp(20px,3vw,32px);font-weight:800;margin:4px 0 8px}
+.mxq{margin-top:6px}
+.mxtalk{background:#fff;color:var(--ink);border-radius:18px;padding:10px 16px;margin:10px auto;max-width:640px;font-weight:900;font-size:clamp(18px,2.6vw,28px);text-align:left}
+.mxtalk div:first-child{color:#7c3aed}
+.mxstrip{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}.mxstrip .note{width:100%;text-align:center}
+.mxmini{width:170px;aspect-ratio:3/2;border-radius:12px;overflow:hidden;position:relative;background:#000}
+.mxmini b{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:2px 6px}
+.rdMenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.rdPick{background:#fff;color:var(--ink);border-radius:20px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(18px,2.4vw,26px);box-shadow:var(--shadow)}
+.rdPick img{height:120px;object-fit:contain}
+.rdWrap{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:22px;padding:14px 18px;color:var(--ink)}
+.rdPic{width:clamp(80px,16vw,170px);object-fit:contain}
+.rdText h3{margin:0 0 6px;font-size:clamp(22px,3vw,32px);color:#7c3aed}
+.rdText{font-size:clamp(20px,2.8vw,32px);line-height:1.55;font-weight:700}
+.rdS{cursor:pointer;border-radius:8px;padding:0 2px;transition:background .2s}.rdS.read{background:#dcfce7}.rdS.ev{background:#fde047;box-shadow:0 0 0 3px #facc15}
+.rdQA{margin-top:10px}.rdThink{color:#fde047}
+.ooGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px 0}
+@media (max-width:700px){.ooGrid{grid-template-columns:repeat(2,1fr)}}
+.ooCard{background:#fff;color:var(--ink);border-radius:22px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(20px,2.8vw,30px);box-shadow:var(--shadow);transition:transform .3s,opacity .3s,background .3s}
+.ooE{font-size:clamp(50px,8vw,96px);line-height:1}
+.ooCard.wrong{opacity:.45;animation:shake .4s}
+.ooCard.odd{background:#fde047;transform:scale(1.1) rotate(-4deg);animation:pop .4s}
+.ooCard.same{background:#dcfce7;transform:scale(.94)}
+.ooWhy{min-height:1.6em;text-align:center;color:#fff;font-weight:900;font-size:clamp(20px,2.8vw,30px);opacity:0;transition:opacity .3s}.ooWhy.on{opacity:1}
 .hsAns{margin-top:10px;text-align:center;color:#fff} .hsAns .opt{color:var(--ink)}
 .lstoryimg{display:block;max-width:min(100%,620px);max-height:42vh;margin:6px auto 10px;border-radius:16px;box-shadow:var(--shadow)}
 .lpanels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:10px 0}
@@ -1920,10 +1956,342 @@ function RocketQuiz(root, act){
 }
 
 /* ---------- activity list (order = order on the home screen) ---------- */
+/* 0d. MIX AND MAKE: two things become one drawn invention ----------- */
+const MIX_BASE = [
+  { k: 'armchair', ic: '🛋️', short: 'Arm', w: 220, h: 150, legs: 20, col: '#8b5cf6',
+    draw: (x, y) => '<rect x="' + (x + 22) + '" y="' + y + '" width="176" height="108" rx="26" fill="#8b5cf6" stroke="#3b0764" stroke-width="5"/>' +
+      [[60, 30], [110, 30], [160, 30], [85, 62], [135, 62]].map(([a, b]) => '<circle cx="' + (x + a) + '" cy="' + (y + b) + '" r="5" fill="#5b21b6"/>').join('') +
+      '<rect x="' + (x + 36) + '" y="' + (y + 82) + '" width="148" height="40" rx="14" fill="#c4b5fd" stroke="#3b0764" stroke-width="5"/>' +
+      '<rect x="' + x + '" y="' + (y + 46) + '" width="50" height="84" rx="22" fill="#7c3aed" stroke="#3b0764" stroke-width="5"/>' +
+      '<rect x="' + (x + 170) + '" y="' + (y + 46) + '" width="50" height="84" rx="22" fill="#7c3aed" stroke="#3b0764" stroke-width="5"/>' +
+      '<rect x="' + (x + 4) + '" y="' + (y + 114) + '" width="212" height="36" rx="10" fill="#6d28d9" stroke="#3b0764" stroke-width="5"/>',
+    feet: (x, y) => [18, 188].map(a => '<rect x="' + (x + a) + '" y="' + (y + 148) + '" width="14" height="22" rx="4" fill="#78350f"/>').join('') },
+  { k: 'bed', ic: '🛏️', short: 'Bed', w: 300, h: 120, legs: 20, col: '#2563eb',
+    draw: (x, y) => '<rect x="' + x + '" y="' + y + '" width="46" height="120" rx="20" fill="#b45309" stroke="#78350f" stroke-width="5"/>' +
+      '<rect x="' + (x + 20) + '" y="' + (y + 90) + '" width="278" height="30" rx="8" fill="#92400e" stroke="#78350f" stroke-width="5"/>' +
+      '<rect x="' + (x + 36) + '" y="' + (y + 58) + '" width="258" height="36" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="4"/>' +
+      '<rect x="' + (x + 48) + '" y="' + (y + 38) + '" width="74" height="32" rx="15" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>' +
+      '<path d="M' + (x + 128) + ' ' + (y + 50) + 'h150q18 0 18 18v26h-168z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="5"/>' +
+      [150, 190, 230, 270].map(a => '<circle cx="' + (x + a) + '" cy="' + (y + 72) + '" r="6" fill="#fde047"/>').join('') +
+      '<rect x="' + (x + 284) + '" y="' + (y + 64) + '" width="16" height="56" rx="6" fill="#b45309" stroke="#78350f" stroke-width="4"/>',
+    feet: (x, y) => [26, 270].map(a => '<rect x="' + (x + a) + '" y="' + (y + 118) + '" width="14" height="22" rx="4" fill="#78350f"/>').join('') },
+  { k: 'cupboard', ic: '🗄️', short: 'Cup', w: 170, h: 220, legs: 12, col: '#b45309',
+    draw: (x, y) => '<rect x="' + x + '" y="' + (y + 12) + '" width="170" height="200" rx="8" fill="#b45309" stroke="#78350f" stroke-width="5"/>' +
+      '<rect x="' + (x - 8) + '" y="' + y + '" width="186" height="20" rx="7" fill="#92400e" stroke="#78350f" stroke-width="5"/>' +
+      '<rect x="' + (x + 12) + '" y="' + (y + 30) + '" width="68" height="168" rx="6" fill="#d97706" stroke="#78350f" stroke-width="4"/>' +
+      '<rect x="' + (x + 90) + '" y="' + (y + 30) + '" width="68" height="168" rx="6" fill="#d97706" stroke="#78350f" stroke-width="4"/>' +
+      '<circle cx="' + (x + 72) + '" cy="' + (y + 116) + '" r="7" fill="#fde047" stroke="#78350f" stroke-width="3"/><circle cx="' + (x + 98) + '" cy="' + (y + 116) + '" r="7" fill="#fde047" stroke="#78350f" stroke-width="3"/>' +
+      '<rect x="' + (x - 4) + '" y="' + (y + 206) + '" width="178" height="14" rx="5" fill="#92400e" stroke="#78350f" stroke-width="4"/>',
+    feet: (x, y) => [10, 146].map(a => '<rect x="' + (x + a) + '" y="' + (y + 218) + '" width="14" height="14" rx="3" fill="#78350f"/>').join('') },
+  { k: 'bath', ic: '🛁', short: 'Bath', w: 260, h: 110, legs: 24, col: '#0ea5e9',
+    draw: (x, y) => '<path d="M' + (x + 236) + ' ' + (y + 20) + 'v-44q0-16-16-16h-24" fill="none" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>' +
+      [[40, -6, 14], [70, -16, 18], [105, -4, 12], [150, -14, 16], [185, -4, 11]].map(([a, b, r]) => '<circle cx="' + (x + a) + '" cy="' + (y + b) + '" r="' + r + '" fill="#fff" stroke="#bae6fd" stroke-width="3"/>').join('') +
+      '<rect x="' + (x + 8) + '" y="' + (y + 6) + '" width="244" height="16" rx="6" fill="#7dd3fc"/>' +
+      '<path d="M' + x + ' ' + (y + 18) + 'h260v26q0 66-66 66h-128q-66 0-66-66z" fill="#fff" stroke="#475569" stroke-width="5"/>' +
+      '<rect x="' + (x - 8) + '" y="' + (y + 12) + '" width="276" height="16" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>' +
+      '<path d="M' + (x + 30) + ' ' + (y + 60) + 'h200" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>',
+    feet: (x, y) => [52, 196].map(a => '<path d="M' + (x + a) + ' ' + (y + 100) + 'q-4 22-14 26h30q-6-6-4-26z" fill="#eab308" stroke="#854d0e" stroke-width="3"/>').join('') }
+];
+const MIX_FEAT = [
+  { k: 'car', ic: '🚗', tail: 'car', has: 'wheels', can: 'go fast', verb: 'drive', lift: 50, ground: true, top: 10, bot: 50, back: 50, front: 90, bg: 'road' },
+  { k: 'plane', ic: '✈️', tail: 'plane', has: 'wings', can: 'fly', verb: 'fly', lift: 0, ground: false, top: 80, bot: 80, back: 60, front: 70, bg: 'sky' },
+  { k: 'fish', ic: '🐟', tail: 'fish', has: 'a tail and fins', can: 'swim', verb: 'swim', lift: 0, ground: false, top: 80, bot: 30, back: 100, front: 40, bg: 'sea' },
+  { k: 'horse', ic: '🐴', tail: 'horse', has: 'four legs and a tail', can: 'run', verb: 'run', lift: 105, ground: true, top: 130, bot: 105, back: 70, front: 130, bg: 'field' },
+  { k: 'robot', ic: '🤖', tail: 'bot', has: 'arms and legs', can: 'walk and talk', verb: 'walk', lift: 78, ground: true, top: 70, bot: 78, back: 90, front: 90, bg: 'lab' }
+];
+function mixName(b, f){ return b.short + f.tail; }
+const anA = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
+function mixSVG(b, f){
+  const W = b.w, H = b.h; const x = 0, y = 0;
+  const yb = y + H, cy = y + H / 2;
+  // bounding box with room for the feature parts, then stretch to 3:2
+  let vx = x - f.back - 20, vy = y - f.top - 20, vw = W + f.back + f.front + 40, vh = H + f.top + f.bot + 40;
+  if (vw / vh < 1.5){ const nw = vh * 1.5; vx -= (nw - vw) / 2; vw = nw; } else { const nh = vw / 1.5; vy -= (nh - vh) / 2; vh = nh; }
+  const gy = yb + f.lift;
+  const R = (a, b2, c, d) => '<rect x="' + a + '" y="' + b2 + '" width="' + c + '" height="' + d + '"';
+  let bg = '', back = '', front = '';
+  if (f.bg === 'road') bg = R(vx, vy, vw, vh) + ' fill="#bae6fd"/>' + R(vx, gy - 40, vw, 40) + ' fill="#86efac"/>' + R(vx, gy, vw, vy + vh - gy) + ' fill="#475569"/>' +
+    '<g><animateTransform attributeName="transform" type="translate" from="0 0" to="-120 0" dur=".5s" repeatCount="indefinite"/>' +
+    Array.from({ length: 14 }, (_, i) => R(vx + i * 120, gy + 26, 60, 8) + ' fill="#fde047"/>').join('') + '</g>';
+  if (f.bg === 'sky') bg = '<defs><linearGradient id="mxs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient></defs>' + R(vx, vy, vw, vh) + ' fill="url(#mxs)"/>' +
+    '<g opacity=".95"><animateTransform attributeName="transform" type="translate" from="0 0" to="-' + Math.round(vw) + ' 0" dur="6s" repeatCount="indefinite"/>' +
+    [0, 1].map(k => [[.15, .18, 1], [.55, .1, .8], [.85, .75, 1.1], [.35, .82, .7]].map(([a, c, s]) => {
+      const cx = vx + (a + k) * vw, cyy = vy + c * vh;
+      return '<g fill="#fff"><ellipse cx="' + cx + '" cy="' + cyy + '" rx="' + 50 * s + '" ry="' + 20 * s + '"/><circle cx="' + (cx - 18 * s) + '" cy="' + (cyy - 12 * s) + '" r="' + 20 * s + '"/><circle cx="' + (cx + 16 * s) + '" cy="' + (cyy - 16 * s) + '" r="' + 24 * s + '"/></g>';
+    }).join('')).join('') + '</g>';
+  if (f.bg === 'sea') bg = '<defs><linearGradient id="mxw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs>' + R(vx, vy, vw, vh) + ' fill="url(#mxw)"/>' +
+    '<path d="M' + vx + ' ' + (vy + vh - 30) + 'q' + vw / 4 + ' -26 ' + vw / 2 + ' 0t' + vw / 2 + ' 0v40h-' + vw + 'z" fill="#fcd34d"/>' +
+    [.08, .2, .82, .93].map((a, i) => '<path d="M' + (vx + a * vw) + ' ' + (vy + vh - 20) + 'q-18 -40 0 -80t0 -80" fill="none" stroke="#16a34a" stroke-width="10" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-4 ' + (vx + a * vw) + ' ' + (vy + vh) + ';4 ' + (vx + a * vw) + ' ' + (vy + vh) + ';-4 ' + (vx + a * vw) + ' ' + (vy + vh) + '" dur="' + (2 + i * .4) + 's" repeatCount="indefinite"/></path>').join('');
+  if (f.bg === 'field') bg = R(vx, vy, vw, vh) + ' fill="#bfdbfe"/><circle cx="' + (vx + vw * .88) + '" cy="' + (vy + vh * .16) + '" r="34" fill="#fde047"/>' + R(vx, gy - 6, vw, vy + vh - gy + 6) + ' fill="#4ade80"/>' +
+    Array.from({ length: 9 }, (_, i) => R(vx + i * vw / 8, gy - 60, 10, 60) + ' fill="#fff" stroke="#a16207" stroke-width="2"/>').join('') +
+    R(vx, gy - 50, vw, 8) + ' fill="#fff"/>' + R(vx, gy - 26, vw, 8) + ' fill="#fff"/>';
+  if (f.bg === 'lab') bg = R(vx, vy, vw, vh) + ' fill="#1e293b"/>' + Array.from({ length: 12 }, (_, i) => '<path d="M' + (vx + i * vw / 11) + ' ' + vy + 'v' + (gy - vy) + '" stroke="#334155" stroke-width="2"/>').join('') +
+    R(vx, gy, vw, vy + vh - gy) + ' fill="#475569"/>' + Array.from({ length: 12 }, (_, i) => '<path d="M' + (vx + i * vw / 11) + ' ' + gy + 'l-30 ' + (vy + vh - gy) + '" stroke="#64748b" stroke-width="2"/>').join('');
+  const OUT = 'stroke="#1f1b4d" stroke-width="4" stroke-linejoin="round"';
+  if (f.k === 'car'){
+    back += '<rect x="' + (x - 22) + '" y="' + (yb - 22) + '" width="30" height="12" rx="4" fill="#64748b"/>' +
+      [0, 1, 2].map(i => '<circle cx="' + (x - 30) + '" cy="' + (yb - 16) + '" r="10" fill="#cbd5e1" opacity=".8"><animate attributeName="cx" values="' + (x - 30) + ';' + (x - 110) + '" dur="1.2s" begin="' + (i * .4) + 's" repeatCount="indefinite"/><animate attributeName="r" values="8;22" dur="1.2s" begin="' + (i * .4) + 's" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="1.2s" begin="' + (i * .4) + 's" repeatCount="indefinite"/></circle>').join('');
+    front += '<polygon points="' + (x + W + 6) + ',' + (yb - 30) + ' ' + (x + W + 90) + ',' + (yb - 54) + ' ' + (x + W + 90) + ',' + (yb + 4) + '" fill="#fef08a" opacity=".55"/>' +
+      '<rect x="' + (x + W - 6) + '" y="' + (yb - 40) + '" width="16" height="22" rx="6" fill="#fde047" ' + OUT + '/>' +
+      '<rect x="' + (x - 8) + '" y="' + (yb - 10) + '" width="' + (W + 22) + '" height="16" rx="8" fill="#ef4444" ' + OUT + '/>' +
+      '<rect x="' + (x + 6) + '" y="' + (yb - 6) + '" width="' + (W - 12) + '" height="5" rx="2" fill="#fff"/>';
+    [x + W * .2, x + W * .8].forEach(cx => { front += '<g><circle cx="' + cx + '" cy="' + (gy - 30) + '" r="30" fill="#111827"/><circle cx="' + cx + '" cy="' + (gy - 30) + '" r="15" fill="#cbd5e1"/>' +
+      '<g><animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + (gy - 30) + '" to="360 ' + cx + ' ' + (gy - 30) + '" dur=".5s" repeatCount="indefinite"/>' +
+      [0, 60, 120].map(a => '<rect x="' + (cx - 2.5) + '" y="' + (gy - 44) + '" width="5" height="28" fill="#475569" transform="rotate(' + a + ' ' + cx + ' ' + (gy - 30) + ')"/>').join('') + '</g></g>'; });
+  }
+  if (f.k === 'plane'){
+    back += '<polygon points="' + (x + W * .38) + ',' + (y + H * .35) + ' ' + (x + W * .62) + ',' + (y + H * .35) + ' ' + (x + W * .74) + ',' + (y - 70) + ' ' + (x + W * .52) + ',' + (y - 70) + '" fill="#94a3b8" ' + OUT + '/>' +
+      '<polygon points="' + (x + 20) + ',' + (y + H * .45) + ' ' + (x - 50) + ',' + (y - 60) + ' ' + (x - 10) + ',' + (y - 60) + ' ' + (x + 70) + ',' + (y + H * .45) + '" fill="#ef4444" ' + OUT + '/>';
+    front += '<polygon points="' + (x + W * .3) + ',' + (y + H * .62) + ' ' + (x + W * .66) + ',' + (y + H * .62) + ' ' + (x + W * .54) + ',' + (yb + 72) + ' ' + (x + W * .2) + ',' + (yb + 72) + '" fill="#e2e8f0" ' + OUT + '/>' +
+      '<path d="M' + (x + W * .28) + ' ' + (yb + 40) + 'h' + (W * .32) + '" stroke="#ef4444" stroke-width="8"/>' +
+      '<polygon points="' + (x - 6) + ',' + (y + H * .55) + ' ' + (x - 56) + ',' + (y + H * .75) + ' ' + (x + 30) + ',' + (y + H * .72) + '" fill="#f87171" ' + OUT + '/>' +
+      '<circle cx="' + (x + W + 14) + '" cy="' + cy + '" r="18" fill="#facc15" ' + OUT + '/>' +
+      '<ellipse cx="' + (x + W + 30) + '" cy="' + cy + '" rx="7" ry="58" fill="#334155" opacity=".85"><animate attributeName="ry" values="58;8;58" dur=".18s" repeatCount="indefinite"/></ellipse>' +
+      [0, 1, 2].map(i => '<path d="M' + (x - 70 - i * 30) + ' ' + (cy - 30 + i * 30) + 'h-50" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>').join('');
+  }
+  if (f.k === 'fish'){
+    back += '<g><animateTransform attributeName="transform" type="rotate" values="-14 ' + x + ' ' + cy + ';14 ' + x + ' ' + cy + ';-14 ' + x + ' ' + cy + '" dur=".7s" repeatCount="indefinite"/>' +
+      '<path d="M' + (x + 14) + ' ' + cy + 'L' + (x - 90) + ' ' + (cy - 70) + 'Q' + (x - 56) + ' ' + cy + ' ' + (x - 90) + ' ' + (cy + 70) + 'Z" fill="#fb923c" ' + OUT + '/>' +
+      '<path d="M' + (x - 70) + ' ' + (cy - 44) + 'L' + (x - 6) + ' ' + cy + 'M' + (x - 70) + ' ' + (cy + 44) + 'L' + (x - 6) + ' ' + cy + '" stroke="#ea580c" stroke-width="4"/></g>' +
+      '<path d="M' + (x + W * .25) + ' ' + (y + 6) + 'Q' + (x + W * .42) + ' ' + (y - 80) + ' ' + (x + W * .72) + ' ' + (y + 6) + 'Z" fill="#fb923c" ' + OUT + '/>';
+    front += Array.from({ length: 8 }, (_, i) => '<path d="M' + (x + 30 + (i % 4) * (W - 80) / 4) + ' ' + (y + H * (i < 4 ? .38 : .66)) + 'q18 -16 36 0" fill="none" stroke="#fff" stroke-width="4" opacity=".55"/>').join('') +
+      '<path d="M' + (x + W * .5) + ' ' + (y + H * .72) + 'q-30 40 10 50q10 -26 -10 -50z" fill="#fdba74" ' + OUT + '/>' +
+      '<circle cx="' + (x + W - 34) + '" cy="' + (y + 34) + '" r="24" fill="#fff" ' + OUT + '/><circle cx="' + (x + W - 28) + '" cy="' + (y + 36) + '" r="11" fill="#111827"/><circle cx="' + (x + W - 24) + '" cy="' + (y + 31) + '" r="4" fill="#fff"/>' +
+      '<path d="M' + (x + W - 4) + ' ' + (y + 70) + 'q-14 14 -30 6" fill="none" stroke="#1f1b4d" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M' + (x + W - 70) + ' ' + (y + 16) + 'q-20 ' + H * .4 + ' 0 ' + H * .8 + '" fill="none" stroke="#1f1b4d" stroke-width="4" opacity=".5"/>' +
+      [0, 1, 2].map(i => '<circle cx="' + (x + W + 16 + i * 8) + '" cy="' + (y + 60) + '" r="' + (6 + i * 3) + '" fill="none" stroke="#fff" stroke-width="3"><animate attributeName="cy" values="' + (y + 60) + ';' + (y - 90) + '" dur="2s" begin="' + (i * .6) + 's" repeatCount="indefinite"/></circle>').join('');
+  }
+  if (f.k === 'horse'){
+    back += '<path d="M' + (x + 6) + ' ' + (y + 26) + 'q-50 10 -46 60t-14 70" fill="none" stroke="#451a03" stroke-width="16" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-8 ' + x + ' ' + (y + 26) + ';8 ' + x + ' ' + (y + 26) + ';-8 ' + x + ' ' + (y + 26) + '" dur=".6s" repeatCount="indefinite"/></path>';
+    const leg = (lx, d) => '<g><animateTransform attributeName="transform" type="rotate" values="' + (-18 * d) + ' ' + lx + ' ' + (yb - 6) + ';' + (18 * d) + ' ' + lx + ' ' + (yb - 6) + ';' + (-18 * d) + ' ' + lx + ' ' + (yb - 6) + '" dur=".5s" repeatCount="indefinite"/>' +
+      '<rect x="' + (lx - 11) + '" y="' + (yb - 14) + '" width="22" height="' + (f.lift + 2) + '" rx="10" fill="#b45309" ' + OUT + '/><rect x="' + (lx - 13) + '" y="' + (gy - 16) + '" width="26" height="16" rx="4" fill="#1f1b4d"/></g>';
+    back += leg(x + W * .2, -1) + leg(x + W * .86, 1);
+    front += leg(x + W * .1, 1) + leg(x + W * .76, -1);
+    const nx = x + W - 18, ny = y + 20;
+    front += '<path d="M' + (nx - 20) + ' ' + (ny + 30) + 'L' + (nx + 30) + ' ' + (ny - 90) + 'L' + (nx + 66) + ' ' + (ny - 76) + 'L' + (nx + 30) + ' ' + (ny + 40) + 'Z" fill="#b45309" ' + OUT + '/>' +
+      '<path d="M' + (nx + 20) + ' ' + (ny - 104) + 'q60 -14 96 40q8 22 -14 26q-30 2 -50 -16q-14 -8 -34 4z" fill="#c2410c" ' + OUT + '/>' +
+      '<polygon points="' + (nx + 26) + ',' + (ny - 100) + ' ' + (nx + 30) + ',' + (ny - 132) + ' ' + (nx + 46) + ',' + (ny - 106) + '" fill="#c2410c" ' + OUT + '/>' +
+      '<circle cx="' + (nx + 52) + '" cy="' + (ny - 86) + '" r="6" fill="#111827"/><circle cx="' + (nx + 54) + '" cy="' + (ny - 88) + '" r="2" fill="#fff"/><circle cx="' + (nx + 100) + '" cy="' + (ny - 56) + '" r="4" fill="#451a03"/>' +
+      '<path d="M' + (nx + 18) + ' ' + (ny - 106) + 'l-14 18l12 -2l-12 20l12 -2l-12 20l12 -2l-12 22l10 -2l-10 22" fill="none" stroke="#451a03" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  if (f.k === 'robot'){
+    const leg = lx => '<rect x="' + (lx - 13) + '" y="' + (yb - 8) + '" width="26" height="' + (f.lift - 6) + '" rx="8" fill="#94a3b8" ' + OUT + '/><circle cx="' + lx + '" cy="' + (yb + f.lift / 2) + '" r="11" fill="#64748b" ' + OUT + '/>' +
+      '<rect x="' + (lx - 28) + '" y="' + (gy - 18) + '" width="56" height="18" rx="7" fill="#475569" ' + OUT + '/>';
+    back += leg(x + W * .28) + leg(x + W * .72);
+    back += '<path d="M' + (x + W / 2) + ' ' + y + 'v-48" stroke="#64748b" stroke-width="7"/><circle cx="' + (x + W / 2) + '" cy="' + (y - 52) + '" r="11" fill="#ef4444" ' + OUT + '><animate attributeName="fill" values="#ef4444;#fde047;#22c55e;#ef4444" dur="1s" repeatCount="indefinite"/></circle>';
+    const ay = y + H * .38;
+    front += '<g><animateTransform attributeName="transform" type="rotate" values="0 ' + (x + W) + ' ' + ay + ';-38 ' + (x + W) + ' ' + ay + ';0 ' + (x + W) + ' ' + ay + '" dur="1s" repeatCount="indefinite"/>' +
+      '<path d="M' + (x + W) + ' ' + ay + 'h46l20 -40" fill="none" stroke="#94a3b8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' + (x + W + 46) + '" cy="' + ay + '" r="9" fill="#64748b"/>' +
+      '<path d="M' + (x + W + 58) + ' ' + (ay - 56) + 'l8 -16M' + (x + W + 74) + ' ' + (ay - 46) + 'l16 -6" stroke="#475569" stroke-width="8" stroke-linecap="round"/></g>' +
+      '<path d="M' + x + ' ' + ay + 'h-46l-16 50" fill="none" stroke="#94a3b8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' + (x - 46) + '" cy="' + ay + '" r="9" fill="#64748b"/>' +
+      '<path d="M' + (x - 70) + ' ' + (ay + 58) + 'l-6 14M' + (x - 54) + ' ' + (ay + 62) + 'l4 14" stroke="#475569" stroke-width="8" stroke-linecap="round"/>' +
+      '<rect x="' + (x + W * .5 - 44) + '" y="' + (y + 8) + '" width="88" height="44" rx="10" fill="#0f172a" ' + OUT + '/>' +
+      '<circle cx="' + (x + W * .5 - 20) + '" cy="' + (y + 26) + '" r="8" fill="#22d3ee"><animate attributeName="r" values="8;8;1;8" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="' + (x + W * .5 + 20) + '" cy="' + (y + 26) + '" r="8" fill="#22d3ee"><animate attributeName="r" values="8;8;1;8" dur="2.4s" repeatCount="indefinite"/></circle>' +
+      '<path d="M' + (x + W * .5 - 18) + ' ' + (y + 42) + 'h36" stroke="#22d3ee" stroke-width="4" stroke-dasharray="6 3"/>' +
+      [[6, 6], [W - 6, 6], [6, H - 6], [W - 6, H - 6]].map(([a, c]) => '<circle cx="' + (x + a) + '" cy="' + (y + c) + '" r="5" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>').join('');
+  }
+  let body = '<g>' + b.draw(x, y) + '</g>';
+  const move = { car: 'values="0 0;0 -3;0 0" dur=".3s"', plane: 'values="0 -10;0 10;0 -10" dur="2.4s"', fish: 'values="-8 -6;8 6;-8 -6" dur="1.8s"', horse: 'values="0 0;0 -10;0 0" dur=".5s"', robot: 'values="0 0;0 -4;0 0" dur=".9s"' }[f.k];
+  return '<svg viewBox="' + [vx, vy, vw, vh].map(v => Math.round(v)).join(' ') + '" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">' + bg +
+    '<g><animateTransform attributeName="transform" type="translate" ' + move + ' repeatCount="indefinite"/>' + back + body + front + '</g></svg>';
+}
+function MixMake(root, act){
+  let selB = null, selF = null, turn = 0;
+  const made = [];
+  const who = el('div', { class: 'mxwho' });
+  const rowB = el('div', { class: 'mxrow' }), rowF = el('div', { class: 'mxrow' });
+  const stage = el('div', { class: 'mxstage' }), info = el('div', { class: 'mxinfo' });
+  const goBtn = el('button', { class: 'btn gold', onclick: () => make() }, '🌀 Mix it!');
+  const rnd2 = el('button', { class: 'btn ghost', onclick: () => { selB = pick(MIX_BASE); selF = pick(MIX_FEAT); draw(); make(); } }, '🎲 Surprise me');
+  const strip = el('div', { class: 'mxstrip' });
+  root.append(header(act, who),
+    el('div', { class: 'mxpick' },
+      el('div', { class: 'mxlab' }, '1. Pick a thing from home'), rowB,
+      el('div', { class: 'mxlab' }, '2. Pick a toy or an animal'), rowF,
+      el('div', { class: 'row' }, goBtn, rnd2)),
+    stage, info, strip);
+  function player(){ return P().length ? P()[turn % P().length] : null; }
+  function draw(){
+    who.innerHTML = ''; const p = player(); if (p) who.append(turnLabel(p));
+    rowB.innerHTML = ''; rowF.innerHTML = '';
+    MIX_BASE.forEach(b => rowB.append(el('button', { class: 'mxb' + (selB === b ? ' on' : ''), onclick: () => { selB = b; Snd.click(); draw(); } }, el('span', null, b.ic), b.k)));
+    MIX_FEAT.forEach(f => rowF.append(el('button', { class: 'mxb' + (selF === f ? ' on' : ''), onclick: () => { selF = f; Snd.click(); draw(); } }, el('span', null, f.ic), f.k)));
+    goBtn.disabled = !(selB && selF);
+  }
+  function make(){
+    if (!selB || !selF) return;
+    const b = selB, f = selF, nm = mixName(b, f), p = player();
+    Snd.whoosh(); stage.innerHTML = ''; info.innerHTML = '';
+    const swirl = el('div', { class: 'mxswirl' }, el('span', null, b.ic), el('span', null, f.ic));
+    stage.append(swirl);
+    timer(() => {
+      stage.innerHTML = ''; const art = el('div', { class: 'mxart' }); art.innerHTML = mixSVG(b, f); stage.append(art);
+      Snd.win(); FX.confetti(70);
+      const name = el('div', { class: 'mxname' }, 'It\u2019s ' + anA(nm) + '!');
+      const read = el('div', { class: 'mxread' }, 'It\u2019s ' + anA(b.k) + ' and ' + anA(f.k) + '. It has got ' + f.has + '. It can ' + f.can + '!');
+      info.append(name, read);
+      // a quick reading question about the invention
+      const qs = [
+        { q: 'What can the ' + nm + ' do?', a: 'It can ' + f.can + '.', o: MIX_FEAT.filter(x => x !== f).map(x => 'It can ' + x.can + '.') },
+        { q: 'What has the ' + nm + ' got?', a: 'It has got ' + f.has + '.', o: MIX_FEAT.filter(x => x !== f).map(x => 'It has got ' + x.has + '.') }
+      ];
+      const Q = pick(qs), opts = shuffle([Q.a].concat(shuffle(Q.o).slice(0, 2)));
+      const fb = el('div', { class: 'fb' }); let tries = 0, over = false;
+      const grid = el('div', { class: 'opts' });
+      opts.forEach(o => grid.append(el('button', { class: 'opt', onclick: e => {
+        if (over) return; const bt = e.currentTarget;
+        if (o === Q.a){ over = true; bt.classList.add('right'); if (p) addStars(p, tries ? 1 : 2); Snd.ding(); fb.style.color = '#16a34a'; fb.textContent = 'Yes! Now say it: "This is my ' + nm + '. It can ' + f.can + '."'; talk(); }
+        else { tries++; bt.classList.add('wrong'); bt.disabled = true; Snd.buzz(); fb.style.color = '#dc2626'; fb.textContent = 'Read it again and try once more!'; if (tries > 1){ over = true; [...grid.children].forEach(c => { if (c.textContent === Q.a) c.classList.add('right'); }); talk(); } }
+      } }, o)));
+      info.append(el('div', { class: 'qtext mxq' }, Q.q), grid, fb);
+      function talk(){
+        const t = el('div', { class: 'mxtalk' }, el('div', null, '🎤 Tell everyone:'),
+          el('div', null, '"This is my ' + nm + '."'), el('div', null, '"It has got ' + f.has + '."'), el('div', null, '"It can ' + f.can + '!"'));
+        const good = el('button', { class: 'btn go', onclick: () => { if (p) addStars(p, 1); Snd.win(); FX.confetti(40); next(); } }, '⭐ Great talking!');
+        const skip = el('button', { class: 'btn ghost', onclick: next }, 'Next player ▶');
+        info.append(t, el('div', { class: 'row' }, good, skip));
+      }
+      made.push({ nm, svg: mixSVG(b, f), who: p ? p.name : '' });
+      strip.innerHTML = ''; if (made.length) strip.append(el('div', { class: 'note' }, 'Our inventions:'));
+      made.slice(-6).forEach(m => { const c = el('div', { class: 'mxmini' }); c.innerHTML = m.svg; c.append(el('b', null, m.nm + (m.who ? ' (' + m.who + ')' : ''))); strip.append(c); });
+      GOT.push({ pic: f.ic, text: nm });
+    }, 900);
+  }
+  function next(){ turn++; selB = null; selF = null; stage.innerHTML = ''; info.innerHTML = ''; draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  draw();
+}
+
+/* 0e. READ AND ANSWER: short stories with questions --------------- */
+const READS = [
+  { t: 'Monty\u2019s little house', pic: 'monty', s: [
+      'This is Monty\u2019s house.', 'It\u2019s small and it\u2019s in the cupboard.', 'Monty\u2019s bed is under the armchair.', 'He has got a red phone and a blue boat.',
+      'Today Monty can\u2019t find his coat.', 'Where is it?', 'It\u2019s on the boat in the bath!', 'Now Monty is happy.'],
+    q: [ { q: 'Where is Monty\u2019s house?', o: ['In the cupboard.', 'In the bath.', 'Under the table.'], a: 0, ev: 1 },
+         { q: 'What colour is Monty\u2019s phone?', o: ['Blue.', 'Red.', 'Green.'], a: 1, ev: 3 },
+         { q: 'Where is the coat?', o: ['Under the armchair.', 'In the cupboard.', 'On the boat in the bath.'], a: 2, ev: 6 },
+         { q: '🤔 Is Monty sad at the end?', o: ['Yes, he is.', 'No. He has got his coat, so he is happy.', 'He is sleeping.'], a: 1, ev: 7, think: true } ] },
+  { t: 'Suzy\u2019s toys', pic: 'suzy', s: [
+      'Suzy has got a lot of toys.', 'She\u2019s got a doll, a kite and a train.', 'Her doll has got long yellow hair.', 'The kite is on the bookcase.',
+      'Today it\u2019s snowing.', 'Suzy can\u2019t fly her kite in the snow.', 'She plays with her train under the table.'],
+    q: [ { q: 'How many toys are in the story?', o: ['Two.', 'Three.', 'Five.'], a: 1, ev: 1 },
+         { q: 'What colour is the doll\u2019s hair?', o: ['Yellow.', 'Black.', 'Red.'], a: 0, ev: 2 },
+         { q: 'Where is the kite?', o: ['Under the table.', 'In the toy box.', 'On the bookcase.'], a: 2, ev: 3 },
+         { q: '🤔 Why can\u2019t Suzy fly her kite?', o: ['Because it\u2019s snowing.', 'Because it\u2019s red.', 'Because she\u2019s at school.'], a: 0, ev: 5, think: true } ] },
+  { t: 'Simon\u2019s new robot', pic: 'simon', s: [
+      'Simon has got a new robot.', 'It\u2019s big and grey.', 'It has got two arms, two legs and a funny nose.', 'The robot can walk and it can talk.',
+      'It can\u2019t swim.', 'It can help at home.', 'It puts the books in the bookcase!'],
+    q: [ { q: 'What colour is the robot?', o: ['Green.', 'Grey.', 'Pink.'], a: 1, ev: 1 },
+         { q: 'How many legs has the robot got?', o: ['Two.', 'Four.', 'Six.'], a: 0, ev: 2 },
+         { q: 'What can\u2019t the robot do?', o: ['Walk.', 'Talk.', 'Swim.'], a: 2, ev: 4 },
+         { q: '🤔 Where can the robot help?', o: ['In the sea.', 'At home, with the books.', 'At the zoo.'], a: 1, ev: 6, think: true } ] },
+  { t: 'Whose is it?', pic: 'stella', s: [
+      'Stella finds a coat, a bowl and a bone.', '\u201cWhose is this coat? Is it yours, Simon?\u201d', '\u201cNo, it isn\u2019t. It\u2019s Grandpa\u2019s.\u201d',
+      '\u201cIs this bowl yours, Suzy?\u201d', '\u201cYes, it is! Thank you.\u201d', 'And the bone?', 'It\u2019s the dog\u2019s, of course!'],
+    q: [ { q: 'Whose is the coat?', o: ['Simon\u2019s.', 'Grandpa\u2019s.', 'Suzy\u2019s.'], a: 1, ev: 2 },
+         { q: 'Whose is the bowl?', o: ['Suzy\u2019s.', 'Stella\u2019s.', 'The dog\u2019s.'], a: 0, ev: 4 },
+         { q: '🤔 Why is the bone the dog\u2019s?', o: ['Dogs like bones!', 'It\u2019s a coat.', 'Grandpa eats bones.'], a: 0, ev: 6, think: true } ] }
+];
+function ReadAnswer(root, act){
+  let story = null, qi = 0, turn = 0;
+  const who = el('div');
+  root.append(header(act, who));
+  const body = el('div'); root.append(body);
+  const player = () => P().length ? P()[turn % P().length] : null;
+  function menu(){
+    body.innerHTML = ''; who.innerHTML = '';
+    body.append(el('div', { class: 'qtext center' }, 'Pick a story to read'));
+    const g = el('div', { class: 'rdMenu' });
+    READS.forEach(r => g.append(el('button', { class: 'rdPick', onclick: () => { Snd.click(); open(r); } }, el('img', { src: IMG[r.pic], alt: '' }), el('b', null, r.t))));
+    body.append(g);
+  }
+  function open(r){
+    story = r; qi = 0; body.innerHTML = '';
+    const txt = el('div', { class: 'rdText' }, el('h3', null, r.t));
+    r.s.forEach((s, i) => { const sp = el('span', { class: 'rdS', onclick: e => { e.currentTarget.classList.toggle('read'); Snd.tick(); } }, s + ' '); txt.append(sp); });
+    const pic = el('img', { class: 'rdPic', src: IMG[r.pic], alt: '' });
+    const qa = el('div', { class: 'rdQA' });
+    body.append(el('div', { class: 'rdWrap' }, pic, txt), el('div', { class: 'note center' }, 'Read the story together. Tap each sentence when you read it.'), qa);
+    qa.append(el('div', { class: 'row center' }, el('button', { class: 'btn go', onclick: () => { Snd.click(); askQ(txt, qa); } }, '✅ We read it! Questions')));
+  }
+  function askQ(txt, qa){
+    qa.innerHTML = ''; who.innerHTML = '';
+    txt.querySelectorAll('.rdS').forEach(n => n.classList.remove('ev'));
+    if (qi >= story.q.length){
+      Snd.win(); FX.confetti(90);
+      qa.append(el('div', { class: 'lsay' }, '🎉 Great reading!'),
+        el('div', { class: 'row center' }, el('button', { class: 'btn hot', onclick: menu }, '📖 Another story'),
+          el('button', { class: 'btn go', onclick: () => finish('Super readers! You read \u201c' + story.t + '\u201d.', () => go(act)) }, '🏁 Finish')));
+      return;
+    }
+    const Q = story.q[qi], p = player(); if (p) who.append(turnLabel(p));
+    let tries = 0, done = false;
+    const fb = el('div', { class: 'fb' });
+    const grid = el('div', { class: 'opts' });
+    Q.o.forEach((o, i) => grid.append(el('button', { class: 'opt', onclick: e => {
+      if (done) return; const b = e.currentTarget;
+      if (i === Q.a){ done = true; b.classList.add('right'); Snd.ding(); FX.confetti(30); if (p) addStars(p, (tries ? 1 : 2) + (Q.think ? 1 : 0));
+        const ev = txt.querySelectorAll('.rdS')[Q.ev]; if (ev) ev.classList.add('ev');
+        fb.style.color = '#16a34a'; fb.textContent = 'Yes! Look at the yellow sentence in the story.';
+        qa.append(el('div', { class: 'row center' }, el('button', { class: 'btn hot', onclick: () => { qi++; turn++; askQ(txt, qa); } }, 'Next question ▶')));
+      } else { tries++; b.classList.add('wrong'); b.disabled = true; Snd.buzz(); fb.style.color = '#dc2626'; fb.textContent = 'Not quite. Read the story again and try once more.'; }
+    } }, o)));
+    qa.append(el('div', { class: 'qtext' + (Q.think ? ' rdThink' : '') }, Q.q), grid, fb);
+  }
+  menu();
+}
+
+/* 0f. ODD ONE OUT: words from all of Kevin and Ryan's units --------- */
+const ODD = [
+  { o: [['armchair', '🛋️'], ['bookcase', '📚'], ['cupboard', '🗄️'], ['kite', '🪁']], a: 3, w: 'An armchair, a bookcase and a cupboard are things in a house. A kite is a toy.' },
+  { o: [['pencil', '✏️'], ['horse', '🐴'], ['ruler', '📏'], ['rubber', '🧽']], a: 1, w: 'A pencil, a ruler and a rubber are for school. A horse is an animal.' },
+  { o: [['eyes', '👀'], ['ears', '👂'], ['train', '🚂'], ['nose', '👃']], a: 2, w: 'Eyes, ears and a nose are on your face. A train is a toy.' },
+  { o: [['coat', '🧥'], ['fish', '🐟'], ['boat', '⛵'], ['phone', '☎️']], a: 1, w: 'Coat, boat and phone have the long o sound, like \u201cgo\u201d. Fish doesn\u2019t.' },
+  { o: [['red', '🔴'], ['blue', '🔵'], ['ball', '⚽'], ['green', '🟢']], a: 2, w: 'Red, blue and green are colours. A ball is a toy.' },
+  { o: [['Stella', '👧'], ['Monty', '🐭'], ['Simon', '👦'], ['Suzy', '👧']], a: 1, w: 'Stella, Simon and Suzy are children. Monty is a mouse!' },
+  { o: [['car', '🚗'], ['bike', '🚲'], ['plane', '✈️'], ['lorry', '🚚']], a: 2, w: 'A car, a bike and a lorry go on the road. A plane can fly!' },
+  { o: [['kite', '🪁'], ['fish', '🐟'], ['bike', '🚲'], ['fly', '🪰']], a: 1, w: 'Kite, bike and fly have the long i sound, like \u201cMike\u201d. Fish doesn\u2019t.' },
+  { o: [['bowl', '🥣'], ['bone', '🦴'], ['cat', '🐱'], ['snow', '❄️']], a: 2, w: 'Bowl, bone and snow have the long o sound. Cat doesn\u2019t.' },
+  { o: [['desk', '🪑'], ['board', '🧑‍🏫'], ['boat', '⛵'], ['book', '📕']], a: 2, w: 'A desk, a board and a book are in the classroom. A boat is on the water.' },
+  { o: [['dog', '🐶'], ['robot', '🤖'], ['horse', '🐴'], ['cat', '🐱']], a: 1, w: 'A dog, a horse and a cat are animals. A robot is a toy.' },
+  { o: [['seven', '7️⃣'], ['ten', '🔟'], ['doll', '🪆'], ['twelve', '1️⃣2️⃣']], a: 2, w: 'Seven, ten and twelve are numbers. A doll is a toy.' },
+  { o: [['arms', '💪'], ['legs', '🦵'], ['feet', '🦶'], ['desk', '🪑']], a: 3, w: 'Arms, legs and feet are parts of your body. A desk is in the classroom.' },
+  { o: [['television', '📺'], ['bone', '🦴'], ['computer', '💻'], ['phone', '📱']], a: 1, w: 'A television, a computer and a phone have screens. You can\u2019t turn on a bone!' },
+  { o: [['bag', '🎒'], ['bath', '🛁'], ['pencil', '✏️'], ['book', '📕']], a: 1, w: 'A bag, a pencil and a book go to school. A bath stays at home!' },
+  { o: [['hair', '💇'], ['mouth', '👄'], ['ball', '⚽'], ['head', '🙂']], a: 2, w: 'Hair, a mouth and a head are parts of you. A ball is a toy.' }
+];
+function OddOne(root, act){
+  const list = shuffle(ODD.slice()); let i = 0, turn = 0;
+  const who = el('div'), count = el('span', { class: 'note' });
+  root.append(header(act, el('div', { class: 'row' }, who, count)));
+  const body = el('div'); root.append(body);
+  function show(){
+    body.innerHTML = ''; who.innerHTML = '';
+    if (i >= list.length) return finish('Great thinking! You did ' + list.length + ' puzzles.', () => go(act));
+    count.textContent = (i + 1) + ' / ' + list.length;
+    const Z = list[i], p = P().length ? P()[turn % P().length] : null; if (p) who.append(turnLabel(p));
+    const order = shuffle(Z.o.map((x, k) => k));
+    const grid = el('div', { class: 'ooGrid' }), fb = el('div', { class: 'ooWhy' });
+    let tries = 0, done = false;
+    order.forEach(k => { const [w, e] = Z.o[k];
+      grid.append(el('button', { class: 'ooCard', onclick: ev => {
+        if (done) return; const b = ev.currentTarget;
+        if (k === Z.a){ done = true; b.classList.add('odd'); [...grid.children].forEach(c => { if (c !== b) c.classList.add('same'); });
+          Snd.win(); FX.confetti(50); if (p) addStars(p, tries ? 1 : 2); fb.textContent = Z.w; fb.classList.add('on');
+          body.append(el('div', { class: 'row center' }, el('button', { class: 'btn hot', onclick: () => { i++; turn++; show(); } }, 'Next ▶')));
+        } else { tries++; b.classList.add('wrong'); b.disabled = true; Snd.buzz(); fb.textContent = 'No, that one belongs. Look again!'; fb.classList.add('on'); }
+      } }, el('span', { class: 'ooE' }, e), el('b', null, w))); });
+    body.append(el('div', { class: 'qtext center' }, 'Which one is the odd one out?'), grid, fb);
+  }
+  show();
+}
+
 const ACTS = [
   { id: 'lesson',  icon: '📖', name: 'Lesson: Hide and Seek', desc: 'Teach the words, story and grammar first', color: 'linear-gradient(135deg,#0f766e,#134e4a)', run: Lesson, review: false, needPlayers: false, tag: 'Teach' },
   { id: 'hs',      icon: '🙈', name: 'Hide and Seek House', desc: 'Find Stella, Monty and friends. Where are they hiding?', color: 'linear-gradient(135deg,#7c3aed,#0ea5e9)', run: HideSeek, review: false, tag: 'NEW' },
   { id: 'readit',  icon: '🎲', name: 'Read It Like This!', desc: 'Softly, loudly, slowly, fast: one sentence at a time', color: 'linear-gradient(135deg,#f59e0b,#b45309)', run: ReadStyle, review: false, needPlayers: false, tag: 'Reading' },
+  { id: 'mix',     icon: '🧪', name: 'Mix and Make', desc: 'Pick two things and make a brand new invention!', color: 'linear-gradient(135deg,#ec4899,#8b5cf6)', run: MixMake, review: false, tag: 'NEW' },
+  { id: 'read2',   icon: '📚', name: 'Read and Answer', desc: 'Short stories with questions. Find the answer in the story!', color: 'linear-gradient(135deg,#0ea5e9,#1d4ed8)', run: ReadAnswer, review: false, tag: 'Reading' },
+  { id: 'odd',     icon: '🕵️', name: 'Odd One Out', desc: 'Words from all our lessons. Which one doesn\u2019t belong?', color: 'linear-gradient(135deg,#22c55e,#0f766e)', run: OddOne, review: false, tag: 'Think' },
   { id: 'wall',    icon: '🧱', name: 'Word Wall',        desc: 'Say it, tap it, make it vanish', color: 'linear-gradient(135deg,#0ea5e9,#2563eb)', run: WordWall, review: false, needPlayers: false, tag: 'Review' },
   { id: 'react',   icon: '🟢', name: 'Reaction Warm-up', desc: 'Tap on green, then say the word', color: 'linear-gradient(135deg,#22c55e,#15803d)', run: Reaction, review: false, tag: 'Warm-up' },
   { id: 'rocket',  icon: '🚀', name: 'Rocket Quiz',      desc: 'Team quiz to fly to the moon',  color: 'linear-gradient(135deg,#6366f1,#312e81)', run: RocketQuiz },
