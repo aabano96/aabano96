@@ -817,7 +817,7 @@ function HideSeek(root, act){
   const SPOTS = [
     { id: 'book', say: 'next to the bookcase', hb: [30, 140, 290, 360], ch: 250, cx: 222, by: 496, z: 4 },
     { id: 'chair', say: 'under the armchair', hb: [255, 290, 250, 220], ch: 120, cx: 380, by: 503, z: 5 },
-    { id: 'box', say: 'in the toy box', hb: [525, 340, 160, 175], ch: 165, cx: 605, by: 540, z: 5 },
+    { id: 'box', say: 'in the toy box', hb: [525, 340, 160, 175], ch: 140, cx: 605, by: 506, z: 5 },
     { id: 'table', say: 'under the table', hb: [705, 300, 240, 210], ch: 150, cx: 825, by: 512, z: 5 },
     { id: 'cup', say: 'in the cupboard', hb: [970, 100, 215, 400], ch: 300, cx: 1075, by: 496, z: 4 }
   ];
@@ -834,9 +834,9 @@ function HideSeek(root, act){
   const THINGS = [
     { w: 'coat', e: '🧥', b: [930, 150, 60, 70] }, { w: 'boat', e: '⛵', b: [140, 180, 60, 60] }, { w: 'phone', e: '☎️', b: [730, 280, 54, 54] },
     { w: 'bowl', e: '🥣', b: [80, 540, 64, 60] }, { w: 'bone', e: '🦴', b: [170, 560, 64, 50] }, { w: 'snow', e: '❄️', b: [690, 100, 56, 56] },
-    { w: 'horse', e: '🐴', b: [575, 350, 56, 56] }
+    { w: 'horse', e: '🐴', b: [100, 92, 56, 56] }
   ];
-  THINGS.forEach(t => { const s = el('button', { class: 'hsThing', style: Object.assign(box(...t.b), { zIndex: t.w === 'horse' ? 4 : 8 }) }, t.e);
+  THINGS.forEach(t => { const s = el('button', { class: 'hsThing', style: Object.assign(box(...t.b), { zIndex: 8 }) }, t.e);
     s.onclick = e => { e.stopPropagation(); const lab = el('div', { class: 'hsLabel', style: { left: pc(t.b[0] + t.b[2] / 2, 1200), top: pc(t.b[1] - 6, 640) } }, (t.w === 'horse' ? 'a toy ' : 'a ') + t.w);
       stage.append(lab); Snd.ding(); setTimeout(() => lab.remove(), 1600); };
     stage.append(s); });
