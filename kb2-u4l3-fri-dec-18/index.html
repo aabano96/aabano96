@@ -357,6 +357,28 @@ h1.big{font-size:clamp(30px,6vw,58px);margin:6px 0 0;text-align:center;letter-sp
 .ooCard.odd{background:#fde047;transform:scale(1.1) rotate(-4deg);animation:pop .4s}
 .ooCard.same{background:#dcfce7;transform:scale(.94)}
 .ooWhy{min-height:1.6em;text-align:center;color:#fff;font-weight:900;font-size:clamp(20px,2.8vw,30px);opacity:0;transition:opacity .3s}.ooWhy.on{opacity:1}
+.slBig{font-size:80px;line-height:1}
+.slDots{display:flex;gap:8px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}
+.slDots span{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:24px}
+.slDots span.on{background:#fff}.slDots span.now{background:#fde047;color:var(--ink);animation:pop .4s}
+.slZh,.slZhQ{color:#7c3aed;font-weight:800}.slZhQ{color:#fde047;font-size:.8em}
+.slCard small{font-size:clamp(16px,2vw,22px)}
+.slLine{display:flex;align-items:flex-start;gap:10px;padding:6px 8px;border-radius:14px;cursor:pointer;margin:2px 0;transition:background .2s}
+.slLine.done{background:#dcfce7}
+.slChip{flex:none;color:#fff;font-weight:900;border-radius:999px;padding:4px 12px;font-size:clamp(14px,1.8vw,20px);white-space:nowrap;margin-top:6px}
+.slW{background:#fef3c7;border-radius:10px;padding:0 6px;color:#b45309;font-weight:900;display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;vertical-align:top}
+.slZhW{font-size:.55em;color:#7c3aed}
+.noZh .slZhW{display:none}
+.slStory .rdText{width:100%}
+.pq.bam .tile.rd:not(.open)::after{content:'📖';position:absolute;top:4px;right:6px;font-size:.6em}
+.pq.bam .tile{position:relative}
+.bamRdTop{color:#fff;font-weight:900;border-radius:14px;padding:8px 14px;text-align:center;font-size:clamp(20px,2.6vw,28px)}
+.bamRdWords{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.bamRdWords span{background:#fef3c7;color:#b45309;border-radius:18px;padding:10px 22px;font-weight:900;font-size:clamp(34px,6vw,64px)}
+.bamRdText{font-weight:900;color:var(--ink);text-align:center;font-size:clamp(30px,4.8vw,54px);margin:18px 0;line-height:1.25}
+.pq.bam .tile.ps:not(.open)::after{content:'👉';position:absolute;top:4px;right:6px;font-size:.6em}
+.bamPossPic{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-size:clamp(50px,8vw,90px)}
+.bamPossPic img{height:clamp(90px,16vh,150px)}
 .hsAns{margin-top:10px;text-align:center;color:#fff} .hsAns .opt{color:var(--ink)}
 .lstoryimg{display:block;max-width:min(100%,620px);max-height:42vh;margin:6px auto 10px;border-radius:16px;box-shadow:var(--shadow)}
 .lpanels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:10px 0}
@@ -1343,7 +1365,7 @@ function Bamboozle(root, act){
     return pick(g);
   }
   const sc = el('div', { class: 'pqs' }), grid = el('div', { class: 'pq bam' });
-  const msg = el('div', { class: 'sub', style: { minHeight: '26px' } }, 'Answer right to open a tile. Power-ups and traps are hiding everywhere!');
+  const msg = el('div', { class: 'sub', style: { minHeight: '26px' } }, 'Answer or read to open a tile. 📖 = read out loud, 👉 = his, her or my? Power-ups and traps are everywhere!');
   const chooser = el('div', { class: 'row', style: { justifyContent: 'center', minHeight: '10px' } });
   const endBtn = el('button', { class: 'btn hot', onclick: end }, '🏁 End game');
   root.append(header(act, el('div', { class: 'row' }, endBtn)), sc, msg, chooser, grid);
@@ -1365,11 +1387,72 @@ function Bamboozle(root, act){
       opts.forEach(o => chooser.append(el('button', { class: 'btn', style: { background: colorOf(o.p) }, onclick: () => { chooser.innerHTML = ''; res(o); } }, o.p.name)));
     });
   }
+  // half the tiles are read-aloud tiles: phonics words or a sentence, the teacher decides
+  const tileOrder = shuffle(Array.from({ length: N }, (_, k) => k));
+  const READ_TILES = new Set(tileOrder.slice(0, 11)), POSS_TILES = new Set(tileOrder.slice(11, 20));
+  const POSS = [
+    { who: 'simon', pic: '🪁', s: 'Simon has got a kite. It\u2019s ___ kite.', a: 'his', o: ['his', 'her', 'my'], why: 'Simon \u2192 his' },
+    { who: 'stella', pic: '🧥', s: 'Stella has got a coat. It\u2019s ___ coat.', a: 'her', o: ['her', 'his', 'our'], why: 'Stella \u2192 her' },
+    { who: 'suzy', pic: '💇', s: 'Suzy has got long hair. ___ hair is long.', a: 'Her', o: ['Her', 'His', 'Your'], why: 'Suzy \u2192 her' },
+    { who: 'monty', pic: '⛵', s: 'Monty has got a red boat. It\u2019s ___ boat.', a: 'his', o: ['his', 'their', 'her'], why: 'Monty \u2192 his' },
+    { who: 'maskman', pic: '🐴', s: 'Maskman has got a horse. ___ horse is fast.', a: 'His', o: ['His', 'Her', 'Its'], why: 'Maskman \u2192 his' },
+    { who: '', pic: '🙋🦴', s: 'I have got a bone. It\u2019s ___ bone.', a: 'my', o: ['my', 'your', 'his'], why: 'I \u2192 my' },
+    { who: '', pic: '👉☎️', s: 'You have got a phone. It\u2019s ___ phone.', a: 'your', o: ['your', 'my', 'their'], why: 'you \u2192 your' },
+    { who: '', pic: '👫🛋️', s: 'We have got a big armchair. It\u2019s ___ armchair.', a: 'our', o: ['our', 'their', 'my'], why: 'we \u2192 our' },
+    { who: '', pic: '👧👦🗄️', s: 'Stella and Simon have got a cupboard. It\u2019s ___ cupboard.', a: 'their', o: ['their', 'our', 'his'], why: 'Stella and Simon \u2192 their' },
+    { who: '', pic: '🐶🥣', s: 'The dog has got a bowl. It\u2019s ___ bowl.', a: 'its', o: ['its', 'his', 'your'], why: 'the dog \u2192 its' },
+    { who: '', pic: '🙋🧥', s: 'This coat is my coat. It\u2019s ___!', a: 'mine', o: ['mine', 'my', 'yours'], why: 'my coat \u2192 mine' },
+    { who: '', pic: '🤔🥣', s: 'Is this your bowl? Is it ___?', a: 'yours', o: ['yours', 'your', 'mine'], why: 'your bowl \u2192 yours' },
+    { who: '', pic: '👵📚', s: 'Grandma has got a bookcase. It\u2019s ___ bookcase.', a: 'her', o: ['her', 'his', 'its'], why: 'Grandma \u2192 her' },
+    { who: '', pic: '👴🛁', s: 'Grandpa has got a bath. It\u2019s ___ bath.', a: 'his', o: ['his', 'her', 'our'], why: 'Grandpa \u2192 his' }
+  ];
+  const possPool = shuffle(POSS.slice()); let pp = 0;
+  function possTile(me){
+    const Q = possPool[pp++ % possPool.length];
+    if (me.teacher) return Promise.resolve(Math.random() < .4);
+    return new Promise(res => openModal(b => {
+      let tries = 0, over = false;
+      const line = el('div', { class: 'bamRdText' }, Q.s);
+      const fb = el('div', { class: 'fb' });
+      const opts = el('div', { class: 'opts' });
+      const close = ok => { setTimeout(() => { closeModal(); res(ok); }, ok ? 1100 : 1600); };
+      shuffle(Q.o.slice()).forEach(o => opts.append(el('button', { class: 'opt', onclick: e => {
+        if (over) return; const bt = e.currentTarget;
+        if (o === Q.a){ over = true; bt.classList.add('right'); line.textContent = Q.s.replace('___', Q.a); Snd.ding(); FX.confetti(30); fb.style.color = '#16a34a'; fb.textContent = 'Yes! ' + Q.why; close(true); }
+        else { tries++; bt.classList.add('wrong'); bt.disabled = true; Snd.buzz(); fb.style.color = '#dc2626';
+          if (tries > 1){ over = true; line.textContent = Q.s.replace('___', Q.a); fb.textContent = 'It\u2019s \u201c' + Q.a + '\u201d. ' + Q.why; close(false); }
+          else fb.textContent = 'Try once more!'; }
+      } }, o)));
+      b.append(el('div', { class: 'bamRdTop', style: { background: colorOf(me.p) } }, '👉 ' + me.p.name + ', whose is it?'),
+        el('div', { class: 'bamPossPic' }, Q.who && IMG[Q.who] ? el('img', { src: IMG[Q.who], alt: '' }) : '', el('span', null, Q.pic)),
+        line, opts, fb);
+    }));
+  }
+  const PHON = [
+    ['coat', 'boat', 'goat'], ['phone', 'bone', 'home'], ['bowl', 'snow', 'slow'], ['nose', 'rose', 'those'],
+    ['road', 'toad', 'load'], ['go', 'no', 'so'], ['soap', 'rope', 'hope'], ['show', 'grow', 'yellow'],
+    ['boat', 'bone', 'bowl', 'coat'], ['phone', 'home', 'snow', 'nose']
+  ];
+  const FUNNY = ['A goat in a coat on a boat!', 'The dog has got a bone at home.', 'Look at the snow on my nose!', 'Is this phone yours? No, it isn\u2019t.', 'Go slow, the bowl is full of soap!', 'Whose coat is on the boat?'];
+  const readPool = shuffle(PHON.map(w => ({ words: w })).concat(FUNNY.map(t => ({ text: t })), (LESSON.sentences || []).slice(0, 8).map(t => ({ text: t }))));
+  let rp = 0;
+  function readTile(me, i){
+    const item = readPool[rp++ % readPool.length];
+    if (me.teacher) return Promise.resolve(Math.random() < .5);
+    return new Promise(res => openModal(b => {
+      b.append(el('div', { class: 'bamRdTop', style: { background: colorOf(me.p) } }, '📖 ' + me.p.name + ', read it out loud!'),
+        item.words ? el('div', { class: 'bamRdWords' }, ...item.words.map(w => el('span', null, w))) : el('div', { class: 'bamRdText' }, item.text),
+        el('div', { class: 'note center' }, item.words ? 'Listen for the long o sound, like \u201cgo\u201d.' : 'Read the whole sentence.'),
+        el('div', { class: 'row center' },
+          el('button', { class: 'btn go', onclick: () => { Snd.win(); FX.confetti(40); closeModal(); res(true); } }, '✅ Great reading!'),
+          el('button', { class: 'btn ghost', onclick: () => { closeModal(); res(false); } }, 'Not yet')));
+    }));
+  }
   for (let i = 0; i < N; i++){
-    const b = el('button', { class: 'tile', style: { background: ['#e11d48','#2f80ff','#16a34a','#a855f7','#ff7a1a','#0891b2'][i % 6] } }, String(i + 1));
+    const b = el('button', { class: 'tile' + (READ_TILES.has(i) ? ' rd' : POSS_TILES.has(i) ? ' ps' : ''), style: { background: ['#e11d48','#2f80ff','#16a34a','#a855f7','#ff7a1a','#0891b2'][i % 6] } }, String(i + 1));
     b.onclick = async () => {
       if (b.classList.contains('open') || busy) return; busy = true; const me = list[turn];
-      const ok = await ask(me.teacher ? null : me.p, { stakes: 'Tile ' + (i + 1) });
+      const ok = READ_TILES.has(i) ? await readTile(me, i) : POSS_TILES.has(i) ? await possTile(me) : await ask(me.teacher ? null : me.p, { stakes: 'Tile ' + (i + 1) });
       if (!b.isConnected) return;
       if (!ok){ b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); msg.textContent = 'No tile this time. Tile ' + (i + 1) + ' stays closed.'; Snd.boom && Snd.boom(); }
       else { const t = draw(me); b.classList.add('open'); b.innerHTML = '<span>' + t.ic + '</span><small>' + t.lb + '</small>'; opened++; await apply(me, t); }
@@ -2285,6 +2368,114 @@ function OddOne(root, act){
   show();
 }
 
+/* 0g. SILLY STORY: easy Mad Libs with pictures and Chinese --------- */
+const SILLY_SLOTS = {
+  friend: { ask: 'Pick a friend', zh: '选一个朋友', o: [['Monty', '🐭', '老鼠蒙蒂'], ['Maskman', '🦸', '面具侠'], ['Grandpa', '👴', '爷爷'], ['Robot Rob', '🤖', '机器人罗伯']] },
+  home: { ask: 'Pick a thing in the house', zh: '选家里的东西', o: [['armchair', '🛋️', '扶手椅'], ['bath', '🛁', '浴缸'], ['cupboard', '🗄️', '橱柜'], ['bookcase', '📚', '书架']] },
+  animal: { ask: 'Pick an animal', zh: '选一个动物', o: [['horse', '🐴', '马'], ['fish', '🐟', '鱼'], ['dog', '🐶', '狗'], ['crocodile', '🐊', '鳄鱼']] },
+  colour: { ask: 'Pick a colour', zh: '选一个颜色', o: [['pink', '🩷', '粉色'], ['green', '💚', '绿色'], ['purple', '💜', '紫色'], ['orange', '🧡', '橙色']] },
+  body: { ask: 'Pick a body word', zh: '选身体部位', o: [['feet', '🦶', '脚'], ['ears', '👂', '耳朵'], ['eyes', '👀', '眼睛'], ['hands', '✋', '手']] },
+  action: { ask: 'Pick an action', zh: '选一个动作', o: [['dance', '💃', '跳舞'], ['swim', '🏊', '游泳'], ['fly', '🕊️', '飞'], ['sing', '🎤', '唱歌']] },
+  food: { ask: 'Pick a food', zh: '选一种食物', o: [['bananas', '🍌', '香蕉'], ['cake', '🎂', '蛋糕'], ['ice cream', '🍦', '冰淇淋'], ['chips', '🍟', '薯条']] },
+  thing: { ask: 'Pick a thing', zh: '选一样东西', o: [['coat', '🧥', '外套'], ['boat', '⛵', '小船'], ['phone', '☎️', '电话'], ['bowl', '🥣', '碗']] },
+  number: { ask: 'Pick a number', zh: '选一个数字', o: [['three', '3️⃣', '三'], ['seven', '7️⃣', '七'], ['twelve', '🔢', '十二'], ['twenty', '🔢', '二十']] }
+};
+const SILLY_STORIES = [
+  { t: 'Hide and seek at home', need: ['friend', 'home', 'colour', 'animal', 'body', 'action', 'food', 'thing'], s: [
+    'Stella and {friend} are playing hide and seek.',
+    'Stella counts to ten. Where is {friend}?',
+    'Stella looks under the {home}.',
+    'Oh no! There is {a:colour} {animal} under the {home}!',
+    'It has got very big {body}.',
+    'It can {action} and it can eat {food}.',
+    'And {friend}? {friend} is in Grandpa\u2019s {thing}!'] },
+  { t: 'Our crazy new house', need: ['friend', 'colour', 'home', 'animal', 'number', 'body', 'action', 'thing'], s: [
+    'Look! This is {friend}\u2019s new house.',
+    'The house is {colour}. The armchair is {colour} too!',
+    'There is {a:animal} in the {home}.',
+    'The {animal} has got {number} {body}.',
+    'Every morning, it can {action} in the kitchen.',
+    'Whose {thing} is this? Is it yours, {animal}?',
+    '\u201cYes, it is!\u201d says the {animal}.'] },
+  { t: 'Monty\u2019s party', need: ['food', 'number', 'animal', 'colour', 'body', 'home', 'action', 'thing'], s: [
+    'It\u2019s Monty\u2019s birthday party!',
+    'Monty has got {number} bowls of {food}.',
+    '{A:colour} {animal} comes to the party.',
+    'It has got funny {body} and a hat.',
+    'The {animal} sits on the {home}. Crash!',
+    'Now everyone can {action}.',
+    'Monty gets {a:thing} for his birthday. He is happy!'] }
+];
+function SillyStory(root, act){
+  const STY = [
+    { k: 'softly', ic: '🤫', c: '#0ea5e9', fx: 'soft' }, { k: 'loudly', ic: '📢', c: '#e11d48', fx: 'loud' },
+    { k: 'slowly', ic: '🐢', c: '#16a34a', fx: 'slow' }, { k: 'fast', ic: '⚡', c: '#f59e0b', fx: 'fast' },
+    { k: 'like a robot', ic: '🤖', c: '#64748b', fx: 'slow' }, { k: 'like a mouse', ic: '🐭', c: '#a855f7', fx: 'soft' }
+  ];
+  let story = null, picks = {}, step = 0, turn = 0, showZh = true;
+  const who = el('div'); root.append(header(act, who));
+  const body = el('div'); root.append(body);
+  const player = () => P().length ? P()[turn % P().length] : null;
+  function menu(){
+    body.innerHTML = ''; who.innerHTML = '';
+    body.append(el('div', { class: 'qtext center' }, 'Pick a story. Don\u2019t look at it yet!'),
+      el('div', { class: 'note center' }, 'First choose the words. Then read your funny story!'));
+    const g = el('div', { class: 'rdMenu' });
+    SILLY_STORIES.forEach(st => g.append(el('button', { class: 'rdPick', onclick: () => { Snd.click(); story = st; picks = {}; step = 0; choose(); } }, el('span', { class: 'slBig' }, '📜'), el('b', null, st.t))));
+    body.append(g);
+  }
+  function choose(){
+    body.innerHTML = ''; who.innerHTML = '';
+    if (step >= story.need.length) return reveal();
+    const key = story.need[step], slot = SILLY_SLOTS[key], p = player(); if (p) who.append(turnLabel(p));
+    const dots = el('div', { class: 'slDots' }, ...story.need.map((k, i) => el('span', { class: i < step ? 'on' : i === step ? 'now' : '' }, i < step ? picks[k][1] : '?')));
+    const grid = el('div', { class: 'ooGrid' });
+    slot.o.forEach(o => grid.append(el('button', { class: 'ooCard slCard', onclick: e => {
+      picks[key] = o; Snd.ding(); e.currentTarget.classList.add('odd'); [...grid.children].forEach(c => c.disabled = true);
+      setTimeout(() => { step++; turn++; choose(); }, 600);
+    } }, el('span', { class: 'ooE' }, o[1]), el('b', null, o[0]), el('small', { class: 'slZh' }, o[2]))));
+    body.append(dots, el('div', { class: 'qtext center' }, slot.ask + ' ', el('span', { class: 'slZhQ' }, slot.zh)), grid,
+      el('div', { class: 'row center' }, el('button', { class: 'btn ghost', onclick: () => { picks[key] = pick(slot.o); Snd.whoosh(); step++; turn++; choose(); } }, '🎲 Surprise me')));
+  }
+  function fill(line){
+    const span = el('span');
+    line.split(/(\{(?:[aA]:)?[a-z]+\})/).forEach(part => {
+      const m = part.match(/^\{(?:([aA]):)?([a-z]+)\}$/);
+      if (!m){ span.append(part); return; }
+      const o = picks[m[2]];
+      if (m[1]){ const ar = /^[aeiou]/i.test(o[0]) ? 'an ' : 'a '; span.append(m[1] === 'A' ? ar[0].toUpperCase() + ar.slice(1) : ar); }
+      span.append(el('span', { class: 'slW' }, o[1] + ' ' + o[0], el('small', { class: 'slZhW' }, o[2])));
+    });
+    return span;
+  }
+  function reveal(){
+    body.innerHTML = ''; who.innerHTML = ''; Snd.win(); FX.confetti(100);
+    const box = el('div', { class: 'rdWrap slStory' + (showZh ? '' : ' noZh') });
+    const txt = el('div', { class: 'rdText' }, el('h3', null, '📜 ' + story.t));
+    story.s.forEach((line, i) => {
+      const st = STY[(i + Math.floor(Math.random() * STY.length)) % STY.length];
+      const chip = el('button', { class: 'slChip', style: { background: st.c } }, st.ic + ' ' + st.k);
+      const ln = el('div', { class: 'slLine' }, chip, fill(line));
+      chip.onclick = e => { e.stopPropagation(); const n = pick(STY.filter(x => x.k !== chip.dataset.k)); chip.dataset.k = n.k; chip.style.background = n.c; chip.textContent = n.ic + ' ' + n.k; Snd.click(); };
+      chip.dataset.k = st.k;
+      ln.onclick = () => { if (ln.classList.contains('done')) return; ln.classList.add('done'); const p = player(); if (p) addStars(p, 1); turn++; Snd.ding(); FX.confetti(20); nextUp(); };
+      txt.append(ln);
+    });
+    box.append(txt);
+    const tip = el('div', { class: 'note center' });
+    function nextUp(){ const p = player(); const left = txt.querySelectorAll('.slLine:not(.done)').length;
+      tip.textContent = left ? (p ? p.name + ', read the next line the way the badge says. Then tap it.' : 'Read each line the way the badge says. Then tap it.') : '🎉 You read the whole story!';
+      if (!left){ Snd.win(); FX.confetti(80); } }
+    nextUp();
+    body.append(box, tip, el('div', { class: 'row center' },
+      el('button', { class: 'btn ghost', onclick: () => { showZh = !showZh; box.classList.toggle('noZh', !showZh); } }, '中文 on/off'),
+      el('button', { class: 'btn gold', onclick: () => { picks = {}; step = 0; choose(); } }, '🔁 New words, same story'),
+      el('button', { class: 'btn hot', onclick: menu }, '📜 Another story'),
+      el('button', { class: 'btn go', onclick: () => finish('What a funny story! Great reading.', () => go(act)) }, '🏁 Finish')));
+  }
+  menu();
+}
+
 const ACTS = [
   { id: 'lesson',  icon: '📖', name: 'Lesson: Hide and Seek', desc: 'Teach the words, story and grammar first', color: 'linear-gradient(135deg,#0f766e,#134e4a)', run: Lesson, review: false, needPlayers: false, tag: 'Teach' },
   { id: 'hs',      icon: '🙈', name: 'Hide and Seek House', desc: 'Find Stella, Monty and friends. Where are they hiding?', color: 'linear-gradient(135deg,#7c3aed,#0ea5e9)', run: HideSeek, review: false, tag: 'NEW' },
@@ -2292,6 +2483,7 @@ const ACTS = [
   { id: 'mix',     icon: '🧪', name: 'Mix and Make', desc: 'Pick two things and make a brand new invention!', color: 'linear-gradient(135deg,#ec4899,#8b5cf6)', run: MixMake, review: false, tag: 'NEW' },
   { id: 'read2',   icon: '📚', name: 'Read and Answer', desc: 'Short stories with questions. Find the answer in the story!', color: 'linear-gradient(135deg,#0ea5e9,#1d4ed8)', run: ReadAnswer, review: false, tag: 'Reading' },
   { id: 'odd',     icon: '🕵️', name: 'Odd One Out', desc: 'Words from all our lessons. Which one doesn\u2019t belong?', color: 'linear-gradient(135deg,#22c55e,#0f766e)', run: OddOne, review: false, tag: 'Think' },
+  { id: 'silly',   icon: '📜', name: 'Silly Story', desc: 'Pick funny words, then read your crazy story!', color: 'linear-gradient(135deg,#f97316,#db2777)', run: SillyStory, review: false, tag: 'Reading' },
   { id: 'wall',    icon: '🧱', name: 'Word Wall',        desc: 'Say it, tap it, make it vanish', color: 'linear-gradient(135deg,#0ea5e9,#2563eb)', run: WordWall, review: false, needPlayers: false, tag: 'Review' },
   { id: 'react',   icon: '🟢', name: 'Reaction Warm-up', desc: 'Tap on green, then say the word', color: 'linear-gradient(135deg,#22c55e,#15803d)', run: Reaction, review: false, tag: 'Warm-up' },
   { id: 'rocket',  icon: '🚀', name: 'Rocket Quiz',      desc: 'Team quiz to fly to the moon',  color: 'linear-gradient(135deg,#6366f1,#312e81)', run: RocketQuiz },
