@@ -299,6 +299,28 @@ h1.big{font-size:clamp(30px,6vw,58px);margin:6px 0 0;text-align:center;letter-sp
 .hsBar{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 10px;flex-wrap:wrap}
 .hsFace{height:clamp(56px,9vh,90px);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 .hsQ{font-size:clamp(26px,4.6vw,48px);font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.hsp{transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.pk-book{transform-origin:0 100%}.pk-book.open{transform:translateX(-12%) rotate(-4deg)}
+.pk-chair{transform-origin:0 100%}.pk-chair.open{transform:translate(-6%,-22%) rotate(-10deg)}
+.pk-lid{transform-origin:0 100%}.pk-lid.open{transform:rotate(-58deg)}
+.pk-table{transform-origin:50% 0}.pk-table.open{transform:translateY(-16%)}
+.pk-cupL{transform-origin:0 50%}.pk-cupL.open{transform:perspective(600px) rotateY(70deg)}
+.pk-cupR{transform-origin:100% 50%}.pk-cupR.open{transform:perspective(600px) rotateY(-70deg)}
+.hsChar.peek{transform:translateY(-12%);filter:drop-shadow(0 0 10px #fff)}
+.hsHot.glow{background:rgba(253,224,71,.32);box-shadow:0 0 0 5px #fde047 inset;animation:hsGlow 1.2s infinite}
+.hsHot.sel{background:rgba(34,197,94,.25);box-shadow:0 0 0 5px #22c55e inset}
+@keyframes hsGlow{50%{background:rgba(253,224,71,.12)}}
+.hsThing.jig{animation:hsJig .6s}
+@keyframes hsJig{30%{transform:scale(1.35) rotate(-10deg)}60%{transform:scale(1.2) rotate(8deg)}}
+.hsSub{color:#c7d2fe;font-weight:800;font-size:clamp(16px,2.2vw,24px)}
+.hsCountBtn{font-size:clamp(22px,3.2vw,34px)!important;padding:14px 34px!important}
+.hsNum.pop{animation:pop .35s}
+.hsCount.bye{opacity:0;transition:opacity .45s}
+.hsFaces{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.hsPick{background:#fff;color:var(--ink);border-radius:16px;padding:6px 10px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:2px;border:4px solid transparent;font-size:18px}
+.hsPick img{height:70px}.hsPick.on{border-color:#fde047;transform:scale(1.08)}
+.hsAsk{font-size:clamp(26px,4vw,44px)!important}
+.row.center{justify-content:center}
 .hsAns{margin-top:10px;text-align:center;color:#fff} .hsAns .opt{color:var(--ink)}
 .lstoryimg{display:block;max-width:min(100%,620px);max-height:42vh;margin:6px auto 10px;border-radius:16px;box-shadow:var(--shadow)}
 .lpanels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:10px 0}
@@ -306,9 +328,9 @@ h1.big{font-size:clamp(30px,6vw,58px);margin:6px 0 0;text-align:center;letter-sp
 .lnav{margin-top:14px} .lnav .btn{font-size:clamp(20px,3vw,28px);padding:14px 30px}
 
 .pq.bam{grid-template-columns:repeat(6,1fr)}
-.pq.bam .tile{aspect-ratio:1.15;font-size:clamp(18px,3.6vw,36px)}
+.pq.bam .tile{aspect-ratio:1.9;font-size:clamp(18px,3vw,34px)}
 .pq.bam .tile span{font-size:1.1em}
-@media (max-width:560px){.pq.bam{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:560px){.pq.bam{grid-template-columns:repeat(5,1fr)}.pq.bam .tile{aspect-ratio:1.3}}
 
 /* ---------- sentence + detective ---------- */
 .slots{min-height:76px;border:3px dashed #c9ccf2;border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
@@ -815,89 +837,199 @@ function HideSeek(root, act){
     '<circle cx="80" cy="190" r="7" fill="#fde047"/><circle cx="120" cy="190" r="7" fill="#fde047"/>';
   // where people can hide: hb = hotspot box, ch = character height, cx = centre x, by = bottom y
   const SPOTS = [
-    { id: 'book', say: 'next to the bookcase', hb: [30, 140, 290, 360], ch: 250, cx: 222, by: 496, z: 4 },
-    { id: 'chair', say: 'under the armchair', hb: [255, 290, 250, 220], ch: 120, cx: 380, by: 503, z: 5 },
-    { id: 'box', say: 'in the toy box', hb: [525, 340, 160, 175], ch: 140, cx: 605, by: 506, z: 5 },
-    { id: 'table', say: 'under the table', hb: [705, 300, 240, 210], ch: 150, cx: 825, by: 512, z: 5 },
-    { id: 'cup', say: 'in the cupboard', hb: [970, 100, 215, 400], ch: 300, cx: 1075, by: 496, z: 4 }
+    { id: 'book', say: 'next to the bookcase', hb: [30, 140, 290, 360], ch: 250, cx: 222, by: 496, z: 4, look: 'I look next to the bookcase.' },
+    { id: 'chair', say: 'under the armchair', hb: [255, 290, 250, 220], ch: 120, cx: 380, by: 503, z: 5, look: 'I lift the armchair.' },
+    { id: 'box', say: 'in the toy box', hb: [525, 340, 160, 175], ch: 140, cx: 605, by: 506, z: 5, look: 'I open the toy box.' },
+    { id: 'table', say: 'under the table', hb: [705, 300, 240, 210], ch: 150, cx: 825, by: 512, z: 5, look: 'I look under the table.' },
+    { id: 'cup', say: 'in the cupboard', hb: [970, 100, 215, 400], ch: 300, cx: 1075, by: 496, z: 4, look: 'I open the cupboard.' }
   ];
+  const LDOOR = '<rect x="2" y="2" width="96" height="386" rx="6" fill="#c98b4a" stroke="#7c4a1f" stroke-width="5"/><rect x="16" y="20" width="66" height="150" rx="6" fill="none" stroke="#a5672f" stroke-width="5"/><rect x="16" y="200" width="66" height="170" rx="6" fill="none" stroke="#a5672f" stroke-width="5"/><circle cx="86" cy="190" r="7" fill="#fde047"/>';
+  const RDOOR = '<rect x="2" y="2" width="96" height="386" rx="6" fill="#c98b4a" stroke="#7c4a1f" stroke-width="5"/><rect x="18" y="20" width="66" height="150" rx="6" fill="none" stroke="#a5672f" stroke-width="5"/><rect x="18" y="200" width="66" height="170" rx="6" fill="none" stroke="#a5672f" stroke-width="5"/><circle cx="14" cy="190" r="7" fill="#fde047"/>';
+  const LID = '<rect x="2" y="2" width="154" height="24" rx="7" fill="#fb923c" stroke="#9a3412" stroke-width="5"/><rect x="62" y="20" width="34" height="8" rx="3" fill="#9a3412"/>';
+  const CLOCK = '<circle cx="50" cy="50" r="44" fill="#fff" stroke="#7c3aed" stroke-width="8"/>' +
+    [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(a => '<rect x="48" y="12" width="4" height="9" fill="#4c1d95" transform="rotate(' + a + ' 50 50)"/>').join('') +
+    '<rect x="47" y="28" width="6" height="24" rx="3" fill="#1f1b4d"><animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="60s" repeatCount="indefinite"/></rect>' +
+    '<rect x="49" y="16" width="2" height="36" fill="#e11d48"><animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="6s" repeatCount="indefinite"/></rect><circle cx="50" cy="50" r="5" fill="#1f1b4d"/>';
+  const SNOW = Array.from({ length: 16 }, (_, i) => { const x = 572 + (i * 47) % 206, d = 3 + (i % 5) * .7, r = 3 + (i % 3);
+    return '<circle cx="' + x + '" cy="70" r="' + r + '" fill="#fff"><animate attributeName="cy" values="66;256" dur="' + d + 's" begin="-' + (i * .37).toFixed(2) + 's" repeatCount="indefinite"/></circle>'; }).join('');
   const stage = el('div', { class: 'hsStage' });
   stage.append(svg(1200, 640, ROOM));
-  stage.append(piece('', [40, 150, 180, 340], 6, svg(180, 340, BOOKCASE)));
-  stage.append(piece('', [260, 300, 240, 200], 6, svg(240, 200, CHAIR)));
-  stage.append(piece('', [530, 400, 150, 110], 6, svg(150, 110, TOYBOX)));
-  stage.append(piece('', [710, 330, 230, 175], 6, svg(230, 175, TABLE)));
-  stage.append(piece('', [790, 175, 60, 158], 7, svg(70, 158, VASE)));
-  stage.append(piece('', [975, 110, 200, 390], 3, svg(200, 390, CUP_IN)));
-  stage.append(piece('', [975, 110, 200, 390], 6, svg(200, 390, CUP_DOORS)));
-  // things to spot: the long o words
+  stage.append(piece('', [566, 66, 218, 188], 1, svg(218, 188, '<g transform="translate(-566 -66)">' + SNOW + '</g>')));
+  const pieces = {};
+  const addP = (id, b, z, art, cls) => { const p = piece(cls || '', b, z, art); stage.append(p); if (id) pieces[id] = p; return p; };
+  addP('book', [40, 150, 180, 340], 6, svg(180, 340, BOOKCASE), 'pk-book');
+  addP('chair', [260, 300, 240, 200], 6, svg(240, 200, CHAIR), 'pk-chair');
+  addP('box', [530, 400, 150, 110], 6, svg(150, 110, TOYBOX));
+  addP('lid', [526, 396, 158, 28], 7, svg(158, 28, LID), 'pk-lid');
+  addP('table', [710, 330, 230, 175], 6, svg(230, 175, TABLE), 'pk-table');
+  addP('vase', [790, 175, 60, 158], 7, svg(70, 158, VASE), 'pk-table');
+  addP('', [975, 110, 200, 390], 3, svg(200, 390, CUP_IN));
+  addP('cupL', [975, 110, 100, 390], 6, svg(100, 390, LDOOR), 'pk-cupL');
+  addP('cupR', [1075, 110, 100, 390], 6, svg(100, 390, RDOOR), 'pk-cupR');
+  addP('', [860, 40, 70, 70], 2, svg(100, 100, CLOCK));
+  const OPEN = { book: ['book'], chair: ['chair'], box: ['lid'], table: ['table', 'vase'], cup: ['cupL', 'cupR'] };
+  const openSpot = (s, on) => OPEN[s.id].forEach(k => pieces[k].classList.toggle('open', on));
+  const closeAll = () => Object.values(pieces).forEach(p => p.classList.remove('open'));
+  // things to tap and name
   const THINGS = [
-    { w: 'coat', e: '🧥', b: [930, 150, 60, 70] }, { w: 'boat', e: '⛵', b: [140, 180, 60, 60] }, { w: 'phone', e: '☎️', b: [730, 280, 54, 54] },
-    { w: 'bowl', e: '🥣', b: [80, 540, 64, 60] }, { w: 'bone', e: '🦴', b: [170, 560, 64, 50] }, { w: 'snow', e: '❄️', b: [690, 100, 56, 56] },
-    { w: 'horse', e: '🐴', b: [100, 92, 56, 56] }
+    { w: 'a coat', e: '🧥', b: [930, 150, 60, 70] }, { w: 'a boat', e: '⛵', b: [140, 180, 60, 60] }, { w: 'a phone', e: '☎️', b: [730, 280, 54, 54] },
+    { w: 'a bowl', e: '🥣', b: [80, 540, 64, 60] }, { w: 'a bone', e: '🦴', b: [170, 560, 64, 50] }, { w: 'snow', e: '❄️', b: [690, 100, 56, 56] },
+    { w: 'a toy horse', e: '🐴', b: [100, 92, 56, 56] }, { w: 'a ball', e: '⚽', b: [470, 545, 54, 54] }, { w: 'a train', e: '🚂', b: [290, 560, 64, 56] },
+    { w: 'a kite', e: '🪁', b: [460, 70, 60, 60] }, { w: 'a clock: tick tock!', e: '', b: [860, 40, 70, 70] }, { w: 'a dog: woof!', e: '🐶', b: [20, 470, 64, 64] }
   ];
-  THINGS.forEach(t => { const s = el('button', { class: 'hsThing', style: Object.assign(box(...t.b), { zIndex: 8 }) }, t.e);
-    s.onclick = e => { e.stopPropagation(); const lab = el('div', { class: 'hsLabel', style: { left: pc(t.b[0] + t.b[2] / 2, 1200), top: pc(t.b[1] - 6, 640) } }, (t.w === 'horse' ? 'a toy ' : 'a ') + t.w);
-      stage.append(lab); Snd.ding(); setTimeout(() => lab.remove(), 1600); };
+  THINGS.forEach(t => { const s = el('button', { class: 'hsThing', style: Object.assign(box(...t.b), { zIndex: 8 }), 'aria-label': t.w }, t.e);
+    s.onclick = e => { e.stopPropagation(); if (mode === 'count') return;
+      stage.querySelectorAll('.hsLabel').forEach(n => n.remove());
+      const lab = el('div', { class: 'hsLabel', style: { left: pc(t.b[0] + t.b[2] / 2, 1200), top: pc(t.b[1] - 6, 640) } }, t.w);
+      stage.append(lab); s.classList.remove('jig'); void s.offsetWidth; s.classList.add('jig'); Snd.ding(); setTimeout(() => lab.remove(), 2600); };
     stage.append(s); });
   const bar = el('div', { class: 'hsBar' }), ans = el('div', { class: 'hsAns' });
   const roundTxt = el('span', { class: 'note' });
   root.append(header(act, roundTxt), bar, stage, ans);
-  let round = 0, hiders = [], target = null, turn = 0, locked = false;
-  const ROUNDS = 3;
+  let round = 0, hiders = [], target = null, turn = 0, mode = 'start', clues = 0;
   const cur = () => P()[turn % P().length];
-  function hide(){
-    round++; roundTxt.textContent = 'Round ' + round + ' of ' + ROUNDS;
-    stage.querySelectorAll('.hsChar,.hsHot,.hsCount').forEach(n => n.remove()); ans.innerHTML = '';
+  const btn = (cls, txt, fn) => el('button', { class: 'btn ' + cls, onclick: () => { Snd.click(); fn(); } }, txt);
+  const ratioOf = k => ({ stella: .40, simon: .47, suzy: .56, monty: .71, maskman: .68, trevor: .76, marie: .46 }[k] || .5);
+  function place(h){
+    const s = h.s, img = new Image(); img.src = IMG[h.c.k]; img.alt = h.c.name; img.className = 'hsChar';
+    const hh = s.ch * (h.c.k === 'monty' || h.c.k === 'trevor' ? .8 : 1), ww = hh * ratioOf(h.c.k);
+    Object.assign(img.style, box(s.cx - ww / 2, s.by - hh, ww, hh), { zIndex: s.z });
+    h.img = img; stage.append(img);
+  }
+  function clearRound(){ stage.querySelectorAll('.hsChar,.hsHot,.hsCount,.hsLabel').forEach(n => n.remove()); closeAll(); ans.innerHTML = ''; bar.innerHTML = ''; hiders = []; target = null; }
+  function hots(fn){ stage.querySelectorAll('.hsHot').forEach(n => n.remove());
+    SPOTS.forEach(s => { const hot = el('button', { class: 'hsHot', style: Object.assign(box(...s.hb), { zIndex: 20 }), 'aria-label': s.say });
+      hot.onclick = () => fn(s, hot); s.hot = hot; stage.append(hot); }); }
+  // 1. start of a round: who hides?
+  function start(){
+    round++; clearRound(); mode = 'start'; roundTxt.textContent = 'Round ' + round;
+    bar.append(el('span', { class: 'hsQ' }, 'Who hides the friends?'));
+    ans.append(el('div', { class: 'note center' }, 'Tap the things in the room first. What can you see?'),
+      el('div', { class: 'row center' }, btn('gold', '🎲 The computer hides them', autoHide), btn('hot', '🙋 A player hides them', handHide)));
+  }
+  function autoHide(){
     const who = shuffle(HS_WHO.slice()).slice(0, 3), where = shuffle(SPOTS.slice()).slice(0, 3);
     hiders = who.map((c, i) => ({ c, s: where[i], found: false }));
-    hiders.forEach(h => {
-      const s = h.s, img = new Image(); img.src = IMG[h.c.k]; img.alt = h.c.name; img.className = 'hsChar';
-      const ratio = { stella: .40, simon: .47, suzy: .56, monty: .71, maskman: .68, trevor: .76, marie: .46 }[h.c.k];
-      const hh = s.ch * (h.c.k === 'monty' || h.c.k === 'trevor' ? .8 : 1), ww = hh * ratio;
-      Object.assign(img.style, box(s.cx - ww / 2, s.by - hh, ww, hh), { zIndex: s.z });
-      h.img = img; stage.append(img);
-    });
-    SPOTS.forEach(s => { const hot = el('button', { class: 'hsHot', style: Object.assign(box(...s.hb), { zIndex: 20 }), 'aria-label': s.say });
-      hot.onclick = () => tap(s, hot); stage.append(hot); });
-    // count to 20 with eyes closed
-    const cov = el('div', { class: 'hsCount' }, el('img', { src: IMG.p2, alt: '' }), el('div', { class: 'hsNum' }, 'Close your eyes!'));
-    stage.append(cov); locked = true; let n = 0;
-    timer(() => { const tk = setInterval(() => { n++; cov.lastChild.textContent = n; Snd.click(); if (n >= 20){ clearInterval(tk);
-      cov.lastChild.textContent = 'Ready or not, here I come!'; Snd.whoosh(); timer(() => { cov.remove(); locked = false; ask(); }, 1100); } }, 160); onClean(() => clearInterval(tk)); }, 900);
+    count(() => hiders.forEach(place));
   }
-  function ask(){
+  // a player hides the friends while the others close their eyes
+  function handHide(){
+    mode = 'hide'; ans.innerHTML = ''; bar.innerHTML = '';
+    let chosen = null;
+    const faces = el('div', { class: 'hsFaces' });
+    const tip = el('div', { class: 'lsay' });
+    const doneRow = el('div', { class: 'row center' });
+    function draw(){
+      faces.innerHTML = ''; doneRow.innerHTML = '';
+      HS_WHO.forEach(c => { if (hiders.some(h => h.c === c)) return;
+        faces.append(el('button', { class: 'hsPick' + (chosen === c ? ' on' : ''), onclick: () => { chosen = c; Snd.click(); draw(); } }, el('img', { src: IMG[c.k], alt: '' }), c.name)); });
+      tip.textContent = hiders.length >= 3 ? 'Three friends are hiding. Ready!' : chosen ? 'Now tap a place to hide ' + chosen.name + '.' : 'Everyone else, close your eyes! Pick a friend to hide.';
+      if (hiders.length) doneRow.append(btn('go', '✅ Ready! Count now', () => { stage.querySelectorAll('.hsChar').forEach(n => n.style.visibility = ''); count(null); }));
+      if (hiders.length >= 3) faces.innerHTML = '';
+    }
+    hots((s, hot) => {
+      if (!chosen || hiders.length >= 3) return;
+      if (hiders.some(h => h.s === s)){ hot.classList.add('shake'); setTimeout(() => hot.classList.remove('shake'), 400); Snd.boom(); tip.textContent = 'Someone is there! Pick another place.'; return; }
+      const h = { c: chosen, s, found: false }; hiders.push(h); place(h); Snd.whoosh();
+      openSpot(s, true); setTimeout(() => openSpot(s, false), 900);
+      ans.querySelectorAll('.hsSaid').forEach(n => n.remove());
+      ans.append(el('div', { class: 'note center hsSaid' }, 'Whisper it: "' + chosen.name + ' is ' + s.say + '."'));
+      chosen = null; draw();
+    });
+    ans.append(tip, faces, doneRow); draw();
+  }
+  // 2. count together, one tap for each number. No timer.
+  function count(then){
+    mode = 'count'; ans.innerHTML = ''; bar.innerHTML = '';
+    const num = el('div', { class: 'hsNum' }, 'Close your eyes and count!');
+    const sub = el('div', { class: 'hsSub' }, 'Tap the button and say each number.');
+    let n = 0;
+    const tapB = el('button', { class: 'btn gold hsCountBtn' }, '👆 1');
+    const cov = el('div', { class: 'hsCount' }, el('img', { src: IMG.p2, alt: '' }), num, sub, tapB);
+    tapB.onclick = () => {
+      if (n >= 10){ Snd.whoosh(); cov.classList.add('bye'); setTimeout(() => cov.remove(), 500); seek(); return; }
+      n++; num.textContent = n; num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop'); Snd.tick(); Snd.click();
+      if (n >= 10){ num.textContent = 'Ready or not, here I come!'; sub.textContent = 'Open your eyes!'; tapB.textContent = '👀 Let\u2019s look!'; Snd.win(); }
+      else tapB.textContent = '👆 ' + (n + 1);
+    };
+    stage.append(cov); if (then) then();
+  }
+  // 3. seek: pick a place, ask the question, then look
+  function seek(){
+    mode = 'seek'; closeAll(); stage.querySelectorAll('.hsLabel').forEach(n => n.remove());
     const left = hiders.filter(h => !h.found);
-    if (!left.length){ Snd.win(); FX.confetti(120);
-      ans.innerHTML = ''; ans.append(el('div', { class: 'lsay' }, '🎉 You found everyone!'),
-        el('div', { class: 'row' }, round < ROUNDS ? el('button', { class: 'btn hot', onclick: hide }, '🙈 Hide again!') : el('button', { class: 'btn go', onclick: () => finish('Super seekers! You found everyone in ' + ROUNDS + ' rounds.', () => go(act)) }, '🏆 Finish')));
-      bar.innerHTML = ''; return; }
-    target = pick(left); const p = cur();
+    if (!left.length) return allFound();
+    target = pick(left); clues = 0; const p = cur();
     bar.innerHTML = '';
     bar.append(el('span', { class: 'qwho', style: { background: colorOf(p) } }, p.name + "'s turn"),
       el('img', { class: 'hsFace', src: IMG[target.c.k], alt: '' }), el('span', { class: 'hsQ' }, 'Where is ' + target.c.name + '?'));
-    ans.innerHTML = ''; ans.append(el('div', { class: 'note center' }, 'Look for a tail, feet or hair! Tap the place.'));
+    ans.innerHTML = '';
+    const clueB = btn('ghost', '💡 Clue', clue);
+    ans.append(el('div', { class: 'note center' }, 'Look for hair, a hand or feet. Then tap a place.'), el('div', { class: 'row center' }, clueB));
+    hots(choose);
   }
-  function tap(s, hot){
-    if (locked || !target) return;
-    if (target.s !== s){ hot.classList.add('shake'); setTimeout(() => hot.classList.remove('shake'), 400); Snd.boom();
-      const other = hiders.find(h => h.s === s && !h.found);
-      ans.innerHTML = ''; ans.append(el('div', { class: 'lsay' }, other ? 'Whose is that? It\'s ' + other.c.name + ', not ' + target.c.name + '!' : 'Not here! Try again next time.'));
-      turn++; locked = true; timer(() => { locked = false; ask(); }, 1500); return; }
-    locked = true; target.found = true; const h = target; target = null;
-    h.img.classList.add('found'); h.img.style.zIndex = 30; Snd.whoosh(); Snd.ding(); FX.confetti(40);
-    const p = cur(); ans.innerHTML = '';
-    ans.append(el('div', { class: 'lsay' }, 'I can see you, ' + h.c.name + '! Where is ' + h.c.name + '?'));
+  function clue(){
+    clues++;
+    stage.querySelectorAll('.hsHot').forEach(n => n.classList.remove('glow'));
+    if (clues === 1){
+      const other = pick(SPOTS.filter(s => s !== target.s));
+      shuffle([target.s, other]).forEach(s => s.hot.classList.add('glow'));
+      ans.firstChild.textContent = target.c.name + ' is in one of the yellow places.';
+    } else {
+      target.s.hot.classList.add('glow');
+      ans.firstChild.textContent = 'Look at the yellow place!';
+    }
+    Snd.ding();
+  }
+  function choose(s, hot){
+    if (mode !== 'seek' || !target) return;
+    mode = 'ask'; Snd.click();
+    stage.querySelectorAll('.hsHot').forEach(n => n.classList.remove('glow', 'sel')); hot.classList.add('sel');
+    ans.innerHTML = '';
+    ans.append(el('div', { class: 'note center' }, 'Read the question out loud:'),
+      el('div', { class: 'lsay hsAsk' }, 'Is ' + target.c.name + ' ' + s.say + '?'),
+      el('div', { class: 'row center' }, btn('go', '👀 Look!', () => look(s, hot)), btn('ghost', '↩ Pick another place', () => { hot.classList.remove('sel'); mode = 'seek'; seek2(); })));
+  }
+  function seek2(){ // back to choosing without a new target
+    ans.innerHTML = ''; ans.append(el('div', { class: 'note center' }, 'Tap a place.'), el('div', { class: 'row center' }, btn('ghost', '💡 Clue', clue)));
+  }
+  function look(s, hot){
+    mode = 'look'; hot.classList.remove('sel'); openSpot(s, true); Snd.whoosh();
+    ans.innerHTML = ''; ans.append(el('div', { class: 'note center' }, s.look));
+    setTimeout(() => {
+      const h = hiders.find(x => x.s === s && !x.found);
+      const p = cur();
+      if (h === target){ found(s); return; }
+      ans.innerHTML = '';
+      if (h){ h.img.classList.add('peek'); Snd.boom();
+        ans.append(el('div', { class: 'lsay' }, 'Oh! It\u2019s ' + h.c.name + '! ' + target.c.name + ' isn\u2019t ' + s.say + '.'),
+          el('div', { class: 'note center' }, 'Shh, ' + h.c.name + ' hides again.')); }
+      else { Snd.boom(); ans.append(el('div', { class: 'lsay' }, 'No. ' + target.c.name + ' isn\u2019t ' + s.say + '.'), el('div', { class: 'note center' }, 'Nobody is there!')); }
+      ans.append(el('div', { class: 'row center' }, btn('hot', 'Next player ▶', () => { if (h) h.img.classList.remove('peek'); openSpot(s, false); turn++; seek(); })));
+    }, 800);
+  }
+  function found(s){
+    const h = target; target = null; h.found = true; const p = cur();
+    h.img.classList.add('found'); h.img.style.zIndex = 30; Snd.ding(); FX.confetti(50);
+    ans.innerHTML = '';
+    ans.append(el('div', { class: 'lsay' }, 'Yes! I can see you, ' + h.c.name + '!'), el('div', { class: 'note center' }, 'Now choose the right sentence. Where is ' + h.c.name + '?'));
     const row = el('div', { class: 'lopts' }); let done = false;
     const opts = shuffle([h.s.say].concat(shuffle(SPOTS.filter(x => x !== h.s)).slice(0, 2).map(x => x.say)));
     opts.forEach(o => { const b = el('button', { class: 'opt' }, h.c.name + ' is ' + o + '.');
       b.onclick = () => { if (done) return;
-        if (o === h.s.say){ done = true; b.classList.add('right'); addStars(p, 1); Snd.win(); turn++; timer(() => { locked = false; ask(); }, 1300); }
+        if (o === h.s.say){ done = true; b.classList.add('right'); addStars(p, clues ? 1 : 2); Snd.win();
+          row.after(el('div', { class: 'row center' }, btn('hot', 'Next player ▶', () => { turn++; seek(); }))); }
         else { b.classList.add('wrong'); Snd.boom(); setTimeout(() => b.classList.remove('wrong'), 600); } };
       row.append(b); });
     ans.append(row);
   }
-  hide();
+  function allFound(){
+    mode = 'end'; Snd.win(); FX.confetti(120); bar.innerHTML = ''; ans.innerHTML = '';
+    stage.querySelectorAll('.hsHot').forEach(n => n.remove());
+    ans.append(el('div', { class: 'lsay' }, '🎉 You found everyone!'),
+      el('div', { class: 'row center' }, btn('hot', '🙈 Hide again!', start), btn('go', '🏁 Finish', () => finish('Super seekers! You played ' + round + (round === 1 ? ' round.' : ' rounds.'), () => go(act)))));
+  }
+  start();
 }
 
 /* 0. LESSON: teacher-led, tap to reveal --------------------------- */
