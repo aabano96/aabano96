@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Kids Box 3 · Unit 5 Lesson 2 · Fit and Well · Sat Dec 19</title>
+<meta name="claude:search" content="A keyboard-driven English class game page for a Kids Box 3 group, Unit 5 Lesson 2. Students play pixel-art clinic games about illnesses, must and mustn't, a sick-day story and phonics sounds, earning coins on a scoreboard. Like a classroom quiz arcade.">
+<style>
+:root{
+  --bg1:#0f766e; --bg2:#0b3b47; --ink:#13293d; --gold:#ffc61a; --good:#22c55e; --bad:#ef4444;
+  --card:#ffffff; --r:18px; --shadow:0 6px 0 rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.25);
+  --font: ui-rounded,"SF Pro Rounded","Nunito","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:#fff;background:radial-gradient(1200px 700px at 50% -10%,#2dd4bf 0%,var(--bg1) 35%,var(--bg2) 100%) fixed;
+  -webkit-user-select:none;user-select:none;overflow-x:hidden;touch-action:manipulation}
+button{font-family:inherit;cursor:pointer;border:0}
+input{font-family:inherit}
+.hidden{display:none!important}
+#top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(6,40,48,.88);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid rgba(255,255,255,.12)}
+.tbtn{background:#fff;color:var(--ink);font-weight:800;font-size:clamp(14px,2vw,18px);padding:9px 13px;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap}
+.tbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.tbtn.on{background:var(--gold)}
+#homeBtn{background:var(--good);color:#fff}
+#scores{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none;padding:2px}
+#scores::-webkit-scrollbar{display:none}
+.chip{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:999px;font-weight:800;font-size:clamp(14px,2vw,19px);
+  color:#fff;white-space:nowrap;border:3px solid transparent;transition:transform .2s;background:rgba(255,255,255,.12)}
+.chip canvas{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.85);image-rendering:pixelated}
+.chip b{background:rgba(255,255,255,.95);color:var(--ink);border-radius:999px;padding:1px 9px;min-width:30px;text-align:center}
+.chip.turn{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,198,26,.35)}
+.chip.pulse{animation:pulse .5s}
+@keyframes pulse{50%{transform:scale(1.18)}}
+#app{padding:12px clamp(8px,2vw,22px) 60px;max-width:1280px;margin:0 auto}
+h1.big{font-size:clamp(30px,5.5vw,56px);margin:6px 0 0;text-align:center;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.sub{text-align:center;opacity:.92;font-size:clamp(15px,2vw,20px);margin:4px 0 12px}
+.label{display:inline-block;background:var(--gold);color:var(--ink);font-weight:900;border-radius:999px;padding:5px 14px;font-size:clamp(14px,1.8vw,18px)}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:10px}
+.card{background:#fff;color:var(--ink);border-radius:var(--r);padding:14px 14px 12px;text-align:left;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;gap:4px;min-height:150px}
+.card:active{transform:translateY(3px)}
+.card .num{position:absolute;top:10px;right:12px;font-weight:900;font-size:15px;background:#e2f5f2;color:#0f766e;border-radius:999px;padding:2px 9px}
+.card .ic{font-size:44px;line-height:1}
+.card .t{font-weight:900;font-size:21px}
+.card .d{font-size:15px;opacity:.8}
+.card .tag{align-self:flex-start;font-size:12px;font-weight:900;border-radius:999px;padding:2px 9px;color:#fff;margin-top:auto}
+.sec{grid-column:1/-1;font-weight:900;font-size:20px;margin:10px 2px -4px;display:flex;align-items:center;gap:8px}
+.sec span{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px}
+.panel{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.15);border-radius:var(--r);padding:12px}
+.ghead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ghead h2{margin:0;font-size:clamp(22px,3.4vw,34px);text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.ghead .prog{margin-left:auto;font-weight:800;background:rgba(0,0,0,.25);border-radius:999px;padding:4px 12px}
+.turnbar{display:flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(18px,2.6vw,26px);padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.15);width:max-content;max-width:100%}
+.turnbar canvas{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);image-rendering:pixelated}
+canvas.scene{display:block;width:100%;max-height:44vh;object-fit:contain;border-radius:16px;background:#cdeef0;image-rendering:pixelated;margin:8px auto;box-shadow:var(--shadow)}
+.prompt{background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;font-weight:900;font-size:clamp(22px,3.4vw,36px);text-align:center;box-shadow:var(--shadow);margin:8px 0}
+.prompt .blank{display:inline-block;min-width:3.2em;border-bottom:4px solid #0f766e;color:#0f766e}
+.zh{display:block;font-size:.6em;font-weight:700;color:#0f766e;margin-top:4px}
+body.nozh .zh{display:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.two .opt{font-size:clamp(26px,4vw,44px);padding:18px}
+.opt{background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px 12px 58px;font-weight:900;font-size:clamp(19px,2.7vw,29px);text-align:left;position:relative;box-shadow:0 5px 0 rgba(0,0,0,.2);min-height:64px}
+.opt .k{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;background:#0f766e;color:#fff;display:grid;place-items:center;font-size:20px}
+.opt .zh{font-size:.62em}
+.opt.right{background:#bbf7d0;outline:4px solid var(--good)}
+.opt.wrong{background:#fecaca;outline:4px solid var(--bad);opacity:.85}
+.opt.dim{opacity:.45}
+.opt:disabled{cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:10px 0}
+.btn{background:#fff;color:var(--ink);font-weight:900;font-size:clamp(17px,2.4vw,24px);padding:12px 20px;border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn.go{background:var(--good);color:#fff}
+.btn.red{background:var(--bad);color:#fff}
+.btn.gold{background:var(--gold)}
+.btn.ghost{background:rgba(255,255,255,.15);color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.3)}
+.btn small{font-size:.6em;opacity:.8}
+.fb{text-align:center;font-weight:900;font-size:clamp(20px,3vw,30px);min-height:1.4em}
+.fb.ok{color:#bbf7d0}.fb.no{color:#fecaca}
+.timebar{height:14px;border-radius:999px;background:rgba(0,0,0,.25);overflow:hidden;margin:6px 0}
+.timebar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);width:100%}
+.keys{position:fixed;left:0;right:0;bottom:0;background:rgba(6,40,48,.9);font-size:13px;padding:6px 10px;text-align:center;opacity:.85;z-index:40}
+.keys b{background:#fff;color:var(--ink);border-radius:5px;padding:0 6px;margin:0 2px}
+/* story */
+.line{background:#fff;color:var(--ink);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);text-align:center;transition:all .25s}
+.line .who{display:inline-block;font-weight:900;font-size:clamp(16px,2vw,20px);color:#fff;border-radius:999px;padding:3px 12px;margin-bottom:6px}
+.line .txt{font-weight:900;font-size:clamp(24px,3.8vw,42px);line-height:1.25}
+.line.whisper .txt{font-size:clamp(18px,2.6vw,28px);color:#94a3b8;letter-spacing:.06em}
+.line.loud{background:#fde047}
+.line.loud .txt{font-size:clamp(30px,5vw,56px)}
+.line .gap{display:inline-block;min-width:2.5em;border-bottom:5px solid #0f766e;color:transparent;border-radius:4px}
+.line .gap.show{color:#0f766e;background:#ccfbf1}
+.line .fade{color:transparent;background:#e2e8f0;border-radius:8px}
+.steps{display:flex;gap:6px;justify-content:center;margin:8px 0;flex-wrap:wrap}
+.steps span{background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-weight:800}
+.steps span.on{background:var(--gold);color:var(--ink)}
+/* builder */
+.slots{min-height:76px;background:rgba(255,255,255,.95);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;color:var(--ink)}
+.wchip{background:#0f766e;color:#fff;font-weight:900;font-size:clamp(20px,3vw,32px);padding:8px 14px 8px 10px;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.25);display:inline-flex;align-items:center;gap:8px}
+.wchip i{font-style:normal;font-size:.6em;background:rgba(255,255,255,.25);border-radius:6px;padding:0 6px}
+.wchip.used{opacity:.25;pointer-events:none}
+.slots .wchip{background:#f59e0b}
+/* setup */
+.plist{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pcard{background:#fff;color:var(--ink);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:130px;box-shadow:var(--shadow)}
+.pcard canvas{width:84px;height:126px;image-rendering:pixelated}
+.pcard .n{font-weight:900;font-size:20px}
+.pcard .r{display:flex;gap:4px}
+.sbtn{background:#e2e8f0;color:var(--ink);border-radius:10px;padding:4px 10px;font-weight:900}
+.maker{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:#fff;color:var(--ink);border-radius:18px;padding:14px;box-shadow:var(--shadow);margin-top:12px}
+.maker canvas{width:150px;height:225px;image-rendering:pixelated;background:#e0f2f1;border-radius:14px}
+.maker .opt-row{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;align-items:center}
+.maker .opt-row b{min-width:84px}
+.sw{width:38px;height:38px;border-radius:10px;border:3px solid transparent}
+.sw.on{border-color:var(--ink)}
+.pill{background:#e2e8f0;color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px}
+.pill.on{background:#0f766e;color:#fff}
+.maker input{font-size:24px;padding:8px 12px;border-radius:12px;border:3px solid #0f766e;width:min(320px,100%);font-weight:800}
+/* fx */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}
+.coin{position:absolute;top:-60px;font-size:40px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.pop{position:absolute;font-weight:900;font-size:34px;color:#fde047;text-shadow:0 3px 0 rgba(0,0,0,.4);animation:up 1.1s ease-out forwards}
+@keyframes up{to{transform:translateY(-90px);opacity:0}}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.pod{background:#fff;color:var(--ink);border-radius:16px 16px 0 0;padding:10px;text-align:center;min-width:130px;box-shadow:var(--shadow)}
+.pod canvas{width:96px;height:144px;image-rendering:pixelated}
+.pod .n{font-weight:900;font-size:20px}.pod .s{font-weight:900;font-size:26px;color:#b45309}
+@media (max-width:640px){.opts{grid-template-columns:1fr}.maker{grid-template-columns:1fr;justify-items:center}}
+</style>
+</head>
+<body>
+<div id="top">
+  <button class="tbtn" id="homeBtn" title="Home (Esc)">🏠</button>
+  <div id="scores"></div>
+  <button class="tbtn" id="zhBtn" title="Chinese help (T)">中文</button>
+  <button class="tbtn" id="playersBtn" title="Students">👥</button>
+  <button class="tbtn" id="muteBtn" title="Sound (M)">🔊</button>
+</div>
+<div id="app"></div>
+<div id="fx"></div>
+<div class="keys" id="keys"><b>1</b>–<b>4</b> answer · <b>Space</b> next · <b>N</b> next student · <b>T</b> 中文 · <b>M</b> sound · <b>Esc</b> home</div>
+<script>
+
+/* =====================================================================
+   Fit & Well Clinic · Kids Box 3 · Unit 5 Lesson 2 · Sat Dec 19
+   One offline file. Keyboard first (laptop), touch works too.
+   No student names are stored in this file: add them on the day.
+   ===================================================================== */
+const LESSON_ID = 'kb3-u5l2-dec19';
+const $ = (s, r) => (r || document).querySelector(s);
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs){
+    const v = attrs[k];
+    if (k === 'style' && typeof v === 'object') Object.assign(e.style, v);
+    else if (k.startsWith('on')) e[k] = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now = () => performance.now() / 1000;
+
+/* ---------- state ---------- */
+const KEY = 'fwc_' + LESSON_ID;
+let S = { players: [], turn: 0, muted: false, zh: true };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.players)) S = Object.assign(S, s); } catch(e){}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+const P = () => S.players;
+function cur(){ if (!P().length) return null; S.turn %= P().length; return P()[S.turn]; }
+function nextTurn(){ if (P().length){ S.turn = (S.turn + 1) % P().length; save(); renderScores(); } }
+function addCoins(p, n, x, y){
+  if (!p) return; p.coins = Math.max(0, (p.coins || 0) + n); save(); renderScores();
+  const chip = document.querySelector('.chip[data-i="' + P().indexOf(p) + '"]'); if (chip){ chip.classList.remove('pulse'); void chip.offsetWidth; chip.classList.add('pulse'); }
+  if (n > 0) FX.pop('+' + n + ' 🪙', x, y);
+}
+
+/* ---------- sound ---------- */
+const Snd = (() => {
+  let ac = null;
+  const ctx = () => { if (!ac){ try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} } if (ac && ac.state === 'suspended') ac.resume(); return ac; };
+  function tone(f, d, type, vol, when, slide){
+    if (S.muted) return; const a = ctx(); if (!a) return;
+    const t = a.currentTime + (when || 0), o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(vol || .15, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .02);
+  }
+  return {
+    ding(){ tone(880, .12, 'triangle', .18); tone(1320, .25, 'triangle', .16, .1); },
+    coin(){ tone(1568, .08, 'square', .06); tone(2093, .2, 'square', .06, .07); },
+    buzz(){ tone(180, .35, 'sawtooth', .1, 0, 110); },
+    tick(){ tone(1200, .03, 'square', .04); },
+    whoosh(){ tone(400, .25, 'sine', .08, 0, 1200); },
+    step(){ tone(220, .05, 'square', .04); },
+    win(){ [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, 'triangle', .15, i * .12)); },
+    cough(){ tone(160, .12, 'sawtooth', .07, 0, 90); tone(150, .12, 'sawtooth', .06, .18, 80); }
+  };
+})();
+
+/* ---------- no computer voice: the teacher and students read aloud; sound effects only ---------- */
+const Voice = { say(){}, repeat(){}, stop(){} };
+const say = () => {};
+
+/* ---------- effects ---------- */
+const FX = {
+  coins(n){ const fx = $('#fx'); for (let i = 0; i < (n || 14); i++){ const c = el('div', { class: 'coin', style: { left: (Math.random() * 96) + 'vw', animationDelay: (Math.random() * .5) + 's', fontSize: (26 + Math.random() * 26) + 'px' } }, '🪙'); fx.append(c); setTimeout(() => c.remove(), 2200); } },
+  confetti(n){ const fx = $('#fx'); const em = ['🎉','⭐','✨','💚','🩺','💊']; for (let i = 0; i < (n || 30); i++){ const c = el('div', { class: 'coin', style: { left: (Math.random() * 96) + 'vw', animationDelay: (Math.random() * .8) + 's' } }, pick(em)); fx.append(c); setTimeout(() => c.remove(), 2600); } },
+  pop(t, x, y){ const fx = $('#fx'); const c = el('div', { class: 'pop', style: { left: (x == null ? innerWidth / 2 - 50 : x) + 'px', top: (y == null ? innerHeight / 2 : y) + 'px' } }, t); fx.append(c); setTimeout(() => c.remove(), 1200); }
+};
+
+/* =====================================================================
+   PIXEL ART: people drawn from blocks on a 20 x 30 grid
+   ===================================================================== */
+const SKINS = ['#f6d2b0', '#eebc91', '#d9a074', '#b97d55'];
+const HAIRS = ['#2b1b10', '#5b3416', '#7c4a1e', '#e0b84a', '#111827', '#b91c1c'];
+const SHIRTS = ['#2f80ff', '#ef4444', '#22c55e', '#a855f7', '#f97316', '#ec4899', '#0891b2', '#facc15'];
+const STYLES = ['short', 'spiky', 'long', 'bun', 'bob'];
+const COSTUMES = [
+  ['none', 'Me'], ['doctor', '🩺 Doctor'], ['nurse', '💉 Nurse'], ['chef', '👨‍🍳 Chef'], ['police', '👮 Police'], ['firefighter', '🚒 Firefighter'],
+  ['astronaut', '🚀 Astronaut'], ['builder', '👷 Builder'], ['farmer', '🌾 Farmer'], ['pilot', '✈️ Pilot'], ['teacher', '📚 Teacher']
+];
+function shade(hex, f){
+  let n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; const m = f < 0 ? 0 : 255, a = Math.abs(f);
+  r = Math.round(r + (m - r) * a); g = Math.round(g + (m - g) * a); b = Math.round(b + (m - b) * a);
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+function figure(ctx, ox, oy, g, o, t){
+  o = Object.assign({ skin: SKINS[0], hair: HAIRS[0], hairStyle: 'short', shirt: '#2f80ff', pants: '#334155', shoe: '#1f2937', costume: 'none', mood: 'happy', sym: [], kind: 'kid', glasses: false }, o);
+  t = t || 0;
+  const R = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(ox + x * g), Math.round(oy + y * g), Math.ceil(w * g), Math.ceil(h * g)); };
+  const sym = new Set(o.sym || []); const sk = o.skin, skD = shade(sk, -.16);
+  let shirt = o.shirt, pants = o.pants; const C = o.costume;
+  if (['doctor', 'nurse', 'chef', 'astronaut'].includes(C)) shirt = '#f8fafc';
+  if (C === 'police' || C === 'pilot'){ shirt = '#1e3a8a'; pants = '#1e293b'; }
+  if (C === 'firefighter'){ shirt = '#dc2626'; pants = '#7f1d1d'; }
+  if (C === 'builder') shirt = '#f97316';
+  if (C === 'farmer') pants = '#2563eb';
+  if (C === 'astronaut') pants = '#e2e8f0';
+  const pulse = .55 + .45 * Math.sin(t * 6);
+  const burst = (x, y) => { const a = 'rgba(239,68,68,' + pulse.toFixed(2) + ')'; R(x - 1.5, y - .5, 3, 1, a); R(x - .5, y - 1.5, 1, 3, a); R(x - 2, y - 2, .8, .8, a); R(x + 1.2, y - 2, .8, .8, a); R(x - 2, y + 1.2, .8, .8, a); R(x + 1.2, y + 1.2, .8, .8, a); };
+  // shadow
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(ox + 10 * g, oy + 29.2 * g, 7 * g, 1.1 * g, 0, 0, 7); ctx.fill();
+  // legs + shoes
+  R(6, 21, 3, 6, pants); R(11, 21, 3, 6, pants); R(5, 27, 4, 2, C === 'astronaut' ? '#94a3b8' : o.shoe); R(11, 27, 4, 2, C === 'astronaut' ? '#94a3b8' : o.shoe);
+  // body + arms
+  R(5, 13, 10, 8, shirt); R(5, 13, 10, 1, shade(shirt, .15));
+  if (sym.has('stomach')){ R(3, 13, 2, 4, shirt); R(15, 13, 2, 4, shirt); R(4, 17, 5, 2, shirt); R(11, 17, 5, 2, shirt); R(8, 17, 2, 2, sk); R(10, 17, 2, 2, sk); }
+  else if (sym.has('arm')){ R(3, 13, 2, 7, shirt); R(3, 20, 2, 2, sk); R(15, 13, 2, 3, shirt); R(11, 16, 5, 2, shirt); R(10, 16, 2, 2, sk); }
+  else if (sym.has('back')){ R(3, 13, 2, 7, shirt); R(3, 20, 2, 2, sk); R(15, 13, 2, 5, shirt); R(16, 17, 2, 2, sk); }
+  else { R(3, 13, 2, 7, shirt); R(15, 13, 2, 7, shirt); R(3, 20, 2, 2, sk); R(15, 20, 2, 2, sk); }
+  // costume details on body
+  if (C === 'doctor'){ R(9, 13, 2, 5, o.shirt); R(7, 13, 1, 4, '#475569'); R(12, 13, 1, 4, '#475569'); R(7, 17, 6, 1, '#475569'); R(9, 18, 2, 1, '#94a3b8'); }
+  if (C === 'nurse'){ R(11, 15, 3, 1, '#e11d48'); R(12, 14, 1, 3, '#e11d48'); }
+  if (C === 'chef'){ R(8, 15, 1, 1, '#94a3b8'); R(11, 15, 1, 1, '#94a3b8'); R(8, 18, 1, 1, '#94a3b8'); R(11, 18, 1, 1, '#94a3b8'); R(7, 13, 6, 1, '#ef4444'); }
+  if (C === 'police'){ R(12, 14, 1, 2, '#facc15'); R(5, 20, 10, 1, '#0f172a'); }
+  if (C === 'firefighter'){ R(5, 18, 10, 1, '#fde047'); R(3, 18, 2, 1, '#fde047'); R(15, 18, 2, 1, '#fde047'); }
+  if (C === 'builder'){ R(6, 14, 1, 7, '#fde047'); R(13, 14, 1, 7, '#fde047'); R(5, 18, 10, 1, '#fde047'); }
+  if (C === 'farmer'){ R(7, 15, 6, 6, '#2563eb'); R(7, 13, 1, 2, '#2563eb'); R(12, 13, 1, 2, '#2563eb'); }
+  if (C === 'pilot'){ R(3, 19, 2, 1, '#facc15'); R(15, 19, 2, 1, '#facc15'); R(11, 14, 3, 1, '#facc15'); }
+  if (C === 'teacher'){ R(9, 13, 2, 6, '#dc2626'); }
+  if (C === 'astronaut'){ R(12, 14, 2, 1, '#ef4444'); R(5, 19, 10, 1, '#94a3b8'); }
+  // neck + head
+  R(8, 12, 4, 1, skD); R(5, 2, 10, 10, sk); R(5, 2, 1, 10, skD); R(4, 6, 1, 3, sk); R(15, 6, 1, 3, sk);
+  const H = o.hair;
+  if (o.kind === 'old'){ R(4, 3, 2, 4, H); R(14, 3, 2, 4, H); R(6, 2, 8, 1, shade(sk, .08)); }
+  else {
+    if (o.hairStyle === 'long'){ R(3, 3, 2, 10, H); R(15, 3, 2, 10, H); }
+    if (o.hairStyle === 'bob'){ R(3, 3, 2, 6, H); R(15, 3, 2, 6, H); }
+    R(5, 1, 10, 3, H); R(4, 2, 1, 4, H); R(15, 2, 1, 4, H); R(6, 4, 4, 1, H);
+    if (o.hairStyle === 'bun') R(8, -1, 4, 2, H);
+    if (o.hairStyle === 'spiky'){ R(5, 0, 1, 1, H); R(7, -1, 1, 2, H); R(9, 0, 1, 1, H); R(11, -1, 1, 2, H); R(13, 0, 1, 1, H); }
+  }
+  // face
+  const sick = o.mood === 'sick' || o.mood === 'sad';
+  const brow = o.kind === 'old' ? '#9ca3af' : shade(H, -.25);
+  if (sick){ R(7, 5, 1, 1, brow); R(8, 4.5, 1, 1, brow); R(11, 4.5, 1, 1, brow); R(12, 5, 1, 1, brow); }
+  else { R(7, 5, 2, 1, brow); R(11, 5, 2, 1, brow); }
+  if (sym.has('eye')){ R(7, 6, 2, 2, '#fff'); R(8, 6, 1, 2, '#1f2937'); R(10.5, 5.5, 3, 3, '#111'); R(5, 5, 10, .5, '#111'); }
+  else {
+    const blink = ((t * .9 + ox * .01) % 4) < .12;
+    if (blink){ R(7, 7, 2, 1, '#1f2937'); R(11, 7, 2, 1, '#1f2937'); }
+    else { R(7, 6, 2, 2, '#fff'); R(11, 6, 2, 2, '#fff'); R(8, 6, 1, 2, '#1f2937'); R(12, 6, 1, 2, '#1f2937'); }
+    if (sick && !blink){ R(7, 6, 2, .8, skD); R(11, 6, 2, .8, skD); R(7, 8, 2, .6, 'rgba(120,80,140,.35)'); R(11, 8, 2, .6, 'rgba(120,80,140,.35)'); }
+  }
+  R(9, 8, 2, 1, skD);
+  const m = '#9f1239';
+  if (o.mood === 'happy'){ R(8, 10, 4, 1, m); R(7, 9, 1, 1, m); R(12, 9, 1, 1, m); R(6, 9, 1, 1, '#fda4af'); R(13, 9, 1, 1, '#fda4af'); }
+  else if (sick){ R(8, 10, 4, 1, m); R(7, 11, 1, 1, m); R(12, 11, 1, 1, m); }
+  else R(8, 10, 4, 1, m);
+  if (o.kind === 'old') R(7, 9, 6, 1, '#d1d5db');
+  if (o.glasses || C === 'teacher'){ ctx.strokeStyle = '#334155'; ctx.lineWidth = Math.max(1, g * .45); ctx.strokeRect(ox + 6.5 * g, oy + 5.5 * g, 3 * g, 3 * g); ctx.strokeRect(ox + 10.5 * g, oy + 5.5 * g, 3 * g, 3 * g); R(9.5, 6.5, 1, .45, '#334155'); }
+  // hats
+  if (C === 'nurse'){ R(6, 0, 8, 2, '#fff'); R(9.5, .2, 1, 1.6, '#e11d48'); R(9, .7, 2, .6, '#e11d48'); }
+  if (C === 'chef'){ R(5, -1, 10, 3, '#fff'); R(6, -4, 8, 3, '#fff'); R(5, 1, 10, 1, '#e2e8f0'); }
+  if (C === 'police'){ R(4, 0, 12, 2, '#1e3a8a'); R(4, 2, 12, 1, '#0f172a'); R(9, 0, 2, 1, '#facc15'); }
+  if (C === 'firefighter'){ R(4, -1, 12, 3, '#dc2626'); R(3, 2, 14, 1, '#991b1b'); R(9, -1, 2, 2, '#fde047'); }
+  if (C === 'builder'){ R(5, -1, 10, 3, '#facc15'); R(3, 1, 14, 1, '#eab308'); }
+  if (C === 'farmer'){ R(6, -2, 8, 3, '#d6b25e'); R(2, 1, 16, 1, '#c9a24a'); R(6, 0, 8, 1, '#a16207'); }
+  if (C === 'pilot'){ R(5, 0, 10, 2, '#1e3a8a'); R(4, 2, 9, 1, '#0f172a'); R(9, 0, 2, 1, '#facc15'); }
+  if (C === 'doctor' && o.kind !== 'kid'){ R(6, 1, 8, .6, '#94a3b8'); R(12, 1, 2, 2, '#cbd5e1'); }
+  if (C === 'astronaut'){ ctx.save(); ctx.fillStyle = 'rgba(186,230,253,.22)'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = g; ctx.beginPath(); ctx.arc(ox + 10 * g, oy + 6.8 * g, 7.6 * g, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  // symptoms
+  if (sym.has('temperature')){
+    R(6, 8, 2, 2, 'rgba(239,68,68,.45)'); R(12, 8, 2, 2, 'rgba(239,68,68,.45)');
+    for (let i = 0; i < 6; i++) R(12 + i, 10 - i * .45, 1, 1, '#e5e7eb'); R(17.2, 7.3, 1.3, 1.3, '#ef4444');
+    R(15.6, 2.5 + (t * 2 % 3), .9, 1.3, '#38bdf8');
+    ctx.fillStyle = '#dc2626'; ctx.font = '900 ' + Math.round(g * 2.4) + 'px system-ui'; ctx.fillText('39°', ox + 17 * g, oy + 6 * g);
+  }
+  if (sym.has('cold')){ R(9, 8, 2, 1, '#f87171'); R(10, 9 + (t * 1.4 % 1.4), .7, 1, '#7dd3fc'); if (!sym.has('stomach') && !sym.has('back')) R(16, 18, 3, 3, '#fff');
+    if ((t % 4) < .8){ ctx.fillStyle = '#0369a1'; ctx.font = '900 ' + Math.round(g * 2) + 'px system-ui'; ctx.fillText('Atchoo!', ox + 13 * g, oy + 1 * g); } }
+  if (sym.has('cough')){ for (let k = 0; k < 3; k++){ const ph = (t * 1.1 + k / 3) % 1; ctx.fillStyle = 'rgba(148,163,184,' + (1 - ph).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(ox + (13 + ph * 6) * g, oy + (10 - ph * 2) * g, (.6 + ph * 1.3) * g, 0, 7); ctx.fill(); }
+    if ((t % 3) < .7){ ctx.fillStyle = '#475569'; ctx.font = '900 ' + Math.round(g * 2) + 'px system-ui'; ctx.fillText('cough!', ox + 15 * g, oy + 13 * g); } }
+  if (sym.has('headache') || sym.has('head')){ const a = 'rgba(239,68,68,' + pulse.toFixed(2) + ')'; [[2, 0], [17, 0], [9.5, -3]].forEach(([x, y]) => { R(x, y, 1, 1, a); R(x + 1, y + 1, 1, 1, a); R(x, y + 2, 1, 1, a); R(x + 1, y + 3, 1, 1, a); }); }
+  if (sym.has('toothache') || sym.has('tooth')){ R(12, 8, 3, 3, shade(sk, .12)); burst(14, 9); R(4, 3, 1, 8, '#fff'); R(15, 3, 1, 8, '#fff'); R(5, 11, 10, 1, '#fff'); R(5, 1, 10, 1, '#fff'); R(8, -1, 1, 2, '#fff'); R(11, -1, 1, 2, '#fff'); R(9, 0, 2, 1, '#fff'); }
+  if (sym.has('stomach')) burst(10, 15.5);
+  if (sym.has('back')) burst(18.5, 15);
+  if (sym.has('ear')) burst(16, 7);
+  if (sym.has('leg')){ R(6, 23, 3, 2, '#fff'); R(6, 23.8, 3, .4, '#e2e8f0'); burst(7.5, 24); }
+  if (sym.has('foot')){ R(5, 27, 4, 1.2, '#fff'); burst(7, 28); }
+  if (sym.has('arm')){ R(10, 18, 6, 1, '#fff'); R(13, 12, 1, 6, '#fff'); burst(13, 17); }
+  if (sym.has('hand')){ R(15, 20, 2, 2, '#fff'); burst(16, 21); }
+  if (sym.has('shoulder')) burst(16, 13.5);
+}
+function bed(ctx, ox, oy, g, front){
+  const R = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(ox + x * g), Math.round(oy + y * g), Math.ceil(w * g), Math.ceil(h * g)); };
+  if (!front){ R(-4, 6, 3, 24, '#8b5a2b'); R(-4, 6, 3, 1, '#a06a35'); R(-1, 9, 8, 6, '#fff'); R(-1, 14, 8, 1, '#e2e8f0'); R(-3, 24, 28, 4, '#a06a35'); }
+  else { R(-1, 18, 25, 9, '#ef8fa4'); for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) R(0 + i * 4 + (j % 2) * 2, 19.5 + j * 3.5, 2, 2, '#fbcfe8'); R(-1, 18, 25, 1, '#f9a8d4'); R(23, 14, 3, 16, '#8b5a2b'); R(23, 14, 3, 1, '#a06a35'); }
+}
+function mini(p, size){
+  const c = el('canvas', { width: size || 60, height: size || 60 }); const ctx = c.getContext('2d'); const g = (size || 60) / 16;
+  figure(ctx, -2 * g, 0.2 * g, g, p.look || {}, 0); return c;
+}
+function fullPic(look, w, h){ const c = el('canvas', { width: w || 120, height: h || 180 }); const ctx = c.getContext('2d'); const g = (w || 120) / 24; figure(ctx, 2 * g, 1.5 * g, g, look, 0); return c; }
+
+/* ---------- backgrounds ---------- */
+function bgClinic(ctx, t){
+  ctx.fillStyle = '#cdeef0'; ctx.fillRect(0, 0, 640, 360);
+  ctx.fillStyle = '#b6e3e6'; for (let x = 0; x < 640; x += 32) ctx.fillRect(x, 0, 2, 262);
+  ctx.fillStyle = '#7cc4c9'; ctx.fillRect(0, 250, 640, 12);
+  for (let x = 0; x < 640; x += 40) for (let y = 262; y < 360; y += 32){ ctx.fillStyle = ((x / 40 + y / 32) | 0) % 2 ? '#e8e2d0' : '#d6ceb8'; ctx.fillRect(x, y, 40, 32); }
+  ctx.fillStyle = '#fff'; ctx.fillRect(470, 36, 130, 96); ctx.fillStyle = '#93c5fd'; ctx.fillRect(476, 42, 118, 84);
+  ctx.fillStyle = '#fff'; const cx = 470 + ((t * 12) % 160); ctx.fillRect(cx, 60, 30, 10); ctx.fillRect(cx + 8, 52, 18, 10);
+  ctx.fillStyle = '#fff'; ctx.fillRect(533, 42, 4, 84); ctx.fillRect(476, 82, 118, 4);
+  ctx.fillStyle = '#fff'; ctx.fillRect(36, 36, 64, 98); ctx.fillStyle = '#111827'; ctx.font = '900 26px monospace'; ctx.fillText('E', 58, 66); ctx.font = '900 16px monospace'; ctx.fillText('F P', 52, 88); ctx.font = '900 11px monospace'; ctx.fillText('T O Z', 50, 106); ctx.font = '900 8px monospace'; ctx.fillText('L P E D', 49, 122);
+  ctx.fillStyle = '#ef4444'; ctx.fillRect(300, 30, 40, 14); ctx.fillRect(313, 17, 14, 40);
+}
+function bgBedroom(ctx, t){
+  ctx.fillStyle = '#fde7c7'; ctx.fillRect(0, 0, 640, 360);
+  ctx.fillStyle = '#f9d7a5'; for (let x = 10; x < 640; x += 40) for (let y = 14; y < 250; y += 40) ctx.fillRect(x, y, 6, 6);
+  for (let y = 262; y < 360; y += 20){ ctx.fillStyle = (y / 20) % 2 ? '#c08a5a' : '#b07a4c'; ctx.fillRect(0, y, 640, 20); }
+  ctx.fillStyle = '#8b5a2b'; ctx.fillRect(0, 252, 640, 10);
+  ctx.fillStyle = '#fff'; ctx.fillRect(440, 34, 140, 104); ctx.fillStyle = '#bae6fd'; ctx.fillRect(446, 40, 128, 92);
+  ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(540, 70, 14, 0, 7); ctx.fill();
+  ctx.fillStyle = '#86efac'; ctx.fillRect(446, 112, 128, 20);
+  ctx.fillStyle = '#ef4444'; ctx.fillRect(432, 30, 18, 116); ctx.fillRect(570, 30, 18, 116);
+  ctx.fillStyle = '#a5b4fc'; ctx.fillRect(40, 40, 70, 54); ctx.fillStyle = '#fff'; ctx.font = '900 30px system-ui'; ctx.fillText('★', 60, 80);
+}
+function bgClass(ctx){
+  ctx.fillStyle = '#e0f2fe'; ctx.fillRect(0, 0, 640, 360);
+  ctx.fillStyle = '#14532d'; ctx.fillRect(150, 30, 340, 150); ctx.fillStyle = '#8b5a2b'; ctx.fillRect(144, 24, 352, 8); ctx.fillRect(144, 178, 352, 8);
+  ctx.fillStyle = '#fff'; ctx.font = '900 26px system-ui'; ctx.textAlign = 'center'; ctx.fillText('Class rules', 320, 70); ctx.textAlign = 'left';
+  ctx.fillStyle = '#cbd5e1'; ctx.fillRect(0, 262, 640, 98);
+}
+function bubble(ctx, x, y, w, h, emoji, mark){
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, 18) : ctx.rect(x, y, w, h); ctx.fill(); ctx.stroke();
+  [[x + 10, y + h + 12, 8], [x - 4, y + h + 28, 5]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(a, b, r, 0, 7); ctx.fill(); ctx.stroke(); });
+  ctx.font = Math.round(h * .62) + 'px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(emoji, x + w / 2, y + h / 2 + 3);
+  if (mark === true || mark === false){ ctx.font = '900 ' + Math.round(h * .5) + 'px system-ui'; ctx.fillStyle = mark ? '#16a34a' : '#dc2626'; ctx.fillText(mark ? '✔' : '✘', x + w - 14, y + 18); }
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+}
+function stamp(ctx, text, color, x, y, age){
+  const s = Math.min(1, age * 4); ctx.save(); ctx.translate(x, y); ctx.rotate(-.15); ctx.scale(2 - s, 2 - s); ctx.globalAlpha = s;
+  ctx.font = '900 40px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const w = ctx.measureText(text).width + 30;
+  ctx.strokeStyle = color; ctx.lineWidth = 6; ctx.strokeRect(-w / 2, -30, w, 60); ctx.fillStyle = color; ctx.fillText(text, 0, 2); ctx.restore();
+}
+function label(ctx, text, x, y, bg){
+  ctx.font = '900 18px system-ui'; const w = ctx.measureText(text).width + 18; ctx.fillStyle = bg || 'rgba(15,23,42,.75)'; ctx.fillRect(x - w / 2, y - 16, w, 26);
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(text, x, y + 3); ctx.textAlign = 'left';
+}
+
+/* =====================================================================
+   LESSON CONTENT (from the Unit 5 Lesson 2 slides)
+   ===================================================================== */
+const ILL = {
+  cold:        { a: 'a cold',          zh: '感冒',   sym: ['cold'] },
+  cough:       { a: 'a cough',         zh: '咳嗽',   sym: ['cough'] },
+  headache:    { a: 'a headache',      zh: '头痛',   sym: ['headache'] },
+  temperature: { a: 'a temperature',   zh: '发烧',   sym: ['temperature'] },
+  toothache:   { a: 'a toothache',     zh: '牙痛',   sym: ['toothache'] },
+  stomach:     { a: 'a stomach-ache',  zh: '肚子痛', sym: ['stomach'] },
+  backache:    { a: 'a backache',      zh: '背痛',   sym: ['back'] },
+  earache:     { a: 'an earache',      zh: '耳朵痛', sym: ['ear'] }
+};
+const ILL_KEYS = Object.keys(ILL);
+const CAST = {
+  stella:  { name: 'Stella',   pro: 'her',  sub: "She's",   look: { skin: SKINS[0], hair: '#e0b84a', hairStyle: 'long', shirt: '#ec4899', pants: '#7c3aed' } },
+  mum:     { name: 'Mrs Star', pro: 'her',  sub: "She's",   look: { kind: 'adult', skin: SKINS[0], hair: '#d4a73c', hairStyle: 'bob', shirt: '#0ea5e9', pants: '#1e3a8a' } },
+  grandpa: { name: 'Grandpa',  pro: 'him',  sub: "He's",    look: { kind: 'old', skin: SKINS[1], hair: '#d1d5db', shirt: '#78716c', pants: '#44403c', glasses: true } },
+  grandma: { name: 'Grandma',  pro: 'her',  sub: "She's",   look: { kind: 'adult', skin: SKINS[0], hair: '#e5e7eb', hairStyle: 'bun', shirt: '#a855f7', pants: '#475569', glasses: true } },
+  paul:    { name: 'Paul',     pro: 'him',  sub: "He's",    look: { skin: SKINS[0], hair: '#b45309', hairStyle: 'spiky', shirt: '#f97316', pants: '#334155' } },
+  simon:   { name: 'Simon',    pro: 'him',  sub: "He's",    look: { skin: SKINS[1], hair: '#e0b84a', hairStyle: 'short', shirt: '#22c55e', pants: '#1e40af' } },
+  brown:   { name: 'Mr Brown', pro: 'him',  sub: "He's",    look: { kind: 'adult', skin: SKINS[3], hair: '#111827', hairStyle: 'short', shirt: '#64748b', pants: '#1f2937' } },
+  may:     { name: 'Aunt May', pro: 'her',  sub: "She's",   look: { kind: 'adult', skin: SKINS[2], hair: '#1f2937', hairStyle: 'bun', shirt: '#14b8a6', pants: '#334155' } },
+  lily:    { name: 'Lily',     pro: 'her',  sub: "She's",   look: { skin: SKINS[1], hair: '#2b1b10', hairStyle: 'bob', shirt: '#facc15', pants: '#be185d' } },
+  tom:     { name: 'Tom',      pro: 'him',  sub: "He's",    look: { skin: SKINS[2], hair: '#111827', hairStyle: 'short', shirt: '#ef4444', pants: '#1e3a8a' } },
+  twins:   { name: 'Lily and Tom', pro: 'them', sub: "They've", pair: ['lily', 'tom'] },
+  kids:    { name: 'Simon and Stella', pro: 'them', sub: "They've", pair: ['simon', 'stella'] },
+  doctor:  { name: 'Dr Plum',  pro: 'her',  sub: "She's",   look: { kind: 'adult', skin: SKINS[3], hair: '#111827', hairStyle: 'bun', shirt: '#7c3aed', pants: '#1e293b', costume: 'doctor', glasses: true } }
+};
+// Warm-up cases, like the 8 pictures on the review slide
+const WARM = [['grandma', 'backache'], ['twins', 'cold'], ['brown', 'cough'], ['lily', 'earache'], ['simon', 'stomach'], ['may', 'toothache'], ['kids', 'headache'], ['tom', 'temperature'], ['grandpa', 'backache'], ['paul', 'cough'], ['stella', 'temperature'], ['brown', 'toothache']];
+
+// "When you've got ... you must / mustn't ..."  (slides: Listen and complete + Look and match)
+const ORDERS = [
+  { ill: 'cough',       must: false, act: 'go out',                          zh: '出去',           pic: '🚪' },
+  { ill: 'headache',    must: true,  act: 'go to bed',                       zh: '上床睡觉',       pic: '🛏️' },
+  { ill: 'backache',    must: false, act: 'do sport',                        zh: '做运动',         pic: '⚽' },
+  { ill: 'temperature', must: false, act: 'go to school',                    zh: '去上学',         pic: '🏫' },
+  { ill: 'earache',     must: false, act: 'listen to music',                 zh: '听音乐',         pic: '🎧' },
+  { ill: 'stomach',     must: false, act: 'eat sweets',                      zh: '吃糖果',         pic: '🍬' },
+  { ill: 'toothache',   must: true,  act: 'go to the dentist',               zh: '去看牙医',       pic: '🦷' },
+  { ill: 'cold',        must: true,  act: 'drink a lot of orange juice',     zh: '喝很多橙汁',     pic: '🧃' },
+  { ill: 'stomach',     must: false, act: 'eat burger and chips',            zh: '吃汉堡和薯条',   pic: '🍔' },
+  { ill: 'backache',    must: false, act: 'pick up a big bag',               zh: '提大包',         pic: '🎒' },
+  { ill: 'headache',    must: false, act: 'play computer games',             zh: '玩电脑游戏',     pic: '🎮' },
+  { ill: 'toothache',   must: false, act: 'eat cakes, biscuits or chocolate', zh: '吃蛋糕、饼干或巧克力', pic: '🍫' },
+  { ill: 'cold',        must: false, act: 'go swimming',                     zh: '去游泳',         pic: '🏊' },
+  { ill: 'temperature', must: true,  act: 'stay in bed',                     zh: '卧床休息',       pic: '🛏️' },
+  { ill: 'temperature', must: true,  act: 'take the medicine',               zh: '吃药',           pic: '💊' },
+  { ill: 'temperature', must: false, act: 'get up',                          zh: '起床',           pic: '🧍' },
+  { ill: 'cold',        must: true,  act: 'sleep and drink a lot',           zh: '多睡觉多喝水',   pic: '💧' },
+  { ill: 'cough',       must: false, act: 'go swimming',                     zh: '去游泳',         pic: '🏊' }
+];
+const MUSTS = { cold: ['drink a lot of orange juice', 'sleep and drink a lot'], cough: ['stay in bed', 'take the medicine'], headache: ['go to bed'], backache: ['stay in bed'],
+  temperature: ['stay in bed', 'take the medicine'], earache: ['go to the doctor'], stomach: ['go to bed'], toothache: ['go to the dentist'] };
+const MUSTNTS = { cold: ['go swimming', 'go out', 'do sport'], cough: ['go out', 'go swimming', 'do sport'], headache: ['play computer games', 'do sport', 'listen to music'],
+  backache: ['do sport', 'pick up a big bag', 'go swimming'], temperature: ['go to school', 'get up', 'go out', 'go swimming'], earache: ['listen to music', 'go swimming'],
+  stomach: ['eat sweets', 'eat burger and chips', 'eat cakes, biscuits or chocolate'], toothache: ['eat cakes, biscuits or chocolate', 'eat sweets'] };
+const ACT_ZH = { 'drink a lot of orange juice': '喝很多橙汁', 'sleep and drink a lot': '多睡觉多喝水', 'stay in bed': '卧床休息', 'take the medicine': '吃药', 'go to bed': '上床睡觉',
+  'go to the doctor': '去看医生', 'go to the dentist': '去看牙医', 'go swimming': '去游泳', 'go out': '出去', 'do sport': '做运动', 'play computer games': '玩电脑游戏', 'listen to music': '听音乐',
+  'pick up a big bag': '提大包', 'go to school': '去上学', 'get up': '起床', 'eat sweets': '吃糖果', 'eat burger and chips': '吃汉堡和薯条', 'eat cakes, biscuits or chocolate': '吃蛋糕、饼干或巧克力' };
+const ACT_PIC = { 'drink a lot of orange juice': '🧃', 'sleep and drink a lot': '💧', 'stay in bed': '🛏️', 'take the medicine': '💊', 'go to bed': '🛏️', 'go to the doctor': '🩺', 'go to the dentist': '🦷',
+  'go swimming': '🏊', 'go out': '🚪', 'do sport': '⚽', 'play computer games': '🎮', 'listen to music': '🎧', 'pick up a big bag': '🎒', 'go to school': '🏫', 'get up': '🧍', 'eat sweets': '🍬',
+  'eat burger and chips': '🍔', 'eat cakes, biscuits or chocolate': '🍫' };
+
+const RULES = [
+  { must: false, act: 'eat in class', zh: '在课堂上吃东西', pic: '🍔' }, { must: false, act: 'drink in class', zh: '在课堂上喝东西', pic: '🥤' },
+  { must: true, act: 'listen to our teacher', zh: '听老师的话', pic: '👂' }, { must: true, act: 'do our homework', zh: '做作业', pic: '📝' },
+  { must: true, act: 'speak English', zh: '说英语', pic: '🗣️' }, { must: false, act: 'write on the table', zh: '在桌子上写字', pic: '✏️' },
+  { must: true, act: 'help our teacher', zh: '帮助老师', pic: '🙋' }, { must: false, act: 'hit our friends', zh: '打朋友', pic: '🤜' }
+];
+
+// Stella's sick day: retold in short lines. [ ] marks the gaps from the slide.
+const STELLA_STORY = [
+  { who: 'grandpa', text: "Oh dear! Stella is in bed. What's [the matter] with her?", zh: '哦，天哪！斯黛拉躺在床上。她怎么了？' },
+  { who: 'mum',     text: "She's [got a temperature]. Look, it's [39 degrees]!", zh: '她发烧了。看，三十九度！' },
+  { who: 'stella',  text: "Mum, can I [go to school] today?", zh: '妈妈，我今天可以去上学吗？' },
+  { who: 'mum',     text: "No, you can't go to school today.", zh: '不，你今天不能去上学。' },
+  { who: 'grandpa', text: "Go to school? She [mustn't] go out!", zh: '去上学？她不能出门！' },
+  { who: 'stella',  text: "Can I [get up]?", zh: '我可以起床吗？' },
+  { who: 'mum',     text: "No, sorry Stella. You mustn't get up.", zh: '不行，对不起，斯黛拉。你不能起床。' },
+  { who: 'grandpa', text: "You must [stay in bed]. Here's a blanket for you.", zh: '你必须卧床休息。给你一条毯子。' },
+  { who: 'stella',  text: "Can I [read]?", zh: '我可以看书吗？' },
+  { who: 'mum',     text: "Yes, you can read. And you must take this [medicine].", zh: '可以，你可以看书。你还必须吃这个药。' },
+  { who: 'grandpa', text: "How often must she take it?", zh: '她多久要吃一次？' },
+  { who: 'mum',     text: "She must take it [after every meal] for a week.", zh: '她每顿饭后都要吃，吃一个星期。' },
+  { who: 'stella',  text: "A week? Oh no!", zh: '一个星期？哦，不！' }
+];
+const PAUL_STORY = [
+  { who: 'paul', text: "It's [Tuesday] and Paul is at [home].", zh: '今天是星期二，保罗在家。' },
+  { who: 'paul', text: "He can't go to school. He's got a [temperature].", zh: '他不能去上学。他发烧了。' },
+  { who: 'paul', text: "He [mustn't] get up. He [must] stay in bed.", zh: '他不能起床。他必须卧床休息。' },
+  { who: 'paul', text: "He's got a [cough] and a [cold], too.", zh: '他还咳嗽、感冒了。' },
+  { who: 'doctor', text: "His [doctor] says he mustn't run or play.", zh: '医生说他不能跑也不能玩。' },
+  { who: 'doctor', text: "He must [sleep] and [drink] a lot.", zh: '他必须多睡觉，多喝水。' },
+  { who: 'paul', text: "Paul loves swimming. He has a [swimming] lesson on Tuesdays.", zh: '保罗喜欢游泳。他每周二都有游泳课。' },
+  { who: 'paul', text: "He can't go today, but he isn't [sad]. He can listen to [music] in bed!", zh: '他今天去不了，但他不难过。他可以躺在床上听音乐！' }
+];
+const TWISTERS = [
+  { who: 'ue',   text: "The cl[ue] is bl[ue] gl[ue] on T[ue]sday.", zh: '' },
+  { who: 'oo',   text: "The kids wearing b[oo]ts are eating f[oo]d and looking at the m[oo]n at the z[oo].", zh: '' },
+  { who: 'air',  text: "A f[air] lady wearing a p[air] of red shoes is brushing her h[air] on the ch[air].", zh: '' },
+  { who: 'ear',  text: "The brown b[ear] likes t[ear]ing the p[ear].", zh: '' },
+  { who: 'ake',  text: "The b[ake]r m[ake]s a c[ake] by the l[ake].", zh: '' },
+  { who: 'ache', text: "Back[ache], ear[ache], head[ache], tooth[ache]!", zh: '背痛、耳朵痛、头痛、牙痛！' }
+];
+const SOUNDS = [
+  { id: 'u', label: '/uː/  blue · moon', pic: '🌙' },
+  { id: 'e', label: '/eə/  chair · bear', pic: '🪑' },
+  { id: 'k', label: '/eɪk/  cake · ache', pic: '🎂' }
+];
+const SOUND_WORDS = [
+  ['bl[ue]', 'u', '🔵'], ['cl[ue]', 'u', '🔍'], ['gl[ue]', 'u', '🧴'], ['T[ue]sday', 'u', '📅'], ['m[oo]n', 'u', '🌙'], ['z[oo]', 'u', '🦁'], ['f[oo]d', 'u', '🍱'], ['b[oo]t', 'u', '🥾'],
+  ['ch[air]', 'e', '🪑'], ['f[air]', 'e', '🎡'], ['h[air]', 'e', '💇'], ['p[air]', 'e', '🧦'], ['b[ear]', 'e', '🐻'], ['p[ear]', 'e', '🍐'], ['w[ear]', 'e', '👕'],
+  ['c[ake]', 'k', '🎂'], ['l[ake]', 'k', '🏞️'], ['m[ake]', 'k', '🛠️'], ['b[ake]r', 'k', '👨‍🍳'], ['sn[ake]', 'k', '🐍'], ['back[ache]', 'k', '🤕'], ['head[ache]', 'k', '🤯'], ['tooth[ache]', 'k', '🦷'], ['ear[ache]', 'k', '👂']
+];
+// slide "Circle the odd one out" first, then a few extra
+const ODD = [
+  [['moon', 'book', 'zoo'], 1], [['put', 'blue', 'clue'], 0], [['chair', 'hair', 'hail'], 2], [['bear', 'ear', 'wear'], 1],
+  [['blue', 'moon', 'good'], 2], [['cake', 'pat', 'fat'], 0], [['backache', 'earache', 'chair'], 2], [['bear', 'hear', 'chair'], 1],
+  [['zoo', 'food', 'cake'], 2], [['hair', 'pear', 'lake'], 2], [['make', 'lake', 'moon'], 2], [['glue', 'Tuesday', 'pair'], 2]
+];
+const BUILD = [
+  ["What's the matter with her?", '她怎么了？'], ["She's got a temperature.", '她发烧了。'], ['You must stay in bed.', '你必须卧床休息。'],
+  ["You mustn't get up.", '你不能起床。'], ['Can I read?', '我可以看书吗？'], ['Stella must take the medicine.', '斯黛拉必须吃药。'],
+  ["He's got a cough and a cold.", '他咳嗽又感冒了。'], ['Paul can listen to music in bed.', '保罗可以在床上听音乐。'],
+  ["When you've got a cough you mustn't go out.", '咳嗽的时候你不能出去。'], ['We must speak English.', '我们必须说英语。'],
+  ["What's the matter with them?", '他们怎么了？'], ['You must go to the dentist.', '你必须去看牙医。']
+];
+
+/* =====================================================================
+   SCREEN FRAMEWORK
+   ===================================================================== */
+let screenId = 0, KEYH = null, loops = [];
+const alive = id => id === screenId;
+function clearScreen(){ screenId++; KEYH = null; loops.forEach(f => f()); loops = []; Voice.stop(); $('#app').innerHTML = ''; window.scrollTo(0, 0); return screenId; }
+function loop(fn){ let on = true; const f = () => { if (!on) return; fn(now()); requestAnimationFrame(f); }; requestAnimationFrame(f); loops.push(() => on = false); }
+function sceneCanvas(){ const c = el('canvas', { class: 'scene', width: 640, height: 360 }); const ctx = c.getContext('2d'); c._draw = null; loop(t => { ctx.clearRect(0, 0, 640, 360); if (c._draw) try { c._draw(ctx, t); } catch(e){ console.error(e); } }); return c; }
+function renderScores(){
+  const box = $('#scores'); box.innerHTML = ''; const c = cur();
+  if (!P().length){ box.append(el('div', { style: { opacity: .8, fontWeight: 700, padding: '6px' } }, 'Tap 👥 to add students')); return; }
+  P().forEach((p, i) => box.append(el('div', { class: 'chip' + (p === c ? ' turn' : ''), 'data-i': i, style: { background: p.look.shirt + 'cc' }, title: 'Tap for +5 coins',
+    onclick: () => { addCoins(p, 5); Snd.coin(); } }, mini(p, 60), p.name, el('b', null, String(p.coins || 0)))));
+}
+function header(act, i, n){
+  return el('div', { class: 'ghead' }, el('h2', null, act.ic + ' ' + act.title), el('span', { class: 'label' }, act.tag), n ? el('span', { class: 'prog' }, (i + 1) + ' / ' + n) : null);
+}
+function turnBar(p, extra){ return p ? el('div', { class: 'turnbar', style: { background: p.look.shirt } }, mini(p, 60), p.name + "'s turn" + (extra || '')) : el('div'); }
+function needPlayers(){ if (P().length) return true; setup(true); return false; }
+
+/* ---------- multiple choice question ---------- */
+// q: { scene(ctx,t,st), prompt, zh, say, sayOpt, options:[{t,zh}], ans, after, coins, time, two }
+function showQ(act, q, i, n, id){
+  return new Promise(res => {
+    const p = cur(); const app = $('#app'); app.innerHTML = '';
+    const st = { revealed: false, ok: null, at: 0, t0: now() };
+    const cv = sceneCanvas(); if (q.scene) cv._draw = (ctx, t) => q.scene(ctx, t, st);
+    const fb = el('div', { class: 'fb' }); const tb = q.time ? el('div', { class: 'timebar' }, el('i')) : null;
+    const opts = el('div', { class: 'opts' + (q.two ? ' two' : '') });
+    const btns = q.options.map((o, k) => { const b = el('button', { class: 'opt', onclick: () => choose(k) }, el('span', { class: 'k' }, String(k + 1)), o.t, o.zh ? el('span', { class: 'zh' }, o.zh) : null); opts.append(b); return b; });
+    const nextBtn = el('button', { class: 'btn go hidden', onclick: () => done() }, 'Next ▶ ', el('small', null, '(Space)'));
+    app.append(header(act, i, n), turnBar(p), q.scene ? cv : null, el('div', { class: 'prompt', html: q.prompt + (q.zh ? '<span class="zh">' + esc(q.zh) + '</span>' : '') }), tb, opts, fb,
+      el('div', { class: 'row' }, nextBtn));
+    if (q.time) loop(t => { if (st.revealed) return; const left = Math.max(0, 1 - (t - st.t0) / q.time); tb.firstChild.style.width = (left * 100) + '%'; if (left <= 0) choose(-1); });
+    function choose(k){
+      if (st.revealed) return; st.revealed = true; st.at = now(); st.ok = k === q.ans; st.pick = k;
+      btns.forEach((b, j) => { b.disabled = true; if (j === q.ans) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); else b.classList.add('dim'); });
+      if (st.ok){
+        let c = q.coins || 10; if (q.time){ c += Math.round(5 * Math.max(0, 1 - (st.at - st.t0) / q.time)); }
+        const r = btns[k].getBoundingClientRect(); addCoins(p, c, r.left + r.width / 2 - 40, r.top); Snd.ding(); Snd.coin(); FX.coins(10);
+        fb.className = 'fb ok'; fb.textContent = pick(['Great!', 'Super!', 'Well done!', 'Yes!', 'Brilliant!']) + (p ? ' +' + c + ' 🪙' : '');
+      } else { Snd.buzz(); fb.className = 'fb no'; fb.textContent = k < 0 ? "Time's up!" : 'Not quite!'; }
+      if (q.onReveal) q.onReveal(st.ok);
+      nextBtn.classList.remove('hidden');
+    }
+    function done(){ if (!st.revealed) return; res(st.ok); }
+    KEYH = e => {
+      const k = e.key;
+      if (/^[1-9]$/.test(k) && +k <= q.options.length) choose(+k - 1);
+      else if (q.two && (k === 'm' || k === 'M')) choose(0);
+      else if (k === ' ' || k === 'Enter'){ if (st.revealed) done(); }
+      else return false;
+      return true;
+    };
+  });
+}
+async function runQuiz(act, make, n){
+  if (!needPlayers()) return;
+  const id = clearScreen(); let score = 0;
+  for (let i = 0; i < n; i++){
+    if (!alive(id)) return;
+    const q = make(i, cur()); const ok = await showQ(act, q, i, n, id); if (!alive(id)) return;
+    if (ok) score++; nextTurn();
+  }
+  finish(act, score, n, id);
+}
+function finish(act, score, n, id){
+  if (!alive(id)) return;
+  const app = $('#app'); app.innerHTML = ''; Snd.win(); FX.confetti(40);
+  app.append(header(act), el('h1', { class: 'big' }, '🎉 ' + score + ' / ' + n + ' right!'), el('div', { class: 'sub' }, 'Great work, doctors!'),
+    leaderboard(), el('div', { class: 'row' }, el('button', { class: 'btn go', onclick: () => act.run(act) }, '↺ Play again'), el('button', { class: 'btn', onclick: home }, '🏠 Home (Esc)')));
+  KEYH = e => { if (e.key === ' ' || e.key === 'Enter'){ home(); return true; } return false; };
+}
+function leaderboard(){
+  const box = el('div', { class: 'plist' });
+  [...P()].sort((a, b) => (b.coins || 0) - (a.coins || 0)).forEach(p => box.append(el('div', { class: 'pcard' }, fullPic(p.look, 84, 126), el('div', { class: 'n' }, p.name), el('div', { style: { fontWeight: 900, color: '#b45309' } }, '🪙 ' + (p.coins || 0)))));
+  return box;
+}
+
+/* ---------- scene helpers ---------- */
+function drawWho(ctx, whoKey, sym, x, t, mood, g){
+  g = g || 7; const c = CAST[whoKey];
+  if (c && c.pair){ c.pair.forEach((k, j) => figure(ctx, x - 70 + j * 120, 300 - 30 * (g - .6), g - .6, Object.assign({}, CAST[k].look, { sym, mood: mood || 'sick' }), t + j)); return; }
+  const look = c ? c.look : whoKey; // a player look can be passed directly
+  figure(ctx, x, 300 - 30 * g, g, Object.assign({}, look, { sym, mood: mood || 'sick' }), t);
+}
+function walkX(st, from, to, dur){ const a = Math.min(1, (now() - st.t0) / (dur || 1)); return from + (to - from) * (1 - Math.pow(1 - a, 3)); }
+function oList(correct, wrongs){ const all = shuffle([correct, ...wrongs]); return { options: all.map(o => typeof o === 'string' ? { t: o } : o), ans: all.indexOf(correct) }; }
+const subj = c => c.sub; // He's / She's / They've
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+/* =====================================================================
+   ACTIVITIES
+   ===================================================================== */
+// 1. WHO'S ILL? (warm-up: What's the matter with him / her / them?)
+function WhoIll(act){
+  const deck = shuffle(WARM); const n = Math.min(12, Math.max(6, P().length * 2));
+  runQuiz(act, (i, p) => {
+    const youTurn = i % 5 === 4 && p; // now and then the student is the patient
+    const [wk, ik] = youTurn ? [null, pick(ILL_KEYS)] : deck[i % deck.length]; const ill = ILL[ik];
+    const c = youTurn ? { name: p.name, pro: 'you', sub: "I've", look: p.look } : CAST[wk];
+    const scene = (ctx, t, st) => { bgClinic(ctx, t); figure(ctx, 470, 90, 6.4, CAST.doctor.look, t); drawWho(ctx, youTurn ? p.look : wk, ill.sym, walkX(st, -160, 210, 1.1), t);
+      if (st.revealed) label(ctx, (youTurn ? "I've" : subj(c)) + ' got ' + ill.a + '.', 290, 40, st.ok ? '#16a34a' : '#0f766e'); };
+    if (i % 2 === 0 && !youTurn){
+      const o = oList(c.pro, ['him', 'her', 'them', 'you'].filter(x => x !== c.pro));
+      return Object.assign(o, { scene, prompt: 'Look at <b>' + esc(c.name) + '</b>.<br>What\'s the matter with <span class="blank">___</span>?', zh: c.name + '怎么了？',
+        say: 'Look at ' + c.name + ". What's the matter with...?", after: "What's the matter with " + c.pro + '? ' + subj(c) + ' got ' + ill.a + '.' });
+    }
+    const right = (youTurn ? "I've" : subj(c)) + ' got ' + ill.a + '.';
+    const otherSub = youTurn ? ["You've", "He's"] : c.pro === 'them' ? ["He's", "She's"] : c.pro === 'him' ? ["She's", "They've"] : ["He's", "They've"];
+    const wrongIll = shuffle(ILL_KEYS.filter(k => k !== ik)).slice(0, 2).map(k => ILL[k].a);
+    const subjNow = youTurn ? "I've" : subj(c);
+    const o = oList(right, [otherSub[0] + ' got ' + ill.a + '.', subjNow + ' got ' + wrongIll[0] + '.', otherSub[1] + ' got ' + wrongIll[1] + '.']);
+    o.options.forEach(x => { if (x.t === right) x.zh = (youTurn ? '我' : c.pro === 'them' ? '他们' : c.pro === 'him' ? '他' : '她') + ill.zh + '。'; });
+    return Object.assign(o, { scene, prompt: "What's the matter with " + (youTurn ? 'you, <b>' + esc(p.name) + '</b>' : '<b>' + c.pro + '</b>') + '?', zh: youTurn ? '你怎么了？' : '',
+      say: "What's the matter with " + (youTurn ? 'you' : c.pro) + '?', after: right });
+  }, n);
+}
+
+// 2/3. STORY READERS (Stella's sick day, Paul's Tuesday, tongue twisters)
+const ROLE = { grandpa: ['Grandpa', '#78716c', { pitch: .7, rate: .85 }], mum: ['Mrs Star', '#0284c7', { pitch: 1.15 }], stella: ['Stella', '#db2777', { pitch: 1.45 }],
+  paul: ['Story', '#ea580c', { pitch: 1 }], doctor: ['Story', '#7c3aed', { pitch: 1 }] };
+function stellaScene(ctx, t, line){
+  bgBedroom(ctx, t); bed(ctx, 40, 90, 7, false);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 640, 262); ctx.clip();
+  figure(ctx, 40, 90 + 7 * 1, 7, Object.assign({}, CAST.stella.look, { sym: ['temperature'], mood: 'sick' }), t); ctx.restore(); bed(ctx, 40, 90, 7, true);
+  figure(ctx, 300, 300 - 30 * 6.6, 6.6, Object.assign({}, CAST.mum.look, { mood: 'ok' }), t + 1);
+  figure(ctx, 450, 300 - 30 * 6.6, 6.6, Object.assign({}, CAST.grandpa.look, { mood: line && line.who === 'grandpa' && /mustn|must/.test(line.text) ? 'ok' : 'ok' }), t + 2);
+  const at = { stella: 110, mum: 366, grandpa: 516 }[line && line.who];
+  if (at){ ctx.fillStyle = '#fde047'; const y = 14 + Math.sin(t * 5) * 4; ctx.beginPath(); ctx.moveTo(at - 12, y); ctx.lineTo(at + 12, y); ctx.lineTo(at, y + 16); ctx.fill(); }
+  if (line && /medicine|meal/.test(line.text)) { ctx.font = '40px system-ui'; ctx.fillText('💊', 250, 250); }
+  if (line && /read/.test(line.text)) { ctx.font = '40px system-ui'; ctx.fillText('📖', 200, 180); }
+}
+function paulScene(ctx, t, line, k){
+  bgBedroom(ctx, t); bed(ctx, 60, 90, 7, false);
+  const sym = k >= 3 ? ['temperature', 'cough', 'cold'] : ['temperature'];
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 640, 262); ctx.clip();
+  figure(ctx, 60, 97, 7, Object.assign({}, CAST.paul.look, { sym, mood: k >= 7 ? 'happy' : 'sick' }), t); ctx.restore(); bed(ctx, 60, 90, 7, true);
+  if (k === 4 || k === 5) figure(ctx, 420, 300 - 30 * 6.6, 6.6, CAST.doctor.look, t + 1);
+  if (k === 6) bubble(ctx, 380, 40, 120, 90, '🏊');
+  if (k >= 7){ ctx.font = '44px system-ui'; ctx.fillText('🎧', 150, 70); ctx.fillText('🎵', 230 + Math.sin(t * 3) * 10, 60); }
+  if (k === 0){ ctx.fillStyle = '#fff'; ctx.fillRect(330, 150, 110, 70); ctx.fillStyle = '#0f766e'; ctx.font = '900 20px system-ui'; ctx.fillText('TUESDAY', 340, 192); }
+}
+function twisterScene(ctx, t, line){
+  ctx.fillStyle = '#ede9fe'; ctx.fillRect(0, 0, 640, 360);
+  const pics = { ue: '🔵🧴📅🔍', oo: '🥾🍱🌙🦁', air: '👩🧦💇🪑', ear: '🐻🍐', ake: '👨‍🍳🎂🏞️', ache: '🤕👂🤯🦷' }[line.who] || '';
+  ctx.font = '70px system-ui'; ctx.textAlign = 'center'; const arr = [...pics];
+  arr.forEach((e, i) => ctx.fillText(e, 320 + (i - (arr.length - 1) / 2) * 120, 170 + Math.sin(t * 3 + i) * 12));
+  ctx.font = '900 46px system-ui'; ctx.fillStyle = '#6d28d9'; ctx.fillText(line.who, 320, 300); ctx.textAlign = 'left';
+}
+function Reader(act){
+  if (!needPlayers()) return;
+  const story = act.story; const id = clearScreen(); const app = $('#app');
+  let k = 0, step = 0; const on = { gap: act.gaps !== false, whisper: true, loud: true, fade: true };
+  const cv = sceneCanvas(); const lineBox = el('div'); const stepsBox = el('div', { class: 'steps' }); const tbBox = el('div');
+  const toggles = el('div', { class: 'row' }); const prog = el('span', { class: 'prog' });
+  const head = header(act); head.append(prog);
+  app.append(head, tbBox, cv, stepsBox, lineBox, el('div', { class: 'row' },
+    el('button', { class: 'btn ghost', onclick: () => go(-1) }, '◀ Back'),     el('button', { class: 'btn gold', onclick: () => { addCoins(cur(), 5); Snd.coin(); FX.coins(6); } }, '⭐ Good reading +5 (G)'),
+    el('button', { class: 'btn go', onclick: () => adv() }, 'Next ▶ ', el('small', null, '(Space)'))), toggles);
+  const tog = (key, txt) => { const b = el('button', { class: 'pill' + (on[key] ? ' on' : ''), onclick: () => { on[key] = !on[key]; b.classList.toggle('on', on[key]); step = 0; draw(); } }, txt); toggles.append(b); };
+  if (act.gaps !== false) tog('gap', '✏️ Fill the gaps'); tog('whisper', '🤫 Whisper'); tog('loud', '📣 Read loud'); tog('fade', '🫥 Fade');
+  const stepsOn = () => { const s = []; if (on.gap && /\[/.test(story[k].text)) s.push('gap'); s.push('listen'); if (on.whisper) s.push('whisper'); if (on.loud) s.push('loud'); if (on.fade) s.push('fade'); return s; };
+  const plain = s => s.replace(/[\[\]]/g, '');
+  let fadeSet = null;
+  function draw(){
+    const L = story[k], steps = stepsOn(), s = steps[Math.min(step, steps.length - 1)];
+    prog.textContent = (k + 1) + ' / ' + story.length;
+    cv._draw = (ctx, t) => act.scene(ctx, t, L, k);
+    stepsBox.innerHTML = ''; const names = { gap: '✏️ Guess the gap', listen: '👂 Teacher reads', whisper: '🤫 Whisper', loud: '📣 Loud', fade: '🫥 From memory' };
+    steps.forEach(x => stepsBox.append(el('span', { class: x === s ? 'on' : '' }, names[x])));
+    tbBox.innerHTML = ''; if (s === 'loud' || s === 'fade') tbBox.append(turnBar(cur(), ' to read'));
+    const role = ROLE[L.who];
+    let html = '';
+    if (s === 'gap') html = esc(L.text).replace(/\[([^\]]+)\]/g, (m, w) => '<span class="gap">' + w + '</span>');
+    else if (s === 'fade'){
+      const words = plain(L.text).split(' ');
+      if (!fadeSet){ fadeSet = new Set(shuffle(words.map((w, i) => i)).slice(0, Math.max(1, Math.ceil(words.length * .45)))); }
+      html = words.map((w, i) => fadeSet.has(i) ? '<span class="fade">' + esc(w) + '</span>' : esc(w)).join(' ');
+    } else html = esc(L.text).replace(/\[([^\]]+)\]/g, act.highlight ? '<u style="color:#db2777">$1</u>' : '$1');
+    lineBox.innerHTML = '';
+    lineBox.append(el('div', { class: 'line' + (s === 'whisper' ? ' whisper' : s === 'loud' ? ' loud' : '') },
+      role ? el('span', { class: 'who', style: { background: role[1] } }, role[0]) : (act.whoLabel ? el('span', { class: 'who', style: { background: '#6d28d9' } }, act.whoLabel(L)) : null), el('br'),
+      el('div', { class: 'txt', html }), L.zh ? el('span', { class: 'zh', style: { fontSize: '18px' } }, L.zh) : null));
+  }
+  function adv(){
+    const steps = stepsOn(); const s = steps[step];
+    if (s === 'gap'){ const g = lineBox.querySelectorAll('.gap'); const hidden = [...g].filter(x => !x.classList.contains('show'));
+      if (hidden.length){ hidden.forEach(x => x.classList.add('show')); Snd.ding(); return; } }
+    if (s === 'loud' || s === 'fade') nextTurn();
+    if (step < steps.length - 1){ step++; fadeSet = null; draw(); }
+    else if (k < story.length - 1){ k++; step = 0; fadeSet = null; Snd.whoosh(); draw(); }
+    else { Snd.win(); FX.confetti(40); if (act.after) act.after(); else home(); }
+  }
+  function go(d){ if (step > 0 && d < 0){ step = 0; } else { k = Math.max(0, Math.min(story.length - 1, k + d)); step = 0; } fadeSet = null; draw(); }
+  KEYH = e => { const x = e.key;
+    if (x === ' ' || x === 'Enter' || x === 'ArrowRight'){ adv(); return true; }
+    if (x === 'ArrowLeft'){ go(-1); return true; }
+    if (x === 'g' || x === 'G'){ addCoins(cur(), 5); Snd.coin(); FX.coins(6); return true; }
+    return false; };
+  draw();
+}
+
+// 4. STELLA QUIZ (listening questions + complete the sentences)
+const STELLA_Q = [
+  ["Where's Stella?", '斯黛拉在哪里？', 'She\'s in bed.', ["She's at school.", "She's in the park."]],
+  ["Who's Mrs Star talking to?", '斯塔太太在和谁说话？', 'Grandpa.', ['The doctor.', 'Paul.']],
+  ["What's the matter with Stella?", '斯黛拉怎么了？', "She's got a temperature.", ["She's got a toothache.", "She's got a backache."]],
+  ['Can she go to school?', '她能去上学吗？', "No, she can't.", ['Yes, she can.', 'Yes, she must.']],
+  ['Can Stella get up?', '斯黛拉可以起床吗？', "No, she can't.", ['Yes, she can.', 'Yes, every day.']],
+  ['Can Stella read?', '斯黛拉可以看书吗？', 'Yes, she can.', ["No, she can't.", 'No, she mustn\'t read.']],
+  ['What must Stella take after every meal?', '斯黛拉每顿饭后必须吃什么？', 'Her medicine.', ['A blanket.', 'Some sweets.']],
+  ['How long must Stella take the medicine?', '斯黛拉要吃多久的药？', 'For a week.', ['For a day.', 'For a year.']],
+  ['Stella ___ read.', '斯黛拉可以看书。', 'can', ["can't", 'mustn\'t']],
+  ['Stella ___ go to school.', '斯黛拉不能去上学。', "can't", ['can', 'must']],
+  ['Stella ___ stay in bed.', '斯黛拉必须卧床休息。', 'must', ["mustn't", "can't"]],
+  ['Stella ___ take the medicine.', '斯黛拉必须吃药。', 'must', ["mustn't", "can't"]],
+  ['Stella ___ go out.', '斯黛拉不能出门。', "mustn't", ['must', 'can']],
+  ['Stella ___ get up.', '斯黛拉不能起床。', "mustn't", ['must', 'can']]
+];
+function StellaQuiz(act){
+  runQuiz(act, i => {
+    const [q, zh, right, wrong] = STELLA_Q[i]; const o = oList(right, wrong); const fill = q.includes('___');
+    return Object.assign(o, { scene: (ctx, t, st) => { stellaScene(ctx, t, null); if (st.revealed) label(ctx, fill ? q.replace('___', right) : right, 320, 340, st.ok ? '#16a34a' : '#0f766e'); },
+      prompt: fill ? esc(q).replace('___', '<span class="blank">___</span>') : esc(q), zh, say: fill ? q.replace('___', 'blank') : q, after: fill ? q.replace('___', right) : right });
+  }, STELLA_Q.length);
+}
+
+// 5. CLASS RULES (must or mustn't?)
+function ClassRules(act){
+  const deck = shuffle(RULES);
+  runQuiz(act, i => { const r = deck[i];
+    return { two: true, options: [{ t: 'must ✔' }, { t: "mustn't ✘" }], ans: r.must ? 0 : 1, time: 9,
+      scene: (ctx, t, st) => { bgClass(ctx); ctx.font = '96px system-ui'; ctx.textAlign = 'center'; ctx.fillText(r.pic, 320, 150 + Math.sin(t * 3) * 6); ctx.textAlign = 'left';
+        if (st.revealed) stamp(ctx, r.must ? 'MUST' : "MUSTN'T", r.must ? '#16a34a' : '#dc2626', 320, 250, now() - st.at); },
+      prompt: 'We <span class="blank">___</span> ' + esc(r.act) + '.', zh: '我们' + (r.must ? '必须' : '不能') + r.zh + '。', say: 'We... ' + r.act,
+      after: 'We ' + (r.must ? 'must' : "mustn't") + ' ' + r.act + '.' }; }, deck.length);
+}
+
+// 6. FIX IT! (Paul: read and correct the sentences)
+const FIX = [
+  ["It's Thursday.", "No, it's Tuesday.", ["No, it's Monday.", "Yes, it's Thursday."]],
+  ["Paul's at school.", "No, Paul's at home.", ["No, Paul's at the zoo.", "Yes, Paul's at school today."]],
+  ["Paul mustn't stay in bed.", 'No, Paul must stay in bed.', ['No, Paul must go to school.', "Yes, Paul mustn't stay in bed."]],
+  ["He hasn't got a temperature.", "No, he's got a temperature.", ["No, he's got a toothache.", "Yes, he hasn't got a temperature."]],
+  ['He must get up.', "No, he mustn't get up.", ['No, he must go swimming.', 'Yes, he must get up now.']],
+  ["His dentist says he mustn't run.", "No, his doctor says he mustn't run.", ['No, his teacher says he must run.', "Yes, his dentist says it."]],
+  ["He mustn't sleep.", 'No, he must sleep.', ['No, he must play football.', "Yes, he mustn't sleep."]],
+  ['He always has a piano lesson on Tuesdays.', 'No, he always has a swimming lesson on Tuesdays.', ['No, he has a piano lesson on Fridays.', 'Yes, he loves the piano.']],
+  ["He's sad.", "No, he isn't sad. He can listen to music.", ["Yes, he's very sad.", "No, he's at the park."]]
+];
+function FixIt(act){
+  runQuiz(act, i => { const [wrongS, right, w] = FIX[i]; const o = oList(right, w);
+    return Object.assign(o, { scene: (ctx, t, st) => { paulScene(ctx, t, null, 3); if (st.revealed) label(ctx, right, 320, 30, st.ok ? '#16a34a' : '#0f766e'); },
+      prompt: '<s style="color:#dc2626">' + esc(wrongS) + '</s> 🤔<br><span style="font-size:.7em">Fix it!</span>', zh: '改正句子', say: wrongS, after: right });
+  }, FIX.length);
+}
+
+// 7. DOCTOR'S ORDERS (When you've got ... you must / mustn't ...)
+function Orders(act){
+  const deck = shuffle(ORDERS).slice(0, 12); const who = ['tom', 'lily', 'paul', 'simon', 'stella', 'brown', 'may'];
+  runQuiz(act, i => { const r = deck[i]; const ill = ILL[r.ill]; const w = who[i % who.length];
+    return { two: true, options: [{ t: 'must ✔' }, { t: "mustn't ✘" }], ans: r.must ? 0 : 1, time: 12,
+      scene: (ctx, t, st) => { bgClinic(ctx, t); drawWho(ctx, w, ill.sym, 90, t); bubble(ctx, 330, 70, 170, 130, r.pic, st.revealed ? r.must : null);
+        if (st.revealed) stamp(ctx, r.must ? 'MUST' : "MUSTN'T", r.must ? '#16a34a' : '#dc2626', 420, 270, now() - st.at); },
+      prompt: "When you've got " + esc(ill.a) + ',<br>you <span class="blank">___</span> ' + esc(r.act) + '.', zh: '当你' + ill.zh + '的时候，你' + (r.must ? '必须' : '不能') + r.zh + '。',
+      say: "When you've got " + ill.a + ', you... ' + r.act, after: "When you've got " + ill.a + ', you ' + (r.must ? 'must' : "mustn't") + ' ' + r.act + '.' }; }, deck.length);
+}
+
+// 8. CLINIC RUSH (diagnose the patient, then give the doctor's order)
+async function ClinicRush(act){
+  if (!needPlayers()) return;
+  const id = clearScreen(); const N = 6; const queue = shuffle(WARM).slice(0, N); let healed = 0;
+  for (let i = 0; i < N; i++){
+    if (!alive(id)) return;
+    const [wk, ik] = queue[i]; const c = CAST[wk]; const ill = ILL[ik]; const p = cur(); let happy = false;
+    const doc = Object.assign({}, p.look, { costume: 'doctor' });
+    const scene = (ctx, t, st) => { bgClinic(ctx, t);
+      for (let j = i + 1; j < N; j++){ ctx.globalAlpha = .55; figure(ctx, -40 - (j - i) * 26, 170, 3.6, Object.assign({}, (CAST[queue[j][0]].look || CAST.lily.look), { mood: 'sick' }), t + j); ctx.globalAlpha = 1; }
+      figure(ctx, 470, 300 - 30 * 6.6, 6.6, Object.assign({}, doc, { mood: 'happy' }), t);
+      const x = happy ? 210 - Math.min(1, (now() - st.at - .6) > 0 ? (now() - st.at - .6) : 0) * 420 : walkX(st, -160, 210, 1.2);
+      drawWho(ctx, wk, happy ? [] : ill.sym, x, t, happy ? 'happy' : 'sick');
+      label(ctx, 'Patient ' + (i + 1) + ' of ' + N + '  ·  healed: ' + healed, 320, 28); };
+    // step 1: diagnose
+    const right1 = subj(c) + ' got ' + ill.a + '.'; const wr = shuffle(ILL_KEYS.filter(k => k !== ik)).slice(0, 3).map(k => subj(c) + ' got ' + ILL[k].a + '.');
+    const q1 = Object.assign(oList(right1, wr), { scene, prompt: '🩺 Doctor ' + esc(p.name) + ', what\'s the matter with <b>' + esc(c.pro) + '</b>?', zh: c.name + '怎么了？',
+      say: "What's the matter with " + c.pro + '?', after: right1 });
+    const ok1 = await showQ(act, q1, i, N, id); if (!alive(id)) return;
+    // step 2: the doctor's order
+    const right2 = 'You must ' + pick(MUSTS[ik]) + '.'; const wrong2 = shuffle(MUSTNTS[ik]).slice(0, 2).map(a => 'You must ' + a + '.');
+    const o2 = oList(right2, wrong2); o2.options.forEach(x => { const a = x.t.slice(9, -1); x.t = (ACT_PIC[a] || '') + ' ' + x.t; x.zh = '你必须' + (ACT_ZH[a] || '') + '。'; });
+    const q2 = Object.assign(o2, { scene, prompt: esc(c.name) + (c.pro === 'them' ? ' have got ' : ' has got ') + esc(ill.a) + '.<br>What must ' + (c.pro === 'them' ? 'they' : c.pro === 'him' ? 'he' : 'she') + ' do?',
+      zh: '必须做什么？', say: 'What must ' + (c.pro === 'them' ? 'they' : c.pro === 'him' ? 'he' : 'she') + ' do?', after: right2.replace('You must', 'You must'),
+      onReveal: ok => { if (ok && ok1){ happy = true; healed++; FX.confetti(20); } } });
+    await showQ(act, q2, i, N, id); if (!alive(id)) return;
+    nextTurn();
+  }
+  const a = Object.assign({}, act); finish(a, healed, N, id);
+}
+
+// 9. SOUND SORT (phonics: /uː/, /eə/, /eɪk/)
+function SoundSort(act){
+  const deck = shuffle(SOUND_WORDS).slice(0, 12);
+  runQuiz(act, i => { const [w, s, pic] = deck[i]; const word = w.replace(/[\[\]]/g, '');
+    return { options: SOUNDS.map(x => ({ t: x.pic + ' ' + x.label })), ans: SOUNDS.findIndex(x => x.id === s),
+      scene: (ctx, t, st) => { ctx.fillStyle = '#ede9fe'; ctx.fillRect(0, 0, 640, 360); ctx.textAlign = 'center'; ctx.font = '110px system-ui'; ctx.fillText(pic, 320, 160 + Math.sin(t * 3) * 6);
+        ctx.font = '900 64px system-ui'; if (!st.revealed){ ctx.fillStyle = '#1e1b4b'; ctx.fillText(word, 320, 290); }
+        else { const parts = w.split(/[\[\]]/); const total = ctx.measureText(word).width; let x = 320 - total / 2; ctx.textAlign = 'left';
+          parts.forEach((pt, j) => { ctx.fillStyle = j === 1 ? '#db2777' : '#1e1b4b'; ctx.fillText(pt, x, 290); x += ctx.measureText(pt).width; }); }
+        ctx.textAlign = 'left'; },
+      prompt: 'Which sound? 👂', zh: '是哪个发音？', say: word, after: word };
+  }, deck.length);
+}
+
+// 10. ODD ONE OUT (slide: circle the odd one out)
+function OddOne(act){
+  runQuiz(act, i => { const [ws, ans] = ODD[i];
+    return { options: ws.map(w => ({ t: w })), ans, two: false,
+      scene: (ctx, t, st) => { ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, 640, 360); ctx.textAlign = 'center';
+        ws.forEach((w, j) => { const x = 120 + j * 200, y = 180 + Math.sin(t * 2 + j) * 6; ctx.fillStyle = st.revealed && j === ans ? '#fecaca' : '#fff'; ctx.fillRect(x - 85, y - 60, 170, 110);
+          ctx.fillStyle = '#1e293b'; ctx.font = '900 34px system-ui'; ctx.fillText(w, x, y + 8); ctx.font = '900 20px system-ui'; ctx.fillStyle = '#0f766e'; ctx.fillText(String(j + 1), x, y - 34);
+          if (st.revealed && j === ans){ ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(x, y, 95, 66, 0, 0, 7); ctx.stroke(); } });
+        ctx.textAlign = 'left'; },
+      prompt: 'Which one sounds different? 🔍', zh: '哪个发音不一样？', say: ws.join('... '), after: ws.join(', ') + '. ' + ws[ans] + ' is different.' };
+  }, ODD.length);
+}
+
+// 11. SENTENCE BUILDER
+function Builder(act){
+  if (!needPlayers()) return;
+  const id = clearScreen(); const deck = shuffle(BUILD).slice(0, 8); let i = 0, score = 0;
+  function one(){
+    if (!alive(id)) return; if (i >= deck.length) return finish(act, score, deck.length, id);
+    const [sent, zh] = deck[i]; const words = sent.split(' '); const mixed = shuffle(words.map((w, k) => ({ w, k }))); let placed = [], tries = 0, done = false;
+    const app = $('#app'); app.innerHTML = ''; const p = cur();
+    const slots = el('div', { class: 'slots' }); const pool = el('div', { class: 'row' }); const fb = el('div', { class: 'fb' });
+    const nextBtn = el('button', { class: 'btn go hidden', onclick: () => { i++; nextTurn(); one(); } }, 'Next ▶ ', el('small', null, '(Space)'));
+    const chips = mixed.map((m, k) => { const b = el('button', { class: 'wchip', onclick: () => put(k) }, el('i', null, k < 9 ? String(k + 1) : k === 9 ? '0' : String.fromCharCode(97 + k - 10)), m.w); pool.append(b); return b; });
+    app.append(header(act, i, deck.length), turnBar(p), el('div', { class: 'prompt', html: '🧩 Put the words in order.<span class="zh">' + esc(zh) + '</span>' }), slots, pool, fb,
+      el('div', { class: 'row' }, el('button', { class: 'btn ghost', onclick: undo }, '↶ Undo (Backspace)'), el('button', { class: 'btn ghost', onclick: hint }, '💡 Hint (H)'),
+        el('button', { class: 'btn gold', onclick: check }, '✔ Check (Enter)'), nextBtn));
+    function drawSlots(){ slots.innerHTML = ''; if (!placed.length) slots.append(el('span', { style: { opacity: .5, fontWeight: 800 } }, 'Tap the words or press their numbers')); placed.forEach(k => slots.append(el('span', { class: 'wchip' }, mixed[k].w))); chips.forEach((c, k) => c.classList.toggle('used', placed.includes(k))); }
+    function put(k){ if (done || placed.includes(k)) return; placed.push(k); Snd.tick(); drawSlots(); if (placed.length === words.length) check(); }
+    function undo(){ if (done) return; placed.pop(); drawSlots(); }
+    function hint(){ if (done) return; let n = 0; while (n < placed.length && mixed[placed[n]].w === words[n]) n++; placed = placed.slice(0, n);
+      const k = mixed.findIndex((m, j) => !placed.includes(j) && m.w === words[n]); if (k >= 0){ tries = Math.max(tries, 1); put(k); } }
+    function check(){
+      if (done || placed.length !== words.length) return;
+      const got = placed.map(k => mixed[k].w).join(' ');
+      if (got === sent){ done = true; const c = tries ? 5 : 10; score++; addCoins(p, c); Snd.ding(); Snd.coin(); FX.coins(10); fb.className = 'fb ok'; fb.textContent = 'Perfect! +' + c + ' 🪙'; nextBtn.classList.remove('hidden'); }
+      else { tries++; Snd.buzz(); fb.className = 'fb no';
+        if (tries >= 2){ done = true; fb.textContent = 'It\'s: ' + sent; nextBtn.classList.remove('hidden'); } else { fb.textContent = 'Nearly! Try again.'; placed = []; drawSlots(); } }
+    }
+    KEYH = e => { const x = e.key;
+      if (/^[0-9]$/.test(x)){ const k = x === '0' ? 9 : +x - 1; if (k < chips.length) put(k); return true; }
+      if (/^[a-z]$/.test(x) && x !== 'h' && x !== 't' && x !== 'm' && x !== 'n'){ const k = x.charCodeAt(0) - 97 + 10; if (k < chips.length){ put(k); return true; } }
+      if (x === 'Backspace'){ undo(); return true; }
+      if (x === 'Enter'){ if (done) nextBtn.click(); else check(); return true; }
+      if (x === ' '){ if (done) nextBtn.click(); return true; }
+      if (x === 'h' || x === 'H'){ hint(); return true; }
+      return false; };
+    drawSlots();
+  }
+  one();
+}
+
+// RESULTS
+function Results(act){
+  const id = clearScreen(); const app = $('#app'); Snd.win(); FX.confetti(60);
+  const ranked = [...P()].sort((a, b) => (b.coins || 0) - (a.coins || 0));
+  const pod = el('div', { class: 'podium' }); const medals = ['🥇', '🥈', '🥉'];
+  ranked.forEach((p, i) => pod.append(el('div', { class: 'pod', style: { paddingTop: (i < 3 ? 40 - i * 14 : 6) + 'px' } }, el('div', { style: { fontSize: '34px' } }, medals[i] || '⭐'),
+    fullPic(Object.assign({}, p.look, { mood: 'happy' }), 96, 144), el('div', { class: 'n' }, p.name), el('div', { class: 's' }, '🪙 ' + (p.coins || 0)))));
+  app.append(el('h1', { class: 'big' }, '🏆 Fit & Well Champions'), el('div', { class: 'sub' }, 'Kids Box 3 · Unit 5 Lesson 2 · Sat Dec 19'), pod,
+    el('div', { class: 'row' }, el('button', { class: 'btn', onclick: home }, '🏠 Home')));
+}
+
+/* =====================================================================
+   HOME, SETUP, KEYS
+   ===================================================================== */
+const ACTS = [
+  { sec: 'Part I · Warm up' },
+  { id: 'who', ic: '🤒', title: "Who's Ill?", tag: 'Warm up', color: '#0ea5e9', d: "What's the matter with him / her / them? He's got...", run: WhoIll },
+  { sec: 'Part II · Listening: Stella' },
+  { id: 'stella', ic: '🛏️', title: "Stella's Sick Day", tag: 'Listening', color: '#db2777', d: 'Guess the gaps, then whisper, read loud and read from memory.', run: Reader, story: STELLA_STORY, scene: (ctx, t, L) => stellaScene(ctx, t, L), after: () => runAct('stellaq') },
+  { id: 'stellaq', ic: '❓', title: 'Stella Quiz', tag: 'Listening', color: '#db2777', d: "Can Stella read? Stella mustn't ___. 14 quick questions.", run: StellaQuiz },
+  { id: 'rules', ic: '🏫', title: 'Class Rules', tag: 'Must / mustn\'t', color: '#16a34a', d: 'We must listen to our teacher. Beat the clock!', run: ClassRules },
+  { sec: 'Part III · Reading: Paul' },
+  { id: 'paul', ic: '📖', title: "Paul's Tuesday", tag: 'Reading', color: '#ea580c', d: 'Read the story about Paul together.', run: Reader, story: PAUL_STORY, scene: (ctx, t, L, k) => paulScene(ctx, t, L, k), after: () => runAct('fix') },
+  { id: 'fix', ic: '🕵️', title: 'Fix It!', tag: 'Reading', color: '#ea580c', d: "Paul's at school? No! Correct the sentences.", run: FixIt },
+  { id: 'orders', ic: '📋', title: "Doctor's Orders", tag: 'Must / mustn\'t', color: '#7c3aed', d: "When you've got a cough you ___ go out.", run: Orders },
+  { id: 'rush', ic: '🚑', title: 'Clinic Rush', tag: 'Boss game', color: '#dc2626', d: 'Be the doctor! Find what\'s wrong, then give the order.', run: ClinicRush },
+  { sec: 'Phonics' },
+  { id: 'twist', ic: '👅', title: 'Tongue Twisters', tag: 'Phonics', color: '#6d28d9', d: 'The clue is blue glue on Tuesday...', run: Reader, story: TWISTERS, gaps: false, highlight: true, rate: .8, scene: (ctx, t, L) => twisterScene(ctx, t, L), whoLabel: L => L.who },
+  { id: 'sound', ic: '🔊', title: 'Sound Sort', tag: 'Phonics', color: '#6d28d9', d: 'blue, chair or cake? Which sound is it?', run: SoundSort },
+  { id: 'odd', ic: '🔍', title: 'Odd One Out', tag: 'Phonics', color: '#6d28d9', d: 'moon, book, zoo: which one is different?', run: OddOne },
+  { sec: 'Extra' },
+  { id: 'build', ic: '🧩', title: 'Sentence Builder', tag: 'Review', color: '#0891b2', d: 'Put the words in order.', run: Builder },
+  { id: 'results', ic: '🏆', title: 'Champions', tag: 'End', color: '#ca8a04', d: 'Who has the most coins?', run: Results }
+];
+function runAct(id){ const a = ACTS.find(x => x.id === id); if (a) a.run(a); }
+function home(){
+  clearScreen(); const app = $('#app');
+  app.append(el('div', { style: { textAlign: 'center', marginTop: '6px' } }, el('span', { class: 'label' }, 'Kids Box 3 · Unit 5 Lesson 2 · Sat Dec 19')),
+    el('h1', { class: 'big' }, '🏥 Fit & Well Clinic'), el('div', { class: 'sub' }, "What's the matter? · must / mustn't · can / can't · ue, oo, air, ear, ache"));
+  if (!P().length) app.append(el('div', { class: 'row' }, el('button', { class: 'btn gold', onclick: () => setup() }, '👥 Add students first')));
+  const hub = el('div', { class: 'hub' }); let n = 0;
+  ACTS.forEach(a => { if (a.sec){ hub.append(el('div', { class: 'sec' }, el('span', null, a.sec))); return; } n++;
+    hub.append(el('button', { class: 'card', onclick: () => a.run(a) }, el('span', { class: 'num' }, String(n)), el('div', { class: 'ic' }, a.ic), el('div', { class: 't' }, a.title), el('div', { class: 'd' }, a.d), el('span', { class: 'tag', style: { background: a.color } }, a.tag))); });
+  app.append(hub);
+  KEYH = null;
+}
+function setup(thenHome){
+  clearScreen(); const app = $('#app');
+  const look = { skin: SKINS[0], hair: HAIRS[0], hairStyle: 'short', shirt: SHIRTS[P().length % SHIRTS.length], costume: 'none', mood: 'happy' };
+  const prev = el('canvas', { width: 150, height: 225 }); const pctx = prev.getContext('2d');
+  loop(t => { pctx.clearRect(0, 0, 150, 225); figure(pctx, 15, 25, 6, look, t); });
+  const name = el('input', { placeholder: 'Name', maxlength: 14 });
+  const rows = el('div');
+  function rowOf(title, items, key, isColor){
+    const r = el('div', { class: 'opt-row' }, el('b', null, title));
+    items.forEach(v => { const val = Array.isArray(v) ? v[0] : v; const b = isColor ? el('button', { class: 'sw' + (look[key] === val ? ' on' : ''), style: { background: val } }) : el('button', { class: 'pill' + (look[key] === val ? ' on' : '') }, Array.isArray(v) ? v[1] : v);
+      b.onclick = () => { look[key] = val; [...r.querySelectorAll('button')].forEach(x => x.classList.remove('on')); b.classList.add('on'); Snd.tick(); }; r.append(b); });
+    return r;
+  }
+  rows.append(rowOf('Skin', SKINS, 'skin', true), rowOf('Hair', HAIRS, 'hair', true), rowOf('Style', STYLES, 'hairStyle'), rowOf('Shirt', SHIRTS, 'shirt', true), rowOf('Costume', COSTUMES, 'costume'));
+  const list = el('div', { class: 'plist' });
+  function drawList(){ list.innerHTML = ''; P().forEach((p, i) => list.append(el('div', { class: 'pcard' }, fullPic(p.look, 84, 126), el('div', { class: 'n' }, p.name), el('div', null, '🪙 ' + (p.coins || 0)),
+    el('div', { class: 'r' }, el('button', { class: 'sbtn', onclick: () => { addCoins(p, -5); drawList(); } }, '−5'), el('button', { class: 'sbtn', onclick: () => { addCoins(p, 5); drawList(); } }, '+5'),
+      el('button', { class: 'sbtn', onclick: () => { P().splice(i, 1); save(); renderScores(); drawList(); } }, '✕'))))); }
+  function add(){ const n = name.value.trim(); if (!n) { name.focus(); return; } if (P().length >= 8) return;
+    P().push({ name: n, coins: 0, look: Object.assign({}, look) }); save(); renderScores(); drawList(); name.value = ''; Snd.ding();
+    look.shirt = SHIRTS[P().length % SHIRTS.length]; look.costume = 'none'; rows.innerHTML = '';
+    rows.append(rowOf('Skin', SKINS, 'skin', true), rowOf('Hair', HAIRS, 'hair', true), rowOf('Style', STYLES, 'hairStyle'), rowOf('Shirt', SHIRTS, 'shirt', true), rowOf('Costume', COSTUMES, 'costume')); name.focus(); }
+  name.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+  app.append(el('h1', { class: 'big' }, '👥 Students'), el('div', { class: 'sub' }, 'Add each student one at a time: type a name, build a look, press Enter.'), list,
+    el('div', { class: 'maker' }, prev, el('div', null, el('div', { class: 'opt-row' }, name, el('button', { class: 'btn go', onclick: add }, '＋ Add')), rows)),
+    el('div', { class: 'row' }, el('button', { class: 'btn gold', onclick: home }, '✔ Done'),
+      el('button', { class: 'btn ghost', onclick: () => { P().forEach(p => p.coins = 0); save(); renderScores(); drawList(); } }, '↺ Reset coins'),
+      el('button', { class: 'btn ghost', onclick: e => { const b = e.currentTarget; if (!b._sure){ b._sure = true; b.textContent = '⚠️ Tap again to clear'; setTimeout(() => { b._sure = false; b.textContent = '🗑 Clear all students'; }, 3000); return; } S.players = []; S.turn = 0; save(); renderScores(); drawList(); b._sure = false; b.textContent = '🗑 Clear all students'; } }, '🗑 Clear all students')));
+  drawList(); setTimeout(() => name.focus(), 50);
+}
+$('#homeBtn').onclick = home;
+$('#playersBtn').onclick = () => setup();
+const muteBtn = $('#muteBtn'); const drawMute = () => muteBtn.textContent = S.muted ? '🔇' : '🔊';
+muteBtn.onclick = () => { S.muted = !S.muted; if (S.muted) Voice.stop(); save(); drawMute(); };
+const zhBtn = $('#zhBtn'); const drawZh = () => { document.body.classList.toggle('nozh', !S.zh); zhBtn.classList.toggle('on', S.zh); };
+zhBtn.onclick = () => { S.zh = !S.zh; save(); drawZh(); };
+document.addEventListener('keydown', e => {
+  if (e.target && e.target.tagName === 'INPUT') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (KEYH && KEYH(e)){ e.preventDefault(); return; }
+  const k = e.key;
+  if (k === 'Escape' || k === 'h' || k === 'H'){ home(); e.preventDefault(); }
+  else if (k === 't' || k === 'T') zhBtn.onclick();
+  else if (k === 'm' || k === 'M') muteBtn.onclick();
+  else if (k === 'n' || k === 'N') nextTurn();
+  else if (k === ' ') e.preventDefault();
+});
+drawMute(); drawZh(); renderScores(); home();
+</script>
+</body></html>
