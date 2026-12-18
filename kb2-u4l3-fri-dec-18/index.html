@@ -212,6 +212,51 @@ h1.big{font-size:clamp(30px,6vw,58px);margin:6px 0 0;text-align:center;letter-sp
 .pqs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
 .pqs div{padding:6px 14px;border-radius:999px;font-weight:900;font-size:clamp(16px,2.4vw,21px);color:#fff;border:3px solid transparent}
 .pqs div.turn{border-color:var(--gold)}
+.okb{margin-top:12px;display:flex;flex-direction:column;gap:7px;user-select:none}
+.okr{display:flex;gap:6px;justify-content:center}
+.ok{flex:1;max-width:76px;min-height:62px;border-radius:12px;background:#eef0ff;color:var(--ink);font-weight:900;font-size:clamp(20px,3vw,30px);box-shadow:0 4px 0 #c9ccf2}
+.ok:active{transform:translateY(3px);box-shadow:0 1px 0 #c9ccf2}
+.ok.wide{max-width:120px;flex:1.5;font-size:clamp(16px,2.2vw,22px)} .ok.space{max-width:420px;flex:5;font-size:18px}
+.ok.on{background:var(--gold)} .ok.go{background:var(--good);color:#fff;box-shadow:0 4px 0 #15803d}
+#modalBox:has(.okb){max-width:min(980px,96vw)}
+.lsn{text-align:center;min-height:52vh}
+.lsn .lt{margin:0 0 10px;font-size:clamp(26px,4.4vw,44px)}
+.lpic{font-size:clamp(54px,10vw,110px);line-height:1.1;position:relative;display:inline-block}
+.lpic sub{font-size:.45em;position:absolute;left:50%;bottom:-.1em;transform:translateX(-50%)}
+.lsay{font-size:clamp(22px,3.6vw,36px);font-weight:900;margin:10px 0 6px}
+.lgoals{list-style:none;padding:0;margin:10px auto;max-width:640px;text-align:left;font-size:clamp(19px,3vw,28px);font-weight:800;line-height:1.7}
+.rev{display:block;margin:8px auto;min-width:min(90%,420px);padding:12px 18px;border-radius:16px;background:repeating-linear-gradient(45deg,#c7d2fe,#c7d2fe 10px,#a5b4fc 10px,#a5b4fc 20px);font-weight:900;font-size:clamp(18px,3vw,28px);color:transparent;position:relative}
+.rev::after{content:'👆 Tap to show';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#3730a3;font-size:clamp(15px,2.2vw,20px)}
+.rev.on{background:#fef3c7;color:var(--ink);animation:pop .3s} .rev.on::after{content:none}
+.rev.big{font-size:clamp(26px,4.6vw,46px)}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+.lwords,.lscene,.lphon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:12px 0}
+.lword,.lscene>div,.lphon>div{background:#f5f3ff;border-radius:18px;padding:12px}
+.lphon h3{margin:4px 0;font-size:clamp(30px,5vw,50px);color:#7c3aed}
+.lph b{color:#e11d48}
+.lrule{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:12px 0;font-size:clamp(20px,3.2vw,32px);font-weight:800}
+.lrule>div{background:#ecfeff;border:3px dashed #06b6d4;border-radius:18px;padding:14px}
+.lchk{margin:14px auto;max-width:900px;background:#fff7ed;border-radius:18px;padding:12px}
+.lq{font-size:clamp(20px,3.2vw,32px);font-weight:900;margin-bottom:8px}
+.lopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lstory{max-width:900px;margin:0 auto;text-align:left}
+.lline{font-size:clamp(20px,3.2vw,32px);font-weight:800;margin:10px 0;animation:pop .3s}
+.ldots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 10px}
+.ldots button{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;font-weight:900}
+.ldots button.on{background:var(--gold);color:var(--ink)}
+.rs{text-align:center;min-height:50vh;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.rsbadge{align-self:center;color:#fff;font-weight:900;font-size:clamp(28px,5vw,54px);padding:14px 30px;border-radius:999px;box-shadow:var(--shadow)}
+.rsbadge.pop{animation:pop .35s}
+.rssent{font-size:clamp(32px,6vw,72px);font-weight:900;line-height:1.2;min-height:1.3em}
+.rssent.soft{opacity:.55;font-size:clamp(26px,4.6vw,56px)} .rssent.loud{font-size:clamp(40px,7.6vw,92px);color:#e11d48;text-transform:uppercase}
+.rssent.slow{letter-spacing:.18em;word-spacing:.4em} .rssent.fast{font-style:italic;letter-spacing:-.02em;animation:zoom .5s}
+@keyframes zoom{0%{transform:translateX(-30px);opacity:0}100%{transform:none;opacity:1}}
+.lnav{margin-top:14px} .lnav .btn{font-size:clamp(20px,3vw,28px);padding:14px 30px}
+
+.pq.bam{grid-template-columns:repeat(6,1fr)}
+.pq.bam .tile{aspect-ratio:1.15;font-size:clamp(18px,3.6vw,36px)}
+.pq.bam .tile span{font-size:1.1em}
+@media (max-width:560px){.pq.bam{grid-template-columns:repeat(5,1fr)}}
 
 /* ---------- sentence + detective ---------- */
 .slots{min-height:76px;border:3px dashed #c9ccf2;border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
@@ -522,6 +567,28 @@ function review(title){
   }));
 }
 
+/* ---------- on-screen keyboard for the smart board ---------- */
+function screenKeyboard(inp, onEnter){
+  const kb = el('div', { class: 'okb' });
+  let caps = true;
+  const rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+  const put = s => { if (inp.value.length >= 18) return; inp.value += caps ? s : s.toLowerCase(); if (caps && s !== ' ') { caps = false; draw(); } Snd.click(); };
+  function draw(){
+    kb.innerHTML = '';
+    rows.forEach((r, ri) => { const row = el('div', { class: 'okr' });
+      if (ri === 2) row.append(el('button', { class: 'ok wide' + (caps ? ' on' : ''), onclick: () => { caps = !caps; draw(); } }, '⇧'));
+      [...r].forEach(c => row.append(el('button', { class: 'ok', onclick: () => put(c) }, caps ? c : c.toLowerCase())));
+      if (ri === 2) row.append(el('button', { class: 'ok wide', onclick: () => { inp.value = inp.value.slice(0, -1); if (!inp.value){ caps = true; draw(); } Snd.click(); } }, '⌫'));
+      kb.append(row); });
+    kb.append(el('div', { class: 'okr' },
+      el('button', { class: 'ok wide', onclick: () => { inp.value = ''; caps = true; draw(); Snd.click(); } }, 'Clear'),
+      el('button', { class: 'ok space', onclick: () => { put(' '); caps = true; draw(); } }, 'space'),
+      el('button', { class: 'ok wide go', onclick: () => onEnter() }, '＋ Add')));
+  }
+  draw();
+  return kb;
+}
+
 /* ---------- players dialog ---------- */
 function playersDialog(after){
   openModal(b => {
@@ -529,10 +596,11 @@ function playersDialog(after){
       b.innerHTML = '';
       b.append(el('div', { class: 'qtext', style: { marginBottom: '4px' } }, '👥 Players'),
         el('div', { class: 'center note' }, 'Add players one at a time.'));
-      const inp = el('input', { class: 'pinput', placeholder: 'Type a name', maxlength: '18' });
+      const inp = el('input', { class: 'pinput', placeholder: 'Tap the letters below', maxlength: '18', inputmode: 'none', autocomplete: 'off' });
       const add = () => { if (addPlayer(inp.value)) { Snd.click(); draw(); } else inp.focus(); };
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
       b.append(el('div', { class: 'row', style: { marginTop: '12px', flexWrap: 'nowrap' } }, inp, el('button', { class: 'btn go', onclick: add }, '＋ Add')));
+      b.append(screenKeyboard(inp, add));
       const sug = S.recent.filter(n => !P().some(p => p.name.toLowerCase() === n.toLowerCase()));
       if (sug.length) b.append(el('div', { class: 'row', style: { marginTop: '10px', justifyContent: 'flex-start' } },
         el('span', { class: 'note' }, 'Tap to add:'), sug.map(n => el('button', { class: 'sugg', onclick: () => { addPlayer(n); Snd.click(); draw(); } }, '＋ ' + n))));
@@ -610,6 +678,128 @@ async function go(a){
 /* =====================================================================
    ACTIVITIES
    ===================================================================== */
+
+/* 0. LESSON: teacher-led, tap to reveal --------------------------- */
+function Lesson(root, act){
+  const W = w => LESSON.words.find(x => x.word === w) || { word: w, pic: '❓' };
+  const rev = (txt, cls) => { const d = el('button', { class: 'rev ' + (cls || '') }, el('span', null, txt));
+    d.onclick = () => { if (!d.classList.contains('on')){ d.classList.add('on'); Snd.ding(); } }; return d; };
+  const check = (q, options, answer, pic) => {
+    const box = el('div', { class: 'lchk' }, el('div', { class: 'lq' }, (pic ? pic + '  ' : '') + q));
+    const row = el('div', { class: 'lopts' }); let done = false;
+    shuffle(options.slice()).forEach(o => { const b = el('button', { class: 'opt' }, o);
+      b.onclick = () => { if (done) return;
+        if (o === answer){ done = true; b.classList.add('right'); Snd.win(); FX.confetti(40); }
+        else { b.classList.add('wrong'); Snd.buzz ? Snd.buzz() : Snd.boom(); setTimeout(() => b.classList.remove('wrong'), 600); } };
+      row.append(b); });
+    box.append(row); return box;
+  };
+  const wordCard = w => { const x = W(w); return el('div', { class: 'lword' }, el('div', { class: 'lpic' }, x.pic), rev(x.word, 'big'), rev(x.sentence)); };
+  const phon = (w, pat) => { const i = w.indexOf(pat[0]), j = pat.length === 2 ? i + 2 : w.lastIndexOf(pat[1]) + 1;
+    const s = el('span', { class: 'lph' });
+    if (pat.length === 2) s.append(w.slice(0, i), el('b', null, w.slice(i, i + 2)), w.slice(i + 2));
+    else s.append(w.slice(0, i), el('b', null, pat[0]), w.slice(i + 1, j - 1), el('b', null, pat[1]), w.slice(j));
+    return s; };
+  const S2 = [
+    { t: '🙈 Hide and Seek!', b: () => [
+      el('div', { class: 'lpic' }, '🏠🙈🔍'),
+      el('div', { class: 'lsay' }, 'Today we learn:'),
+      el('ul', { class: 'lgoals' }, el('li', null, '🛋️ Things at home'), el('li', null, '📍 Where is it? in, under, next to'),
+        el('li', null, '🙋 Whose is it? Is this yours?'), el('li', null, '🔤 The long o sound: phone, boat, snow')) ] },
+    { t: '💬 Warm-up', b: () => [
+      el('div', { class: 'lsay' }, 'Do you play hide and seek at home?'), rev('Yes, I do!  /  No, I don\'t.'),
+      el('div', { class: 'lsay' }, 'Where do you hide?'), rev('I hide under the bed.  /  I hide in the cupboard.') ] },
+    { t: '🛋️ New words: at home', b: () => [ el('div', { class: 'note center' }, 'Point, say, then tap to show the word and the sentence.'),
+      el('div', { class: 'lwords' }, ['armchair', 'bookcase', 'cupboard'].map(wordCard)),
+      check('Which one has books in it?', ['📚 bookcase', '🛋️ armchair', '🗄️ cupboard'], '📚 bookcase') ] },
+    { t: '🐴 More new words', b: () => [
+      el('div', { class: 'lwords' }, ['horse', 'foot', 'hair'].map(wordCard)),
+      el('div', { class: 'lrule' }, el('div', null, '🦶 one ', el('b', null, 'foot')), el('div', null, '🦶🦶 two ', el('b', null, 'feet'))),
+      check('I have got two ___.', ['feet', 'foots', 'foot'], 'feet', '🦶') ] },
+    { t: '📍 Where is it?', b: () => [ el('div', { class: 'note center' }, 'Ask "Where is Monty?" Let them answer, then tap.'),
+      el('div', { class: 'lscene' },
+        el('div', null, el('div', { class: 'lpic' }, '🛋️', el('sub', null, '🐭')), el('div', { class: 'lsay' }, 'Where is Monty?'), rev('He is under the armchair.')),
+        el('div', null, el('div', { class: 'lpic' }, '🦸📚'), el('div', { class: 'lsay' }, 'Where is Maskman?'), rev('He is next to the bookcase.')),
+        el('div', null, el('div', { class: 'lpic' }, '🗄️', el('sub', null, '🐴')), el('div', { class: 'lsay' }, 'Where is the toy horse?'), rev('It is in the cupboard.'))),
+      check('The book is ___ the bookcase.', ['in', 'under', 'next to'], 'in', '📚') ] },
+    { t: '📖 The story', b: () => {
+      const box = el('div', { class: 'lstory' }); let n = 0;
+      const more = el('button', { class: 'btn hot' }, 'Next line ▶');
+      const show = () => { const l = LESSON.story[n++]; box.append(el('div', { class: 'lline' }, el('span', { class: 'qwho', style: { background: l.who === 'Story' ? '#64748b' : '#7c3aed' } }, l.who), ' ', l.text)); Snd.whoosh();
+        if (n >= LESSON.story.length) more.remove(); };
+      more.onclick = show; show();
+      return [ el('div', { class: 'note center' }, 'Read each line together. Act it out!'), box, el('div', { class: 'row' }, more) ]; } },
+    { t: '❓ Story check', b: () => [
+      check('Where is Monty?', ['under the armchair', 'in the cupboard', 'next to the bookcase'], 'under the armchair', '🐭'),
+      check('What is in the cupboard?', ['a toy horse', 'Marie', 'a bone'], 'a toy horse', '🗄️'),
+      check('Who wins?', ['Marie', 'Trevor', 'Monty'], 'Marie', '🏆') ] },
+    { t: '🔎 Whose is it?', b: () => [
+      el('div', { class: 'lrule' },
+        el('div', null, el('b', null, 'one'), ' 👉 Whose ', el('b', null, 'is that'), ' tail?', el('br'), rev("It's Monty's.")),
+        el('div', null, el('b', null, 'two or more'), ' 👉 Whose ', el('b', null, 'are those'), ' feet?', el('br'), rev("They're Maskman's."))),
+      check('Whose ___ those shoes?', ['are', 'is', 'am'], 'are', '👟'),
+      check('Whose ___ that coat?', ['is', 'are', 'am'], 'is', '🧥') ] },
+    { t: '🙋 Is this yours?', b: () => [
+      el('div', { class: 'lrule' },
+        el('div', null, 'Is ', el('b', null, 'this'), ' yours?', el('br'), rev('Yes, it is.  /  No, it isn\'t.')),
+        el('div', null, 'Are ', el('b', null, 'these'), ' yours?', el('br'), rev('Yes, they are.  /  No, they aren\'t.'))),
+      el('div', { class: 'note center' }, 'Pick up things in the room. Ask Kevin and Ryan: "Is this yours?"'),
+      check('Are these yours? No, they ___.', ["aren't", "isn't", 'not'], "aren't", '🙅') ] },
+    { t: '🔤 The long o sound', b: () => [ el('div', { class: 'note center' }, 'Tap each word to show it. Say the o sound long: ōōō'),
+      el('div', { class: 'lphon' },
+        el('div', null, el('h3', null, 'oa'), ['boat', 'coat'].map(w => rev(W(w).pic + ' ' + w))),
+        el('div', null, el('h3', null, 'ow'), ['snow', 'bowl'].map(w => rev(W(w).pic + ' ' + w))),
+        el('div', null, el('h3', null, 'o_e'), ['phone', 'home', 'bone'].map(w => rev(W(w).pic + ' ' + w)))),
+      el('div', { class: 'lsay center' }, phon('boat', 'oa'), '  ', phon('snow', 'ow'), '  ', phon('phone', 'oe')),
+      check('c _ _ t  (you wear it)', ['oa', 'ow', 'o_e'], 'oa', '🧥'),
+      check('b _ n _  (the dog has got one)', ['o_e', 'oa', 'ow'], 'o_e', '🦴') ] },
+    { t: '🎉 Great job!', b: () => [ el('div', { class: 'lpic' }, '🏆'), el('div', { class: 'lsay' }, 'Now let\'s play!'),
+      el('div', { class: 'row' }, el('button', { class: 'btn gold', onclick: () => { const a = ACTS.find(x => x.id === 'bam'); go(a); } }, '💥 Bamboozle Blast'),
+        el('button', { class: 'btn go', onclick: () => home() }, '🏠 All games')) ] }
+  ];
+  let i = 0;
+  const top = header(act), dots = el('div', { class: 'ldots' }), card = el('div', { class: 'panel lsn' });
+  const back = el('button', { class: 'btn ghost' }, '◀ Back'), next = el('button', { class: 'btn go' }, 'Next ▶');
+  back.onclick = () => { if (i > 0){ i--; draw(); } }; next.onclick = () => { if (i < S2.length - 1){ i++; draw(); } };
+  root.append(top, dots, card, el('div', { class: 'row lnav' }, back, next));
+  function draw(){
+    Snd.click(); card.innerHTML = '';
+    card.append(el('h2', { class: 'lt' }, S2[i].t), ...[].concat(S2[i].b()));
+    dots.innerHTML = ''; S2.forEach((_, k) => dots.append(el('button', { class: k === i ? 'on' : '', onclick: () => { i = k; draw(); } }, String(k + 1))));
+    back.disabled = i === 0; next.style.visibility = i === S2.length - 1 ? 'hidden' : 'visible'; window.scrollTo(0, 0);
+  }
+  draw();
+}
+
+/* 0b. READ IT LIKE THIS ------------------------------------------- */
+function ReadStyle(root, act){
+  const STY = [
+    { k: 'softly', ic: '🤫', c: '#0ea5e9', fx: 'soft' }, { k: 'loudly', ic: '📢', c: '#e11d48', fx: 'loud' },
+    { k: 'slowly', ic: '🐢', c: '#16a34a', fx: 'slow' }, { k: 'fast', ic: '⚡', c: '#f59e0b', fx: 'fast' },
+    { k: 'like a robot', ic: '🤖', c: '#64748b', fx: 'slow' }, { k: 'like a mouse', ic: '🐭', c: '#a855f7', fx: 'soft' }
+  ];
+  const lines = shuffle(LESSON.sentences.concat(LESSON.story.map(l => l.text)).filter((x, i, a) => a.indexOf(x) === i));
+  let i = -1, turn = 0, spinning = false;
+  const who = el('div', { class: 'rswho' }), badge = el('div', { class: 'rsbadge' }), sent = el('div', { class: 'rssent' });
+  const btn = el('button', { class: 'btn gold rsgo' }, '🎲 Spin!');
+  const done = el('button', { class: 'btn go' }, '⭐ Good reading!');
+  root.append(header(act, el('div', { class: 'note' }, 'One sentence at a time')), el('div', { class: 'panel rs' }, who, badge, sent, el('div', { class: 'row' }, btn, done)));
+  done.onclick = () => { const p = P()[turn % Math.max(1, P().length)]; if (p) addStars(p, 1); Snd.win(); FX.confetti(50); turn++; spin(); };
+  btn.onclick = spin;
+  function spin(){
+    if (spinning) return; spinning = true; i = (i + 1) % lines.length; done.disabled = true;
+    const p = P().length ? P()[turn % P().length] : null;
+    who.innerHTML = ''; if (p) who.append(el('span', { class: 'qwho', style: { background: colorOf(p) } }, p.name + "'s turn"));
+    sent.textContent = ''; sent.className = 'rssent'; let n = 0, pickS;
+    const tk = setInterval(() => { pickS = pick(STY); badge.style.background = pickS.c; badge.textContent = pickS.ic + '  Read it ' + pickS.k + '!'; Snd.click(); if (++n > 12){ clearInterval(tk); land(pickS); } }, 90);
+    onClean(() => clearInterval(tk));
+  }
+  function land(s){
+    Snd.ding(); badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
+    sent.textContent = lines[i]; sent.className = 'rssent ' + s.fx; spinning = false; done.disabled = false;
+  }
+  spin();
+}
 
 /* 1. WORD WALL ---------------------------------------------------- */
 function WordWall(root, act){
@@ -718,6 +908,120 @@ function PowerQuiz(root, act){
     const all = list.slice().sort((a, b) => b.pts - a.pts);
     real.forEach((x, i) => addStars(x.p, i === 0 ? 5 : i === 1 ? 3 : 1));
     finish('Power Quiz winner: ' + all[0].p.name + ' with ' + all[0].pts + ' points!', () => go(act));
+  }
+  drawScores();
+}
+
+/* 3b. BAMBOOZLE BLAST ---------------------------------------------
+   Teacher plays too. The teacher's tiles are quietly drawn from the
+   unlucky pile, and the kids always stay ahead of the teacher.      */
+function Bamboozle(root, act){
+  const tName = 'Teacher ' + (LESSON.teacherName || 'Alexis');
+  const list = P().map(p => ({ p, pts: 0, shield: false, frozen: false }));
+  const T = { p: { name: tName, color: '#475569' }, pts: 0, shield: false, frozen: false, teacher: true };
+  list.push(T);
+  let turn = 0, dir = 1, busy = false, opened = 0;
+  const N = 30, kids = () => list.filter(x => !x.teacher);
+  const minKid = () => Math.min(...kids().map(x => x.pts));
+  // keep every kid at least 5 ahead of the teacher, quietly
+  function setPts(x, v){
+    v = Math.max(0, Math.round(v));
+    if (x.teacher) v = Math.min(v, Math.max(0, minKid() - 5));
+    else v = Math.max(v, T.pts + 5);
+    const d = v - x.pts; x.pts = v; return d;
+  }
+  const GOOD = [
+    { k: 'pts', v: 10, ic: '⭐', lb: '+10' }, { k: 'pts', v: 20, ic: '⭐', lb: '+20' }, { k: 'pts', v: 25, ic: '🌟', lb: '+25' },
+    { k: 'pts', v: 30, ic: '🌟', lb: '+30' }, { k: 'pts', v: 40, ic: '💎', lb: '+40' },
+    { k: 'pts', v: 50, ic: '🚀', lb: 'Rocket +50' }, { k: 'pts', v: 30, ic: '🐭', lb: 'Found Monty! +30' },
+    { k: 'x2', ic: '✖️2', lb: 'Double!' }, { k: 'x3', ic: '✖️3', lb: 'TRIPLE!' },
+    { k: 'shield', ic: '🛡️', lb: 'Shield' }, { k: 'steal', ic: '🦹', lb: 'Steal 20' },
+    { k: 'swap', ic: '🔄', lb: 'Swap!' }, { k: 'magnet', ic: '🧲', lb: 'Magnet' },
+    { k: 'freeze', ic: '❄️', lb: 'Freeze!' }, { k: 'rainbow', ic: '🌈', lb: 'Everyone +15' },
+    { k: 'reverse', ic: '🔃', lb: 'Reverse!' }, { k: 'crown', ic: '👑', lb: 'Golden +100' }
+  ];
+  const BAD = [
+    { k: 'bomb', ic: '💣', lb: '−20' }, { k: 'half', ic: '🤪', lb: 'Lose half' },
+    { k: 'banana', ic: '🍌', lb: 'Slip! −10' }, { k: 'horse', ic: '🐴', lb: 'Eeek! −15' },
+    { k: 'gift', ic: '🎁', lb: 'Give 20 away' }, { k: 'zero', ic: '🕳️', lb: 'Back to 0!' },
+    { k: 'pts', v: 5, ic: '⭐', lb: '+5' }
+  ];
+  function draw(me){
+    if (me.teacher) return pick(Math.random() < .85 ? BAD : [GOOD[0], GOOD[9], GOOD[14]]);
+    if (me.pts - T.pts >= 40 && Math.random() < .15) return pick(BAD.filter(t => t.k !== 'zero'));
+    const g = GOOD.filter(t => t.k !== 'crown' || Math.random() < .35);
+    return pick(g);
+  }
+  const sc = el('div', { class: 'pqs' }), grid = el('div', { class: 'pq bam' });
+  const msg = el('div', { class: 'sub', style: { minHeight: '26px' } }, 'Answer right to open a tile. Power-ups and traps are hiding everywhere!');
+  const chooser = el('div', { class: 'row', style: { justifyContent: 'center', minHeight: '10px' } });
+  const endBtn = el('button', { class: 'btn hot', onclick: end }, '🏁 End game');
+  root.append(header(act, el('div', { class: 'row' }, endBtn)), sc, msg, chooser, grid);
+  function drawScores(){ sc.innerHTML = ''; list.forEach((x, i) => sc.append(el('div', { class: i === turn ? 'turn' : '', style: { background: colorOf(x.p) } },
+    (i === turn ? '▶ ' : '') + x.p.name + ': ' + x.pts + (x.shield ? ' 🛡️' : '') + (x.frozen ? ' ❄️' : '')))); }
+  function nextTurn(){
+    for (let g = 0; g < list.length * 2; g++){
+      turn = (turn + dir + list.length) % list.length;
+      if (list[turn].frozen){ list[turn].frozen = false; msg.textContent += '  ❄️ ' + list[turn].p.name + ' is frozen and misses a turn!'; continue; }
+      break;
+    }
+  }
+  function choose(me, label){
+    return new Promise(res => {
+      const opts = list.filter(x => x !== me);
+      if (me.teacher || opts.length === 1){ res(me.teacher ? opts.sort((a, b) => b.pts - a.pts)[0] : opts[0]); return; }
+      chooser.innerHTML = '';
+      chooser.append(el('div', { class: 'sub' }, me.p.name + ', ' + label + ' who?'));
+      opts.forEach(o => chooser.append(el('button', { class: 'btn', style: { background: colorOf(o.p) }, onclick: () => { chooser.innerHTML = ''; res(o); } }, o.p.name)));
+    });
+  }
+  for (let i = 0; i < N; i++){
+    const b = el('button', { class: 'tile', style: { background: ['#e11d48','#2f80ff','#16a34a','#a855f7','#ff7a1a','#0891b2'][i % 6] } }, String(i + 1));
+    b.onclick = async () => {
+      if (b.classList.contains('open') || busy) return; busy = true; const me = list[turn];
+      const ok = await ask(me.teacher ? null : me.p, { stakes: 'Tile ' + (i + 1) });
+      if (!b.isConnected) return;
+      if (!ok){ b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); msg.textContent = 'No tile this time. Tile ' + (i + 1) + ' stays closed.'; Snd.boom && Snd.boom(); }
+      else { const t = draw(me); b.classList.add('open'); b.innerHTML = '<span>' + t.ic + '</span><small>' + t.lb + '</small>'; opened++; await apply(me, t); }
+      if (!b.isConnected) return;
+      nextTurn(); busy = false; drawScores();
+      if (opened >= N) setTimeout(end, 900);
+    };
+    grid.append(b);
+  }
+  async function apply(me, t){
+    const n = me.p.name;
+    const hurt = (who, f, text) => {
+      if (who.shield){ who.shield = false; msg.textContent = '🛡️ The shield saves ' + who.p.name + '!'; Snd.ding(); return; }
+      const d = setPts(who, f(who.pts)); msg.textContent = text.replace('#', Math.abs(d)); Snd.boom();
+    };
+    switch (t.k){
+      case 'pts': { const d = setPts(me, me.pts + t.v); msg.textContent = n + ' gets ' + d + ' points!'; Snd.ding(); break; }
+      case 'crown': setPts(me, me.pts + 100); msg.textContent = '👑 GOLDEN TILE! ' + n + ' gets 100 points!'; Snd.win(); FX.confetti(120); break;
+      case 'x2': setPts(me, me.pts ? me.pts * 2 : 20); msg.textContent = 'Double! ' + n + ' now has ' + me.pts + '!'; Snd.win(); FX.confetti(60); break;
+      case 'x3': setPts(me, me.pts ? me.pts * 3 : 30); msg.textContent = 'TRIPLE! ' + n + ' now has ' + me.pts + '!'; Snd.win(); FX.confetti(90); break;
+      case 'shield': me.shield = true; msg.textContent = n + ' has a shield for the next trap!'; Snd.ding(); break;
+      case 'rainbow': list.forEach(x => setPts(x, x.pts + 15)); msg.textContent = '🌈 Rainbow! Everyone gets 15 points!'; Snd.win(); break;
+      case 'reverse': dir = -dir; msg.textContent = '🔃 Reverse! The turns go the other way now.'; Snd.whoosh(); break;
+      case 'magnet': { let got = 0; list.filter(x => x !== me).forEach(x => { if (x.shield) return; const before = x.pts; setPts(x, x.pts - 10); got += before - x.pts; }); setPts(me, me.pts + got); msg.textContent = '🧲 Magnet! ' + n + ' pulls ' + got + ' points from everyone.'; Snd.whoosh(); break; }
+      case 'steal': { const v = await choose(me, 'steal 20 from'); if (v.shield){ v.shield = false; msg.textContent = '🛡️ ' + v.p.name + "'s shield stops the steal!"; break; }
+        const before = v.pts; setPts(v, v.pts - 20); const s = before - v.pts; setPts(me, me.pts + s); msg.textContent = n + ' steals ' + s + ' from ' + v.p.name + '!'; Snd.whoosh(); break; }
+      case 'swap': { const v = await choose(me, 'swap points with'); const a = me.pts, c = v.pts; setPts(me, c); setPts(v, a); setPts(me, me.pts); msg.textContent = n + ' swaps points with ' + v.p.name + '!'; Snd.whoosh(); break; }
+      case 'freeze': { const v = await choose(me, 'freeze'); v.frozen = true; msg.textContent = '❄️ ' + v.p.name + ' is frozen and will miss a turn!'; Snd.whoosh(); break; }
+      case 'bomb': hurt(me, p => p - 20, 'BOOM! ' + n + ' loses #.'); break;
+      case 'half': hurt(me, p => p / 2, 'Oh no! ' + n + ' loses half (#).'); break;
+      case 'banana': hurt(me, p => p - 10, '🍌 ' + n + ' slips on a banana and loses #!'); break;
+      case 'horse': hurt(me, p => p - 15, "🐴 Eeeek! It's a toy horse! " + n + ' drops #.'); break;
+      case 'zero': hurt(me, () => 0, '🕳️ Down the hole! ' + n + ' goes back to 0.'); break;
+      case 'gift': { const ks = kids(); const v = ks.slice().sort((a, b) => a.pts - b.pts)[0]; const before = me.pts; setPts(me, me.pts - 20); const g = before - me.pts; setPts(v, v.pts + Math.max(g, 10));
+        msg.textContent = '🎁 ' + n + ' gives ' + Math.max(g, 10) + ' points to ' + v.p.name + '!'; Snd.ding(); break; }
+    }
+  }
+  function end(){
+    const real = kids().sort((a, b) => b.pts - a.pts);
+    const all = list.slice().sort((a, b) => b.pts - a.pts);
+    real.forEach((x, i) => addStars(x.p, i === 0 ? 5 : i === 1 ? 3 : 1));
+    finish('Bamboozle winner: ' + all[0].p.name + ' with ' + all[0].pts + ' points! ' + T.p.name + ' came last with ' + T.pts + '.', () => go(act));
   }
   drawScores();
 }
@@ -1263,9 +1567,12 @@ function RocketQuiz(root, act){
 
 /* ---------- activity list (order = order on the home screen) ---------- */
 const ACTS = [
+  { id: 'lesson',  icon: '📖', name: 'Lesson: Hide and Seek', desc: 'Teach the words, story and grammar first', color: 'linear-gradient(135deg,#0f766e,#134e4a)', run: Lesson, review: false, needPlayers: false, tag: 'Teach' },
+  { id: 'readit',  icon: '🎲', name: 'Read It Like This!', desc: 'Softly, loudly, slowly, fast: one sentence at a time', color: 'linear-gradient(135deg,#f59e0b,#b45309)', run: ReadStyle, review: false, needPlayers: false, tag: 'Reading' },
   { id: 'wall',    icon: '🧱', name: 'Word Wall',        desc: 'Say it, tap it, make it vanish', color: 'linear-gradient(135deg,#0ea5e9,#2563eb)', run: WordWall, review: false, needPlayers: false, tag: 'Review' },
   { id: 'react',   icon: '🟢', name: 'Reaction Warm-up', desc: 'Tap on green, then say the word', color: 'linear-gradient(135deg,#22c55e,#15803d)', run: Reaction, review: false, tag: 'Warm-up' },
   { id: 'rocket',  icon: '🚀', name: 'Rocket Quiz',      desc: 'Team quiz to fly to the moon',  color: 'linear-gradient(135deg,#6366f1,#312e81)', run: RocketQuiz },
+  { id: 'bam',     icon: '💥', name: 'Bamboozle Blast',  desc: '30 tiles, power-ups and traps. Teacher Alexis plays too!', color: 'linear-gradient(135deg,#7c3aed,#db2777)', run: Bamboozle, tag: 'Bamboozle' },
   { id: 'pq',      icon: '💣', name: 'Power Quiz',       desc: '20 tiles, power-ups and traps', color: 'linear-gradient(135deg,#e11d48,#9f1239)', run: PowerQuiz, tag: 'Bamboozle' },
   { id: 'penalty', icon: '⚽', name: 'Penalty Shoot-out',desc: 'Answer, aim, beat the keeper',  color: 'linear-gradient(135deg,#16a34a,#166534)', run: Penalty },
   { id: 'hoop',    icon: '🏀', name: 'Moving Hoop',      desc: 'Drag and shoot at a moving hoop',color: 'linear-gradient(135deg,#f97316,#c2410c)', run: Hoop, tag: 'Physics' },
