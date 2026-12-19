@@ -2690,27 +2690,33 @@ function SillyStory(root, act){
     });
     return span;
   }
+  function plain(line){
+    const span = el('span');
+    line.split(/(\{(?:[aA]:)?[a-z]+\})/).forEach(part => {
+      const m = part.match(/^\{(?:([aA]):)?([a-z]+)\}$/);
+      if (!m){ span.append(part); return; }
+      const o = picks[m[2]] || (picks[m[2]] = pick(SILLY_SLOTS[m[2]].o));
+      if (m[1]){ const ar = /^[aeiou]/i.test(o[0]) ? 'an ' : 'a '; span.append(m[1] === 'A' ? ar[0].toUpperCase() + ar.slice(1) : ar); }
+      span.append(el('b', { style: { color: '#7c3aed' } }, o[0]));
+    });
+    return span;
+  }
   function reveal(){
     body.innerHTML = ''; who.innerHTML = ''; Snd.win(); FX.confetti(100);
     const box = el('div', { class: 'rdWrap slStory' + (showZh ? '' : ' noZh') });
     const txt = el('div', { class: 'rdText' }, el('h3', null, story.t));
     story.s.forEach((line, i) => {
-      const st = STY[(i + Math.floor(Math.random() * STY.length)) % STY.length];
-      const chip = el('button', { class: 'slChip', style: { background: st.c }, html: icoSVG(st.ic, 22) + ' ' + st.k });
-      const ln = el('div', { class: 'slLine' }, chip, fill(line));
-      chip.onclick = e => { e.stopPropagation(); const n = pick(STY.filter(x => x.k !== chip.dataset.k)); chip.dataset.k = n.k; chip.style.background = n.c; chip.innerHTML = icoSVG(n.ic, 22) + ' ' + n.k; Snd.click(); };
-      chip.dataset.k = st.k;
+      const ln = el('div', { class: 'slLine' }, plain(line));
       ln.onclick = () => { if (ln.classList.contains('done')) return; ln.classList.add('done'); const p = player(); if (p) addStars(p, 1); turn++; Snd.ding(); FX.confetti(20); nextUp(); };
       txt.append(ln);
     });
     box.append(txt);
     const tip = el('div', { class: 'note center' });
     function nextUp(){ const p = player(); const left = txt.querySelectorAll('.slLine:not(.done)').length;
-      tip.textContent = left ? (p ? p.name + ', read the next line the way the badge says. Then tap it.' : 'Read each line the way the badge says. Then tap it.') : 'You read the whole story!';
+      tip.textContent = left ? (p ? p.name + ', read the next line out loud. Then tap it.' : 'Read each line out loud. Then tap it.') : 'You read the whole story!';
       if (!left){ Snd.win(); FX.confetti(80); } }
     nextUp();
     body.append(box, tip, el('div', { class: 'row center' },
-      el('button', { class: 'btn ghost', onclick: () => { showZh = !showZh; box.classList.toggle('noZh', !showZh); } }, '中文 on/off'),
       el('button', { class: 'btn gold', onclick: () => { picks = {}; step = 0; choose(); } }, ic('reset', 22), ' New words, same story'),
       el('button', { class: 'btn hot', onclick: menu }, ic('scroll', 22), ' Another story'),
       el('button', { class: 'btn go', onclick: () => finish('What a funny story! Great reading.', () => go(act)) }, ic('flag', 22), ' Finish')));
