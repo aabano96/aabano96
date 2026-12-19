@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>H. · B2 Speaking · Sat Dec 19 · The Hype Machine</title>
-<meta name="claude:search" content="An interactive B2 English speaking lesson about how pop culture hits go viral: a toy, an animated film, a video game and a streaming musical. Word bank, matching and gap-fill games, a timed quiz show with streaks, a describing game, case files with sentence frames, Hit or Flop, Take a Side and an investor pitch game, with sound effects, timers and a scoreboard.">
+<title>H. · B2 Speaking · Sat Dec 19 · Game Changers</title>
+<meta name="claude:search" content="An interactive B2 English lesson about inventions that changed daily life: QR codes, instant noodles, shared bikes and high-speed rail. Short reading passages with comprehension questions, a word bank, matching and gap-fill games, a timed quiz show with streaks, a describing game, Then and Now speaking with used to, Will It Catch On, Take a Side and an invention pitch game, with sound effects, timers and a scoreboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
 <style>
@@ -120,13 +120,14 @@ body.nozh .zh{display:none}
 .inv .panel{margin:0;background:var(--bg);border:2px solid var(--line)}
 .deal{color:var(--ok);font-weight:800}.out{color:var(--bad);font-weight:800}
 .qbar{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 12px}.qbar div{height:100%;width:100%;background:var(--pink);transition:width 1s linear}
+.reading .fact{font-size:18px;line-height:1.7}
 .big-num{font-size:44px;font-weight:800;line-height:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <div class="brand">The Hype Machine <small style="font-weight:600;opacity:.75">H. · B2 Speaking · Sat Dec 19</small></div>
+  <div class="brand">Game Changers <small style="font-weight:600;opacity:.75">H. · B2 Speaking · Sat Dec 19</small></div>
   <button id="homeBtn" type="button">Home</button><a href="/" style="color:inherit;font-size:14px;font-weight:600">All lessons</a>
   <div class="clock" title="Lesson clock (90 minutes)">
     <b id="clk">90:00</b>
@@ -143,165 +144,175 @@ body.nozh .zh{display:none}
 const P = ["Teacher Alexis","H."];
 
 const WORDS = [
- {w:"hype",pos:"noun",d:"a lot of excitement about something, often more than it deserves",s:"big excitement, often too much",ex:"There was so much hype before the game came out.",zh:"炒作、热度",q:"Have you ever bought something because of the hype? Was it worth it?"},
- {w:"go viral",pos:"verb",d:"to spread very quickly online",s:"spread very fast online",ex:"The video went viral overnight.",zh:"爆火、刷屏",q:"What's the last thing you saw go viral?"},
- {w:"overhyped",pos:"adjective",d:"not as good as people say",s:"not as good as people say",ex:"I think that film was overhyped.",zh:"名不副实",q:"What's the most overhyped thing you know?"},
- {w:"trend",pos:"noun",d:"something that many people are doing or buying right now",s:"what many people are doing now",ex:"Matcha drinks are a big trend this year.",zh:"潮流、趋势",q:"What's a trend at your school or in your city right now?"},
- {w:"fad",pos:"noun",d:"something that is popular for only a short time",s:"popular for only a short time",ex:"Fidget spinners were just a fad.",zh:"一阵风的潮流",q:"Which trend right now do you think is just a fad?"},
- {w:"fan base",pos:"noun",d:"all the fans of a person, band, game or show",s:"all the fans of something",ex:"The band has a huge fan base in Asia.",zh:"粉丝群体",q:"Which singer or game has the biggest fan base where you live?"},
- {w:"mainstream",pos:"adjective",d:"liked or used by most ordinary people",s:"liked by most people",ex:"Anime is now totally mainstream.",zh:"主流",q:"What used to be strange but is now mainstream?"},
- {w:"niche",pos:"adjective",d:"liked by only a small group of people",s:"for a small group of people",ex:"It's a niche hobby, but I love it.",zh:"小众",q:"What's your most niche interest?"},
- {w:"limited edition",pos:"noun",d:"a product that is only made in small numbers",s:"only a few are made",ex:"The limited edition sneakers sold out in minutes.",zh:"限量版",q:"Would you queue for a limited edition product? What would it be?"},
- {w:"sold out",pos:"adjective",d:"none left to buy",s:"nothing left to buy",ex:"The concert was sold out in ten minutes.",zh:"售罄",q:"Have you ever wanted something that was sold out?"},
- {w:"scalper",pos:"noun",d:"someone who buys tickets or products and sells them again for much more money",s:"buys things, resells them for much more",ex:"Scalpers were selling the tickets for five times the price.",zh:"黄牛",q:"Should scalpers be stopped? How?"},
- {w:"sequel",pos:"noun",d:"the next film, book or game that continues the story",s:"the next part of a story",ex:"The sequel was better than the first film.",zh:"续集",q:"Which sequel was better than the original?"},
- {w:"box office",pos:"noun",d:"the money a film makes from cinema tickets",s:"money a film makes in cinemas",ex:"The film was a huge box office hit.",zh:"票房",q:"What was the last film you saw in the cinema?"},
- {w:"word of mouth",pos:"noun",d:"when people tell their friends about something, not ads",s:"friends telling friends",ex:"The café became popular through word of mouth.",zh:"口碑",q:"Do you trust your friends more than ads? Why?"},
- {w:"flop",pos:"noun / verb",d:"a big failure, especially one that loses money",s:"a big failure",ex:"The new phone was a flop. Nobody bought it.",zh:"扑街、失败",q:"Why do some big films flop?"},
- {w:"brand collab",pos:"noun",d:"when two brands make a product together",s:"two brands making something together",ex:"The coffee and cartoon collab sold out fast.",zh:"联名",q:"What's the best brand collab you've seen?"}
+ {w:"invention",pos:"noun",d:"something new that someone makes for the first time",s:"something new someone makes",ex:"The phone is one of the most important inventions ever.",zh:"发明",q:"What's the most useful invention in your home?"},
+ {w:"invent",pos:"verb",d:"to make or think of something for the first time",s:"make something for the first time",ex:"Who invented the QR code?",zh:"发明（动词）",q:"If you could invent one thing, what would it be?"},
+ {w:"convenient",pos:"adjective",d:"easy to use, and saves you time",s:"easy and saves time",ex:"Paying with your phone is very convenient.",zh:"方便的",q:"What's the most convenient thing about living in a big city?"},
+ {w:"affordable",pos:"adjective",d:"cheap enough for most people to buy",s:"cheap enough for most people",ex:"Phones are much more affordable now.",zh:"买得起的",q:"What used to be expensive but is affordable now?"},
+ {w:"catch on",pos:"phrasal verb",d:"to become popular",s:"become popular",ex:"The idea was slow to catch on at first.",zh:"流行起来",q:"Name something that caught on very fast."},
+ {w:"spread",pos:"verb",d:"to move to more places or more people",s:"move to more places or people",ex:"Mobile payment spread from big cities to small towns.",zh:"传播、扩散",q:"How do new ideas spread fastest today?"},
+ {w:"replace",pos:"verb",d:"to take the place of something older",s:"take the place of something",ex:"Phones have replaced wallets for many people.",zh:"取代",q:"What do you think phones will replace next?"},
+ {w:"rely on",pos:"phrasal verb",d:"to need something and trust it to work",s:"need and trust",ex:"I rely on my phone for almost everything.",zh:"依赖",q:"Could you live for a week without your phone?"},
+ {w:"cashless",pos:"adjective",d:"using no paper money or coins",s:"using no cash",ex:"Many shops in China are almost cashless.",zh:"无现金的",q:"When did you last use cash?"},
+ {w:"commute",pos:"noun / verb",d:"the trip to and from work or school every day",s:"daily trip to work or school",ex:"My commute takes forty minutes by metro.",zh:"通勤",q:"How long is your commute? How do you travel?"},
+ {w:"user-friendly",pos:"adjective",d:"easy for anyone to use",s:"easy for anyone to use",ex:"The app is very user-friendly. My grandma uses it.",zh:"好用的、易上手的",q:"Which app is the most user-friendly? Which is the worst?"},
+ {w:"outdated",pos:"adjective",d:"old and not used much anymore",s:"old, not used much now",ex:"Paper maps feel outdated now.",zh:"过时的",q:"What's something outdated that you still like?"},
+ {w:"breakthrough",pos:"noun",d:"an important new discovery or success",s:"an important new discovery",ex:"The vaccine was a big medical breakthrough.",zh:"突破",q:"What breakthrough do you hope to see in your lifetime?"},
+ {w:"downside",pos:"noun",d:"the bad part of something",s:"the bad part",ex:"The downside of shared bikes is the mess on the streets.",zh:"缺点、坏处",q:"What's the downside of using your phone for everything?"},
+ {w:"take off",pos:"phrasal verb",d:"to suddenly become very successful",s:"suddenly become very successful",ex:"Online shopping really took off ten years ago.",zh:"迅速发展、走红",q:"What business is taking off in your city right now?"},
+ {w:"get used to",pos:"phrase",d:"to slowly feel normal about something new",s:"slowly feel normal about something",ex:"My parents got used to paying by phone.",zh:"习惯于",q:"What was hard to get used to when you were younger?"}
 ];
 
 const GAPS = [
- ["After a famous singer posted a photo with it, the toy ___ almost overnight.","went viral"],
- ["The concert tickets were ___ in ten minutes.","sold out"],
- ["___ bought the tickets and sold them for five times the price.","Scalpers"],
- ["Only 500 were made. It's a ___.","limited edition"],
- ["The film opened quietly, but good ___ made it a big hit.","word of mouth"],
- ["Everyone says it's amazing, but I think it's ___.","overhyped"],
- ["The second film, the ___, made even more money.","sequel"],
- ["Nobody bought the new phone. It was a total ___.","flop"],
- ["Fidget spinners were just a ___. Nobody plays with them now.","fad"],
- ["The film made over two billion dollars at the ___.","box office"],
- ["Anime used to be niche, but now it's completely ___.","mainstream"],
- ["The band has a huge ___ in Southeast Asia.","fan base"],
- ["The coffee shop and the cartoon did a ___ together.","brand collab"],
- ["There was so much ___ before the game came out.","hype"]
+ ["Paying with your phone is very ___. You don't need a wallet.","convenient"],
+ ["At first, nobody wanted QR codes, but later the idea really ___.","caught on"],
+ ["Phones are much more ___ now, so almost everyone has one.","affordable"],
+ ["Many shops in China are almost ___. People rarely use coins.","cashless"],
+ ["My ___ takes forty minutes by metro every morning.","commute"],
+ ["Paper maps feel ___ now. Everyone uses apps.","outdated"],
+ ["Momofuku Ando ___ instant noodles in 1958.","invented"],
+ ["The app is very ___. My grandma can use it.","user-friendly"],
+ ["The ___ of shared bikes is the mess they make on the streets.","downside"],
+ ["High-speed trains have ___ many short flights in China.","replaced"],
+ ["I ___ my phone for maps, money and messages.","rely on"],
+ ["Online shopping really ___ about ten years ago.","took off"],
+ ["My parents slowly ___ paying by phone.","got used to"],
+ ["The new medicine was a big ___ for doctors.","breakthrough"]
 ];
 
 const TAKES = [
- "Movies are better at the cinema than at home.",
- "Video games are better than films.",
- "Blind boxes are fun because you don't know what you'll get.",
- "Famous people make everything popular.",
- "Old songs are better than new songs.",
- "Sequels are never as good as the first film.",
- "If everyone likes something, it's probably boring.",
- "It's OK to pay more for a limited edition.",
- "Short videos are better than long films.",
- "A good ad is more important than a good product.",
- "Chinese films will be more popular than Hollywood films one day.",
- "Spoilers don't ruin a film."
+ "Life was better before smartphones.",
+ "Cash will disappear in ten years.",
+ "High-speed trains are better than planes.",
+ "Every student should learn to code.",
+ "Robots will do most jobs one day.",
+ "Shared bikes are more useful than having your own bike.",
+ "Instant noodles are a great invention.",
+ "Online shopping is better than going to a shop.",
+ "Old people should learn to use new apps.",
+ "The best inventions are simple ones.",
+ "Electric cars will replace petrol cars soon.",
+ "We rely on our phones too much."
 ];
 const TAKE_PHRASES = ["I agree, because...","I don't agree. I think...","It depends on...","In my opinion,...","For example,...","That's true, but..."];
 
 const TABOO = [
- ["blind box",["box","surprise","toy"]],["scalper",["ticket","sell","price"]],["Labubu",["doll","Pop Mart","monster"]],
- ["bubble tea",["drink","pearls","milk"]],["sequel",["second","film","part"]],["hype",["excited","popular","expect"]],
- ["Netflix",["watch","online","films"]],["merch",["T-shirt","fans","buy"]],["influencer",["social media","famous","post"]],
- ["box office",["cinema","money","ticket"]],["fad",["trend","short","popular"]],["sold out",["none","buy","left"]],
- ["go viral",["spread","internet","fast"]],["fan",["love","idol","follow"]],["red carpet",["red","celebrity","walk"]],
- ["cosplay",["costume","dress","character"]],["playlist",["songs","list","music"]],["queue",["wait","line","people"]],
- ["Wukong",["monkey","king","game"]],["livestream",["live","video","sell"]]
+ ["QR code",["scan","square","phone"]],["shared bike",["ride","app","street"]],["instant noodles",["water","cup","quick"]],
+ ["high-speed train",["fast","rail","station"]],["wallet",["money","pocket","cards"]],["charger",["battery","phone","plug"]],
+ ["umbrella",["rain","open","wet"]],["microwave",["hot","kitchen","food"]],["delivery driver",["food","bring","motorbike"]],
+ ["password",["secret","login","letters"]],["selfie",["photo","yourself","camera"]],["subway",["train","underground","city"]],
+ ["map app",["direction","find","phone"]],["air conditioner",["cold","summer","room"]],["robot vacuum",["clean","floor","machine"]],
+ ["power bank",["charge","battery","carry"]],["traffic jam",["cars","slow","road"]],["passport",["travel","country","document"]],
+ ["online shopping",["buy","internet","package"]],["email",["send","message","inbox"]]
 ];
 
-const CASES = [
- {k:"Labubu",title:"Labubu: the toy everyone wanted",
-  facts:["Labubu is a little monster toy with sharp teeth. A Chinese company, Pop Mart, sells it.",
-         "Most Labubu toys come in blind boxes, so you don't know which one you'll get.",
-         "In 2024 and 2025 it went viral around the world after K-pop star Lisa of BLACKPINK was seen with one. People queued for hours, and scalpers sold them for much more money.",
-         "In June 2025, a life-size Labubu sold at an auction in Beijing for over US$150,000."],
-  words:"go viral · scalper · limited edition · sold out · fad",
-  frames:["I think it went viral because...","I would / wouldn't buy one because...","US$150,000 is... because..."],
-  qs:["Why do people like blind boxes?","Why did Labubu go viral? Was it the design, the famous fans or the queues?","Is it crazy to pay US$150,000 for a toy? Why?","Will people still love Labubu in five years, or is it a fad?"],
-  ch:"In 60 seconds, explain Labubu to someone who has never seen it. Use three words from the word bank.",t:60},
- {k:"Ne Zha 2",title:"Ne Zha 2: a Chinese film breaks records",
-  facts:["Ne Zha 2 is a Chinese animated film. It's based on a hero from Chinese myths.",
-         "It came out at Chinese New Year 2025.",
-         "In February 2025 it beat Inside Out 2 and became the animated film that made the most money ever: over US$2 billion.",
-         "Most of the money came from cinemas in China."],
-  words:"box office · sequel · word of mouth · mainstream · hype",
-  frames:["I think it was so popular because...","If Hollywood made it, they would...","My favourite animated film is... because..."],
-  qs:["Why do you think so many people in China watched it?","Have you seen it, or a film like it? What did you think?","Hollywood wants to remake it. Good idea or bad idea?","Which Chinese story would make a great film?"],
-  ch:"You have 90 seconds to sell Ne Zha 2 to a friend who doesn't want to see it.",t:90},
- {k:"Wukong",title:"Black Myth: Wukong: a game the world played",
-  facts:["Black Myth: Wukong is an action game made by Game Science, a company in Hangzhou.",
-         "The story comes from the famous Chinese book Journey to the West.",
-         "It came out in August 2024 and sold about 10 million copies in its first three days. That's one of the fastest starts ever for a game.",
-         "After playing it, many people outside China wanted to learn about Journey to the West."],
-  words:"hype · go viral · fan base · sequel · mainstream",
-  frames:["It sold so fast because...","Games are / aren't better than books because...","If I made a game, it would be about..."],
-  qs:["Give three reasons why it sold so fast.","Can a game teach you about history or old stories? How?","What's your favourite game? Why do you like it?","Should parents worry about how much time kids spend on games?"],
-  ch:"Talk for 60 seconds about your favourite game, film or show. Say why other people should try it.",t:60},
- {k:"KPop Demon Hunters",title:"KPop Demon Hunters: a hit about K-pop",
-  facts:["KPop Demon Hunters is a 2025 animated musical on Netflix. It's about a K-pop girl group who secretly fight demons.",
-         "A Hollywood studio, Sony Pictures Animation, made it.",
-         "It became the most popular Netflix film ever, and its song Golden went to No. 1 in the US charts.",
-         "The film is American, but it uses Korean music, food, fashion and stories."],
-  words:"mainstream · word of mouth · fan base · brand collab · trend",
-  frames:["I think it was popular because...","An American company made it, so...","A C-pop version would need..."],
-  qs:["Why do you think so many people watched it?","An American studio made a film about Korean culture. Is that OK?","Could a film about C-pop be as popular? What would it need?","Do you listen to K-pop or C-pop? Who?"],
-  ch:"Give a 60-second review of a film or show you loved. Say what was good and what wasn't.",t:60}
+const READS = [
+ {k:"QR codes",title:"The little square that changed everything",
+  text:["In 1994, a Japanese company called Denso Wave invented the QR code. It wanted a faster way to track car parts in its factories. A QR code can hold much more information than a normal barcode, and a machine can read it very quickly.",
+        "For many years, most people didn't use QR codes. Then smartphones arrived. In China, Alipay and WeChat Pay made scanning part of daily life. Today people scan a code to pay in shops, order food in restaurants, unlock a bike or add a new friend."],
+  qs:[{q:"Why was the QR code first invented?",a:"To track car parts",o:["To pay in shops","To add friends"]},
+      {q:"What is better about a QR code than a normal barcode?",a:"It holds more information",o:["It's always in colour","It's bigger"]},
+      {q:"What helped QR codes catch on?",a:"Smartphones",o:["Newspapers","Television"]},
+      {q:"Which use is NOT in the text?",a:"Opening your front door",o:["Ordering food","Unlocking a bike"]}],
+  talk:["How many times did you scan a QR code this week? What for?","Is there anything you think should NOT use QR codes?"]},
+ {k:"Instant noodles",title:"Noodles in three minutes",
+  text:["In 1958, Momofuku Ando, a businessman in Japan, invented instant noodles. People say he got the idea after he saw long queues for hot noodles after the war. He wanted to make cheap, quick food that anyone could cook at home.",
+        "His first product was called Chicken Ramen. In 1971 his company also made Cup Noodles, which you could eat straight from the cup. Today people around the world eat more than 100 billion servings of instant noodles every year, and China eats more than any other country."],
+  qs:[{q:"When were instant noodles invented?",a:"1958",o:["1971","1994"]},
+      {q:"What did Ando want to make?",a:"Cheap, quick food",o:["Expensive restaurant food","Healthy diet food"]},
+      {q:"What was special about Cup Noodles?",a:"You could eat from the cup",o:["They were free","They had no water"]},
+      {q:"Which country eats the most instant noodles?",a:"China",o:["Japan","The USA"]}],
+  talk:["When do people usually eat instant noodles? When do you?","Are instant noodles a great invention or bad for us? Why?"]},
+ {k:"Shared bikes",title:"Bikes everywhere",
+  text:["Around 2016 and 2017, companies like ofo and Mobike put millions of shared bikes on the streets of Chinese cities. You opened an app, scanned the bike and rode it. When you finished, you could leave it almost anywhere.",
+        "The idea took off very fast, but there was a downside. Companies made too many bikes, and huge piles of broken bikes appeared in 'bike graveyards'. Some companies lost a lot of money and closed. Today, cities control how many bikes there are and where people can park them."],
+  qs:[{q:"How did people unlock a shared bike?",a:"By scanning it with an app",o:["With a key","By paying cash"]},
+      {q:"What was the big problem?",a:"There were too many bikes",o:["Nobody liked bikes","The bikes were too fast"]},
+      {q:"What is a 'bike graveyard'?",a:"A big pile of old bikes",o:["A bike shop","A bike race"]},
+      {q:"What do cities do now?",a:"Control the number of bikes",o:["Ban all bikes","Give bikes away"]}],
+  talk:["Do you use shared bikes? Why or why not?","Why do you think companies made too many bikes?"]},
+ {k:"High-speed rail",title:"The fast way home",
+  text:["China opened its first high-speed railway line, between Beijing and Tianjin, in 2008. Since then the network has grown very fast. Today it has more than 40,000 kilometres of high-speed lines, more than the rest of the world put together.",
+        "The trains have changed how people travel. A trip from Beijing to Shanghai used to take a whole night. Now it can take about four and a half hours. Many people now take the train instead of flying, and during Spring Festival millions of people use it to go home."],
+  qs:[{q:"Where was China's first high-speed line?",a:"Between Beijing and Tianjin",o:["Between Beijing and Shanghai","In Guangzhou"]},
+      {q:"How big is the network today?",a:"More than 40,000 km",o:["About 4,000 km","Exactly 10,000 km"]},
+      {q:"How long can Beijing to Shanghai take now?",a:"About four and a half hours",o:["A whole night","Two days"]},
+      {q:"What do many people do now instead of flying?",a:"Take the train",o:["Drive","Stay at home"]}],
+  talk:["Train or plane: which do you prefer for a long trip? Why?","How do you think people will travel in 30 years?"]}
 ];
-const CASE_FINAL = ["Put the four hits in order: which is the most impressive?","Which one will people still talk about in ten years?","Which one would you most like to be part of: make the toy, the film, the game or the song?"];
+const READ_FINAL = ["Which of the four inventions is the most important? Put them in order.","Which one has the biggest downside?","Which one would be hardest to live without?"];
+
+const THEN_NOW = [
+ ["Paying in a shop","cash, coins and waiting for change","scan a QR code with your phone"],
+ ["Buying a train ticket","queue at the station for hours","book on an app in one minute"],
+ ["Finding a new restaurant","ask friends or walk around","check reviews and photos on an app"],
+ ["Keeping in touch with friends far away","write letters or make expensive calls","send voice messages and video calls"],
+ ["Getting dinner when you're tired","cook or go out","order delivery in 30 minutes"],
+ ["Finding your way in a new city","buy a paper map and ask people","follow a map app"],
+ ["Taking photos","buy film and wait days to see them","take 100 photos and delete 95"],
+ ["Learning English words","carry a paper dictionary","use a translation app"],
+ ["Watching a film","go to the cinema or buy a DVD","stream it at home"],
+ ["Shopping for clothes","visit many shops at the weekend","order online and send back what doesn't fit"]
+];
+const THEN_PHRASES = ["We used to..., but now we...","These days, most people...","It's much easier / harder to...","The best thing about this change is...","The downside is...","I think in the future we will..."];
 
 const PITCHES = [
- ["Zodiac Office Workers","Blind-box toys of the twelve zodiac animals, all working boring office jobs."],
- ["Wukong: The Musical","A big stage musical of Journey to the West in New York."],
- ["The Mooncake Burger","A special burger sold at a US fast-food chain for Mid-Autumn Festival."],
- ["AI Pop Group","A C-pop girl group. All the singers are made by AI."],
- ["Bubble Tea Theme Park","A theme park where every ride and restaurant is about bubble tea."],
- ["Hollywood Ne Zha","A Hollywood remake of Ne Zha with a famous American actor."],
- ["Dumpling Battle","A free phone game where 100 dumplings fight to be the last one left."],
- ["Silent Concert","A concert where everyone listens on headphones, so tickets are half price."],
- ["Panda Sneakers","Limited edition sneakers that look like pandas. Only 1,000 pairs."],
- ["Homework Robot","A cute desk robot that checks your homework and tells jokes."]
+ ["Smart Chopsticks","Chopsticks that tell you how many calories you're eating."],
+ ["Sleep Helmet","A soft helmet that helps you fall asleep in five minutes."],
+ ["Umbrella Drone","A small drone that flies over your head when it rains."],
+ ["Shared Power Banks","Rent a phone charger anywhere and return it anywhere."],
+ ["Self-Cleaning Shirt","A shirt that never needs washing."],
+ ["Talking Fridge","A fridge that tells you what to cook with the food inside."],
+ ["Pet Translator","A collar that turns your cat's sounds into words."],
+ ["Flying Taxi","A small electric taxi that flies over traffic in big cities."],
+ ["Homework Robot","A desk robot that checks your homework and explains mistakes."],
+ ["Phone Locker Café","A café where you lock your phone away and get a free drink."]
 ];
-const TWISTS = ["A huge celebrity posts it online.","The celebrity in the ads has a scandal.","Scalpers buy everything on day one.","Cheap copies appear on Taobao in one week.","Critics hate it, but fans love it.","It becomes a meme, and people laugh at it.","A rival sells the same thing, cheaper.","It sells out, and the next batch is six months away."];
+const TWISTS = ["It costs twice as much as people expected.","A famous person says they love it online.","A cheaper copy appears in one week.","The first version has a big safety problem.","The government gives money to help it.","Old people love it, but young people don't.","It only works in big cities.","People say it's bad for the environment."];
 
 const DEVIL = [
- "Blind boxes are like gambling. Kids shouldn't buy them.",
- "Hype is more important than quality.",
- "Scalpers are just smart business people.",
- "There are too many sequels and remakes.",
- "Famous people in ads are a waste of money.",
- "Fans should never pay more than the normal price.",
- "Video games are good for teenagers.",
- "Short videos are making people bored of long films."
+ "Children under 12 shouldn't have smartphones.",
+ "Cash is still better than paying by phone.",
+ "Robots in restaurants are a good idea.",
+ "Online shopping is bad for small shops, so we should stop.",
+ "Working from home is better than working in an office.",
+ "Cities should ban cars from the centre.",
+ "AI will make students lazy.",
+ "Every home will have a robot in 20 years."
 ];
 const DEVIL_PHRASES = ["I think... because...","On the other hand,...","That's a good point, but...","For example,...","I don't think that's true, because...","So, in the end,..."];
 
-const PRODUCTS = ["a blind-box toy","a phone game","a bubble tea brand","a T-shirt collab","a themed café","a virtual pop star","an animated film","a board game"];
-const MARKETS = ["teenagers in the US","young people in Southeast Asia","families in Europe","university students in China","kids in Japan","office workers in Shanghai"];
-const PTWISTS = ["It must be based on a Chinese story.","Your budget is only ¥50,000.","No famous people in the ads.","You have only 30 days.","It must also be fun for parents.","It must be good for the planet."];
-const PENNY = ["How much does it cost to make?","How much will you sell it for?","Who will buy it? Describe one customer.","What's different about it?","What happens when people get bored of it?","How will you stop people copying it?"];
-const REX = ["How will it go viral?","Which famous person would you choose, and why?","Tell me your craziest ad idea!","Sell it to me in one sentence. Go!","Can you sell a million in one year?","Why will people queue for it?"];
-const PITCH_FRAME = [["Hello","Say hello and say the name of your product."],["The idea","What is it? Who is it for?"],["Why it's cool","What makes it different?"],["Going viral","How will people hear about it?"],["The money","How much will it cost? How many will you sell?"],["The ask","\"I want ¥___ for ___% of my company.\""]];
-const PITCH_PHRASES = ["Our product is...","It's perfect for...","It's different because...","People will share it because...","We want ¥___ for ___% of the company.","Good question. I think..."];
+const PRODUCTS = ["a new app","a kitchen gadget","a school invention","a travel invention","a gadget for old people","a phone accessory","a pet product","a green (eco-friendly) product"];
+const MARKETS = ["university students","busy office workers","families with young kids","grandparents","tourists in China","people who live alone"];
+const PTWISTS = ["It must cost less than ¥100.","It must work without a phone.","It must be good for the planet.","It must be small enough for a pocket.","You have only 30 days to make it.","It must help people save time."];
+const PENNY = ["How much does it cost to make?","How much will you sell it for?","Who will buy it? Describe one customer.","What's different about it?","Is it safe? How do you know?","How will you stop people copying it?"];
+const REX = ["How will people hear about it?","Why will people want it now?","Tell me your craziest ad idea!","Sell it to me in one sentence. Go!","Can you sell a million in one year?","What will version 2 do?"];
+const PITCH_FRAME = [["Hello","Say hello and say the name of your invention."],["The problem","What problem does it solve?"],["The invention","What is it? How does it work?"],["Why it's better","Why is it better than what people use now?"],["The money","How much will it cost? How many will you sell?"],["The ask","\"I want ¥___ for ___% of my company.\""]];
+const PITCH_PHRASES = ["Have you ever had this problem?","Our invention is...","It works like this:...","It's better because...","We want ¥___ for ___% of the company.","Good question. I think..."];
 
 const SAYBETTER = ["I said my opinion in the first sentence.","I gave a reason (because...).","I gave an example (for example...).","I used a new word from today.","I didn't stop for a long time."];
 
 const QUIZ = [
- {q:"Which company sells Labubu toys?",a:"Pop Mart",o:["Disney","Nintendo"]},
- {q:"Which star helped Labubu go viral around the world?",a:"Lisa of BLACKPINK",o:["Taylor Swift","Jackie Chan"]},
- {q:"Most Labubu toys come in a...",a:"blind box",o:["glass bottle","birthday cake"]},
- {q:"In 2025, a life-size Labubu sold at auction for over...",a:"US$150,000",o:["US$1,500","US$15 million"]},
- {q:"Ne Zha 2 is the animated film that made the most money ever. About how much?",a:"Over US$2 billion",o:["About US$200 million","About US$20 billion"]},
- {q:"Which film did Ne Zha 2 beat to take the record?",a:"Inside Out 2",o:["Frozen","Kung Fu Panda"]},
- {q:"Black Myth: Wukong comes from which famous book?",a:"Journey to the West",o:["Romance of the Three Kingdoms","Water Margin"]},
- {q:"About how many copies did Wukong sell in its first three days?",a:"10 million",o:["100,000","1 billion"]},
- {q:"Where is Game Science, the company that made Wukong?",a:"Hangzhou",o:["Tokyo","Los Angeles"]},
- {q:"Who made KPop Demon Hunters?",a:"A Hollywood studio",o:["A Korean TV channel","A Chinese game company"]},
- {q:"KPop Demon Hunters' song Golden went to No. 1 in...",a:"the US charts",o:["only Korea","only Japan"]},
- {q:"Someone buys tickets and sells them for much more money. They are a...",a:"scalper",o:["fan","sequel"]},
- {q:"Something popular for only a short time is a...",a:"fad",o:["fan base","box office"]},
- {q:"Nobody bought it. It was a...",a:"flop",o:["hit","collab"]},
- {q:"Two brands make a product together. It's a...",a:"brand collab",o:["sequel","scalper"]},
- {q:"Friends telling friends about a film is...",a:"word of mouth",o:["box office","hype"]}
+ {q:"Which country invented the QR code?",a:"Japan",o:["China","Germany"]},
+ {q:"QR codes were first used to track...",a:"car parts",o:["letters","animals"]},
+ {q:"Who invented instant noodles?",a:"Momofuku Ando",o:["Jack Ma","Thomas Edison"]},
+ {q:"Instant noodles were invented in...",a:"1958",o:["1908","1998"]},
+ {q:"China's first high-speed line linked Beijing and...",a:"Tianjin",o:["Shanghai","Xi'an"]},
+ {q:"China's high-speed rail network is more than...",a:"40,000 km",o:["4,000 km","400 km"]},
+ {q:"Shared bikes took off in Chinese cities around...",a:"2016 and 2017",o:["1990","2023"]},
+ {q:"A big pile of broken shared bikes is called a bike...",a:"graveyard",o:["garden","station"]},
+ {q:"Something easy for anyone to use is...",a:"user-friendly",o:["outdated","affordable"]},
+ {q:"Old and not used much anymore:",a:"outdated",o:["convenient","cashless"]},
+ {q:"Cheap enough for most people to buy:",a:"affordable",o:["user-friendly","outdated"]},
+ {q:"Your daily trip to work or school is your...",a:"commute",o:["breakthrough","downside"]},
+ {q:"\"The idea was slow to ___ at first.\"",a:"catch on",o:["rely on","get used"]},
+ {q:"The bad part of something is the...",a:"downside",o:["breakthrough","invention"]},
+ {q:"Phones have ___ wallets for many people.",a:"replaced",o:["invented","spread"]},
+ {q:"An important new discovery is a...",a:"breakthrough",o:["commute","downside"]}
 ];
 
 /* ---------- state ---------- */
 let S = {scores:{"Teacher Alexis":0,"H.":0},visited:{},left:5400};
-const KEY="hypeMachine_b2_h_v1";
+const KEY="gameChangers_b2_h_v1";
 function load(d){
   if(d&&d.scores){S=Object.assign(S,d);return}
   try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.scores)S=Object.assign(S,x)}catch(e){}
@@ -362,18 +373,20 @@ const chips=a=>`<div class="chips">${a.map(x=>`<span>${x}</span>`).join("")}</di
 
 /* ---------- activities ---------- */
 const ACTS = [
- {id:"warmup",g:"Start here",title:"Hot Takes",mins:6,i:"Quick opinions: agree, disagree or \"it depends\". One reason, one example.",r:warmup},
- {id:"words",g:"Start here",title:"Word Bank",mins:10,i:"16 useful words for talking about hits, hype and fans.",r:words},
- {id:"match",g:"Word games",title:"Match Up",mins:6,i:"Pair each word with its meaning, six at a time.",r:match},
- {id:"gaps",g:"Word games",title:"Fill the Gap",mins:6,i:"Pick the word that completes each sentence.",r:gaps},
+ {id:"warmup",g:"Start here",title:"Hot Takes",mins:6,i:"Quick opinions about technology and daily life. One reason, one example.",r:warmup},
+ {id:"words",g:"Start here",title:"Word Bank",mins:10,i:"16 useful words for talking about inventions and change.",r:words},
+ {id:"cases",g:"Reading",title:"Reading Corner",mins:20,i:"Four short texts: QR codes, instant noodles, shared bikes and high-speed rail. Questions and talk.",r:cases,big:1},
+ {id:"match",g:"Word games",title:"Match Up",mins:5,i:"Pair each word with its meaning, six at a time.",r:match},
+ {id:"gaps",g:"Word games",title:"Fill the Gap",mins:5,i:"Pick the word that completes each sentence.",r:gaps},
  {id:"quiz",g:"Word games",title:"Quiz Show",mins:8,i:"12 seconds per question. Get a streak for bonus points, or the teacher steals them!",r:quiz},
- {id:"taboo",g:"Word games",title:"Say It Without Saying It",mins:8,i:"Describe the word without using the banned words.",r:taboo},
- {id:"cases",g:"Speaking",title:"Case Files",mins:15,i:"Four real hits from 2024 and 2025. Why did they work?",r:cases},
- {id:"hitflop",g:"Speaking",title:"Hit or Flop?",mins:10,i:"Guess which made-up products will win, then face a twist.",r:hitflop},
- {id:"devil",g:"Speaking",title:"Take a Side",mins:8,i:"Spin a statement and argue the side you get.",r:devil},
- {id:"investor",g:"Big game",title:"The Investor Room",mins:15,i:"Pitch your product to three investors. Can you get a deal?",r:investor,big:1},
- {id:"wrap",g:"Wrap-up",title:"Wrap-up",mins:5,i:"Final scores and a quick word check.",r:wrap}
+ {id:"taboo",g:"Word games",title:"Say It Without Saying It",mins:8,i:"Describe everyday things without the banned words.",r:taboo},
+ {id:"thennow",g:"Speaking",title:"Then and Now",mins:8,i:"How did people do it before? How do we do it now? Practise \"used to\".",r:thennow},
+ {id:"hitflop",g:"Speaking",title:"Will It Catch On?",mins:8,i:"Guess which made-up inventions will work, then face a twist.",r:hitflop},
+ {id:"devil",g:"Speaking",title:"Take a Side",mins:6,i:"Spin a statement and argue the side you get.",r:devil},
+ {id:"investor",g:"Big game",title:"The Investor Room",mins:12,i:"Pitch your own invention to three investors. Can you get a deal?",r:investor,big:1},
+ {id:"wrap",g:"Wrap-up",title:"Wrap-up",mins:4,i:"Final scores and a quick word check.",r:wrap}
 ];
+
 
 
 let actT=null;
@@ -392,34 +405,33 @@ function home(){
   clearInterval(actT);
   const groups=[...new Set(ACTS.map(a=>a.g))];
   app.innerHTML=`<section class="hero"><div class="wrap"><div>
-    <h1>The Hype Machine</h1>
-    <p>How do toys, films, games and songs become huge hits? Learn the words, play the games and make your own hit.</p>
+    <h1>Game Changers</h1>
+    <p>Small inventions that changed how we live: QR codes, instant noodles, shared bikes and high-speed trains. Read, talk, play, then invent your own.</p>
     <div class="route">${ACTS.map(a=>`<span>${a.title} ${a.mins}′</span>`).join("")}</div>
    </div>${heroArt()}</div></section>
    <div class="wrap">${groups.map(g=>`<section class="group"><h3>${g}</h3><div class="grid">${ACTS.filter(a=>a.g===g).map(a=>`<button type="button" class="tile ${a.big?"big":""} ${S.visited[a.id]?"done":""}" data-go="${a.id}"><b>${a.title}</b><i>${a.i}</i><span class="mins">${a.mins} min</span></button>`).join("")}</div></section>`).join("")}
    <p class="note" style="margin:24px 0 40px">Open the activities in any order. Your scores and ticks stay saved in this browser. <button type="button" class="small" id="resetAll">Reset scores and ticks</button></p></div>`;
   const r=$("resetAll");r.onclick=()=>{if(r.dataset.sure){S.scores={"Teacher Alexis":0,"H.":0};S.visited={};save();drawScore();home()}else{r.dataset.sure=1;r.textContent="Tap again to reset"}};
 }
-function heroArt(){return `<svg viewBox="0 0 420 300" role="img" aria-label="A mystery blind box, a cinema ticket and a game controller">
- <g transform="translate(120 40)">
-  <polygon points="90,0 180,40 90,80 0,40" fill="#ff4f8b"/>
-  <polygon points="0,40 90,80 90,190 0,150" fill="#fff"/>
-  <polygon points="180,40 90,80 90,190 180,150" fill="#f3d2cf"/>
-  <polygon points="90,0 112,10 22,50 0,40" fill="#fff" opacity=".55"/>
-  <text x="45" y="138" font-family="Sora,sans-serif" font-weight="800" font-size="64" fill="#d9241c" text-anchor="middle">?</text>
-  <text x="135" y="138" font-family="Sora,sans-serif" font-weight="800" font-size="56" fill="#d9241c" text-anchor="middle" opacity=".7">?</text>
+function heroArt(){return `<svg viewBox="0 0 420 300" role="img" aria-label="A light bulb, a QR code and a high-speed train">
+ <g transform="translate(150 20)">
+  <circle cx="60" cy="70" r="58" fill="#ffd84a"/>
+  <rect x="38" y="124" width="44" height="18" rx="4" fill="#fff"/><rect x="42" y="146" width="36" height="12" rx="4" fill="#f3d2cf"/>
+  <path d="M44 98q16-28 32 0" stroke="#d9241c" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M60 -6v-10M2 22l-8-6M118 22l8-6"/></g>
  </g>
- <g transform="translate(14 150) rotate(-12)">
-  <rect width="150" height="70" rx="10" fill="#ffd9e6"/>
-  <circle cx="0" cy="35" r="11" fill="#d9241c"/><circle cx="150" cy="35" r="11" fill="#d9241c"/>
-  <line x1="112" y1="8" x2="112" y2="62" stroke="#d9241c" stroke-width="3" stroke-dasharray="5 5"/>
-  <text x="18" y="32" font-family="Sora,sans-serif" font-weight="800" font-size="17" fill="#17141a">ADMIT</text>
-  <text x="18" y="54" font-family="Sora,sans-serif" font-weight="800" font-size="17" fill="#17141a">ONE</text>
+ <g transform="translate(24 150) rotate(-8)">
+  <rect width="110" height="110" rx="10" fill="#fff"/>
+  <g fill="#17141a"><rect x="12" y="12" width="30" height="30"/><rect x="68" y="12" width="30" height="30"/><rect x="12" y="68" width="30" height="30"/>
+  <rect x="50" y="50" width="10" height="10"/><rect x="66" y="58" width="10" height="10"/><rect x="80" y="74" width="10" height="10"/><rect x="58" y="84" width="10" height="14"/><rect x="50" y="20" width="10" height="10"/></g>
+  <g fill="#fff"><rect x="19" y="19" width="16" height="16"/><rect x="75" y="19" width="16" height="16"/><rect x="19" y="75" width="16" height="16"/></g>
+  <g fill="#17141a"><rect x="23" y="23" width="8" height="8"/><rect x="79" y="23" width="8" height="8"/><rect x="23" y="79" width="8" height="8"/></g>
  </g>
- <g transform="translate(300 200) rotate(10)">
-  <rect width="110" height="62" rx="31" fill="#17141a"/>
-  <rect x="22" y="27" width="22" height="8" fill="#fff"/><rect x="29" y="20" width="8" height="22" fill="#fff"/>
-  <circle cx="80" cy="24" r="7" fill="#ff4f8b"/><circle cx="92" cy="38" r="7" fill="#3fb8ae"/>
+ <g transform="translate(190 210)">
+  <path d="M0 50h200v-26q0-24-40-24H60Q20 0 0 30z" fill="#fff"/>
+  <path d="M4 32q18-22 52-24" stroke="#ff4f8b" stroke-width="6" fill="none"/>
+  <g fill="#0d6e6a"><rect x="70" y="10" width="22" height="14" rx="3"/><rect x="100" y="10" width="22" height="14" rx="3"/><rect x="130" y="10" width="22" height="14" rx="3"/><rect x="160" y="10" width="22" height="14" rx="3"/></g>
+  <rect x="0" y="56" width="210" height="5" fill="#fff" opacity=".6"/>
  </g>
  <g fill="#fff"><circle cx="70" cy="60" r="5"/><circle cx="380" cy="70" r="6"/><circle cx="355" cy="30" r="3"/><circle cx="40" cy="110" r="3"/></g>
 </svg>`}
@@ -507,27 +519,46 @@ function taboo(el){
 }
 
 function cases(el){
-  el.innerHTML=`<div class="tabs">${CASES.map((c,i)=>`<button type="button" data-c="${i}">${c.k}</button>`).join("")}<button type="button" data-c="f">Compare all four</button></div><div id="case"></div>`;
+  el.innerHTML=`<div class="tabs">${READS.map((c,i)=>`<button type="button" data-c="${i}">${c.k}</button>`).join("")}<button type="button" data-c="f">Compare all four</button></div><div id="case"></div>`;
   const show=i=>{
     el.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===String(i)));
     const box=$("case");
-    if(i==="f"){box.innerHTML=`<div class="stage teal">The final verdict</div><div class="panel" style="margin-top:14px"><ol class="qs">${CASE_FINAL.map(q=>`<li>${q}</li>`).join("")}</ol><p class="note">Each person gives a ranking and defends it. Award a point for the most convincing case.</p></div><div id="tm"></div>`;timer($("tm"),120);return}
-    const c=CASES[i];
-    box.innerHTML=`<div class="two"><div><div class="stage">${c.title}</div><div class="panel" style="margin-top:14px">${c.facts.map(f=>`<p class="fact">${f}</p>`).join("")}<p class="note">Words to use: ${c.words}</p></div><div class="panel"><h3>Sentence starters</h3>${chips(c.frames)}</div></div>
-     <div><div class="panel"><h3>Talk about it</h3><ol class="qs">${c.qs.map(q=>`<li>${q}</li>`).join("")}</ol><p class="note">Try to give your opinion, a reason and an example in each answer.</p></div>
-     <div class="panel"><span class="tag">Speaking challenge</span><p style="font-weight:600;margin-top:8px">${c.ch}</p><div id="tm"></div></div>
-     <div class="panel"><h3>Say it better</h3><p class="note">Try the challenge again and tick what improved.</p>${checklist(SAYBETTER)}</div></div></div>`;
-    timer($("tm"),c.t);
+    if(i==="f"){box.innerHTML=`<div class="stage teal">The final verdict</div><div class="panel" style="margin-top:14px"><ol class="qs">${READ_FINAL.map(q=>`<li>${q}</li>`).join("")}</ol><p class="note">Each person gives an answer and a reason. Award a point for the best answer.</p><div class="row">${P.map(p=>`<button type="button" class="small" data-best="${p}">+1 ${p}</button>`).join("")}</div></div><div id="tm"></div>`;timer($("tm"),90);box.querySelectorAll("[data-best]").forEach(b=>b.onclick=()=>addScore(b.dataset.best,1));return}
+    const c=READS[i];
+    box.innerHTML=`<div class="two"><div><div class="stage">${c.title}</div><div class="panel reading" style="margin-top:14px">${c.text.map(f=>`<p class="fact">${f}</p>`).join("")}<p class="note">Read it once by yourself. Then answer the questions without looking back if you can.</p></div></div>
+     <div><div class="panel"><h3>Check your understanding</h3><p class="note">First try right: +1 ${P[1]}.</p><div id="rq"></div></div>
+     <div class="panel"><h3>Talk about it</h3><ol class="qs">${c.talk.map(q=>`<li>${q}</li>`).join("")}</ol><div id="tm"></div></div></div></div>`;
+    $("rq").innerHTML=c.qs.map((x,j)=>`<div class="rq" data-j="${j}"><p style="font-weight:600;margin:10px 0 6px">${j+1}. ${x.q}</p><div class="opts" style="margin-top:0">${shuffle([x.a,...x.o]).map(o=>`<button type="button" class="small" data-o="${o}">${o}</button>`).join("")}</div></div>`).join("");
+    $("rq").querySelectorAll(".rq").forEach(r=>{const x=c.qs[+r.dataset.j];let first=true;
+      r.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{
+        if(b.dataset.o===x.a){b.classList.add("good");yes();if(first)addScore(P[1],1);r.querySelectorAll("[data-o]").forEach(y=>y.disabled=true)}
+        else{first=false;b.classList.add("bad");b.disabled=true;no()}})});
+    timer($("tm"),60);
   };
   el.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>show(b.dataset.c==="f"?"f":+b.dataset.c));
   show(0);
+}
+
+function thennow(el){
+  const next=deck(THEN_NOW);let cur=null;
+  el.innerHTML=`<div class="stage" id="tn">Press Next to get a topic.</div>
+  <div class="row"><button type="button" class="main" id="tnn">Next topic</button><button type="button" id="tnt">Show THEN</button><button type="button" id="tnw">Show NOW</button></div>
+  <div class="two"><div class="panel" id="tnbox"><p class="note">Say how people did it in the past, how they do it now, and which way you prefer. Then show the answers and compare.</p></div>
+  <div><div id="tm"></div><div class="panel" style="margin-top:12px"><h3>Sentence starters</h3>${chips(THEN_PHRASES)}</div>
+  <div class="row"><span>Best answer:</span>${P.map(p=>`<button type="button" class="small" data-best="${p}">+1 ${p}</button>`).join("")}</div></div></div>`;
+  timer($("tm"),60,{lens:[30,60,90]});
+  const box=$("tnbox");
+  $("tnn").onclick=()=>{cur=next();tone([400,500,600,700],.06);$("tn").textContent=cur[0];box.innerHTML=`<p class="note">Say how people did it in the past, how they do it now, and which way you prefer. Then show the answers and compare.</p>`};
+  $("tnt").onclick=()=>{if(!cur)return;ding();box.innerHTML+=`<p class="fact"><span class="tag">THEN</span> ${cur[1]}</p>`};
+  $("tnw").onclick=()=>{if(!cur)return;yes();box.innerHTML+=`<p class="fact"><span class="tag" style="background:#0d6e6a">NOW</span> ${cur[2]}</p>`};
+  el.querySelectorAll("[data-best]").forEach(b=>b.onclick=()=>addScore(b.dataset.best,1));
 }
 
 function hitflop(el){
   const next=deck(PITCHES),tw=deck(TWISTS);let v={};
   el.innerHTML=`<div class="stage" id="hp"></div>
   <div class="row">${P.map(p=>`<span><b>${p}:</b></span><button type="button" data-v="${p}|Hit">Hit</button><button type="button" data-v="${p}|Flop">Flop</button>`).join("")}</div>
-  <p class="note">Each person says hit or flop and gives two reasons, using today's words.</p>
+  <p class="note">Each person says hit or flop and gives two reasons. Use today's words.</p>
   <div class="row"><button type="button" class="main" id="tw">Reveal the market twist</button><button type="button" id="np">Next product</button></div>
   <div class="panel" id="twist" hidden></div>
   <div class="row"><span>Best argument this round:</span>${P.map(p=>`<button type="button" class="small" data-best="${p}">+1 ${p}</button>`).join("")}</div>`;
@@ -629,9 +660,9 @@ function wrap(el){
   const lead=a===c?"It's a tie!":`${a>c?P[0]:P[1]} wins today's lesson!`;
   const nw=deck(WORDS);
   el.innerHTML=`<div class="two"><div class="stage">${lead}</div><div class="panel"><div class="row" style="justify-content:space-around">${P.map(p=>`<div style="text-align:center"><div class="big-num">${S.scores[p]}</div>${p}</div>`).join("")}</div></div></div>
-  <div class="two" style="margin-top:16px"><div class="panel"><h3>Talk it over</h3><ol class="qs"><li>Which new word from today do you like most? Use it in a sentence now.</li><li>Which of the four hits do you like most, and why?</li><li>What was your best answer today?</li></ol></div>
+  <div class="two" style="margin-top:16px"><div class="panel"><h3>Talk it over</h3><ol class="qs"><li>Which new word from today do you like most? Use it in a sentence now.</li><li>Which invention from today would you keep if you could only keep one?</li><li>What was your best answer today?</li></ol></div>
   <div class="panel"><h3>Quick word check</h3><p class="note">Say a sentence with the word, then reveal the meaning.</p><div class="stage teal" id="qw" style="min-height:90px"></div><div class="row"><button type="button" id="rv">Reveal</button><button type="button" class="main" id="nx">Next word</button></div><p id="qd"></p></div></div>
-  <div class="panel"><h3>For next time</h3><p>Find one thing that's going viral right now (a toy, a song, a game, a drink). Next class, talk for one minute about it and why people like it. Use three words from today.</p></div>`;
+  <div class="panel"><h3>For next time</h3><p>Choose one invention you use every day. Next class, talk for one minute: how did people live before it, and how did it change life? Use three words from today.</p></div>`;
   let cur=null;
   const show=()=>{cur=nw();$("qw").textContent=cur.w;$("qd").textContent=""};
   $("nx").onclick=show;$("rv").onclick=()=>{$("qd").innerHTML=`${cur.d}. <span class="ex">"${cur.ex}"</span>`};
