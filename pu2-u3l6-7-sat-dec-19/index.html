@@ -526,6 +526,7 @@ h1.big{font-size:clamp(30px,6vw,58px);margin:6px 0 0;text-align:center;letter-sp
 .bzCard.loss .bzNum{color:#fecaca}
 .bzCard.loss{animation:none}
 .bzDir{display:flex;align-items:center;justify-content:center;gap:2px;color:#c7d2fe;font-weight:800;font-size:15px}
+.bzScores{flex-wrap:nowrap}.bzCard{flex:1 1 0;min-width:0;max-width:260px}.bzName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bzNext{margin-left:10px;color:#fde047}
 .bzMsg{text-align:center;color:#fff;font-weight:900;font-size:clamp(18px,2.6vw,26px);min-height:34px;margin:4px 0}
 .bzChooser{justify-content:center;min-height:10px}
 .bzAsk{color:#fde047;font-weight:900;font-size:22px}
@@ -1515,7 +1516,9 @@ const BZ = (() => {
 
 function Bamboozle(root, act){
   const tName = 'Teacher ' + (LESSON.teacherName || 'Alexis');
-  const list = P().map(p => ({ p, pts: 0, shield: false, frozen: false }));
+  const isT = p => { const s = String(p.name || '').trim().toLowerCase(); return s.includes('teacher') || s === String(LESSON.teacherName || 'Alexis').toLowerCase(); };
+  const kp = P().filter(p => !isT(p));
+  const list = (kp.length ? kp : P()).map(p => ({ p, pts: 0, shield: false, frozen: false }));
   const T = { p: { name: tName, color: '#475569' }, pts: 0, shield: false, frozen: false, teacher: true };
   list.push(T);
   let turn = 0, dir = 1, busy = false, opened = 0;
@@ -1543,7 +1546,10 @@ function Bamboozle(root, act){
     { k: 'zero', ic: 'hole', lb: 'Back to 0!' }, { k: 'pts', v: 5, ic: 'star', lb: '+5' }
   ];
   function draw(me){
-    if (me.teacher) return pick(Math.random() < .85 ? BAD : [GOOD[0], GOOD[8], GOOD[13]]);
+    if (me.teacher){ const room = minKid() - 5 - T.pts;
+      if (room >= 15 && Math.random() < .2) return pick([GOOD[0], GOOD[13]]);
+      if (!T.shield && Math.random() < .08) return GOOD[8];
+      return pick(T.pts > 0 ? BAD.filter(t => t.k !== 'pts') : BAD.filter(t => t.k === 'banana' || t.k === 'bomb' || t.k === 'pts')); }
     if (me.pts - T.pts >= 40 && Math.random() < .15) return pick(BAD.filter(t => t.k !== 'zero'));
     return pick(GOOD.filter(t => t.k !== 'crown' || Math.random() < .35));
   }
@@ -1564,7 +1570,8 @@ function Bamboozle(root, act){
         el('div', { class: 'bzName' }, x.p.name), num, badges, x.frozen ? el('div', { class: 'bzIce' }) : '');
       c._num = num; cards.set(x, c); sc.append(c);
     });
-    dirBox.innerHTML = ''; dirBox.append(el('span', null, 'Turn order'), ic(dir > 0 ? 'next' : 'back', 22), ic(dir > 0 ? 'next' : 'back', 22));
+    let nx = turn; for (let g = 0; g < list.length; g++){ nx = (nx + dir + list.length) % list.length; if (!list[nx].frozen) break; }
+    dirBox.innerHTML = ''; dirBox.append(el('span', null, 'Turn order'), ic(dir > 0 ? 'next' : 'back', 22), ic(dir > 0 ? 'next' : 'back', 22), el('span', { class: 'bzNext' }, 'Next: ' + list[nx].p.name));
   }
   const C = x => cards.get(x), at = x => BZ.ctr(C(x));
   function setMsg(t){ msg.textContent = t; msg.animate([{ transform: 'scale(.8)', opacity: .3 }, { transform: 'scale(1.06)', opacity: 1 }, { transform: 'scale(1)' }], { duration: 380 }); }
@@ -2370,18 +2377,18 @@ function MixMake(root, act){
 
 /* 0f. ODD ONE OUT ------------------------------------------------- */
 const ODD = [
-  { o: [['doctor', 'job:doctor'], ['nurse', 'job:nurse+girl'], ['dentist', 'job:dentist+girl'], ['hospital', 'place:hospital']], a: 3, w: 'A doctor, a nurse and a dentist are people. A hospital is a place.' },
-  { o: [['school', 'place:school'], ['farm', 'place:farm'], ['kitchen', 'place:kitchen'], ['teacher', 'job:teacher']], a: 3, w: 'A school, a farm and a kitchen are places. A teacher is a person.' },
-  { o: [['superhero', 'job:kid+superhero', '\u8d85\u7ea7\u82f1\u96c4'], ['pirate', 'job:kid+pirate', '\u6d77\u76d7'], ['clown', 'job:kid+clown', '\u5c0f\u4e11'], ['police officer', 'job:police officer']], a: 3, w: 'Superhero, pirate and clown are party costumes. A police officer is a real job.' },
-  { o: [['firefighter', 'job:firefighter'], ['fire station', 'place:fire station'], ['fire', 'img:fire'], ['tooth', 'img:tooth']], a: 3, w: 'A firefighter, a fire station and a fire go together. A tooth is for the dentist!' },
-  { o: [['cook', 'job:cook'], ['farmer', 'job:farmer+girl'], ['nurse', 'job:nurse+girl'], ['kitchen', 'place:kitchen']], a: 3, w: 'A cook, a farmer and a nurse are jobs. A kitchen is a place.' },
-  { o: [['beard', 'job:kid+beard', '\u80e1\u5b50'], ['moustache', 'job:kid+beard+pirate', '\u5c0f\u80e1\u5b50'], ['pirate hat', 'job:kid+pirate+girl', '\u6d77\u76d7\u5e3d'], ['hospital', 'place:hospital']], a: 3, w: 'A beard, a moustache and a pirate hat make a pirate costume. A hospital is a building!' },
-  { o: [['works', 'i:gear'], ['wears', 'i:star'], ['teaches', 'i:book'], ['work', 'i:bolt']], a: 3, w: 'He works, he wears, he teaches: with he or she we add s. \u201cWork\u201d has no s.' },
-  { o: [['book', 'i:book'], ['ball', 'i:ball'], ['basketball', 'i:basket'], ['police station', 'place:police station']], a: 3, w: 'A book, a ball and a basketball are things you can hold. A police station is a building.' },
-  { o: [['pop star', 'job:kid+popstar+girl', '\u6d41\u884c\u6b4c\u661f'], ['clown', 'job:kid+clown+girl', '\u5c0f\u4e11'], ['sheep costume', 'job:kid+sheep', '\u7f8a\u7684\u670d\u88c5'], ['doctor', 'job:doctor']], a: 3, w: 'Pop star, clown and sheep are costumes for Emily\u2019s party. A doctor is a real job.' },
-  { o: [['cow', 'i:cow'], ['carrot', 'i:carrot'], ['farm', 'place:farm'], ['fire', 'img:fire']], a: 3, w: 'Cows, carrots and a farm go with the farmer. A fire is for the firefighter!' },
-  { o: [['hospital', 'place:hospital'], ['school', 'place:school'], ['fire station', 'place:fire station'], ['nurse', 'job:nurse+girl']], a: 3, w: 'A hospital, a school and a fire station are places. A nurse is a person.' },
-  { o: [['microphone', 'i:mic'], ['pop star', 'job:kid+popstar', '\u6d41\u884c\u6b4c\u661f'], ['sing', 'i:speech'], ['tooth', 'img:tooth']], a: 3, w: 'A pop star sings into a microphone. A tooth has nothing to do with singing!' }
+  { o: [['firefighter', 'job:firefighter'], ['police officer', 'job:police officer'], ['nurse', 'job:nurse+girl'], ['teacher', 'job:teacher']], a: 3, h: 'Look at their heads.', w: 'The firefighter, the police officer and the nurse wear a hat at work. The teacher doesn\u2019t.' },
+  { o: [['doctor', 'job:doctor'], ['dentist', 'job:dentist+girl'], ['cook', 'job:cook'], ['farmer', 'job:farmer+girl']], a: 3, h: 'Look at their clothes.', w: 'The doctor, the dentist and the cook wear white at work. The farmer wears red and blue.' },
+  { o: [['doctor', 'job:doctor'], ['nurse', 'job:nurse+girl'], ['dentist', 'job:dentist+girl'], ['firefighter', 'job:firefighter']], a: 3, h: 'Who looks after our bodies?', w: 'Doctors, nurses and dentists help us when we are ill or hurt. A firefighter stops fires.' },
+  { o: [['teaches', 'i:book'], ['cooks', 'i:chicken'], ['helps', 'i:help'], ['teacher', 'job:teacher']], a: 3, h: 'Is it a person or something you do?', w: 'Teaches, cooks and helps are things you do. A teacher is a person.' },
+  { o: [['cook', 'job:cook'], ['farmer', 'job:farmer+girl'], ['nurse', 'job:nurse+girl'], ['teaches', 'i:book']], a: 3, h: 'Is it a person or something you do?', w: 'A cook, a farmer and a nurse are people. \u201cTeaches\u201d is something you do.' },
+  { o: [['farm', 'place:farm'], ['fire station', 'place:fire station'], ['police station', 'place:police station'], ['farmer', 'job:farmer']], a: 3, h: 'Is it a person or a place?', w: 'A farm, a fire station and a police station are places. A farmer is a person.' },
+  { o: [['school', 'place:school'], ['hospital', 'place:hospital'], ['police station', 'place:police station'], ['kitchen', 'place:kitchen']], a: 3, h: 'Is it a big building or a room?', w: 'A school, a hospital and a police station are big buildings. A kitchen is a room in a house.' },
+  { o: [['checks', 'i:search'], ['stops', 'i:hand'], ['cooks', 'i:chicken'], ['help', 'i:help']], a: 3, h: 'Say \u201cHe ...\u201d. Listen to the end.', w: 'He checks, he stops, he cooks: with he or she we add s. \u201cHelp\u201d has no s.' },
+  { o: [['She works.', 'job:farmer+girl'], ['He helps.', 'job:doctor'], ['They cook.', 'job:cook|job:cook+girl'], ['He teach.', 'job:teacher']], a: 3, h: 'Say each one. Does it sound right?', w: '\u201cHe teach\u201d is wrong. We say \u201che teaches\u201d. They cook is right: no s with they!' },
+  { o: [['school', 'place:school'], ['tooth', 'img:tooth'], ['cook', 'job:cook'], ['doctor', 'job:doctor']], a: 3, h: 'Look at the letters.', w: 'School, tooth and cook all have oo. Doctor has no oo.' },
+  { o: [['cape', 'job:kid+superhero', '\u62ab\u98ce'], ['pirate hat', 'job:kid+pirate+girl', '\u6d77\u76d7\u5e3d'], ['red nose', 'job:kid+clown', '\u7ea2\u9f3b\u5b50'], ['microphone', 'i:mic', '\u9ea6\u514b\u98ce']], a: 3, h: 'Do you wear it or hold it?', w: 'You wear a cape, a pirate hat and a red nose. You hold a microphone.' },
+  { o: [['superhero', 'job:kid+superhero+girl', '\u8d85\u7ea7\u82f1\u96c4'], ['pirate', 'job:kid+pirate', '\u6d77\u76d7'], ['pop star', 'job:kid+popstar+girl', '\u6d41\u884c\u6b4c\u661f'], ['sheep', 'job:kid+sheep', '\u7f8a']], a: 3, h: 'Is it a person or an animal?', w: 'Superhero, pirate and pop star are people costumes. A sheep is an animal costume.' }
 ];
 function OddOne(root, act){
   const list = shuffle(ODD.slice()); let i = 0, turn = 0;
@@ -2402,7 +2409,7 @@ function OddOne(root, act){
         if (k === Z.a){ done = true; b.classList.add('odd'); [...grid.children].forEach(c => { if (c !== b) c.classList.add('same'); });
           Snd.win(); FX.confetti(50); if (p) addStars(p, tries ? 1 : 2); fb.textContent = Z.w; fb.classList.add('on');
           body.append(el('div', { class: 'row center' }, el('button', { class: 'btn hot', onclick: () => { i++; turn++; show(); } }, 'Next ', ic('next', 20))));
-        } else { tries++; b.classList.add('wrong'); b.disabled = true; Snd.buzz(); fb.textContent = 'No, that one belongs. Look again!'; fb.classList.add('on'); }
+        } else { tries++; b.classList.add('wrong'); b.disabled = true; Snd.buzz(); fb.textContent = 'No, that one belongs. ' + (Z.h ? 'Hint: ' + Z.h : 'Look again!'); fb.classList.add('on'); }
       } }, el('span', { class: 'ooE' }, picEl(e)), el('b', null, w), zh ? el('small', { class: 'ooZh' }, zh) : '')); });
     body.append(el('div', { class: 'qtext center' }, 'Which one is the odd one out?'), grid, fb);
   }
