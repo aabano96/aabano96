@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Tier Maker 美食排行榜 - Sat Dec 19</title>
+<style>
+  :root{--bg:#14141c;--panel:#1e1e2a;--panel2:#262636;--text:#f4f4f8;--muted:#9a9ab0;--accent:#ffcc33}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a2347 0,#14141c 60%) fixed;color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;-webkit-user-select:none;user-select:none}
+  header{text-align:center;padding:18px 12px 6px}
+  h1{margin:0;font-size:clamp(22px,4.5vw,40px);letter-spacing:1px}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:14px;margin-top:4px}
+  .badge{display:inline-block;background:var(--accent);color:#222;font-weight:800;border-radius:999px;padding:2px 10px;font-size:12px;margin-left:6px;vertical-align:middle}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px}
+  button,.chip{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:8px 12px;background:var(--panel2);color:var(--text);transition:transform .08s,background .15s}
+  button:hover{background:#34344a}
+  button:active{transform:scale(.95)}
+  button.primary{background:var(--accent);color:#222;font-weight:700}
+  button.primary:hover{background:#ffd966}
+  .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:6px}
+  .back:hover{color:var(--accent)}
+  .talk{max-width:900px;margin:4px auto 10px;padding:12px 16px;background:#2a2347;border:2px solid var(--accent);border-radius:12px;font-size:17px;line-height:1.45;display:none;text-align:center}
+  .talk.show{display:block}
+  main{max-width:1100px;margin:0 auto;padding:0 10px 40px}
+  #board{background:var(--bg);border-radius:14px;padding:8px;border:1px solid #2c2c3d}
+  .boardtitle{text-align:center;font-weight:800;font-size:18px;padding:6px 0 10px;color:var(--accent)}
+  .tier{display:flex;min-height:96px;margin-bottom:5px;background:var(--panel);border-radius:8px;overflow:hidden}
+  .tlabel{width:104px;min-width:104px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:22px;color:#1a1a1a;padding:6px;cursor:pointer;position:relative;outline:none;word-break:break-word}
+  .tlabel:focus{box-shadow:inset 0 0 0 3px #fff8}
+  .zone{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;padding:5px;min-height:90px}
+  .zone.over{background:#ffffff14;outline:2px dashed var(--accent);outline-offset:-3px}
+  .tctl{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px;background:#171722}
+  .tctl button{padding:2px 7px;font-size:13px;background:#2c2c40}
+  .item{width:78px;background:#2a2a3c;border-radius:9px;padding:4px 3px 3px;text-align:center;cursor:grab;touch-action:none;border:2px solid transparent;position:relative}
+  .item:hover{background:#34344c}
+  .item.sel{border-color:var(--accent)}
+  .item .pic{height:66px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .item .pic svg{height:64px;width:auto;filter:drop-shadow(0 2px 2px #0006)}
+  .item .pic img{max-height:64px;max-width:70px;border-radius:6px;object-fit:cover}
+  .item .pic img.real{background:#fff;height:64px;width:64px;object-fit:contain}
+  .item .fire{position:absolute;top:1px;right:3px;font-size:12px;pointer-events:none;filter:drop-shadow(0 1px 1px #000a)}
+  .item .zh{font-size:11.5px;font-weight:700;line-height:1.15;margin-top:2px;pointer-events:none}
+  .item .en{font-size:9px;color:var(--muted);line-height:1.1;pointer-events:none}
+  .ghost{position:fixed;z-index:9999;pointer-events:none;opacity:.92;transform:rotate(-4deg) scale(1.08);box-shadow:0 10px 24px #000a}
+  .item.dragging{opacity:.25}
+  .poolwrap{margin-top:14px;background:var(--panel);border-radius:14px;padding:10px;border:1px solid #2c2c3d}
+  .poolhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+  .poolhead b{margin-right:6px}
+  .chip{padding:5px 10px;font-size:13px;background:#2c2c40}
+  .chip.on{background:var(--accent);color:#222;font-weight:700}
+  #pool{min-height:110px;border-radius:10px}
+  .add{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+  .add input[type=text]{background:#12121a;border:1px solid #3a3a52;color:var(--text);border-radius:8px;padding:8px;font:inherit;min-width:140px}
+  .hint{color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.5}
+  .item.hide{display:none}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;z-index:10000;opacity:0;transition:opacity .25s;pointer-events:none}
+  .toast.show{opacity:1}
+  .confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:9998;pointer-events:none;animation:fall 1.4s ease-in forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+  @media(max-width:560px){.tlabel{width:68px;min-width:68px;font-size:17px}.item{width:70px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="/tier-lists/">&larr; All tier lists</a>
+  <h1>🍲 Food <span>Tier Maker</span> 美食排行榜 <span class="badge">SAT DEC 19</span></h1>
+  <div class="sub">Chinese food, street food, fast food and foods from around the world. What is your S tier?</div>
+</header>
+
+<div class="toolbar">
+  <button id="btnReal">🖼 Pictures: REAL</button>
+  <button id="btnTalk">💬 Talk about it!</button>
+  <button id="btnShare">🔗 Copy share link</button>
+  <button id="btnMute">🔊 Sound: ON</button>
+  <button id="btnAddTier">➕ Add tier</button>
+  <button id="btnPhoto">📷 Photo for selected</button>
+  <button id="btnDel">🗑 Delete selected (custom)</button>
+  <button id="btnReset">↩ Put all back</button>
+  <button id="btnShuffle">🎲 Random sort</button>
+  <button id="btnSave" class="primary">💾 Save as picture</button>
+</div>
+<div class="talk" id="talk"></div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<main>
+  <div id="board">
+    <div class="boardtitle" id="boardtitle" contenteditable="true" spellcheck="false">My Food Tier List 😋</div>
+    <div id="tiers"></div>
+  </div>
+
+  <div class="poolwrap">
+    <div class="poolhead" id="filters"><b>Items:</b></div>
+    <div id="pool" class="zone"></div>
+    <div class="add">
+      <input type="text" id="newZh" placeholder="Chinese name 中文名">
+      <input type="text" id="newEn" placeholder="English name">
+      <button id="btnAddItem">➕ Add my own</button>
+    </div>
+    <div class="hint">Tap an item once to select it, then press <b>📷 Photo for selected</b> to use your own picture. Click a tier's name to rename it; double-click the colored box to change its color. Your list saves on this device. Use <b>💬 Talk about it!</b> for speaking questions and <b>🔗 Copy share link</b> to send your tier list to a friend. Small pictures come from the web for classroom use; if one fails to load a drawn tile shows instead.</div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- DATA ---------- */
+// [zh, en, category, kind, liquid/body color, label color, cap color]
+const CATS = {chinese:"🥢 Chinese dishes 中餐",street:"🍢 Street food 小吃",fast:"🍔 Fast food 快餐",asia:"🍣 Asian food 亚洲美食",west:"🍝 Western food 西餐",sweet:"🍰 Sweets &amp; festival food 甜品/节日"};
+const CATCOL = {"chinese": "#d9392b", "street": "#e8792b", "fast": "#f2b01e", "asia": "#3aa8c8", "west": "#4a9a5a", "sweet": "#ec6fa0"};
+const RAW = [
+ ["火锅", "Hotpot", "chinese", "🍲", 1],
+ ["北京烤鸭", "Peking Duck", "chinese", "🦆", 0],
+ ["饺子", "Dumplings", "chinese", "🥟", 0],
+ ["小笼包", "Xiaolongbao (soup dumplings)", "chinese", "🥟", 0],
+ ["包子", "Baozi (steamed buns)", "chinese", "🥟", 0],
+ ["红烧肉", "Braised Pork Belly", "chinese", "🍖", 0],
+ ["麻婆豆腐", "Mapo Tofu", "chinese", "🌶", 0],
+ ["宫保鸡丁", "Kung Pao Chicken", "chinese", "🍗", 0],
+ ["西红柿炒鸡蛋", "Tomato and Eggs", "chinese", "🍅", 0],
+ ["蛋炒饭", "Egg Fried Rice", "chinese", "🍚", 0],
+ ["兰州拉面", "Lanzhou Beef Noodles", "chinese", "🍜", 0],
+ ["炸酱面", "Zhajiangmian", "chinese", "🍜", 0],
+ ["重庆小面", "Chongqing Noodles", "chinese", "🍜", 0],
+ ["烧烤串", "BBQ Skewers", "street", "🍢", 1],
+ ["麻辣烫", "Malatang", "street", "🍲", 1],
+ ["煎饼果子", "Jianbing", "street", "🥞", 0],
+ ["臭豆腐", "Stinky Tofu", "street", "🧆", 0],
+ ["糖葫芦", "Tanghulu", "street", "🍡", 0],
+ ["肉夹馍", "Roujiamo", "street", "🥙", 0],
+ ["螺蛳粉", "Luosifen", "street", "🍜", 1],
+ ["粽子", "Zongzi", "sweet", "🍙", 0],
+ ["月饼", "Mooncake", "sweet", "🥮", 0],
+ ["汤圆", "Tangyuan", "sweet", "🍡", 0],
+ ["汉堡", "Hamburger", "fast", "🍔", 0],
+ ["炸鸡", "Fried Chicken", "fast", "🍗", 1],
+ ["薯条", "French Fries", "fast", "🍟", 0],
+ ["披萨", "Pizza", "fast", "🍕", 0],
+ ["热狗", "Hot Dog", "fast", "🌭", 0],
+ ["三明治", "Sandwich", "fast", "🥪", 0],
+ ["寿司", "Sushi", "asia", "🍣", 0],
+ ["日式拉面", "Ramen", "asia", "🍜", 0],
+ ["韩式烤肉", "Korean BBQ", "asia", "🥩", 0],
+ ["泡菜", "Kimchi", "asia", "🥬", 0],
+ ["咖喱饭", "Curry Rice", "asia", "🍛", 0],
+ ["冬阴功汤", "Tom Yum Soup", "asia", "🍲", 0],
+ ["石锅拌饭", "Bibimbap", "asia", "🍚", 0],
+ ["意大利面", "Pasta", "west", "🍝", 0],
+ ["牛排", "Steak", "west", "🥩", 0],
+ ["沙拉", "Salad", "west", "🥗", 0],
+ ["墨西哥卷饼", "Tacos", "west", "🌮", 0],
+ ["冰淇淋", "Ice Cream", "sweet", "🍦", 0],
+ ["蛋糕", "Cake", "sweet", "🍰", 0],
+ ["珍珠奶茶", "Bubble Tea", "sweet", "🧋", 1],
+ ["甜甜圈", "Donuts", "sweet", "🍩", 0],
+ ["巧克力", "Chocolate", "sweet", "🍫", 0]
+].map((r,i)=>({id:'d'+i,zh:r[0],en:r[1],cat:r[2],kind:'emoji',emoji:r[3],c1:CATCOL[r[2]],c2:CATCOL[r[2]],c3:'#999',hot:r[4]}));
+
+const Q = {"火锅": "火锅 美食", "北京烤鸭": "北京烤鸭 美食", "饺子": "饺子 美食", "小笼包": "小笼包 美食", "包子": "包子 美食", "红烧肉": "红烧肉 美食", "麻婆豆腐": "麻婆豆腐 美食", "宫保鸡丁": "宫保鸡丁 美食", "西红柿炒鸡蛋": "西红柿炒鸡蛋 美食", "蛋炒饭": "蛋炒饭 美食", "兰州拉面": "兰州拉面 美食", "炸酱面": "炸酱面 美食", "重庆小面": "重庆小面 美食", "烧烤串": "烧烤 羊肉串 美食", "麻辣烫": "麻辣烫 美食", "煎饼果子": "煎饼果子 美食", "臭豆腐": "臭豆腐 美食", "糖葫芦": "糖葫芦 美食", "肉夹馍": "肉夹馍 美食", "螺蛳粉": "螺蛳粉 美食", "粽子": "粽子 美食", "月饼": "月饼 美食", "汤圆": "汤圆 美食", "汉堡": "汉堡 美食", "炸鸡": "炸鸡 美食", "薯条": "薯条 美食", "披萨": "披萨 美食", "热狗": "热狗 美食", "三明治": "三明治 美食", "寿司": "寿司 美食", "日式拉面": "日式拉面 美食", "韩式烤肉": "韩式烤肉 美食", "泡菜": "泡菜 美食", "咖喱饭": "咖喱饭 美食", "冬阴功汤": "冬阴功汤 美食", "石锅拌饭": "石锅拌饭 美食", "意大利面": "意大利面 美食", "牛排": "牛排 美食", "沙拉": "沙拉 美食", "墨西哥卷饼": "墨西哥卷饼 美食", "冰淇淋": "冰淇淋 美食", "蛋糕": "蛋糕 美食", "珍珠奶茶": "珍珠奶茶 美食", "甜甜圈": "甜甜圈 美食", "巧克力": "巧克力 美食"};
+const photoUrl = it => 'https://tse1.mm.bing.net/th?q='+encodeURIComponent(Q[it.zh])+'&w=200&h=200&c=7&rs=1&p=0';
+const DEFAULT_TIERS = [
+  {label:'S',color:'#ff7f7f'},{label:'A',color:'#ffbf7f'},{label:'B',color:'#ffdf7f'},
+  {label:'C',color:'#bfff7f'},{label:'D',color:'#7fbfff'}
+];
+const TIER_COLORS = ['#ff7f7f','#ffbf7f','#ffdf7f','#ffff7f','#bfff7f','#7fff7f','#7fffff','#7fbfff','#7f7fff','#bf7fff','#ff7fff','#d0d0d0'];
+const KEY = 'tier_food_v1';
+
+/* ---------- STATE ---------- */
+let state = {tiers:[], pool:[], custom:[], imgs:{}, title:null};
+let selected = null, filter = 'all';
+const allItems = () => RAW.concat(state.custom);
+const byId = id => allItems().find(x=>x.id===id);
+
+function save(){ try{ state.title=document.getElementById('boardtitle').textContent; localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function load(){
+  try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.tiers) state=Object.assign(state,s); }catch(e){}
+  applyHash();
+  if(!state.tiers.length){
+    state.tiers = DEFAULT_TIERS.map((t,i)=>({id:'t'+i,label:t.label,color:t.color,items:[]}));
+    state.pool = RAW.map(x=>x.id);
+  }
+  // make sure every item exists somewhere
+  const seen=new Set(state.pool.concat(...state.tiers.map(t=>t.items)));
+  allItems().forEach(x=>{ if(!seen.has(x.id)) state.pool.push(x.id); });
+  if(state.title) document.getElementById('boardtitle').textContent=state.title;
+}
+
+/* ---------- SOUND (WebAudio only, no voices) ---------- */
+let AC=null, muted=false;
+function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(AC&&AC.state==='suspended') AC.resume(); return AC; }
+function tone(f,t0,dur,type='sine',vol=.15,slide){
+  const c=ac(); if(!c||muted) return;
+  const o=c.createOscillator(), g=c.createGain();
+  o.type=type; o.frequency.setValueAtTime(f,c.currentTime+t0);
+  if(slide) o.frequency.exponentialRampToValueAtTime(slide,c.currentTime+t0+dur);
+  g.gain.setValueAtTime(0.0001,c.currentTime+t0);
+  g.gain.exponentialRampToValueAtTime(vol,c.currentTime+t0+.01);
+  g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+dur);
+  o.connect(g).connect(c.destination); o.start(c.currentTime+t0); o.stop(c.currentTime+t0+dur+.02);
+}
+const sfx = {
+  pick(){ tone(660,0,.08,'triangle',.12); tone(990,.04,.08,'triangle',.08); },
+  tick(){ tone(1200,0,.025,'square',.04); },
+  drop(idx,n){
+    const f = 880 - (idx/(Math.max(n-1,1)))*440;   // top tier = higher pitch
+    tone(f,0,.12,'triangle',.18); tone(f*1.5,.07,.14,'triangle',.12);
+  },
+  fanfare(){ [523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.07,.22,'square',.09)); tone(1568,.4,.4,'triangle',.12); },
+  sad(){ tone(330,0,.35,'sawtooth',.08,165); },
+  back(){ tone(500,0,.18,'sine',.12,250); },
+  shuffle(){ for(let i=0;i<10;i++) tone(400+Math.random()*800,i*.04,.05,'square',.06); },
+  save(){ [784,988,1175].forEach((f,i)=>tone(f,i*.08,.15,'triangle',.12)); },
+  pop(){ tone(300,0,.1,'sine',.2,900); }
+};
+function confetti(){
+  const cols=['#ff7f7f','#ffbf7f','#ffdf7f','#7fff7f','#7fbfff','#bf7fff'];
+  for(let i=0;i<46;i++){
+    const d=document.createElement('div'); d.className='confetti';
+    d.style.left=Math.random()*100+'vw'; d.style.background=cols[i%cols.length];
+    d.style.animationDelay=Math.random()*.4+'s'; d.style.animationDuration=(1+Math.random()*.9)+'s';
+    document.body.appendChild(d); setTimeout(()=>d.remove(),2600);
+  }
+}
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),1800); }
+
+/* ---------- DRAWN DRINK ART (generic, not official logos) ---------- */
+function lum(h){ const n=parseInt(h.slice(1),16); return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255; }
+function art(it){
+  if(it.kind==='emoji') return `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="56" height="56" rx="14" fill="${it.c1}" fill-opacity=".9"/><text x="30" y="42" text-anchor="middle" font-size="32">${it.emoji}</text></svg>`;
+  const txt = [...it.zh.replace(/[A-Za-z0-9]/g,'')].slice(0,2).join('');
+  const tc = lum(it.c2)>0.62 ? '#222' : '#fff';
+  const sc = tc==='#fff' ? '#0007' : '#fff8';
+  const label = (x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${it.c2}"/><text x="${x+w/2}" y="${y+h/2+4.5}" text-anchor="middle" font-size="${txt.length>1?11:14}" font-weight="900" fill="${tc}" stroke="${sc}" stroke-width=".4" paint-order="stroke" font-family="Microsoft YaHei,PingFang SC,sans-serif">${txt}</text>`;
+  const shine = (x,y,h)=>`<rect x="${x}" y="${y}" width="3" height="${h}" rx="1.5" fill="#fff" opacity=".35"/>`;
+  let b='';
+  if(it.kind==='pet'){
+    b=`<rect x="24" y="2" width="12" height="7" rx="2" fill="${it.c3}"/>
+       <path d="M25 9h10v6c9 4 11 9 11 18v47c0 5-4 8-8 8H22c-4 0-8-3-8-8V33c0-9 2-14 11-18z" fill="${it.c1}" stroke="#0005" stroke-width="1.2"/>
+       ${label(14,40,32,24)}${shine(18,22,14)}`;
+  } else if(it.kind==='tall'){
+    b=`<rect x="25" y="1" width="10" height="7" rx="2" fill="${it.c3}"/>
+       <path d="M26 8h8v10c7 4 9 8 9 16v46c0 5-3 8-7 8H24c-4 0-7-3-7-8V34c0-8 2-12 9-16z" fill="${it.c1}" stroke="#0005" stroke-width="1.2"/>
+       ${label(17,38,26,26)}${shine(20,24,12)}`;
+  } else if(it.kind==='can'){
+    b=`<rect x="16" y="10" width="28" height="74" rx="5" fill="${it.c1}" stroke="#0005" stroke-width="1.2"/>
+       <rect x="18" y="6" width="24" height="6" rx="2" fill="#c9ced6" stroke="#0005" stroke-width="1"/>
+       <ellipse cx="30" cy="9" rx="6" ry="1.6" fill="#8d94a0"/>
+       ${label(16,32,28,28)}${shine(20,14,60)}`;
+  } else if(it.kind==='carton'){
+    b=`<polygon points="12,22 30,6 48,22" fill="${it.c2}" stroke="#0005" stroke-width="1.2"/>
+       <rect x="12" y="22" width="36" height="62" rx="2" fill="${it.c1}" stroke="#0005" stroke-width="1.2"/>
+       ${label(12,38,36,26)}${shine(16,26,52)}`;
+  } else { // glass bottle
+    b=`<rect x="25" y="2" width="10" height="5" rx="2" fill="${it.c3}" stroke="#0005" stroke-width="1"/>
+       <path d="M26 7h8v22c8 6 10 10 10 18v33c0 4-3 7-7 7H23c-4 0-7-3-7-7V47c0-8 2-12 10-18z" fill="${it.c1}" stroke="#0005" stroke-width="1.2" opacity=".95"/>
+       ${label(16,44,28,26)}${shine(20,32,14)}`;
+  }
+  return `<svg viewBox="0 0 60 92" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+}
+function itemEl(id){
+  const it=byId(id); if(!it) return null;
+  const d=document.createElement('div'); d.className='item'; d.dataset.id=id; d.dataset.cat=it.cat;
+  d.innerHTML=`${it.hot?'<span class="fire" title="Trending in 2026">🔥</span>':''}<div class="pic"></div><div class="zh">${it.zh}</div><div class="en">${it.en}</div>`;
+  const pic=d.querySelector('.pic');
+  if(state.imgs[id]){ pic.innerHTML=`<img src="${state.imgs[id]}" alt="">`; }
+  else if(state.real!==false && Q[it.zh]){
+    const im=new Image(); im.alt=''; im.className='real'; im.referrerPolicy='no-referrer'; im.loading='lazy';
+    im.onerror=()=>{ pic.innerHTML=art(it); };
+    im.src=photoUrl(it); pic.appendChild(im);
+  } else { pic.innerHTML=art(it); }
+  if(id===selected) d.classList.add('sel');
+  return d;
+}
+
+/* ---------- RENDER ---------- */
+function render(){
+  const tiers=document.getElementById('tiers'); tiers.innerHTML='';
+  state.tiers.forEach((t,ti)=>{
+    const row=document.createElement('div'); row.className='tier'; row.dataset.tid=t.id;
+    const lab=document.createElement('div'); lab.className='tlabel'; lab.textContent=t.label; lab.style.background=t.color;
+    lab.contentEditable='true'; lab.spellcheck=false; lab.title='Click to rename. Double-click to change color.';
+    lab.addEventListener('input',()=>{t.label=lab.textContent;save();});
+    lab.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();lab.blur();} });
+    lab.addEventListener('dblclick',()=>{ const i=(TIER_COLORS.indexOf(t.color)+1)%TIER_COLORS.length; t.color=TIER_COLORS[i]; lab.style.background=t.color; sfx.tick(); save(); });
+    const zone=document.createElement('div'); zone.className='zone'; zone.dataset.zone=t.id;
+    t.items.forEach(id=>{const e=itemEl(id); if(e) zone.appendChild(e);});
+    const ctl=document.createElement('div'); ctl.className='tctl';
+    ctl.innerHTML='<button title="Move up">▲</button><button title="Move down">▼</button><button title="Delete tier">✕</button>';
+    const [up,dn,del]=ctl.children;
+    up.onclick=()=>{ if(ti>0){[state.tiers[ti-1],state.tiers[ti]]=[state.tiers[ti],state.tiers[ti-1]]; sfx.tick(); save(); render();} };
+    dn.onclick=()=>{ if(ti<state.tiers.length-1){[state.tiers[ti+1],state.tiers[ti]]=[state.tiers[ti],state.tiers[ti+1]]; sfx.tick(); save(); render();} };
+    del.onclick=()=>{ if(state.tiers.length<=1) return; state.pool.push(...t.items); state.tiers.splice(ti,1); sfx.back(); save(); render(); };
+    row.append(lab,zone,ctl); tiers.appendChild(row);
+  });
+  const pool=document.getElementById('pool'); pool.dataset.zone='pool'; pool.innerHTML='';
+  state.pool.forEach(id=>{const e=itemEl(id); if(e) pool.appendChild(e);});
+  applyFilter();
+  renderFilters();
+}
+function renderFilters(){
+  const f=document.getElementById('filters'); f.innerHTML='<b>Items:</b>';
+  const mk=(k,l)=>{const c=document.createElement('button'); c.className='chip'+(filter===k?' on':''); c.textContent=l; c.onclick=()=>{filter=k; sfx.tick(); applyFilter(); renderFilters();}; f.appendChild(c);};
+  mk('all','All'); Object.entries(CATS).forEach(([k,l])=>mk(k,l));
+}
+function applyFilter(){
+  document.querySelectorAll('#pool .item').forEach(e=>{
+    const it=byId(e.dataset.id); e.classList.toggle('hide', filter!=='all' && it && it.cat!==filter && !String(it.id).startsWith('c'));
+  });
+}
+function syncFromDOM(){
+  state.tiers.forEach(t=>{ const z=document.querySelector(`[data-zone="${t.id}"]`); t.items=[...z.querySelectorAll('.item')].map(e=>e.dataset.id); });
+  state.pool=[...document.querySelectorAll('#pool .item')].map(e=>e.dataset.id);
+  save();
+}
+
+/* ---------- DRAG & DROP (mouse + touch via pointer events) ---------- */
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+  const it=e.target.closest('.item'); if(!it||e.button>0) return;
+  ac();
+  drag={el:it,sx:e.clientX,sy:e.clientY,started:false,ghost:null,id:e.pointerId};
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag) return;
+  if(!drag.started){
+    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6) return;
+    drag.started=true;
+    const r=drag.el.getBoundingClientRect();
+    drag.dx=e.clientX-r.left; drag.dy=e.clientY-r.top;
+    const g=drag.el.cloneNode(true); g.classList.add('ghost'); g.style.width=r.width+'px';
+    document.body.appendChild(g); drag.ghost=g; drag.el.classList.add('dragging'); sfx.pick();
+  }
+  drag.ghost.style.left=(e.clientX-drag.dx)+'px'; drag.ghost.style.top=(e.clientY-drag.dy)+'px';
+  document.querySelectorAll('.zone.over').forEach(z=>z.classList.remove('over'));
+  const z=zoneAt(e.clientX,e.clientY); if(z) z.classList.add('over');
+  e.preventDefault();
+},{passive:false});
+function zoneAt(x,y){
+  drag.ghost.style.display='none';
+  const under=document.elementFromPoint(x,y);
+  drag.ghost.style.display='';
+  if(!under) return null;
+  return under.closest('.zone') || (under.closest('.tier')&&under.closest('.tier').querySelector('.zone'));
+}
+document.addEventListener('pointerup',e=>{
+  if(!drag) return;
+  const d=drag; drag=null;
+  if(!d.started){ // simple tap = select
+    selected = (selected===d.el.dataset.id)?null:d.el.dataset.id;
+    document.querySelectorAll('.item').forEach(x=>x.classList.toggle('sel',x.dataset.id===selected));
+    sfx.tick(); return;
+  }
+  drag=d; const z=zoneAt(e.clientX,e.clientY); drag=null;
+  document.querySelectorAll('.zone.over').forEach(x=>x.classList.remove('over'));
+  d.ghost.remove(); d.el.classList.remove('dragging');
+  if(!z) return;
+  // insert before the item under the pointer (if any)
+  d.ghost.style.display='none';
+  let before=null;
+  for(const c of z.querySelectorAll('.item')){
+    if(c===d.el) continue;
+    const r=c.getBoundingClientRect();
+    if(e.clientY<r.bottom && (e.clientY<r.top || e.clientX<r.left+r.width/2)){ before=c; break; }
+  }
+  z.insertBefore(d.el,before);
+  syncFromDOM();
+  const idx=state.tiers.findIndex(t=>t.id===z.dataset.zone);
+  if(idx<0){ sfx.back(); }
+  else{
+    sfx.drop(idx,state.tiers.length);
+    if(idx===0){ sfx.fanfare(); confetti(); }
+    else if(idx===state.tiers.length-1 && state.tiers.length>2){ sfx.sad(); }
+  }
+});
+document.addEventListener('pointercancel',()=>{ if(drag&&drag.ghost) drag.ghost.remove(); if(drag) drag.el.classList.remove('dragging'); drag=null; });
+
+/* ---------- PHOTOS ---------- */
+const fileIn=document.getElementById('file');
+function askPhoto(){ if(!selected){ toast('Tap an item first, then press Photo'); return; } fileIn.value=''; fileIn.click(); }
+document.getElementById('btnPhoto').onclick=askPhoto;
+document.addEventListener('dblclick',e=>{ const it=e.target.closest('.item'); if(it){ selected=it.dataset.id; document.querySelectorAll('.item').forEach(x=>x.classList.toggle('sel',x.dataset.id===selected)); askPhoto(); }});
+fileIn.onchange=()=>{
+  const f=fileIn.files[0]; if(!f||!selected) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ const im=new Image(); im.onload=()=>{
+      const s=Math.min(1,160/Math.max(im.width,im.height)); const c=document.createElement('canvas');
+      c.width=Math.round(im.width*s); c.height=Math.round(im.height*s); c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      state.imgs[selected]=c.toDataURL('image/jpeg',.8); save(); render(); sfx.pop(); toast('Photo added 📷');
+    }; im.src=rd.result; };
+  rd.readAsDataURL(f);
+};
+
+/* ---------- BUTTONS ---------- */
+document.getElementById('btnReal').onclick=e=>{ state.real=(state.real===false); e.target.textContent=state.real===false?'🖼 Pictures: DRAWN':'🖼 Pictures: REAL'; sfx.pop(); save(); render(); };
+document.getElementById('btnMute').onclick=e=>{ muted=!muted; e.target.textContent=muted?'🔇 Sound: OFF':'🔊 Sound: ON'; if(!muted) sfx.pop(); };
+document.getElementById('btnAddTier').onclick=()=>{
+  state.tiers.push({id:'t'+Date.now(),label:'New',color:TIER_COLORS[state.tiers.length%TIER_COLORS.length],items:[]}); sfx.pop(); save(); render();
+};
+document.getElementById('btnReset').onclick=()=>{
+  state.tiers.forEach(t=>{state.pool.push(...t.items); t.items=[];}); sfx.back(); save(); render(); toast('All items are back in the pool');
+};
+document.getElementById('btnShuffle').onclick=()=>{
+  const all=[...state.pool]; state.tiers.forEach(t=>{all.push(...t.items); t.items=[];}); state.pool=[];
+  all.sort(()=>Math.random()-.5).forEach(id=>{ state.tiers[Math.floor(Math.random()*state.tiers.length)].items.push(id); });
+  sfx.shuffle(); save(); render(); toast('🎲 Random tier list! Now fix it.');
+};
+document.getElementById('btnAddItem').onclick=()=>{
+  const zh=document.getElementById('newZh').value.trim(), en=document.getElementById('newEn').value.trim();
+  if(!zh&&!en){ toast('Type a name first'); return; }
+  const id='c'+Date.now();
+  state.custom.push({id,zh:zh||en,en:zh&&en?en:'',cat:Object.keys(CATS)[0],kind:'emoji',emoji:'⭐',c1:'#6a5acd',c2:'#6a5acd',c3:'#999'});
+  state.pool.unshift(id); selected=id; document.getElementById('newZh').value=''; document.getElementById('newEn').value='';
+  sfx.pop(); save(); render(); toast('Added! Press 📷 to give it a photo.');
+};
+document.getElementById('btnDel').onclick=()=>{
+  if(!selected||!String(selected).startsWith('c')){ toast('Select one of YOUR added items first'); return; }
+  state.custom=state.custom.filter(x=>x.id!==selected); delete state.imgs[selected];
+  state.pool=state.pool.filter(x=>x!==selected); state.tiers.forEach(t=>t.items=t.items.filter(x=>x!==selected));
+  selected=null; sfx.back(); save(); render();
+};
+document.getElementById('boardtitle').addEventListener('input',save);
+document.getElementById('btnSave').onclick=()=>{
+  const go=()=>{
+    document.querySelectorAll('.item.sel').forEach(x=>x.classList.remove('sel'));
+    const imgs=[...document.querySelectorAll('#board img.real')];
+    Promise.all(imgs.map(im=>new Promise(res=>{
+      const t=new Image(); t.crossOrigin='anonymous'; t.className='real'; t.alt='';
+      t.onload=()=>{ im.replaceWith(t); res(); };
+      t.onerror=()=>{ const it=byId(im.closest('.item').dataset.id); im.closest('.pic').innerHTML=art(it); res(); };
+      t.src=im.src;
+    }))).then(()=>window.html2canvas(document.getElementById('board'),{backgroundColor:'#14141c',scale:2,useCORS:true})).then(c=>{
+      const a=document.createElement('a'); a.download='tier_food_v1.png'; a.href=c.toDataURL('image/png'); a.click(); sfx.save(); toast('Saved! 🎉');
+      render();
+    }).catch(()=>{ toast('Could not save the picture here. Try a screenshot!'); render(); });
+  };
+  if(window.html2canvas){ go(); return; }
+  const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+  s.onload=go; s.onerror=()=>toast('Needs internet to save a picture. Try a screenshot!'); document.head.appendChild(s);
+};
+
+
+/* ---------- SHARE LINK + TALK PROMPTS ---------- */
+function shareLink(){
+  const d={t:state.tiers.map(t=>({l:t.label,c:t.color,i:t.items.filter(x=>!String(x).startsWith('c'))}))};
+  const url=location.href.split('#')[0]+'#s='+btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+  const done=()=>toast('Link copied! Send it to a friend 🔗');
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done).catch(()=>prompt('Copy this link:',url)); }
+  else prompt('Copy this link:',url);
+}
+function applyHash(){
+  try{
+    const m=location.hash.match(/^#s=(.+)$/); if(!m) return false;
+    const d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+    const valid=new Set(allItems().map(x=>x.id));
+    state.tiers=d.t.map((t,i)=>({id:'t'+i,label:t.l,color:t.c,items:t.i.filter(x=>valid.has(x))}));
+    const seen=new Set([].concat(...state.tiers.map(t=>t.items)));
+    state.pool=allItems().map(x=>x.id).filter(x=>!seen.has(x));
+    return true;
+  }catch(e){ return false; }
+}
+function talk(){
+  const placed=[]; state.tiers.forEach(t=>t.items.forEach(id=>placed.push({id,t})));
+  const src=placed.length>=2?placed:allItems().map(x=>({id:x.id,t:null}));
+  const pick=()=>src[Math.floor(Math.random()*src.length)];
+  const a=pick(); let b=pick(); for(let k=0;k<5&&b.id===a.id;k++) b=pick();
+  const A=byId(a.id), B=byId(b.id), nm=x=>`<b>${x.en||x.zh}</b>`;
+  const frames=[];
+  if(a.t){
+    frames.push(`Why is ${nm(A)} in <b>${a.t.label}</b> tier? Use "because".`);
+    frames.push(`${nm(A)} is in <b>${a.t.label}</b> tier. Do you agree? Say "I agree" or "I disagree, because...".`);
+    frames.push(`Convince me! Why should ${nm(A)} be higher? Say "It should be higher because...".`);
+  }
+  frames.push(`Which is better, ${nm(A)} or ${nm(B)}? Use "better than" and give one reason.`);
+  frames.push(`Describe ${nm(A)} to a friend. Use three sentences.`);
+  frames.push(`Have you tried or seen ${nm(A)}? Tell a partner about it. Use "I have..." or "I haven't...".`);
+  const el=document.getElementById('talk'); el.innerHTML='💬 '+frames[Math.floor(Math.random()*frames.length)]; el.classList.add('show'); sfx.pop();
+}
+document.getElementById('btnShare').onclick=shareLink;
+document.getElementById('btnTalk').onclick=talk;
+if(!Object.keys(Q).length) document.getElementById('btnReal').style.display='none';
+
+/* ---------- GO ---------- */
+load(); if(state.real===false) document.getElementById('btnReal').textContent='🖼 Pictures: DRAWN'; render();
+</script>
+</body>
+</html>
