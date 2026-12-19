@@ -35,6 +35,7 @@
   .item .pic{height:66px;display:flex;align-items:center;justify-content:center;pointer-events:none}
   .item .pic svg{height:64px;width:auto;filter:drop-shadow(0 2px 2px #0006)}
   .item .pic img{max-height:64px;max-width:70px;border-radius:6px;object-fit:cover}
+  .item .pic img.real{background:#fff;height:64px;width:64px;object-fit:contain}
   .item .fire{position:absolute;top:1px;right:3px;font-size:12px;pointer-events:none;filter:drop-shadow(0 1px 1px #000a)}
   .item .zh{font-size:11.5px;font-weight:700;line-height:1.15;margin-top:2px;pointer-events:none}
   .item .en{font-size:9px;color:var(--muted);line-height:1.1;pointer-events:none}
@@ -64,6 +65,7 @@
 </header>
 
 <div class="toolbar">
+  <button id="btnReal">🖼 Pictures: REAL</button>
   <button id="btnMute">🔊 Sound: ON</button>
   <button id="btnAddTier">➕ Add tier</button>
   <button id="btnPhoto">📷 Photo for selected</button>
@@ -91,7 +93,7 @@
     <div class="hint">
       Tip: tap a drink once to select it, then press <b>📷 Photo for selected</b> to put a real photo on it (double-click works too).
       Click a tier's color box to change its color, click its name to rename it. Your list saves automatically on this device.
-      🔥 = trending in 2026 according to Chinese market reports (马上赢, 尼尔森IQ, company results): unsweetened tea, 1-yuan water, electrolyte water and iced coffee are rising while sugary soda is falling. Bottle pictures are simple drawings, not official logos.
+      🔥 = trending in 2026 according to Chinese market reports (马上赢, 尼尔森IQ, company results): unsweetened tea, 1-yuan water, electrolyte water and iced coffee are rising while sugary soda is falling. Pictures come from the web (small thumbnails, for personal classroom use); if one fails to load, a drawn bottle shows instead. Use the 🖼 button to switch between real and drawn pictures.
     </div>
   </div>
 </main>
@@ -169,12 +171,14 @@ const RAW = [
  ['汇源果汁','Huiyuan Juice','milk','carton','#f58a3a','#d62b2b','#999999',0],
 ].map((r,i)=>({id:'d'+i,zh:r[0],en:r[1],cat:r[2],kind:r[3],c1:r[4],c2:r[5],c3:r[6],hot:r[7]}));
 
+const Q = {"农夫山泉": "农夫山泉 矿泉水 550ml", "农夫山泉绿瓶纯净水": "农夫山泉 纯净水 绿瓶 550ml", "怡宝": "怡宝 纯净水 555ml", "娃哈哈纯净水": "娃哈哈 纯净水 596ml", "百岁山": "百岁山 矿泉水 570ml", "康师傅矿物质水": "康师傅 矿物质水 550ml", "今麦郎凉白开": "今麦郎 凉白开 550ml", "昆仑山": "昆仑山 雪山矿泉水 瓶装", "冰露": "冰露 纯净水 550ml", "景田": "景田 饮用纯净水 570ml", "润田": "润田 翠湖天然矿泉水", "5100西藏冰川": "5100 西藏冰川矿泉水 330ml", "屈臣氏": "屈臣氏 蒸馏水 瓶装", "元气森林气泡水": "元气森林 气泡水 480ml", "东方树叶": "东方树叶 茉莉花茶 500ml", "三得利乌龙茶": "三得利 乌龙茶 无糖 500ml", "康师傅茶的传人": "康师傅 茶的传人 信阳毛尖 瓶装", "小罐茶浓萃": "小罐茶 浓萃 无糖茶 瓶装", "元气森林纤茶": "元气森林 纤茶 玉米须 瓶装", "燃茶": "元气森林 燃茶 500ml", "茶π": "农夫山泉 茶π 蜜桃乌龙 瓶装", "康师傅冰红茶": "康师傅 冰红茶 500ml", "康师傅冰绿茶": "康师傅 冰绿茶 500ml", "康师傅冰茶": "康师傅 冰茶 柠檬 500ml", "统一冰红茶": "统一 冰红茶 500ml", "统一绿茶": "统一 绿茶 500ml", "阿萨姆奶茶": "统一 阿萨姆奶茶 瓶装", "维他柠檬茶": "维他柠檬茶 利乐包 250ml", "王老吉": "王老吉 凉茶 310ml 罐装", "加多宝": "加多宝 凉茶 310ml 罐装", "天地壹号": "天地壹号 苹果醋 瓶装", "可口可乐": "可口可乐 330ml 罐装", "雪碧": "雪碧 330ml 罐装", "芬达": "芬达 橙味 330ml 罐装", "百事可乐": "百事可乐 330ml 罐装", "北冰洋": "北冰洋 桔汁汽水 玻璃瓶", "冰峰": "冰峰 汽水 玻璃瓶", "健力宝": "健力宝 橙蜜味 330ml 罐装", "东鹏特饮": "东鹏特饮 500ml 瓶装", "红牛": "红牛 维生素功能饮料 250ml 罐装", "外星人电解质水": "外星人 电解质水 480ml", "补水啦": "东鹏 补水啦 电解质饮料", "农夫山泉电解质水": "农夫山泉 电解质水 550ml", "海之言": "统一 海之言 柠檬味 500ml", "爆锐": "爆锐 POWERADE 电解质", "尖叫": "农夫山泉 尖叫 多肽 500ml", "脉动": "脉动 青柠 600ml", "宝矿力水特": "宝矿力水特 330ml 罐装", "东鹏大咖": "东鹏大咖 咖啡饮料 罐装", "雀巢咖啡": "雀巢 即饮咖啡 罐装", "乔治亚咖啡": "乔治亚 咖啡 罐装", "东鹏海岛椰": "东鹏 海岛椰 椰汁", "椰树椰汁": "椰树牌 椰汁 245ml", "旺仔牛奶": "旺仔牛奶 红罐 145ml", "营养快线": "娃哈哈 营养快线 500ml", "AD钙奶": "娃哈哈 AD钙奶 220g", "银鹭花生牛奶": "银鹭 花生牛奶 罐装", "美汁源果粒橙": "美汁源 果粒橙 450ml", "农夫果园": "农夫果园 混合果蔬汁 500ml", "汇源果汁": "汇源 100%橙汁 1L 盒装"};
+const photoUrl = it => 'https://tse1.mm.bing.net/th?q='+encodeURIComponent(Q[it.zh])+'&w=200&h=200&c=7&rs=1&p=0';
 const DEFAULT_TIERS = [
   {label:'S',color:'#ff7f7f'},{label:'A',color:'#ffbf7f'},{label:'B',color:'#ffdf7f'},
   {label:'C',color:'#bfff7f'},{label:'D',color:'#7fbfff'}
 ];
 const TIER_COLORS = ['#ff7f7f','#ffbf7f','#ffdf7f','#ffff7f','#bfff7f','#7fff7f','#7fffff','#7fbfff','#7f7fff','#bf7fff','#ff7fff','#d0d0d0'];
-const KEY = 'cnDrinkTier_v2';
+const KEY = 'cnDrinkTier_v3';
 
 /* ---------- STATE ---------- */
 let state = {tiers:[], pool:[], custom:[], imgs:{}, title:null};
@@ -269,8 +273,14 @@ function art(it){
 function itemEl(id){
   const it=byId(id); if(!it) return null;
   const d=document.createElement('div'); d.className='item'; d.dataset.id=id; d.dataset.cat=it.cat;
-  const pic = state.imgs[id] ? `<img src="${state.imgs[id]}" alt="">` : art(it);
-  d.innerHTML=`${it.hot?'<span class="fire" title="Trending in 2026">🔥</span>':''}<div class="pic">${pic}</div><div class="zh">${it.zh}</div><div class="en">${it.en}</div>`;
+  d.innerHTML=`${it.hot?'<span class="fire" title="Trending in 2026">🔥</span>':''}<div class="pic"></div><div class="zh">${it.zh}</div><div class="en">${it.en}</div>`;
+  const pic=d.querySelector('.pic');
+  if(state.imgs[id]){ pic.innerHTML=`<img src="${state.imgs[id]}" alt="">`; }
+  else if(state.real!==false && Q[it.zh]){
+    const im=new Image(); im.alt=''; im.className='real'; im.referrerPolicy='no-referrer'; im.loading='lazy';
+    im.onerror=()=>{ pic.innerHTML=art(it); };
+    im.src=photoUrl(it); pic.appendChild(im);
+  } else { pic.innerHTML=art(it); }
   if(id===selected) d.classList.add('sel');
   return d;
 }
@@ -394,6 +404,7 @@ fileIn.onchange=()=>{
 };
 
 /* ---------- BUTTONS ---------- */
+document.getElementById('btnReal').onclick=e=>{ state.real=(state.real===false); e.target.textContent=state.real===false?'🖼 Pictures: DRAWN':'🖼 Pictures: REAL'; sfx.pop(); save(); render(); };
 document.getElementById('btnMute').onclick=e=>{ muted=!muted; e.target.textContent=muted?'🔇 Sound: OFF':'🔊 Sound: ON'; if(!muted) sfx.pop(); };
 document.getElementById('btnAddTier').onclick=()=>{
   state.tiers.push({id:'t'+Date.now(),label:'New',color:TIER_COLORS[state.tiers.length%TIER_COLORS.length],items:[]}); sfx.pop(); save(); render();
@@ -424,10 +435,16 @@ document.getElementById('boardtitle').addEventListener('input',save);
 document.getElementById('btnSave').onclick=()=>{
   const go=()=>{
     document.querySelectorAll('.item.sel').forEach(x=>x.classList.remove('sel'));
-    window.html2canvas(document.getElementById('board'),{backgroundColor:'#14141c',scale:2,useCORS:true}).then(c=>{
+    const imgs=[...document.querySelectorAll('#board img.real')];
+    Promise.all(imgs.map(im=>new Promise(res=>{
+      const t=new Image(); t.crossOrigin='anonymous'; t.className='real'; t.alt='';
+      t.onload=()=>{ im.replaceWith(t); res(); };
+      t.onerror=()=>{ const it=byId(im.closest('.item').dataset.id); im.closest('.pic').innerHTML=art(it); res(); };
+      t.src=im.src;
+    }))).then(()=>window.html2canvas(document.getElementById('board'),{backgroundColor:'#14141c',scale:2,useCORS:true})).then(c=>{
       const a=document.createElement('a'); a.download='my-chinese-drinks-tier-list.png'; a.href=c.toDataURL('image/png'); a.click(); sfx.save(); toast('Saved! 🎉');
       render();
-    }).catch(()=>toast('Could not save the picture here. Try a screenshot!'));
+    }).catch(()=>{ toast('Could not save the picture here. Try a screenshot!'); render(); });
   };
   if(window.html2canvas){ go(); return; }
   const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
@@ -435,7 +452,7 @@ document.getElementById('btnSave').onclick=()=>{
 };
 
 /* ---------- GO ---------- */
-load(); render();
+load(); if(state.real===false) document.getElementById('btnReal').textContent='🖼 Pictures: DRAWN'; render();
 </script>
 </body>
 </html>
