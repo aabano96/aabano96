@@ -60,6 +60,72 @@
   .confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:9998;pointer-events:none;animation:fall 1.4s ease-in forwards}
   @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
   @media(max-width:560px){.tlabel{width:68px;min-width:68px;font-size:17px}.item{width:70px}}
+  /* ---------- BLIND RANKING MODE ---------- */
+  button.blindbtn{background:linear-gradient(135deg,#ff4f8b,#a855f7);color:#fff;font-weight:800;box-shadow:0 3px 0 #0006}
+  button.blindbtn:hover{background:linear-gradient(135deg,#ff6c9f,#b977ff)}
+  #blind{position:fixed;inset:0;z-index:9000;background:radial-gradient(1100px 600px at 50% -10%,#3a2160 0,#12111b 65%);color:var(--text);display:none;flex-direction:column;overflow:auto;-webkit-user-select:none;user-select:none}
+  #blind.show{display:flex}
+  .bl-top{display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
+  .bl-title{font-weight:900;font-size:clamp(20px,3vw,30px);letter-spacing:.5px}
+  .bl-title small{display:block;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:0}
+  .bl-count{margin-left:auto;background:#ffffff14;border:2px solid #ffffff30;border-radius:999px;padding:8px 18px;font-weight:900;font-size:clamp(18px,2.6vw,26px)}
+  .bl-count b{color:var(--accent)}
+  .bl-x{background:#ffffff1a;font-weight:800;font-size:16px;padding:12px 18px;border-radius:12px}
+  .bl-bar{height:8px;background:#ffffff14;margin:0 16px;border-radius:99px;overflow:hidden}
+  .bl-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4f8b,#ffcc33);transition:width .4s}
+  .bl-main{flex:1;display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:18px;padding:16px;align-items:start}
+  .bl-stage{display:flex;flex-direction:column;align-items:center;gap:14px;position:sticky;top:10px}
+  .bl-cardwrap{perspective:1200px;width:100%;max-width:380px}
+  .bl-card{position:relative;width:100%;aspect-ratio:3/3.6;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1);cursor:pointer}
+  .bl-card.flip{transform:rotateY(180deg)}
+  .bl-face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
+  .bl-back{background:repeating-linear-gradient(45deg,#2b2350 0 18px,#332a5e 18px 36px);border:5px solid #ffcc33;box-shadow:0 14px 0 #0007,0 0 40px #a855f755}
+  .bl-q{font-size:min(38vw,170px);font-weight:900;line-height:1;color:#ffcc33;text-shadow:0 6px 0 #0008;animation:blq 1.6s ease-in-out infinite}
+  @keyframes blq{50%{transform:scale(1.08) rotate(-4deg)}}
+  .bl-back .lbl{font-weight:800;font-size:20px;margin-top:10px}
+  .bl-front{background:#fff;color:#1d1b33;transform:rotateY(180deg);border:5px solid #fff;box-shadow:0 14px 0 #0007}
+  .bl-front .blitem{display:flex;flex-direction:column;align-items:center;width:100%}
+  .bl-front .pic{height:min(46vw,210px);display:flex;align-items:center;justify-content:center;width:100%}
+  .bl-front .pic svg{height:100%;width:auto;max-width:100%}
+  .bl-front .pic img{max-height:100%;max-width:90%;border-radius:14px;object-fit:contain}
+  .bl-front .zh{font-size:clamp(26px,4vw,40px);font-weight:900;margin-top:10px;line-height:1.15}
+  .bl-front .en{font-size:clamp(17px,2.4vw,23px);color:#55577a;font-weight:700;margin-top:4px;line-height:1.2}
+  .bl-front .fire{display:none}
+  .bl-big{font:inherit;font-weight:900;font-size:clamp(20px,2.8vw,28px);padding:16px 30px;border-radius:16px;background:var(--accent);color:#222;box-shadow:0 6px 0 #0007;min-width:220px}
+  .bl-big:hover{background:#ffd966}
+  .bl-small{font-size:15px;background:#ffffff14;padding:10px 16px}
+  .bl-say{background:#2a2347;border:2px solid var(--accent);border-radius:14px;padding:12px 16px;font-size:clamp(17px,2.2vw,21px);line-height:1.45;text-align:center;max-width:420px;display:none}
+  .bl-say.show{display:block;animation:blin .35s ease-out}
+  @keyframes blin{from{opacity:0;transform:translateY(8px)}}
+  .bl-help{color:var(--muted);font-size:15px;text-align:center;max-width:380px;line-height:1.4}
+  .bl-tiers{display:flex;flex-direction:column;gap:8px}
+  .bl-row{display:flex;min-height:104px;border-radius:14px;background:var(--panel);overflow:hidden;border:3px solid transparent;transition:transform .12s,border-color .15s,box-shadow .15s}
+  .bl-row .bl-lab{width:110px;min-width:110px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(24px,3.4vw,38px);color:#1a1a1a;text-align:center;padding:6px;word-break:break-word}
+  .bl-row .bl-items{flex:1;display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-content:center}
+  #blind.choose .bl-row{cursor:pointer;border-color:#ffffff30}
+  #blind.choose .bl-row:hover{border-color:var(--accent);transform:translateX(4px)}
+  #blind.choose .bl-row:active{transform:scale(.98)}
+  #blind.choose .bl-row .bl-items:empty::after{content:"Tap to put it here";color:var(--muted);font-weight:700;font-size:15px;padding-left:6px}
+  .bl-row.flash{box-shadow:0 0 0 4px var(--accent),0 0 30px var(--accent)}
+  .bl-mini{width:74px;background:#2a2a3c;border-radius:10px;padding:4px 3px;text-align:center;animation:blpop .4s cubic-bezier(.3,1.6,.5,1)}
+  .bl-mini .pic{height:52px;display:flex;align-items:center;justify-content:center}
+  .bl-mini .pic svg{height:50px;width:auto}
+  .bl-mini .pic img{max-height:50px;max-width:62px;border-radius:6px;object-fit:contain;background:#fff}
+  .bl-mini .zh{font-size:11px;font-weight:800;line-height:1.15;margin-top:2px}
+  .bl-mini .en,.bl-mini .fire{display:none}
+  @keyframes blpop{from{transform:scale(.2);opacity:0}}
+  .bl-fly{position:fixed;z-index:9500;pointer-events:none;transition:transform .55s cubic-bezier(.5,-0.2,.6,1),opacity .55s;border-radius:24px;overflow:hidden}
+  .bl-start{max-width:640px;margin:20px auto;padding:22px;background:#1e1e2acc;border:2px solid #ffffff22;border-radius:22px;text-align:center}
+  .bl-start h2{font-size:clamp(28px,4.5vw,44px);margin:0 0 6px}
+  .bl-start .rules{font-size:clamp(17px,2.3vw,21px);line-height:1.55;margin:10px 0 16px}
+  .bl-start .rules span{color:var(--muted);font-size:.9em}
+  .bl-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 18px}
+  .bl-opt{font:inherit;font-weight:900;font-size:22px;padding:16px 24px;border-radius:14px;background:#2c2c40;color:var(--text);border:3px solid transparent;min-width:120px}
+  .bl-opt.on{border-color:var(--accent);background:#3a3350}
+  .bl-opt small{display:block;font-size:13px;color:var(--muted);font-weight:700}
+  .bl-endbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .bl-endbtns button{font-size:17px;padding:12px 18px;font-weight:800}
+  @media(max-width:820px){.bl-main{grid-template-columns:1fr}.bl-stage{position:static}.bl-cardwrap{max-width:300px}.bl-row .bl-lab{width:76px;min-width:76px}}
 </style>
 </head>
 <body>
@@ -98,7 +164,7 @@
       <input type="text" id="newEn" placeholder="English name">
       <button id="btnAddItem">➕ Add my own</button>
     </div>
-    <div class="hint">🔥 = very popular in China right now. Tap an item once to select it, then press <b>📷 Photo for selected</b> to use your own picture. Click a tier's name to rename it; double-click the colored box to change its color. Your list saves on this device. Use <b>💬 Talk about it!</b> for speaking questions and <b>🔗 Copy share link</b> to send your tier list to a friend. Small pictures come from the web for classroom use; if one fails to load a drawn tile shows instead.</div>
+    <div class="hint">🔥 = very popular in China right now. Tap an item once to select it, then press <b>📷 Photo for selected</b> to use your own picture. Click a tier's name to rename it; double-click the colored box to change its color. Your list saves on this device. Use <b>💬 Talk about it!</b> for speaking questions and <b>🔗 Copy share link</b> to send your tier list to a friend. Small pictures come from the web for classroom use; if one fails to load a drawn tile shows instead. <b>Blind ranking</b>: items appear one at a time in random order, and once you place one you can&rsquo;t move it.</div>
   </div>
 </main>
 <div class="toast" id="toast"></div>
@@ -478,6 +544,234 @@ if(!Object.keys(Q).length) document.getElementById('btnReal').style.display='non
 
 /* ---------- GO ---------- */
 load(); if(state.real===false) document.getElementById('btnReal').textContent='🖼 Pictures: DRAWN'; render();
+</script>
+<script>
+/* ---------- BLIND RANKING MODE ---------- */
+(function(){
+  const $=s=>document.querySelector(s);
+  const NKEY='tier_blind_n';
+  let B=null;               // current game
+  let N=localStorage.getItem(NKEY)||'10';
+  const ov=document.createElement('div'); ov.id='blind';
+  ov.innerHTML=`
+  <div class="bl-top">
+    <div class="bl-title">Blind Ranking<small>盲排 · one item at a time</small></div>
+    <div class="bl-count" id="blCount" style="display:none"><b id="blNow">1</b> of <span id="blTot">10</span></div>
+    <button class="bl-x" id="blNew" style="display:none">New game</button>
+    <button class="bl-x" id="blExit">Normal mode</button>
+  </div>
+  <div class="bl-bar" id="blBarW" style="display:none"><i id="blBar"></i></div>
+  <div class="bl-start" id="blStart">
+    <h2>Blind Ranking</h2>
+    <div class="rules">
+      One item at a time. <span>一次只看一个。</span><br>
+      Talk about it, then tap a tier. <span>先说一说，再选等级。</span><br>
+      No changing your mind! <span>放好就不能改！</span>
+    </div>
+    <div style="font-weight:800;font-size:18px">How many items?</div>
+    <div class="bl-opts" id="blOpts"></div>
+    <button class="bl-big" id="blGo">Start</button>
+  </div>
+  <div class="bl-main" id="blMain" style="display:none">
+    <div class="bl-stage">
+      <div class="bl-cardwrap"><div class="bl-card" id="blCard">
+        <div class="bl-face bl-back"><div class="bl-q">?</div><div class="lbl" id="blBackLbl">Tap to reveal</div></div>
+        <div class="bl-face bl-front" id="blFront"></div>
+      </div></div>
+      <div class="bl-help" id="blHelp"></div>
+      <button class="bl-big" id="blBtn">Reveal</button>
+      <button class="bl-small" id="blSkip" style="display:none">Skip this one (we don't know it)</button>
+      <div class="bl-say" id="blSay"></div>
+      <div class="bl-endbtns" id="blEnd" style="display:none">
+        <button id="blTalk" class="primary">Talk about it!</button>
+        <button id="blToMain">Show on main board</button>
+        <button id="blAgain">Play again</button>
+        <button id="blBack">Normal mode</button>
+      </div>
+    </div>
+    <div class="bl-tiers" id="blTiers"></div>
+  </div>`;
+  document.body.appendChild(ov);
+  ['pointerdown','dblclick','click'].forEach(ev=>ov.addEventListener(ev,e=>{ if(ev!=='click') e.stopPropagation(); }));
+
+  const card=$('#blCard'), front=$('#blFront'), btn=$('#blBtn'), help=$('#blHelp'), say=$('#blSay'), skip=$('#blSkip');
+  const nm=it=>it.en||it.zh;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function el(id,cls){ const d=itemEl(id); if(!d) return null; d.className=cls; d.classList.remove('sel'); delete d.dataset.cat; return d; }
+  function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+  const bsfx={
+    drum(){ for(let i=0;i<14;i++) tone(140+i*18,i*.045,.04,'square',.05); tone(880,.66,.16,'triangle',.14); tone(1320,.72,.22,'triangle',.1); },
+    whoosh(){ tone(900,0,.35,'sine',.08,200); },
+    swish(){ tone(300,0,.2,'triangle',.08,700); },
+    start(){ [392,523,659].forEach((f,i)=>tone(f,i*.09,.18,'triangle',.12)); },
+    skip(){ tone(500,0,.15,'sine',.1,350); }
+  };
+
+  /* --- start screen --- */
+  function drawOpts(){
+    const total=allItems().length, o=$('#blOpts'); o.innerHTML='';
+    const opts=[['10',10],['20',20],['all',total]].filter(([k,v])=>k==='all'||v<total);
+    if(!opts.some(([k])=>k===N)) N=opts[0][0];
+    opts.forEach(([k,v])=>{
+      const b=document.createElement('button'); b.className='bl-opt'+(N===k?' on':'');
+      b.innerHTML=k==='all'?`All<small>${total} items</small>`:`${v}<small>random</small>`;
+      b.onclick=()=>{ N=k; try{localStorage.setItem(NKEY,k);}catch(e){} sfx.tick(); drawOpts(); };
+      o.appendChild(b);
+    });
+  }
+  function showStart(){
+    B=null; ov.classList.remove('choose');
+    $('#blStart').style.display=''; $('#blMain').style.display='none';
+    $('#blCount').style.display='none'; $('#blBarW').style.display='none'; $('#blNew').style.display='none';
+    drawOpts();
+  }
+  function open(){ ov.classList.add('show'); document.body.style.overflow='hidden'; if(!B) showStart(); }
+  function close(){ ov.classList.remove('show'); document.body.style.overflow=''; }
+
+  /* --- game --- */
+  function startGame(){
+    const ids=shuffle(allItems().map(x=>x.id));
+    const n=N==='all'?ids.length:Math.min(+N,ids.length);
+    B={order:ids.slice(0,n), extra:ids.slice(n), i:0, phase:'hidden',
+       tiers:state.tiers.map(t=>({id:t.id,label:t.label,color:t.color,items:[]}))};
+    $('#blStart').style.display='none'; $('#blMain').style.display='';
+    $('#blCount').style.display=''; $('#blBarW').style.display=''; $('#blNew').style.display='';
+    $('#blEnd').style.display='none'; say.classList.remove('show');
+    card.classList.remove('flip'); card.style.display='';
+    bsfx.start(); drawTiers(); setFront(); update();
+  }
+  function cur(){ return B.order[B.i]; }
+  function setFront(){ front.innerHTML=''; const d=el(cur(),'blitem'); if(d) front.appendChild(d); }
+  function drawTiers(){
+    const box=$('#blTiers'); box.innerHTML='';
+    B.tiers.forEach((t,ti)=>{
+      const r=document.createElement('div'); r.className='bl-row'; r.dataset.ti=ti;
+      r.innerHTML=`<div class="bl-lab" style="background:${t.color}">${esc(t.label)}</div><div class="bl-items"></div>`;
+      t.items.forEach(id=>{ const m=el(id,'bl-mini'); if(m){ m.style.animation='none'; r.lastChild.appendChild(m); } });
+      r.onclick=()=>place(ti);
+      box.appendChild(r);
+    });
+  }
+  function update(){
+    const tot=B.order.length, done=B.phase==='done';
+    $('#blNow').textContent=done?tot:Math.min(B.i+1,tot); $('#blTot').textContent=tot;
+    const placed=B.tiers.reduce((s,t)=>s+t.items.length,0);
+    $('#blBar').style.width=(tot?placed/tot*100:0)+'%';
+    ov.classList.toggle('choose',B.phase==='shown');
+    skip.style.display=B.phase==='shown'?'':'none';
+    btn.style.display=(B.phase==='hidden'||B.phase==='placed')?'':'none';
+    $('#blBackLbl').textContent=B.phase==='hidden'||B.phase==='placed'?'Tap to reveal':'';
+    if(B.phase==='hidden'){ btn.textContent=B.i===0?'Reveal the first one':'Reveal'; help.textContent='What will it be? Guess first!'; }
+    else if(B.phase==='shown'){ help.textContent='Talk about it, then tap a tier. You can\u2019t change it later!'; }
+    else if(B.phase==='placed'){ btn.textContent='Reveal the next one'; help.textContent=''; }
+    else if(B.phase==='done'){ help.textContent=''; }
+  }
+  function reveal(){
+    if(!B||(B.phase!=='hidden'&&B.phase!=='placed')) return;
+    say.classList.remove('show');
+    if(B.phase==='placed'){ B.i++; B.phase='hidden'; setFront(); }
+    B.phase='revealing'; btn.style.display='none'; help.textContent='';
+    bsfx.drum();
+    card.animate&&card.animate([{transform:'rotate(0)'},{transform:'rotate(-3deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],{duration:220,iterations:3});
+    setTimeout(()=>{ card.classList.add('flip'); },660);
+    setTimeout(()=>{ B.phase='shown'; update(); },1100);
+  }
+  function place(ti){
+    if(!B||B.phase!=='shown') return;
+    const id=cur(), t=B.tiers[ti], it=byId(id);
+    B.phase='placing'; ov.classList.remove('choose'); skip.style.display='none'; help.textContent='';
+    t.items.push(id);
+    const row=$('#blTiers').children[ti], tgt=row.querySelector('.bl-items');
+    // fly a copy of the card into the row
+    const from=front.getBoundingClientRect(), fly=document.createElement('div');
+    fly.className='bl-fly bl-front'; fly.style.cssText+=`left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center`;
+    const c=el(id,'blitem'); if(c) fly.appendChild(c);
+    document.body.appendChild(fly);
+    card.style.visibility='hidden'; card.classList.remove('flip');
+    const to=tgt.getBoundingClientRect(), last=tgt.lastElementChild;
+    const tx=(last?last.getBoundingClientRect().right+8:to.left+6)-from.left, ty=to.top+to.height/2-(from.top+from.height/2);
+    const s=Math.max(.12,74/from.width);
+    bsfx.whoosh();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ fly.style.transformOrigin='left center'; fly.style.transform=`translate(${tx}px,${ty}px) scale(${s})`; fly.style.opacity='.6'; }));
+    setTimeout(()=>{
+      fly.remove(); card.style.visibility='';
+      const m=el(id,'bl-mini'); if(m) tgt.appendChild(m);
+      row.classList.add('flash'); setTimeout(()=>row.classList.remove('flash'),600);
+      sfx.drop(ti,B.tiers.length);
+      if(ti===0){ sfx.fanfare(); confetti(); }
+      else if(ti===B.tiers.length-1&&B.tiers.length>2){ sfx.sad(); }
+      const lbl=esc(t.label);
+      say.innerHTML=`Why is <b>${esc(nm(it))}</b> in <b>${lbl}</b>? Say: <i>"I put it in ${lbl} because..."</i>`;
+      say.classList.add('show');
+      if(B.i>=B.order.length-1) finish(); else { B.phase='placed'; update(); }
+      row.scrollIntoView&&row.scrollIntoView({block:'nearest',behavior:'smooth'});
+    },600);
+  }
+  function doSkip(){
+    if(!B||B.phase!=='shown') return;
+    bsfx.skip();
+    if(B.extra.length) B.order[B.i]=B.extra.pop(); else B.order.splice(B.i,1);
+    if(B.i>=B.order.length){ card.classList.remove('flip'); finish(); return; }
+    B.phase='hidden'; card.classList.remove('flip'); update();
+    setTimeout(()=>{ setFront(); },450);
+  }
+  function finish(){
+    B.phase='done'; update();
+    card.style.display='none'; btn.style.display='none';
+    help.innerHTML='<span style="font-size:clamp(22px,3vw,30px);font-weight:900;color:var(--text)">Finished! Here is your blind tier list.</span>';
+    $('#blEnd').style.display='';
+    setTimeout(()=>{ sfx.fanfare(); confetti(); },650);
+  }
+  function endTalk(){
+    const placed=[]; B.tiers.forEach(t=>t.items.forEach(id=>placed.push({it:byId(id),t})));
+    if(!placed.length) return;
+    const p=()=>placed[Math.floor(Math.random()*placed.length)];
+    const a=p(); let b=p(); for(let k=0;k<6&&b.it===a.it;k++) b=p();
+    const A=`<b>${esc(nm(a.it))}</b>`, Bn=`<b>${esc(nm(b.it))}</b>`;
+    const f=[
+      `Which one do you want to move now? Say: <i>"I want to move ___ to ___ because..."</i>`,
+      `What surprised you? Say: <i>"I was surprised when ___ came, because..."</i>`,
+      `Was it hard to choose for ${A}? Why or why not?`,
+      `Why is ${A} in <b>${esc(a.t.label)}</b>? Use "because".`,
+      `Compare ${A} and ${Bn}. Which is better? Use "better than".`,
+      `Which tier is too full? Which one is empty? Why?`,
+      `If you could see all the items first, what would you change?`
+    ];
+    say.innerHTML=f[Math.floor(Math.random()*f.length)]; say.classList.add('show'); sfx.pop();
+  }
+  function toMain(){
+    const used=state.tiers.some(t=>t.items.length);
+    if(used&&!confirm('This replaces the list on the main board with your blind list. OK?')) return;
+    const by={}; B.tiers.forEach(t=>by[t.id]=t.items.slice());
+    const placed=new Set([].concat(...B.tiers.map(t=>t.items)));
+    state.tiers.forEach(t=>t.items=(by[t.id]||[]).filter(id=>byId(id)));
+    state.pool=allItems().map(x=>x.id).filter(id=>!placed.has(id));
+    save(); render(); close(); sfx.save(); toast('Your blind list is on the main board');
+  }
+
+  /* --- wiring --- */
+  const tb=document.querySelector('.toolbar');
+  const ob=document.createElement('button'); ob.id='btnBlind'; ob.className='blindbtn'; ob.textContent='Blind ranking';
+  ob.onclick=()=>{ sfx.pop(); open(); };
+  tb.insertBefore(ob,tb.firstChild);
+  $('#blGo').onclick=startGame;
+  $('#blExit').onclick=()=>{ sfx.back(); close(); };
+  $('#blBack').onclick=()=>{ sfx.back(); close(); showStart(); };
+  $('#blNew').onclick=()=>{ if(B&&B.phase!=='done'&&B.tiers.some(t=>t.items.length)&&!confirm('Start a new blind game?')) return; sfx.swish(); showStart(); };
+  $('#blAgain').onclick=()=>{ sfx.swish(); showStart(); };
+  $('#blTalk').onclick=endTalk;
+  $('#blToMain').onclick=toMain;
+  btn.onclick=reveal; card.onclick=()=>{ if(B&&(B.phase==='hidden'||B.phase==='placed')) reveal(); };
+  skip.onclick=doSkip;
+  document.addEventListener('keydown',e=>{
+    if(!ov.classList.contains('show')) return;
+    if(e.key==='Escape'){ close(); return; }
+    if(!B){ if(e.key==='Enter'){ e.preventDefault(); startGame(); } return; }
+    if((e.key===' '||e.key==='Enter')&&(B.phase==='hidden'||B.phase==='placed')){ e.preventDefault(); reveal(); return; }
+    const n=parseInt(e.key,10); if(n>=1&&n<=9&&B.phase==='shown'&&n<=B.tiers.length){ e.preventDefault(); place(n-1); }
+  });
+})();
 </script>
 </body>
 </html>
