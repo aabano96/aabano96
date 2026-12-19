@@ -549,6 +549,7 @@ h1.big{font-size:clamp(30px,6vw,58px);margin:6px 0 0;text-align:center;letter-sp
 .mxb span.pic{font-size:clamp(78px,10vw,104px)}
 .gotItem span.pic{font-size:46px}
 .ooE span.pic{font-size:clamp(100px,15vw,160px)}
+#muteBtn svg{filter:invert(1)}
 </style>
 </head>
 <body>
@@ -1187,7 +1188,7 @@ function home(){
 async function go(a){
   Snd.click();
   if (a.needPlayers !== false && !P().length){ playersDialog(() => go(a)); return; }
-  if ((a.min || 1) > P().length){ alert('This game needs at least ' + a.min + ' players. Add another player under Players.'); playersDialog(() => go(a)); return; }
+  if (a.needPlayers !== false && (a.min || 1) > P().length){ alert('This game needs at least ' + a.min + ' players. Add another player under Players.'); playersDialog(() => go(a)); return; }
   clearScreen(); window.scrollTo(0, 0); GOT = [];
   const box = el('div'); $('#app').append(box);
   if (a.review !== false) await review(a.name);
