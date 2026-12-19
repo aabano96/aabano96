@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H. · B2 Speaking · Sat Dec 19 · The Hype Machine</title>
+<meta name="claude:search" content="An interactive B2 English speaking lesson about how pop culture hits go viral: a toy, an animated film, a video game and a streaming musical. Word bank, matching and gap-fill games, a timed quiz show with streaks, a describing game, case files with sentence frames, Hit or Flop, Take a Side and an investor pitch game, with sound effects, timers and a scoreboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#17141a;--mute:#5b5560;--card:#f6f2f1;--line:#e4dcda;--red:#d9241c;--teal:#0d6e6a;--pink:#ff4f8b;--ok:#137a3b;--bad:#b3261e;--soft:rgba(255,255,255,.14)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141113;--ink:#f3eef0;--mute:#b5adb3;--card:#211c1f;--line:#3a3236;--teal:#3fb8ae;--ok:#53d38a;--bad:#ff7b72;--soft:rgba(0,0,0,.18)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141113;--ink:#f3eef0;--mute:#b5adb3;--card:#211c1f;--line:#3a3236;--teal:#3fb8ae;--ok:#53d38a;--bad:#ff7b72;--soft:rgba(0,0,0,.18)}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+p{margin:.3em 0 .8em}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--card)}
+button:focus-visible,.tile:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button.main:hover{filter:brightness(1.08)}
+button.small{min-height:36px;padding:4px 12px;font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:8px}
+.bar button{border-color:var(--bg);background:transparent;color:var(--bg);min-height:38px;padding:4px 12px}
+.bar button:hover{background:var(--soft)}
+.brand{font-weight:800;font-size:18px;margin-right:auto}
+.clock{display:flex;gap:6px;align-items:center}
+.clock b{font-variant-numeric:tabular-nums;font-size:20px;min-width:5.2ch;text-align:right}
+.score{display:flex;gap:6px;align-items:center}
+.score span{font-weight:800;font-variant-numeric:tabular-nums}
+.pl{display:flex;align-items:center;gap:4px;padding:2px 4px 2px 10px;border-radius:12px;background:var(--soft)}
+.pl.flash{animation:fl .6s}
+@keyframes fl{50%{background:var(--pink)}}
+/* hero */
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:36px}
+.hero p{font-size:18px;max-width:36em;opacity:.95}
+.hero svg{width:100%;max-height:300px}
+.route{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.route span{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:200px}}
+/* home grid */
+.group{padding-block:22px 6px}
+.group h3{color:var(--mute);font-size:15px;font-weight:600;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:18px;background:var(--card);border:2px solid transparent;cursor:pointer;min-height:150px;position:relative}
+.tile:hover{border-color:var(--red)}
+.tile b{font-size:20px;font-weight:800;line-height:1.15}
+.tile i{font-style:normal;color:var(--mute);font-size:15px}
+.tile .mins{margin-top:auto;font-size:13px;font-weight:600;color:var(--teal)}
+.tile.done::after{content:"✓ done";position:absolute;top:14px;right:14px;font-size:12px;font-weight:800;color:#fff;background:#0d6e6a;padding:2px 8px;border-radius:999px}
+.tile.big{background:#0d6e6a;color:#fff}.tile.big i,.tile.big .mins{color:#e6fffb}
+/* activity */
+.act{padding-block:24px 60px}
+.acthead{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;border-bottom:4px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.acthead small{color:var(--mute);font-weight:600}
+.panel{background:var(--card);border-radius:18px;padding:18px;margin-bottom:16px}
+.stage{background:var(--red);color:#fff;border-radius:20px;padding:28px;font-size:clamp(22px,3.4vw,34px);font-weight:800;line-height:1.2;min-height:140px;display:flex;align-items:center}
+.stage.teal{background:#0d6e6a}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.qs,ul.qs{padding-left:1.3em;margin:.4em 0}
+ol.qs li,ul.qs li{margin:.45em 0}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--pink);color:#fff}
+.note{color:var(--mute);font-size:14px}
+/* timer */
+.timer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px}
+.timer .t{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;min-width:4ch}
+.timer .t.end{color:var(--bad)}
+.timer audio{height:36px;max-width:220px}
+.timer .msg{font-size:13px;color:var(--mute);flex-basis:100%}
+.timer button.sel{background:var(--ink);color:var(--bg)}
+/* word bank */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.word{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:16px;padding:14px 16px;border:2px solid transparent}
+.word:hover{border-color:var(--red)}
+.word:focus-visible{outline:3px solid var(--pink)}
+.word b{font-size:19px;display:block}
+.word .pos{font-size:13px;color:var(--mute)}
+.word .more{display:none;margin-top:8px;font-size:15px}
+.word.open{border-color:var(--teal)}
+.word.open .more{display:block}
+.zh{color:var(--teal);font-weight:600}
+body.nozh .zh{display:none}
+.ex{font-style:italic}
+.you{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-weight:600}
+/* match */
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.match button{text-align:left;border-width:2px;font-weight:600}
+.match button.pick{background:var(--ink);color:var(--bg)}
+.match button.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}
+.opts button.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.bad{border-color:var(--bad);color:var(--bad)}
+.blank{display:inline-block;min-width:6em;border-bottom:3px solid #fff}
+/* cases */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.fact{font-size:17px}
+.verdict{font-weight:800;font-size:18px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--teal);flex:none}
+.inv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.inv .panel{margin:0;background:var(--bg);border:2px solid var(--line)}
+.deal{color:var(--ok);font-weight:800}.out{color:var(--bad);font-weight:800}
+.qbar{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 12px}.qbar div{height:100%;width:100%;background:var(--pink);transition:width 1s linear}
+.big-num{font-size:44px;font-weight:800;line-height:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <div class="brand">The Hype Machine <small style="font-weight:600;opacity:.75">H. · B2 Speaking · Sat Dec 19</small></div>
+  <button id="homeBtn" type="button">Home</button><a href="/" style="color:inherit;font-size:14px;font-weight:600">All lessons</a>
+  <div class="clock" title="Lesson clock (90 minutes)">
+    <b id="clk">90:00</b>
+    <button id="clkGo" type="button" class="small">Start</button>
+    <button id="clkReset" type="button" class="small">Reset</button>
+  </div>
+  <div class="score" id="score"></div>
+</div></header>
+<main id="app"></main>
+
+<script>
+{
+/* ---------- data ---------- */
+const P = ["Teacher Alexis","H."];
+
+const WORDS = [
+ {w:"hype",pos:"noun",d:"a lot of excitement about something, often more than it deserves",s:"big excitement, often too much",ex:"There was so much hype before the game came out.",zh:"炒作、热度",q:"Have you ever bought something because of the hype? Was it worth it?"},
+ {w:"go viral",pos:"verb",d:"to spread very quickly online",s:"spread very fast online",ex:"The video went viral overnight.",zh:"爆火、刷屏",q:"What's the last thing you saw go viral?"},
+ {w:"overhyped",pos:"adjective",d:"not as good as people say",s:"not as good as people say",ex:"I think that film was overhyped.",zh:"名不副实",q:"What's the most overhyped thing you know?"},
+ {w:"trend",pos:"noun",d:"something that many people are doing or buying right now",s:"what many people are doing now",ex:"Matcha drinks are a big trend this year.",zh:"潮流、趋势",q:"What's a trend at your school or in your city right now?"},
+ {w:"fad",pos:"noun",d:"something that is popular for only a short time",s:"popular for only a short time",ex:"Fidget spinners were just a fad.",zh:"一阵风的潮流",q:"Which trend right now do you think is just a fad?"},
+ {w:"fan base",pos:"noun",d:"all the fans of a person, band, game or show",s:"all the fans of something",ex:"The band has a huge fan base in Asia.",zh:"粉丝群体",q:"Which singer or game has the biggest fan base where you live?"},
+ {w:"mainstream",pos:"adjective",d:"liked or used by most ordinary people",s:"liked by most people",ex:"Anime is now totally mainstream.",zh:"主流",q:"What used to be strange but is now mainstream?"},
+ {w:"niche",pos:"adjective",d:"liked by only a small group of people",s:"for a small group of people",ex:"It's a niche hobby, but I love it.",zh:"小众",q:"What's your most niche interest?"},
+ {w:"limited edition",pos:"noun",d:"a product that is only made in small numbers",s:"only a few are made",ex:"The limited edition sneakers sold out in minutes.",zh:"限量版",q:"Would you queue for a limited edition product? What would it be?"},
+ {w:"sold out",pos:"adjective",d:"none left to buy",s:"nothing left to buy",ex:"The concert was sold out in ten minutes.",zh:"售罄",q:"Have you ever wanted something that was sold out?"},
+ {w:"scalper",pos:"noun",d:"someone who buys tickets or products and sells them again for much more money",s:"buys things, resells them for much more",ex:"Scalpers were selling the tickets for five times the price.",zh:"黄牛",q:"Should scalpers be stopped? How?"},
+ {w:"sequel",pos:"noun",d:"the next film, book or game that continues the story",s:"the next part of a story",ex:"The sequel was better than the first film.",zh:"续集",q:"Which sequel was better than the original?"},
+ {w:"box office",pos:"noun",d:"the money a film makes from cinema tickets",s:"money a film makes in cinemas",ex:"The film was a huge box office hit.",zh:"票房",q:"What was the last film you saw in the cinema?"},
+ {w:"word of mouth",pos:"noun",d:"when people tell their friends about something, not ads",s:"friends telling friends",ex:"The café became popular through word of mouth.",zh:"口碑",q:"Do you trust your friends more than ads? Why?"},
+ {w:"flop",pos:"noun / verb",d:"a big failure, especially one that loses money",s:"a big failure",ex:"The new phone was a flop. Nobody bought it.",zh:"扑街、失败",q:"Why do some big films flop?"},
+ {w:"brand collab",pos:"noun",d:"when two brands make a product together",s:"two brands making something together",ex:"The coffee and cartoon collab sold out fast.",zh:"联名",q:"What's the best brand collab you've seen?"}
+];
+
+const GAPS = [
+ ["After a famous singer posted a photo with it, the toy ___ almost overnight.","went viral"],
+ ["The concert tickets were ___ in ten minutes.","sold out"],
+ ["___ bought the tickets and sold them for five times the price.","Scalpers"],
+ ["Only 500 were made. It's a ___.","limited edition"],
+ ["The film opened quietly, but good ___ made it a big hit.","word of mouth"],
+ ["Everyone says it's amazing, but I think it's ___.","overhyped"],
+ ["The second film, the ___, made even more money.","sequel"],
+ ["Nobody bought the new phone. It was a total ___.","flop"],
+ ["Fidget spinners were just a ___. Nobody plays with them now.","fad"],
+ ["The film made over two billion dollars at the ___.","box office"],
+ ["Anime used to be niche, but now it's completely ___.","mainstream"],
+ ["The band has a huge ___ in Southeast Asia.","fan base"],
+ ["The coffee shop and the cartoon did a ___ together.","brand collab"],
+ ["There was so much ___ before the game came out.","hype"]
+];
+
+const TAKES = [
+ "Movies are better at the cinema than at home.",
+ "Video games are better than films.",
+ "Blind boxes are fun because you don't know what you'll get.",
+ "Famous people make everything popular.",
+ "Old songs are better than new songs.",
+ "Sequels are never as good as the first film.",
+ "If everyone likes something, it's probably boring.",
+ "It's OK to pay more for a limited edition.",
+ "Short videos are better than long films.",
+ "A good ad is more important than a good product.",
+ "Chinese films will be more popular than Hollywood films one day.",
+ "Spoilers don't ruin a film."
+];
+const TAKE_PHRASES = ["I agree, because...","I don't agree. I think...","It depends on...","In my opinion,...","For example,...","That's true, but..."];
+
+const TABOO = [
+ ["blind box",["box","surprise","toy"]],["scalper",["ticket","sell","price"]],["Labubu",["doll","Pop Mart","monster"]],
+ ["bubble tea",["drink","pearls","milk"]],["sequel",["second","film","part"]],["hype",["excited","popular","expect"]],
+ ["Netflix",["watch","online","films"]],["merch",["T-shirt","fans","buy"]],["influencer",["social media","famous","post"]],
+ ["box office",["cinema","money","ticket"]],["fad",["trend","short","popular"]],["sold out",["none","buy","left"]],
+ ["go viral",["spread","internet","fast"]],["fan",["love","idol","follow"]],["red carpet",["red","celebrity","walk"]],
+ ["cosplay",["costume","dress","character"]],["playlist",["songs","list","music"]],["queue",["wait","line","people"]],
+ ["Wukong",["monkey","king","game"]],["livestream",["live","video","sell"]]
+];
+
+const CASES = [
+ {k:"Labubu",title:"Labubu: the toy everyone wanted",
+  facts:["Labubu is a little monster toy with sharp teeth. A Chinese company, Pop Mart, sells it.",
+         "Most Labubu toys come in blind boxes, so you don't know which one you'll get.",
+         "In 2024 and 2025 it went viral around the world after K-pop star Lisa of BLACKPINK was seen with one. People queued for hours, and scalpers sold them for much more money.",
+         "In June 2025, a life-size Labubu sold at an auction in Beijing for over US$150,000."],
+  words:"go viral · scalper · limited edition · sold out · fad",
+  frames:["I think it went viral because...","I would / wouldn't buy one because...","US$150,000 is... because..."],
+  qs:["Why do people like blind boxes?","Why did Labubu go viral? Was it the design, the famous fans or the queues?","Is it crazy to pay US$150,000 for a toy? Why?","Will people still love Labubu in five years, or is it a fad?"],
+  ch:"In 60 seconds, explain Labubu to someone who has never seen it. Use three words from the word bank.",t:60},
+ {k:"Ne Zha 2",title:"Ne Zha 2: a Chinese film breaks records",
+  facts:["Ne Zha 2 is a Chinese animated film. It's based on a hero from Chinese myths.",
+         "It came out at Chinese New Year 2025.",
+         "In February 2025 it beat Inside Out 2 and became the animated film that made the most money ever: over US$2 billion.",
+         "Most of the money came from cinemas in China."],
+  words:"box office · sequel · word of mouth · mainstream · hype",
+  frames:["I think it was so popular because...","If Hollywood made it, they would...","My favourite animated film is... because..."],
+  qs:["Why do you think so many people in China watched it?","Have you seen it, or a film like it? What did you think?","Hollywood wants to remake it. Good idea or bad idea?","Which Chinese story would make a great film?"],
+  ch:"You have 90 seconds to sell Ne Zha 2 to a friend who doesn't want to see it.",t:90},
+ {k:"Wukong",title:"Black Myth: Wukong: a game the world played",
+  facts:["Black Myth: Wukong is an action game made by Game Science, a company in Hangzhou.",
+         "The story comes from the famous Chinese book Journey to the West.",
+         "It came out in August 2024 and sold about 10 million copies in its first three days. That's one of the fastest starts ever for a game.",
+         "After playing it, many people outside China wanted to learn about Journey to the West."],
+  words:"hype · go viral · fan base · sequel · mainstream",
+  frames:["It sold so fast because...","Games are / aren't better than books because...","If I made a game, it would be about..."],
+  qs:["Give three reasons why it sold so fast.","Can a game teach you about history or old stories? How?","What's your favourite game? Why do you like it?","Should parents worry about how much time kids spend on games?"],
+  ch:"Talk for 60 seconds about your favourite game, film or show. Say why other people should try it.",t:60},
+ {k:"KPop Demon Hunters",title:"KPop Demon Hunters: a hit about K-pop",
+  facts:["KPop Demon Hunters is a 2025 animated musical on Netflix. It's about a K-pop girl group who secretly fight demons.",
+         "A Hollywood studio, Sony Pictures Animation, made it.",
+         "It became the most popular Netflix film ever, and its song Golden went to No. 1 in the US charts.",
+         "The film is American, but it uses Korean music, food, fashion and stories."],
+  words:"mainstream · word of mouth · fan base · brand collab · trend",
+  frames:["I think it was popular because...","An American company made it, so...","A C-pop version would need..."],
+  qs:["Why do you think so many people watched it?","An American studio made a film about Korean culture. Is that OK?","Could a film about C-pop be as popular? What would it need?","Do you listen to K-pop or C-pop? Who?"],
+  ch:"Give a 60-second review of a film or show you loved. Say what was good and what wasn't.",t:60}
+];
+const CASE_FINAL = ["Put the four hits in order: which is the most impressive?","Which one will people still talk about in ten years?","Which one would you most like to be part of: make the toy, the film, the game or the song?"];
+
+const PITCHES = [
+ ["Zodiac Office Workers","Blind-box toys of the twelve zodiac animals, all working boring office jobs."],
+ ["Wukong: The Musical","A big stage musical of Journey to the West in New York."],
+ ["The Mooncake Burger","A special burger sold at a US fast-food chain for Mid-Autumn Festival."],
+ ["AI Pop Group","A C-pop girl group. All the singers are made by AI."],
+ ["Bubble Tea Theme Park","A theme park where every ride and restaurant is about bubble tea."],
+ ["Hollywood Ne Zha","A Hollywood remake of Ne Zha with a famous American actor."],
+ ["Dumpling Battle","A free phone game where 100 dumplings fight to be the last one left."],
+ ["Silent Concert","A concert where everyone listens on headphones, so tickets are half price."],
+ ["Panda Sneakers","Limited edition sneakers that look like pandas. Only 1,000 pairs."],
+ ["Homework Robot","A cute desk robot that checks your homework and tells jokes."]
+];
+const TWISTS = ["A huge celebrity posts it online.","The celebrity in the ads has a scandal.","Scalpers buy everything on day one.","Cheap copies appear on Taobao in one week.","Critics hate it, but fans love it.","It becomes a meme, and people laugh at it.","A rival sells the same thing, cheaper.","It sells out, and the next batch is six months away."];
+
+const DEVIL = [
+ "Blind boxes are like gambling. Kids shouldn't buy them.",
+ "Hype is more important than quality.",
+ "Scalpers are just smart business people.",
+ "There are too many sequels and remakes.",
+ "Famous people in ads are a waste of money.",
+ "Fans should never pay more than the normal price.",
+ "Video games are good for teenagers.",
+ "Short videos are making people bored of long films."
+];
+const DEVIL_PHRASES = ["I think... because...","On the other hand,...","That's a good point, but...","For example,...","I don't think that's true, because...","So, in the end,..."];
+
+const PRODUCTS = ["a blind-box toy","a phone game","a bubble tea brand","a T-shirt collab","a themed café","a virtual pop star","an animated film","a board game"];
+const MARKETS = ["teenagers in the US","young people in Southeast Asia","families in Europe","university students in China","kids in Japan","office workers in Shanghai"];
+const PTWISTS = ["It must be based on a Chinese story.","Your budget is only ¥50,000.","No famous people in the ads.","You have only 30 days.","It must also be fun for parents.","It must be good for the planet."];
+const PENNY = ["How much does it cost to make?","How much will you sell it for?","Who will buy it? Describe one customer.","What's different about it?","What happens when people get bored of it?","How will you stop people copying it?"];
+const REX = ["How will it go viral?","Which famous person would you choose, and why?","Tell me your craziest ad idea!","Sell it to me in one sentence. Go!","Can you sell a million in one year?","Why will people queue for it?"];
+const PITCH_FRAME = [["Hello","Say hello and say the name of your product."],["The idea","What is it? Who is it for?"],["Why it's cool","What makes it different?"],["Going viral","How will people hear about it?"],["The money","How much will it cost? How many will you sell?"],["The ask","\"I want ¥___ for ___% of my company.\""]];
+const PITCH_PHRASES = ["Our product is...","It's perfect for...","It's different because...","People will share it because...","We want ¥___ for ___% of the company.","Good question. I think..."];
+
+const SAYBETTER = ["I said my opinion in the first sentence.","I gave a reason (because...).","I gave an example (for example...).","I used a new word from today.","I didn't stop for a long time."];
+
+const QUIZ = [
+ {q:"Which company sells Labubu toys?",a:"Pop Mart",o:["Disney","Nintendo"]},
+ {q:"Which star helped Labubu go viral around the world?",a:"Lisa of BLACKPINK",o:["Taylor Swift","Jackie Chan"]},
+ {q:"Most Labubu toys come in a...",a:"blind box",o:["glass bottle","birthday cake"]},
+ {q:"In 2025, a life-size Labubu sold at auction for over...",a:"US$150,000",o:["US$1,500","US$15 million"]},
+ {q:"Ne Zha 2 is the animated film that made the most money ever. About how much?",a:"Over US$2 billion",o:["About US$200 million","About US$20 billion"]},
+ {q:"Which film did Ne Zha 2 beat to take the record?",a:"Inside Out 2",o:["Frozen","Kung Fu Panda"]},
+ {q:"Black Myth: Wukong comes from which famous book?",a:"Journey to the West",o:["Romance of the Three Kingdoms","Water Margin"]},
+ {q:"About how many copies did Wukong sell in its first three days?",a:"10 million",o:["100,000","1 billion"]},
+ {q:"Where is Game Science, the company that made Wukong?",a:"Hangzhou",o:["Tokyo","Los Angeles"]},
+ {q:"Who made KPop Demon Hunters?",a:"A Hollywood studio",o:["A Korean TV channel","A Chinese game company"]},
+ {q:"KPop Demon Hunters' song Golden went to No. 1 in...",a:"the US charts",o:["only Korea","only Japan"]},
+ {q:"Someone buys tickets and sells them for much more money. They are a...",a:"scalper",o:["fan","sequel"]},
+ {q:"Something popular for only a short time is a...",a:"fad",o:["fan base","box office"]},
+ {q:"Nobody bought it. It was a...",a:"flop",o:["hit","collab"]},
+ {q:"Two brands make a product together. It's a...",a:"brand collab",o:["sequel","scalper"]},
+ {q:"Friends telling friends about a film is...",a:"word of mouth",o:["box office","hype"]}
+];
+
+/* ---------- state ---------- */
+let S = {scores:{"Teacher Alexis":0,"H.":0},visited:{},left:5400};
+const KEY="hypeMachine_b2_h_v1";
+function load(d){
+  if(d&&d.scores){S=Object.assign(S,d);return}
+  try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.scores)S=Object.assign(S,x)}catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+window.claude?.hot?.snapshot?.(()=>S);
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const app=$("app");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+function deck(arr){let d=[];return()=>{if(!d.length)d=shuffle(arr);return d.pop()}}
+let ac=null;
+function tone(fs,len=.12,type="sine"){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;fs.forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len);t+=len*.9})}catch(e){}}
+const yes=()=>tone([660,880,1100]),no=()=>tone([220,180],.16,"triangle"),ding=()=>tone([880,660,880,660],.18);
+function addScore(p,d){S.scores[p]=Math.max(0,S.scores[p]+d);save();drawScore();const el=$("pl-"+p);if(el){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}}
+function drawScore(){
+  $("score").innerHTML=P.map(p=>`<div class="pl" id="pl-${p}">${p} <span>${S.scores[p]}</span><button type="button" class="small" data-sc="${p}" data-d="1" aria-label="Add a point to ${p}">+1</button><button type="button" class="small" data-sc="${p}" data-d="-1" aria-label="Take a point from ${p}">−</button></div>`).join("");
+}
+$("score").addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(b)addScore(b.dataset.sc,+b.dataset.d)});
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+
+/* speaking timer + recorder */
+function timer(el,def=60,opts={}){
+  const lens=opts.lens||[30,60,90,120];
+  el.className="timer";
+  el.innerHTML=`<span class="t">${fmt(def)}</span>${lens.map(s=>`<button type="button" class="small ${s===def?"sel":""}" data-len="${s}">${s<60?s+"s":fmt(s)}</button>`).join("")}<button type="button" class="main small" data-go>Start</button><button type="button" class="small" data-rec>Record</button><span class="msg" hidden></span>`;
+  let len=def,left=def,iv=null,rec=null,chunks=[];
+  const t=el.querySelector(".t"),go=el.querySelector("[data-go]"),rb=el.querySelector("[data-rec]"),msg=el.querySelector(".msg");
+  const show=()=>{t.textContent=fmt(left);t.classList.toggle("end",left===0)};
+  const stop=()=>{clearInterval(iv);iv=null;go.textContent="Start"};
+  el.addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.len){stop();len=left=+b.dataset.len;el.querySelectorAll("[data-len]").forEach(x=>x.classList.toggle("sel",x===b));show()}
+    if(b.hasAttribute("data-go")){
+      if(iv){stop();return}
+      if(left===0)left=len;
+      go.textContent="Pause";tone([520],.08);
+      iv=setInterval(()=>{left--;show();if(left<=0){stop();ding();opts.onEnd&&opts.onEnd()}},1000);
+    }
+    if(b.hasAttribute("data-rec"))toggleRec();
+  });
+  async function toggleRec(){
+    if(rec&&rec.state==="recording"){rec.stop();return}
+    try{
+      const st=await navigator.mediaDevices.getUserMedia({audio:true});
+      chunks=[];rec=new MediaRecorder(st);
+      rec.ondataavailable=e=>chunks.push(e.data);
+      rec.onstop=()=>{st.getTracks().forEach(x=>x.stop());rb.textContent="Record again";const old=el.querySelector("audio");if(old)old.remove();const a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));rb.after(a);msg.hidden=false;msg.textContent="Play it back. What would you say better the second time?"};
+      rec.start();rb.textContent="Stop recording";msg.hidden=false;msg.textContent="Recording... (it stays on this device)";
+    }catch(e){msg.hidden=false;msg.textContent="Recording isn't allowed in this view. Open the saved HTML file in Safari or Chrome to record."}
+  }
+  return {set(s){stop();len=left=s;el.querySelectorAll("[data-len]").forEach(x=>x.classList.toggle("sel",+x.dataset.len===s));show()},start(){if(!iv)go.click()},stop};
+}
+function checklist(items,cls=""){return `<div class="check ${cls}">${items.map((x,i)=>`<label><input type="checkbox" data-i="${i}"> <span>${x}</span></label>`).join("")}</div>`}
+const chips=a=>`<div class="chips">${a.map(x=>`<span>${x}</span>`).join("")}</div>`;
+
+/* ---------- activities ---------- */
+const ACTS = [
+ {id:"warmup",g:"Start here",title:"Hot Takes",mins:6,i:"Quick opinions: agree, disagree or \"it depends\". One reason, one example.",r:warmup},
+ {id:"words",g:"Start here",title:"Word Bank",mins:10,i:"16 useful words for talking about hits, hype and fans.",r:words},
+ {id:"match",g:"Word games",title:"Match Up",mins:6,i:"Pair each word with its meaning, six at a time.",r:match},
+ {id:"gaps",g:"Word games",title:"Fill the Gap",mins:6,i:"Pick the word that completes each sentence.",r:gaps},
+ {id:"quiz",g:"Word games",title:"Quiz Show",mins:8,i:"12 seconds per question. Get a streak for bonus points, or the teacher steals them!",r:quiz},
+ {id:"taboo",g:"Word games",title:"Say It Without Saying It",mins:8,i:"Describe the word without using the banned words.",r:taboo},
+ {id:"cases",g:"Speaking",title:"Case Files",mins:15,i:"Four real hits from 2024 and 2025. Why did they work?",r:cases},
+ {id:"hitflop",g:"Speaking",title:"Hit or Flop?",mins:10,i:"Guess which made-up products will win, then face a twist.",r:hitflop},
+ {id:"devil",g:"Speaking",title:"Take a Side",mins:8,i:"Spin a statement and argue the side you get.",r:devil},
+ {id:"investor",g:"Big game",title:"The Investor Room",mins:15,i:"Pitch your product to three investors. Can you get a deal?",r:investor,big:1},
+ {id:"wrap",g:"Wrap-up",title:"Wrap-up",mins:5,i:"Final scores and a quick word check.",r:wrap}
+];
+
+
+let actT=null;
+function go(id){
+  clearInterval(actT);
+  const a=ACTS.find(x=>x.id===id);
+  if(!a){home();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}return}
+  S.visited[id]=1;save();
+  app.innerHTML=`<section class="act wrap"><div class="acthead"><div><small>${a.g}</small><h2>${a.title}</h2></div><small>Planned ${a.mins} min · in this activity <b id="actT">0:00</b></small></div><div id="body"></div><div class="row"><button type="button" data-home>Back to home</button></div></section>`;
+  let s=0;actT=setInterval(()=>{s++;const el=$("actT");if(el)el.textContent=fmt(s)},1000);
+  a.r($("body"));
+  window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+}
+function home(){
+  clearInterval(actT);
+  const groups=[...new Set(ACTS.map(a=>a.g))];
+  app.innerHTML=`<section class="hero"><div class="wrap"><div>
+    <h1>The Hype Machine</h1>
+    <p>How do toys, films, games and songs become huge hits? Learn the words, play the games and make your own hit.</p>
+    <div class="route">${ACTS.map(a=>`<span>${a.title} ${a.mins}′</span>`).join("")}</div>
+   </div>${heroArt()}</div></section>
+   <div class="wrap">${groups.map(g=>`<section class="group"><h3>${g}</h3><div class="grid">${ACTS.filter(a=>a.g===g).map(a=>`<button type="button" class="tile ${a.big?"big":""} ${S.visited[a.id]?"done":""}" data-go="${a.id}"><b>${a.title}</b><i>${a.i}</i><span class="mins">${a.mins} min</span></button>`).join("")}</div></section>`).join("")}
+   <p class="note" style="margin:24px 0 40px">Open the activities in any order. Your scores and ticks stay saved in this browser. <button type="button" class="small" id="resetAll">Reset scores and ticks</button></p></div>`;
+  const r=$("resetAll");r.onclick=()=>{if(r.dataset.sure){S.scores={"Teacher Alexis":0,"H.":0};S.visited={};save();drawScore();home()}else{r.dataset.sure=1;r.textContent="Tap again to reset"}};
+}
+function heroArt(){return `<svg viewBox="0 0 420 300" role="img" aria-label="A mystery blind box, a cinema ticket and a game controller">
+ <g transform="translate(120 40)">
+  <polygon points="90,0 180,40 90,80 0,40" fill="#ff4f8b"/>
+  <polygon points="0,40 90,80 90,190 0,150" fill="#fff"/>
+  <polygon points="180,40 90,80 90,190 180,150" fill="#f3d2cf"/>
+  <polygon points="90,0 112,10 22,50 0,40" fill="#fff" opacity=".55"/>
+  <text x="45" y="138" font-family="Sora,sans-serif" font-weight="800" font-size="64" fill="#d9241c" text-anchor="middle">?</text>
+  <text x="135" y="138" font-family="Sora,sans-serif" font-weight="800" font-size="56" fill="#d9241c" text-anchor="middle" opacity=".7">?</text>
+ </g>
+ <g transform="translate(14 150) rotate(-12)">
+  <rect width="150" height="70" rx="10" fill="#ffd9e6"/>
+  <circle cx="0" cy="35" r="11" fill="#d9241c"/><circle cx="150" cy="35" r="11" fill="#d9241c"/>
+  <line x1="112" y1="8" x2="112" y2="62" stroke="#d9241c" stroke-width="3" stroke-dasharray="5 5"/>
+  <text x="18" y="32" font-family="Sora,sans-serif" font-weight="800" font-size="17" fill="#17141a">ADMIT</text>
+  <text x="18" y="54" font-family="Sora,sans-serif" font-weight="800" font-size="17" fill="#17141a">ONE</text>
+ </g>
+ <g transform="translate(300 200) rotate(10)">
+  <rect width="110" height="62" rx="31" fill="#17141a"/>
+  <rect x="22" y="27" width="22" height="8" fill="#fff"/><rect x="29" y="20" width="8" height="22" fill="#fff"/>
+  <circle cx="80" cy="24" r="7" fill="#ff4f8b"/><circle cx="92" cy="38" r="7" fill="#3fb8ae"/>
+ </g>
+ <g fill="#fff"><circle cx="70" cy="60" r="5"/><circle cx="380" cy="70" r="6"/><circle cx="355" cy="30" r="3"/><circle cx="40" cy="110" r="3"/></g>
+</svg>`}
+
+function warmup(el){
+  const next=deck(TAKES);
+  el.innerHTML=`<div class="stage" id="take"></div>
+  <div class="row"><button type="button" class="main" id="nt">Next take</button><span class="note">Answer in 30 seconds: agree, disagree or it depends, with one reason and one example.</span></div>
+  <div id="tm"></div>
+  <div class="panel"><h3>Useful phrases</h3>${chips(TAKE_PHRASES)}</div>`;
+  const tm=timer($("tm"),30);
+  const show=()=>{$("take").textContent=`"${next()}"`;tm.set(30)};
+  $("nt").onclick=show;show();
+}
+
+function words(el){
+  el.innerHTML=`<div class="row"><button type="button" class="main" id="rw">Random word: use it in a sentence</button><button type="button" id="openAll">Open all</button><button type="button" id="zh">Hide Chinese</button></div>
+  <div class="stage teal" id="rws" hidden></div>
+  <p class="note">Tap a card to see its meaning, an example and a question to answer.</p>
+  <div class="words">${WORDS.map((x,i)=>`<button type="button" class="word" data-w="${i}"><b>${x.w}</b><span class="pos">${x.pos}</span> <span class="zh">${x.zh}</span>
+   <div class="more"><div>${x.d}.</div><div class="ex">"${x.ex}"</div><div class="you">Your turn: ${x.q}</div></div></button>`).join("")}</div>`;
+  el.querySelectorAll(".word").forEach(b=>b.onclick=()=>b.classList.toggle("open"));
+  $("openAll").onclick=()=>{const all=[...el.querySelectorAll(".word")];const o=!all.every(b=>b.classList.contains("open"));all.forEach(b=>b.classList.toggle("open",o))};
+  $("zh").onclick=()=>{document.body.classList.toggle("nozh");$("zh").textContent=document.body.classList.contains("nozh")?"Show Chinese":"Hide Chinese"};
+  $("zh").textContent=document.body.classList.contains("nozh")?"Show Chinese":"Hide Chinese";
+  const nw=deck(WORDS);
+  $("rw").onclick=()=>{const x=nw();const s=$("rws");s.hidden=false;s.innerHTML=`${x.w}<br><small style="font-size:18px;font-weight:600">${x.q}</small>`};
+}
+
+function match(el){
+  let order=shuffle(WORDS),round=0,mistakes=0,picked=null,left=0;
+  function draw(){
+    const set=order.slice(round*6,round*6+6);
+    if(!set.length){el.innerHTML=`<div class="stage teal">All ${WORDS.length} words matched. Nice work!</div><div class="row"><button type="button" class="main" id="again">Play again</button></div>`;$("again").onclick=()=>{order=shuffle(WORDS);round=0;draw()};return}
+    mistakes=0;picked=null;left=set.length;
+    el.innerHTML=`<p>Round ${round+1} of ${Math.ceil(WORDS.length/6)}. Tap a word, then its meaning. A round with one mistake or fewer earns ${P[1]} a point.</p>
+    <div class="match"><div class="col">${shuffle(set).map(x=>`<button type="button" data-k="${x.w}">${x.w}</button>`).join("")}</div>
+    <div class="col">${shuffle(set).map(x=>`<button type="button" data-d="${x.w}">${x.s}</button>`).join("")}</div></div>
+    <p class="note" id="mm">Mistakes: 0</p>`;
+    el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{if(b.disabled)return;el.querySelectorAll("[data-k]").forEach(x=>x.classList.remove("pick"));b.classList.add("pick");picked=b});
+    el.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{
+      if(!picked||b.disabled)return;
+      if(b.dataset.d===picked.dataset.k){[b,picked].forEach(x=>{x.classList.remove("pick");x.classList.add("good");x.disabled=true});picked=null;yes();left--;
+        if(!left){const won=mistakes<=1;if(won)addScore(P[1],1);
+          const n=document.createElement("div");n.className="row";n.innerHTML=`<span class="verdict">${won?`Round cleared: +1 ${P[1]}`:"Round cleared"}</span><button type="button" class="main">Next round</button>`;el.append(n);n.querySelector("button").onclick=()=>{round++;draw()}}}
+      else{mistakes++;no();b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");$("mm").textContent="Mistakes: "+mistakes}
+    });
+  }
+  draw();
+}
+
+function gaps(el){
+  let list=shuffle(GAPS),i=0,right=0;
+  const forms=GAPS.map(g=>g[1]);
+  function draw(){
+    if(i>=list.length){el.innerHTML=`<div class="stage teal">${right} of ${list.length} right on the first try.</div><div class="row"><button type="button" class="main" id="again">Try again</button></div>`;$("again").onclick=()=>{list=shuffle(GAPS);i=0;right=0;draw()};return}
+    const [s,a]=list[i];let first=true;
+    const opts=shuffle([a,...shuffle(forms.filter(f=>f!==a)).slice(0,2)]);
+    el.innerHTML=`<p>Sentence ${i+1} of ${list.length}. First try right earns ${P[1]} a point. Then say why the other two are wrong.</p>
+    <div class="stage" id="sent">${s.replace("___",'<span class="blank">&nbsp;</span>')}</div>
+    <div class="opts">${opts.map(o=>`<button type="button" data-o="${o}">${o}</button>`).join("")}</div>
+    <div class="row" id="nx" hidden><button type="button" class="main">Next sentence</button></div>`;
+    el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{
+      if(b.dataset.o===a){b.classList.add("good");yes();if(first){right++;addScore(P[1],1)}
+        $("sent").innerHTML=s.replace("___",`<u>${a}</u>`);el.querySelectorAll("[data-o]").forEach(x=>x.disabled=true);$("nx").hidden=false}
+      else{first=false;b.classList.add("bad");b.disabled=true;no()}
+    });
+    $("nx").querySelector("button").onclick=()=>{i++;draw()};
+  }
+  draw();
+}
+
+function taboo(el){
+  const next=deck(TABOO);let who=P[1],n=0,live=false;
+  el.innerHTML=`<div class="row"><span>Describer:</span>${P.map(p=>`<button type="button" data-who="${p}" class="${p===who?"main":""}">${p}</button>`).join("")}<span class="note">The other person guesses. Each word guessed is +1 for the describer.</span></div>
+  <div class="two"><div><div class="stage" id="tw">Press Start round</div><div class="row"><button type="button" class="main" id="got" disabled>Got it! +1</button><button type="button" id="skip" disabled>Skip</button><span class="verdict" id="cnt"></span></div></div>
+  <div><div id="tm"></div><div class="panel" style="margin-top:12px"><h3>Describing phrases</h3>${chips(["It's a kind of...","You use it when...","It's the opposite of...","It sounds like...","People who... often...","Think of..."])}</div></div></div>`;
+  const tm=timer($("tm"),60,{lens:[60,90,120],onEnd(){live=false;$("got").disabled=$("skip").disabled=true;$("tw").innerHTML=`Time's up! ${n} guessed.`}});
+  const show=()=>{const [w,b]=next();$("tw").innerHTML=`${w}<br><small style="font-size:17px;font-weight:600">Don't say: ${b.join(" · ")}</small>`};
+  el.querySelectorAll("[data-who]").forEach(b=>b.onclick=()=>{who=b.dataset.who;el.querySelectorAll("[data-who]").forEach(x=>x.classList.toggle("main",x===b))});
+  const startBtn=$("tm").querySelector("[data-go]");startBtn.textContent="Start round";
+  startBtn.addEventListener("click",()=>{if(!live){live=true;n=0;$("cnt").textContent="";$("got").disabled=$("skip").disabled=false;show()}},true);
+  $("got").onclick=()=>{n++;addScore(who,1);yes();$("cnt").textContent=`${n} guessed`;show()};
+  $("skip").onclick=()=>{no();show()};
+}
+
+function cases(el){
+  el.innerHTML=`<div class="tabs">${CASES.map((c,i)=>`<button type="button" data-c="${i}">${c.k}</button>`).join("")}<button type="button" data-c="f">Compare all four</button></div><div id="case"></div>`;
+  const show=i=>{
+    el.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===String(i)));
+    const box=$("case");
+    if(i==="f"){box.innerHTML=`<div class="stage teal">The final verdict</div><div class="panel" style="margin-top:14px"><ol class="qs">${CASE_FINAL.map(q=>`<li>${q}</li>`).join("")}</ol><p class="note">Each person gives a ranking and defends it. Award a point for the most convincing case.</p></div><div id="tm"></div>`;timer($("tm"),120);return}
+    const c=CASES[i];
+    box.innerHTML=`<div class="two"><div><div class="stage">${c.title}</div><div class="panel" style="margin-top:14px">${c.facts.map(f=>`<p class="fact">${f}</p>`).join("")}<p class="note">Words to use: ${c.words}</p></div><div class="panel"><h3>Sentence starters</h3>${chips(c.frames)}</div></div>
+     <div><div class="panel"><h3>Talk about it</h3><ol class="qs">${c.qs.map(q=>`<li>${q}</li>`).join("")}</ol><p class="note">Try to give your opinion, a reason and an example in each answer.</p></div>
+     <div class="panel"><span class="tag">Speaking challenge</span><p style="font-weight:600;margin-top:8px">${c.ch}</p><div id="tm"></div></div>
+     <div class="panel"><h3>Say it better</h3><p class="note">Try the challenge again and tick what improved.</p>${checklist(SAYBETTER)}</div></div></div>`;
+    timer($("tm"),c.t);
+  };
+  el.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>show(b.dataset.c==="f"?"f":+b.dataset.c));
+  show(0);
+}
+
+function hitflop(el){
+  const next=deck(PITCHES),tw=deck(TWISTS);let v={};
+  el.innerHTML=`<div class="stage" id="hp"></div>
+  <div class="row">${P.map(p=>`<span><b>${p}:</b></span><button type="button" data-v="${p}|Hit">Hit</button><button type="button" data-v="${p}|Flop">Flop</button>`).join("")}</div>
+  <p class="note">Each person says hit or flop and gives two reasons, using today's words.</p>
+  <div class="row"><button type="button" class="main" id="tw">Reveal the market twist</button><button type="button" id="np">Next product</button></div>
+  <div class="panel" id="twist" hidden></div>
+  <div class="row"><span>Best argument this round:</span>${P.map(p=>`<button type="button" class="small" data-best="${p}">+1 ${p}</button>`).join("")}</div>`;
+  const show=()=>{const [n,d]=next();v={};$("hp").innerHTML=`${n}<br><small style="font-size:18px;font-weight:600">${d}</small>`;$("twist").hidden=true;el.querySelectorAll("[data-v]").forEach(b=>b.classList.remove("main"))};
+  el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const [p,x]=b.dataset.v.split("|");v[p]=x;el.querySelectorAll(`[data-v^="${p}|"]`).forEach(y=>y.classList.toggle("main",y===b))});
+  $("tw").onclick=()=>{const t=$("twist");t.hidden=false;ding();t.innerHTML=`<span class="tag">Twist</span><p class="verdict" style="margin-top:8px">${tw()}</p><p>Does this change your prediction? Who wants to switch, and why?</p>`};
+  $("np").onclick=show;
+  el.querySelectorAll("[data-best]").forEach(b=>b.onclick=()=>addScore(b.dataset.best,1));
+  show();
+}
+
+function devil(el){
+  const next=deck(DEVIL);
+  el.innerHTML=`<div class="stage" id="ds">Press Spin to get a statement and a side.</div>
+  <div class="row"><button type="button" class="main" id="spin">Spin</button><span class="verdict" id="sides"></span></div>
+  <div class="two"><div><div id="tm"></div><p class="note">First speaker talks for 60 seconds. The other person answers for 30 seconds. Then the first speaker gets one last reply.</p>
+  <div class="row"><span>Most convincing:</span>${P.map(p=>`<button type="button" class="small" data-best="${p}">+1 ${p}</button>`).join("")}</div></div>
+  <div class="panel"><h3>Debate phrases</h3>${chips(DEVIL_PHRASES)}</div></div>`;
+  timer($("tm"),60,{lens:[30,60,90]});
+  $("spin").onclick=()=>{tone([400,500,600,700,800],.06);const s=next();const forC=Math.random()<.5;$("ds").textContent=`"${s}"`;$("sides").textContent=`${P[1]} argues ${forC?"FOR":"AGAINST"} · ${P[0]} argues ${forC?"AGAINST":"FOR"}`};
+  el.querySelectorAll("[data-best]").forEach(b=>b.onclick=()=>addScore(b.dataset.best,1));
+}
+
+function investor(el){
+  let pitcher=P[1],brief=null;
+  const pq=deck(PENNY),rq=deck(REX);
+  el.innerHTML=`<div class="row"><span>Pitcher:</span>${P.map(p=>`<button type="button" data-pt="${p}" class="${p===pitcher?"main":""}">${p}</button>`).join("")}<span class="note" id="invnote"></span></div>
+  <div class="two"><div>
+   <div class="stage" id="brief">Spin your brief to find out what you're pitching.</div>
+   <div class="row"><button type="button" class="main" id="spinb">Spin the brief</button></div>
+   <div class="panel"><h3>1. Prepare (3 minutes)</h3><p class="note">Make notes for each step. Keep it simple.</p><ol class="qs">${PITCH_FRAME.map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join("")}</ol><div id="prep"></div></div>
+   <div class="panel"><h3>2. Pitch (2 minutes)</h3><div id="pt"></div></div>
+  </div><div>
+   <div class="panel"><h3>3. Questions from the investors</h3>
+    <div class="row"><button type="button" id="ap">Penny asks</button><button type="button" id="ar">Rex asks</button></div>
+    <p class="note">Penny is careful and wants numbers. Rex is bold and wants something huge. The human investor asks their own questions too.</p>
+    <div class="stage teal" id="q" style="min-height:90px;font-size:22px">...</div></div>
+   <div class="panel"><h3>4. Did the pitch have...</h3><p class="note">The human investor ticks what the pitch really had.</p>${checklist(PITCH_FRAME.map(x=>x[0]).concat(["Calm, clear answers to the questions"]),"pc")}</div>
+   <div class="row"><button type="button" class="main" id="dec">Investors decide</button></div>
+   <div class="inv" id="res"></div>
+   <div class="panel" style="margin-top:12px"><h3>Pitch phrases</h3>${chips(PITCH_PHRASES)}</div>
+  </div></div>`;
+  const inv=()=>P.find(p=>p!==pitcher);
+  const note=()=>$("invnote").textContent=`Investors: ${inv()}, Penny and Rex. Each deal is +2 for the pitcher.`;
+  note();
+  el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{pitcher=b.dataset.pt;el.querySelectorAll("[data-pt]").forEach(x=>x.classList.toggle("main",x===b));note();$("res").innerHTML=""});
+  timer($("prep"),180,{lens:[120,180,240]});
+  timer($("pt"),120,{lens:[60,90,120,180]});
+  $("spinb").onclick=()=>{tone([400,500,600,700,800],.06);brief=[pick(PRODUCTS),pick(MARKETS),pick(PTWISTS)];$("brief").innerHTML=`Pitch ${brief[0]} for ${brief[1]}.<br><small style="font-size:18px;font-weight:600">Catch: ${brief[2]}</small>`;$("res").innerHTML="";el.querySelectorAll(".pc input").forEach(x=>x.checked=false)};
+  $("ap").onclick=()=>{$("q").textContent="Penny: "+pq()};
+  $("ar").onclick=()=>{$("q").textContent="Rex: "+rq()};
+  $("dec").onclick=()=>{
+    const c=[...el.querySelectorAll(".pc input")].map(x=>x.checked);const n=c.filter(Boolean).length;
+    const penny=c[4]&&c[5]&&n>=5, rex=(c[0]&&c[3])||(n>=4&&Math.random()<.5);
+    const card=(name,ok,why)=>`<div class="panel"><b>${name}</b><p class="${ok?"deal":"out"}">${ok?"I'm in.":"I'm out."}</p><p class="note">${why}</p></div>`;
+    $("res").innerHTML=card("Penny",penny,penny?"The numbers and the ask were clear. I like a plan.":"I can't invest without solid numbers and a clear ask.")+
+      card("Rex",rex,rex?"I can see this blowing up. Let's go big.":"Where's the excitement? You didn't sell me the dream.")+
+      `<div class="panel"><b>${inv()}</b><p class="note">Your decision:</p><div class="row"><button type="button" class="small" id="hi">I'm in</button><button type="button" class="small" id="ho">I'm out</button></div></div>`;
+    const deals=(penny?1:0)+(rex?1:0);
+    if(deals){addScore(pitcher,deals*2);yes()}else no();
+    $("hi").onclick=()=>{addScore(pitcher,2);yes();$("hi").disabled=$("ho").disabled=true;$("hi").textContent="In: +2"};
+    $("ho").onclick=()=>{$("hi").disabled=$("ho").disabled=true};
+    $("dec").disabled=true;setTimeout(()=>{const d=$("dec");if(d)d.disabled=false},4000);
+  };
+}
+
+function quiz(el){
+  let list=shuffle(QUIZ),i=0,streak=0,right=0,iv=null;
+  const LIM=12;
+  function draw(){
+    clearInterval(iv);
+    if(i>=list.length){el.innerHTML=`<div class="stage teal">Quiz over! ${P[1]} got ${right} of ${list.length}.</div><div class="row"><button type="button" class="main" id="again">Play again</button></div>`;$("again").onclick=()=>{list=shuffle(QUIZ);i=0;streak=0;right=0;draw()};tone([523,659,784,1047],.16);return}
+    const it=list[i];const opts=shuffle([it.a,...it.o]);let left=LIM,done=false;
+    el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="verdict">Question ${i+1} of ${list.length}</span><span class="tag" id="stk">Streak: ${streak}</span></div>
+    <div class="qbar"><div id="qfill"></div></div>
+    <div class="stage" id="qq">${it.q}</div>
+    <div class="opts">${opts.map(o=>`<button type="button" data-o="${o}">${o}</button>`).join("")}</div>
+    <p class="verdict" id="qr" style="margin-top:12px"></p>
+    <div class="row" id="nx" hidden><button type="button" class="main">Next question</button><span class="note">Before you move on: say one full sentence about the answer.</span></div>`;
+    const fill=$("qfill");
+    const finish=(ok,b)=>{
+      if(done)return;done=true;clearInterval(iv);
+      el.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;if(x.dataset.o===it.a)x.classList.add("good")});
+      if(ok){streak++;right++;addScore(P[1],1);
+        if(streak%3===0){addScore(P[1],1);tone([523,659,784,1047,1319],.12);$("qr").textContent=`Correct! ${streak} in a row: bonus point for ${P[1]}!`}
+        else{yes();$("qr").textContent=`Correct! +1 ${P[1]}`}}
+      else{streak=0;if(b)b.classList.add("bad");addScore(P[0],1);no();$("qr").textContent=b?`Not quite. ${P[0]} steals the point!`:`Time's up! ${P[0]} steals the point!`}
+      $("stk").textContent="Streak: "+streak;$("nx").hidden=false;
+    };
+    el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>finish(b.dataset.o===it.a,b));
+    $("nx").querySelector("button").onclick=()=>{i++;draw()};
+    iv=setInterval(()=>{left--;if(fill)fill.style.width=(left/LIM*100)+"%";if(left<=3&&left>0)tone([440],.05);if(left<=0)finish(false,null)},1000);
+  }
+  draw();
+}
+
+function wrap(el){
+  const [a,c]=P.map(p=>S.scores[p]);
+  const lead=a===c?"It's a tie!":`${a>c?P[0]:P[1]} wins today's lesson!`;
+  const nw=deck(WORDS);
+  el.innerHTML=`<div class="two"><div class="stage">${lead}</div><div class="panel"><div class="row" style="justify-content:space-around">${P.map(p=>`<div style="text-align:center"><div class="big-num">${S.scores[p]}</div>${p}</div>`).join("")}</div></div></div>
+  <div class="two" style="margin-top:16px"><div class="panel"><h3>Talk it over</h3><ol class="qs"><li>Which new word from today do you like most? Use it in a sentence now.</li><li>Which of the four hits do you like most, and why?</li><li>What was your best answer today?</li></ol></div>
+  <div class="panel"><h3>Quick word check</h3><p class="note">Say a sentence with the word, then reveal the meaning.</p><div class="stage teal" id="qw" style="min-height:90px"></div><div class="row"><button type="button" id="rv">Reveal</button><button type="button" class="main" id="nx">Next word</button></div><p id="qd"></p></div></div>
+  <div class="panel"><h3>For next time</h3><p>Find one thing that's going viral right now (a toy, a song, a game, a drink). Next class, talk for one minute about it and why people like it. Use three words from today.</p></div>`;
+  let cur=null;
+  const show=()=>{cur=nw();$("qw").textContent=cur.w;$("qd").textContent=""};
+  $("nx").onclick=show;$("rv").onclick=()=>{$("qd").innerHTML=`${cur.d}. <span class="ex">"${cur.ex}"</span>`};
+  show();
+}
+
+/* ---------- lesson clock ---------- */
+let clk=null;
+const drawClk=()=>{$("clk").textContent=fmt(S.left)};
+$("clkGo").onclick=()=>{
+  if(clk){clearInterval(clk);clk=null;$("clkGo").textContent="Start";save();return}
+  $("clkGo").textContent="Pause";
+  clk=setInterval(()=>{S.left=Math.max(0,S.left-1);drawClk();if(S.left%15===0)save();if(S.left===0){clearInterval(clk);clk=null;$("clkGo").textContent="Start";ding()}},1000);
+};
+$("clkReset").onclick=()=>{clearInterval(clk);clk=null;S.left=5400;$("clkGo").textContent="Start";drawClk();save()};
+
+/* ---------- wiring ---------- */
+$("homeBtn").onclick=()=>go(null);
+app.addEventListener("click",e=>{
+  const t=e.target.closest("[data-go]");if(t&&t.classList.contains("tile")){go(t.dataset.go);return}
+  if(e.target.closest("[data-home]"))go(null);
+});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!["INPUT","TEXTAREA"].includes(document.activeElement?.tagName))go(null)});
+
+function start(d){load(d);drawScore();drawClk();const h=location.hash.slice(1);if(ACTS.some(a=>a.id===h))go(h);else home()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
