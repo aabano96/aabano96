@@ -550,6 +550,14 @@ h1.big{font-size:clamp(30px,6vw,58px);margin:6px 0 0;text-align:center;letter-sp
 .gotItem span.pic{font-size:46px}
 .ooE span.pic{font-size:clamp(100px,15vw,160px)}
 #muteBtn svg{filter:invert(1)}
+.whArt{width:min(100%,560px);aspect-ratio:3/2;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.whArt svg{display:block}
+.whZh{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.whZh span{background:#fef3c7;color:#92400e;border-radius:12px;padding:4px 12px;font-size:clamp(17px,2.4vw,24px);font-weight:700}
+.whZh b{color:#1f1b4d}
+.pq.bam{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.pq.bam .tile{min-width:0;overflow:hidden}
+.btn.ghost .ico svg,.sbtn .ico svg,.lgoals .ico svg,.mxb .ico svg{filter:brightness(.2)}
 </style>
 </head>
 <body>
@@ -863,7 +871,7 @@ function renderScores(){
   if (!P().length){ box.append(el('div', { id: 'emptyChip' }, 'Tap Players to add players')); return; }
   const c = cur();
   P().forEach(p => box.append(el('div', { class: 'chip' + (p === c ? ' turn' : ''), 'data-n': p.name, style: { background: colorOf(p) } },
-    p === c ? '▶ ' : '', p.name, el('b', null, String(p.score)))));
+    p === c ? '' : '', p.name, el('b', null, String(p.score)))));
 }
 
 /* ---------- sound ---------- */
@@ -1037,7 +1045,7 @@ function ask(p, opts){
             fb.style.color = '#dc2626'; fb.textContent = pick(['Oops! Try again!', 'Almost! One more try!', 'Hmm, not that one. Try again!']); }
           else { Snd.buzz(); [...grid.children].forEach(c => { if (c.dataset.o === String(q.answer)) c.classList.add('right'); });
             fb.innerHTML = ''; fb.style.color = '#dc2626';
-            fb.append(el('div', null, 'The answer is: ' + q.answer), el('button', { class: 'btn', style: { marginTop: '10px' }, onclick: () => { closeModal(); res(false); } }, 'OK ▶')); }
+            fb.append(el('div', null, 'The answer is: ' + q.answer), el('button', { class: 'btn', style: { marginTop: '10px' }, onclick: () => { closeModal(); res(false); } }, 'OK')); }
         } }, String(o));
         bt.dataset.o = String(o); grid.append(bt);
       });
@@ -1081,7 +1089,7 @@ function review(title){
     const g = el('div', { class: 'rgrid' });
     LESSON.words.forEach(w => g.append(el('div', { class: 'rcard' }, el('div', { class: 'e' }, picEl(w.pic)), el('div', { class: 'w' }, w.word),
       w.plural && w.plural !== w.word ? el('div', { class: 'p' }, 'two ' + w.plural) : '')));
-    b.append(g, el('div', { class: 'row' }, el('button', { class: 'btn go', onclick: () => { closeModal(); res(); } }, "Let's play! ▶")));
+    b.append(g, el('div', { class: 'row' }, el('button', { class: 'btn go', onclick: () => { closeModal(); res(); } }, "Let's play!")));
   }));
 }
 
@@ -1297,20 +1305,83 @@ function Lesson(root, act){
   draw();
 }
 
-/* 0b. WHO CAN HELP? rescue game ----------------------------------- */
+/* 0b. WHO CAN HELP? rescue game */
+/* ---------- Who Can Help? problem scenes (animated SVG) ---------- */
+function problemSVG(k){
+  const W = 360, H = 240, L = 'stroke="#1f1b4d" stroke-width="3" stroke-linejoin="round"';
+  const kid = (x, y, s, cos, o) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + personSVG('kid', cos || [], Object.assign({ still: true }, o || {})) + '</g>';
+  const pulse = (inner, dur) => '<g>' + inner + '<animate attributeName="opacity" values="1;.2;1" dur="' + (dur || '.8s') + '" repeatCount="indefinite"/></g>';
+  const bob = (inner, dy, dur) => '<g><animateTransform attributeName="transform" type="translate" values="0 0;0 ' + (dy || -6) + ';0 0" dur="' + (dur || '1s') + '" repeatCount="indefinite"/>' + inner + '</g>';
+  const shake = inner => '<g><animateTransform attributeName="transform" type="translate" values="-3 0;3 0;-3 0" dur=".25s" repeatCount="indefinite"/>' + inner + '</g>';
+  const flame = (x, y, s, d) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0 0 Q-22 -30 0 -70 Q8 -40 18 -50 Q30 -20 0 0 Z" fill="#f97316"><animateTransform attributeName="transform" type="scale" values="1 1;1.08 .9;.95 1.12;1 1" dur="' + (d || '.6s') + '" repeatCount="indefinite"/></path><path d="M0 0 Q-10 -18 2 -38 Q8 -20 12 -24 Q16 -8 0 0 Z" fill="#fde047"><animateTransform attributeName="transform" type="scale" values="1 1;.9 1.15;1 1" dur=".5s" repeatCount="indefinite"/></path></g>';
+  const sky = c => '<rect width="' + W + '" height="' + H + '" fill="' + (c || '#bae6fd') + '"/>';
+  const qm = (x, y, d) => '<text x="' + x + '" y="' + y + '" font-size="40" font-weight="900" fill="#7c3aed" font-family="Arial">?<animate attributeName="y" values="' + y + ';' + (y - 30) + ';' + y + '" dur="' + (d || '1.6s') + '" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.3;1" dur="' + (d || '1.6s') + '" repeatCount="indefinite"/></text>';
+  let s = '';
+  if (k === 'tooth'){
+    s = sky('#fde2e4') + kid(110, 14, .82) +
+      pulse('<circle cx="214" cy="72" r="16" fill="#f87171" opacity=".55"/><path d="M234 56l14-10M238 72h16M234 88l14 10" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>', '.6s') +
+      '<circle cx="216" cy="74" r="11" fill="#f8c9a0" ' + L + '/>' +
+      bob('<g transform="translate(290 130)"><path d="M-22 -20 q11 -12 22 0 q11 -12 22 0 q4 24 -6 44 q-6 10 -10 -6 q-2 -8 -6 0 q-4 16 -10 6 q-10 -20 -12 -44z" fill="#fff" ' + L + '/><path d="M-6 -6l6 10-6 8" stroke="#ef4444" stroke-width="3" fill="none"/></g>', -8, '.7s');
+  } else if (k === 'fire'){
+    s = sky('#fed7aa') + '<rect y="190" width="' + W + '" height="50" fill="#86efac"/><rect x="90" y="90" width="180" height="100" fill="#fef3c7" ' + L + '/><polygon points="80,92 180,30 280,92" fill="#b91c1c" ' + L + '/><rect x="160" y="130" width="40" height="60" fill="#92400e" ' + L + '/><rect x="110" y="110" width="36" height="30" fill="#fdba74" ' + L + '/><rect x="214" y="110" width="36" height="30" fill="#fdba74" ' + L + '/>' +
+      flame(128, 140, .9, '.55s') + flame(232, 140, 1, '.65s') + flame(180, 60, 1.2, '.5s') + flame(250, 92, .8, '.7s') +
+      [0, 1, 2].map(i => '<circle cx="' + (170 + i * 20) + '" cy="20" r="14" fill="#64748b" opacity=".6"><animate attributeName="cy" values="40;-20" dur="2s" begin="' + (i * .6) + 's" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2s" begin="' + (i * .6) + 's" repeatCount="indefinite"/></circle>').join('');
+  } else if (k === 'bike'){
+    s = sky() + '<rect y="190" width="' + W + '" height="50" fill="#94a3b8"/>' +
+      '<g transform="rotate(-20 110 190)"><circle cx="70" cy="180" r="26" fill="none" stroke="#1f2937" stroke-width="6"/><circle cx="150" cy="180" r="26" fill="none" stroke="#1f2937" stroke-width="6"/><path d="M70 180 L100 140 L150 180 M100 140 L130 140 L150 180 M96 128h20" stroke="#ef4444" stroke-width="6" fill="none"/></g>' +
+      '<g transform="translate(150 182) rotate(-80)">' + personSVG('kid', [], { still: true }).replace('<g>', '<g transform="scale(.7)">') + '</g>' +
+      '<rect x="248" y="182" width="30" height="12" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="2" transform="rotate(-10 263 188)"/>' +
+      '<g><animateTransform attributeName="transform" type="rotate" from="0 296 112" to="360 296 112" dur="1.6s" repeatCount="indefinite"/>' + [0, 1, 2].map(i => '<path d="M' + (296 + 26 * Math.cos(i * 2.1)) + ' ' + (112 + 14 * Math.sin(i * 2.1) - 8) + 'l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#facc15"/>').join('') + '</g>';
+  } else if (k === 'traffic'){
+    s = sky() + '<rect y="140" width="' + W + '" height="100" fill="#475569"/><path d="M0 190h360" stroke="#fde047" stroke-width="5" stroke-dasharray="24 16"/>' +
+      [[20, 150, '#ef4444'], [110, 150, '#3b82f6'], [200, 150, '#22c55e'], [290, 150, '#f59e0b'], [60, 196, '#a855f7'], [160, 196, '#ec4899'], [260, 196, '#0ea5e9']].map(([x, y, c], i) =>
+        shake('<g><rect x="' + x + '" y="' + (y - 22) + '" width="70" height="28" rx="8" fill="' + c + '" ' + L + '/><rect x="' + (x + 14) + '" y="' + (y - 38) + '" width="40" height="20" rx="6" fill="#bae6fd" ' + L + '/><circle cx="' + (x + 16) + '" cy="' + (y + 8) + '" r="8" fill="#111827"/><circle cx="' + (x + 54) + '" cy="' + (y + 8) + '" r="8" fill="#111827"/></g>')).join('') +
+      pulse('<text x="60" y="70" font-size="30" font-weight="900" fill="#ef4444" font-family="Arial">BEEP!</text><text x="230" y="50" font-size="26" font-weight="900" fill="#ef4444" font-family="Arial">BEEP!</text>', '.5s');
+  } else if (k === 'homework'){
+    s = sky('#ede9fe') + kid(120, 10, .8) + '<rect x="70" y="170" width="220" height="16" fill="#92400e" ' + L + '/><rect x="140" y="150" width="80" height="22" fill="#fff" ' + L + '/><path d="M150 158h60M150 165h40" stroke="#94a3b8" stroke-width="2"/>' + qm(90, 70) + qm(250, 60, '1.3s') + qm(280, 110, '1.9s');
+  } else if (k === 'hungry'){
+    s = sky('#fef3c7') + kid(120, 10, .8) + '<ellipse cx="180" cy="190" rx="44" ry="12" fill="#fff" ' + L + '/><path d="M136 186 Q180 230 224 186" fill="#e5e7eb" ' + L + '/>' +
+      pulse('<path d="M150 150q10 -8 20 0t20 0" stroke="#f97316" stroke-width="4" fill="none"/><text x="236" y="140" font-size="26" font-weight="900" fill="#f97316" font-family="Arial">GRRR!</text>', '.7s');
+  } else if (k === 'farm'){
+    s = sky() + '<rect y="170" width="' + W + '" height="70" fill="#86efac"/>' +
+      bob('<g transform="translate(70 120)"><ellipse cx="40" cy="40" rx="46" ry="28" fill="#fff" ' + L + '/><circle cx="20" cy="34" r="9" fill="#111827"/><circle cx="56" cy="44" r="10" fill="#111827"/><circle cx="-6" cy="22" r="18" fill="#fff" ' + L + '/><ellipse cx="-14" cy="30" rx="9" ry="7" fill="#f9a8d4"/><path d="M10 66v18M70 66v18" stroke="#1f1b4d" stroke-width="7"/></g>', -4, '1.2s') +
+      [220, 260, 300].map((x, i) => bob('<path d="M' + x + ' 210 L' + (x - 6) + ' 172 L' + (x + 6) + ' 172 Z" fill="#f97316" ' + L + '/><path d="M' + x + ' 172 l-8 -18M' + x + ' 172 l0 -20M' + x + ' 172 l8 -18" stroke="#16a34a" stroke-width="4"/>', -5, (1 + i * .3) + 's')).join('') +
+      qm(170, 80);
+  } else if (k === 'sick' || k === 'fever'){
+    s = sky('#e0f2fe') + '<rect x="40" y="150" width="280" height="40" rx="8" fill="#60a5fa" ' + L + '/><rect x="40" y="120" width="30" height="80" fill="#93c5fd" ' + L + '/>' + kid(130, 30, .6, [], { girl: k === 'sick' }) +
+      '<rect x="80" y="150" width="210" height="34" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' +
+      '<g><animateTransform attributeName="transform" type="rotate" values="-6 196 66;6 196 66;-6 196 66" dur="1s" repeatCount="indefinite"/><rect x="200" y="40" width="10" height="44" rx="5" fill="#fff" ' + L + '/><rect x="202" y="56" width="6" height="26" fill="#ef4444"/></g>' +
+      pulse('<text x="240" y="60" font-size="30" font-weight="900" fill="#ef4444" font-family="Arial">39&#176;</text>', '.8s') +
+      [0, 1, 2].map(i => '<path d="M' + (150 + i * 14) + ' 30 q4 -10 0 -16" stroke="#38bdf8" stroke-width="3" fill="none"><animate attributeName="opacity" values="0;1;0" dur="1.4s" begin="' + (i * .4) + 's" repeatCount="indefinite"/></path>').join('');
+  } else if (k === 'cat'){
+    s = sky() + '<rect y="200" width="' + W + '" height="40" fill="#86efac"/><rect x="160" y="90" width="30" height="115" fill="#92400e" ' + L + '/><circle cx="175" cy="70" r="70" fill="#22c55e" ' + L + '/><circle cx="120" cy="60" r="34" fill="#16a34a"/><circle cx="232" cy="80" r="36" fill="#16a34a"/>' +
+      '<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur=".5s" repeatCount="indefinite"/><g transform="translate(220 30)"><ellipse cx="0" cy="24" rx="20" ry="16" fill="#f97316" ' + L + '/><circle cx="0" cy="0" r="16" fill="#f97316" ' + L + '/><polygon points="-14,-8 -10,-24 -2,-12" fill="#f97316" ' + L + '/><polygon points="14,-8 10,-24 2,-12" fill="#f97316" ' + L + '/><circle cx="-6" cy="-2" r="3" fill="#1f1b4d"/><circle cx="6" cy="-2" r="3" fill="#1f1b4d"/></g></g>' +
+      pulse('<text x="262" y="30" font-size="24" font-weight="900" fill="#1f1b4d" font-family="Arial">MEOW!</text>', '.7s') + kid(30, 70, .55);
+  } else if (k === 'lost'){
+    s = sky('#cbd5e1') + [[10, 40, 60, 160, '#64748b'], [80, 70, 60, 130, '#94a3b8'], [270, 30, 80, 170, '#475569'], [210, 80, 50, 120, '#64748b']].map(([x, y, w, h, c]) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>').join('') + '<rect y="200" width="' + W + '" height="40" fill="#334155"/>' +
+      kid(120, 20, .72) + [0, 1].map(i => '<circle cx="' + (166 + i * 26) + '" cy="72" r="3" fill="#38bdf8"><animate attributeName="cy" values="72;110" dur="1s" begin="' + (i * .5) + 's" repeatCount="indefinite"/></circle>').join('') +
+      qm(60, 80) + qm(250, 70, '1.2s') + pulse('<text x="230" y="140" font-size="22" font-weight="900" fill="#1f1b4d" font-family="Arial">Mum?</text>', '1s');
+  } else if (k === 'checkteeth'){
+    s = sky('#e0f2fe') + kid(40, 20, .8) + bob('<g transform="translate(250 120) scale(2)"><path d="M-22 -20 q11 -12 22 0 q11 -12 22 0 q4 24 -6 44 q-6 10 -10 -6 q-2 -8 -6 0 q-4 16 -10 6 q-10 -20 -12 -44z" fill="#fff" ' + L + '/></g>', -6, '1.2s') +
+      [[300, 60], [210, 70], [290, 170]].map(([x, y], i) => '<path d="M' + x + ' ' + (y - 10) + 'l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#facc15"><animate attributeName="opacity" values="0;1;0" dur="1.4s" begin="' + (i * .4) + 's" repeatCount="indefinite"/></path>').join('') + qm(330, 120);
+  }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">' + s + '</svg>';
+}
+
+/* --- ----------------------------------- */
 const HELP_CASES = [
-  { pic: 'img:tooth', say: 'My tooth hurts!', job: 'dentist' },
-  { pic: 'img:fire', say: 'Help! There\u2019s a fire!', job: 'firefighter' },
-  { pic: 'img:bike', say: 'I fell off my bike. My leg hurts.', job: 'doctor' },
-  { pic: 'place:police station', say: 'There are too many cars. Who controls the traffic?', job: 'police officer' },
-  { pic: 'place:school', say: 'I don\u2019t understand my English homework.', job: 'teacher' },
-  { pic: 'place:kitchen', say: 'We are hungry at school. Who makes our lunch?', job: 'cook' },
-  { pic: 'place:farm', say: 'Who looks after the cows and the carrots?', job: 'farmer' },
-  { pic: 'place:hospital', say: 'A sick child needs help in the hospital.', job: 'nurse' },
-  { pic: 'place:fire station', say: 'A cat is in a tall tree and can\u2019t get down!', job: 'firefighter' },
-  { pic: 'place:police station', say: 'I can\u2019t find my mum in the city!', job: 'police officer' },
-  { pic: 'place:dentist\u2019s surgery', say: 'Can you check my teeth, please?', job: 'dentist' },
-  { pic: 'place:hospital', say: 'I am sick. I\u2019ve got a temperature.', job: 'doctor' }
+  { k: 'tooth', say: 'My tooth hurts!', job: 'dentist', zh: [['tooth', '\u7259\u9f7f'], ['hurts', '\u75bc']] },
+  { k: 'fire', say: 'Help! There\u2019s a fire!', job: 'firefighter', zh: [['Help!', '\u6551\u547d\uff01'], ['fire', '\u706b']] },
+  { k: 'bike', say: 'I fell off my bike. My leg hurts.', job: 'doctor', zh: [['fell off', '\u6454\u4e0b\u6765'], ['bike', '\u81ea\u884c\u8f66'], ['leg', '\u817f']] },
+  { k: 'traffic', say: 'There are too many cars! The cars can\u2019t move.', job: 'police officer', zh: [['too many', '\u592a\u591a'], ['cars', '\u6c7d\u8f66'], ['can\u2019t move', '\u52a8\u4e0d\u4e86']] },
+  { k: 'homework', say: 'I don\u2019t understand my English homework.', job: 'teacher', zh: [['understand', '\u61c2'], ['homework', '\u4f5c\u4e1a']] },
+  { k: 'hungry', say: 'We are hungry at school. Who makes our lunch?', job: 'cook', zh: [['hungry', '\u997f'], ['lunch', '\u5348\u996d']] },
+  { k: 'farm', say: 'Who looks after the cows and the carrots?', job: 'farmer', zh: [['looks after', '\u7167\u987e'], ['cows', '\u5976\u725b'], ['carrots', '\u80e1\u841d\u535c']] },
+  { k: 'sick', say: 'A sick child is in bed. She needs help.', job: 'nurse', zh: [['sick', '\u751f\u75c5'], ['child', '\u5c0f\u5b69'], ['bed', '\u5e8a']] },
+  { k: 'cat', say: 'My cat is in a tall tree. It can\u2019t get down!', job: 'firefighter', zh: [['tall', '\u9ad8'], ['tree', '\u6811'], ['get down', '\u4e0b\u6765']] },
+  { k: 'lost', say: 'I\u2019m lost! I can\u2019t find my mum.', job: 'police officer', zh: [['lost', '\u8ff7\u8def'], ['find', '\u627e\u5230'], ['mum', '\u5988\u5988']] },
+  { k: 'checkteeth', say: 'Can you check my teeth, please?', job: 'dentist', zh: [['check', '\u68c0\u67e5'], ['teeth', '\u7259\u9f7f']] },
+  { k: 'fever', say: 'I\u2019m sick. I\u2019ve got a temperature.', job: 'doctor', zh: [['sick', '\u751f\u75c5'], ['temperature', '\u53d1\u70e7']] }
 ];
 function WhoHelps(root, act){
   const list = shuffle(HELP_CASES.slice()).slice(0, 10); let i = 0, turn = 0;
@@ -1336,7 +1407,8 @@ function WhoHelps(root, act){
         body.append(el('div', { class: 'row center' }, el('button', { class: 'btn hot', onclick: () => { i++; turn++; show(); } }, 'Next ', ic('next', 20))));
       } else { tries++; b.classList.add('wrong'); b.disabled = true; Snd.buzz(); fb.textContent = 'Hmm, can a ' + j + ' help here? Try again!'; fb.classList.add('on'); }
     } }, picEl('job:' + j + (['nurse', 'dentist', 'farmer'].includes(j) ? '+girl' : '')), el('b', null, j))));
-    const scene = el('div', { class: 'whScene' }, picEl(C.pic, 'whPic'), el('div', { class: 'whSay' }, '\u201c' + C.say + '\u201d'), el('div', { class: 'whQ' }, 'Who can help?'));
+    const art = el('div', { class: 'whArt', html: problemSVG(C.k) }); const zh = el('div', { class: 'whZh' }, C.zh.map(([e, c]) => el('span', null, el('b', null, e), ' ' + c)));
+    const scene = el('div', { class: 'whScene' }, art, el('div', { class: 'whSay' }, '\u201c' + C.say + '\u201d'), zh, el('div', { class: 'whQ' }, 'Who can help?'));
     body.append(scene, grid, fb);
   }
   show();
@@ -2013,7 +2085,7 @@ function RobotBattle(root, act){
     root.innerHTML = ''; root.append(header(act));
     const info = el('div', { class: 'panel center' }, el('div', { class: 'qtext' }, 'Power-up questions'),
       el('div', { class: 'note' }, 'Each robot starts with 4 points. Every right answer = +2 points, wrong = +1. Three questions each.'));
-    const go = el('button', { class: 'btn go', style: { marginTop: '12px' } }, 'Start questions ▶'); info.append(go); root.append(info);
+    const go = el('button', { class: 'btn go', style: { marginTop: '12px' } }, 'Start questions'); info.append(go); root.append(info);
     go.onclick = async () => {
       go.remove();
       for (let i = 0; i < 3; i++) for (const k of ['A', 'B']){
