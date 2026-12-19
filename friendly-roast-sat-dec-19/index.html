@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Friendly Roast - Writing Activity - Sat Dec 19</title>
+<style>
+:root{--bg:#16101f;--card:#241a33;--card2:#2e2142;--ink:#fff7ef;--mut:#c9b8dd;--fire:#ff6a1a;--gold:#ffd23f;--red:#ff4d5e;--green:#3fd98a;--line:#ffffff1f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1200px 500px at 50% -10%,#5a1d0e 0%,var(--bg) 60%);color:var(--ink);line-height:1.5}
+a{color:var(--gold)}
+header{text-align:center;padding:22px 14px 8px}
+.back{display:inline-block;color:var(--mut);text-decoration:none;font-size:14px;margin-bottom:8px}
+h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1}
+h1 .fl{color:var(--fire)}
+.badge{display:inline-block;background:var(--gold);color:#241a00;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.sub{color:var(--mut);margin:8px auto 0;max-width:720px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}
+nav a{background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px}
+nav a:hover{background:var(--card2)}
+main{max-width:980px;margin:0 auto;padding:0 14px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+h2{margin:0 0 10px;font-size:26px}
+h3{margin:14px 0 6px;font-size:18px}
+.zh{color:var(--mut);font-size:15px}
+.big{font-size:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.step{position:relative;padding-left:54px}
+.step .n{position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--fire);color:#fff;font-weight:900;display:grid;place-items:center}
+.min{float:right;background:#ffffff14;border-radius:999px;padding:1px 9px;font-size:12px;color:var(--gold);font-weight:700}
+.ok{border-left:5px solid var(--green)}
+.no{border-left:5px solid var(--red)}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin:4px 0}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-right:6px}
+.mild{background:#3fd98a33;color:#7dffbb}.med{background:#ffd23f33;color:#ffe27a}.hot{background:#ff4d5e33;color:#ff9aa5}
+.para{background:#ffffff0d;border-radius:12px;padding:12px 14px;font-size:17px;margin:8px 0}
+.reveal{display:none;margin:8px 0;padding:12px 14px;border-radius:12px;font-size:17px}
+.reveal.show{display:block;animation:pop .35s ease}
+.roast{background:#ff6a1a26;border:1px solid #ff6a1a88}
+.def{background:#3fd98a22;border:1px solid #3fd98a77}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.lab{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.roast .lab{color:var(--fire)}.def .lab{color:var(--green)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:9px 14px;background:#3a2a52;color:var(--ink);font-weight:700}
+button:hover{background:#4b3769}
+button.hotbtn{background:var(--fire);color:#fff}
+button.hotbtn:hover{background:#ff7f3a}
+button.gold{background:var(--gold);color:#241a00}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frames li b{color:var(--gold)}
+table{width:100%;border-collapse:collapse}
+td{padding:8px;border-top:1px solid var(--line);vertical-align:top}
+.timer{text-align:center}
+.time{font-size:clamp(54px,12vw,92px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.phase{font-size:20px;font-weight:800;color:var(--gold);margin-bottom:6px}
+.bar{height:10px;background:#ffffff14;border-radius:99px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--fire),var(--gold));transition:width .5s linear}
+.out{min-height:64px;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
+.pad button{font-size:17px;padding:12px 16px}
+.tip{background:#ffd23f18;border:1px dashed #ffd23f88;border-radius:12px;padding:10px 14px;margin-top:10px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 14px 40px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="/">&larr; alexisabano.com</a>
+  <h1>The Friendly <span class="fl">Roast</span> 🔥 <span class="badge">SAT DEC 19</span></h1>
+  <div class="sub">A 10-minute writing and speaking activity. Write one paragraph about something or someone you like, read it to the class, and answer one classmate&rsquo;s &ldquo;roast&rdquo; question. <span class="zh">友好吐槽大会：写一段话，被同学“吐槽”一个问题，然后为自己辩护！</span></div>
+  <div class="row" style="justify-content:center;margin-top:10px"><button id="snd">🔊 Sound: ON</button></div>
+</header>
+<nav>
+  <a href="#what">What is a roast?</a><a href="#how">How it works</a><a href="#rules">Rules</a><a href="#examples">Examples</a><a href="#frames">Sentence starters</a><a href="#tools">Class tools</a><a href="#tips">Teacher tips</a>
+</nav>
+<main>
+
+<section id="what">
+  <h2>1. What is a roast? 什么是“吐槽”？</h2>
+  <p class="big">A <b>roast</b> is when people tease someone in a funny way. In a comedy show, a famous person sits in a chair and their friends joke about them while everyone laughs. At the end, the person jokes back.</p>
+  <p class="big">In our class it is a <b>FRIENDLY roast</b>: you do not attack the person. You <b>question their choice</b> with a smile. Like 吐槽 with friends: &ldquo;You like <i>that</i>? Really?&rdquo;</p>
+  <div class="grid2">
+    <div class="box ok"><b>✅ A friendly roast is&hellip;</b><ul><li>a funny <b>question</b> about someone&rsquo;s choice</li><li>short: one sentence or two</li><li>said with a smile 😄</li><li>followed by a defense and a high-five</li></ul></div>
+    <div class="box no"><b>❌ A friendly roast is NOT&hellip;</b><ul><li>an insult or a fight</li><li>about the person&rsquo;s body, face, family or English</li><li>something that makes someone sad</li><li>a statement. It must be a <b>question</b>.</li></ul></div>
+  </div>
+  <div class="tip">🎯 <b>The golden rule:</b> roast the <b>choice</b>, never the <b>person</b>. 吐槽选择，不吐槽人。</div>
+</section>
+
+<section id="how">
+  <h2>2. How it works (10 minutes) 怎么玩</h2>
+  <div class="grid2">
+    <div class="box step"><span class="n">1</span><span class="min">4 min</span><b>✍️ Write</b><br>Choose something or someone you like: a food, a drink, a game, a singer, a place, a hobby. Write <b>one paragraph</b> (5 to 7 sentences). Say what it is, why you like it, and say that it is the best!</div>
+    <div class="box step"><span class="n">2</span><span class="min">20 sec each</span><b>🎤 Read</b><br>One student stands up (or stays seated) and reads the paragraph to the class. Everyone listens for something to question.</div>
+    <div class="box step"><span class="n">3</span><span class="min">10 sec each</span><b>🔥 Roast</b><br>One classmate asks <b>ONE funny question</b> that challenges the choice. Teachers choose who asks (or spin the roulette in the tools).</div>
+    <div class="box step"><span class="n">4</span><span class="min">20 sec each</span><b>🛡 Defend</b><br>The writer answers in one or two sentences. Use &ldquo;because&rdquo; or &ldquo;however&rdquo;. The class votes: <b>👍 Convinced</b> or <b>👎 Not convinced</b>.</div>
+  </div>
+  <div class="tip">⏱ With 5 students, each turn is about 1 minute: <b>4 minutes writing + 5 to 6 minutes sharing = about 10 minutes.</b> Make sure everyone gets asked once and asks once. 每个人被问一次，也问别人一次。</div>
+  <h3>Why this is good English practice</h3>
+  <ul><li>Writing: one organised paragraph with reasons</li><li>Listening: you must listen to find something to question</li><li>Speaking: asking questions and defending opinions in real time</li><li>Fun: laughing together makes it easier to speak</li></ul>
+</section>
+
+<section id="rules">
+  <h2>3. Roast rules 规则</h2>
+  <div class="grid2">
+    <div class="box ok"><b>✅ OK to roast</b><ul><li>Food, drinks, games, apps, movies, songs</li><li>Hobbies and habits (&ldquo;You sleep until 11?&rdquo;)</li><li>Sports teams and players</li><li>Silly details in the paragraph</li><li>Big claims (&ldquo;the BEST in the world?&rdquo;)</li></ul></div>
+    <div class="box no"><b>❌ Never roast</b><ul><li>Looks, body, clothes</li><li>Family, money, home</li><li>Grades or English mistakes</li><li>Country, culture, religion, gender</li><li>Anything that is private or sad</li></ul></div>
+  </div>
+  <h3>Pick your spice level 🌶 选择辣度</h3>
+  <p><span class="chip mild">🌶 Mild</span> a gentle, curious question &nbsp; <span class="chip med">🌶🌶 Medium</span> a funny exaggeration &nbsp; <span class="chip hot">🌶🌶🌶 Spicy</span> a big, dramatic joke, but <b>still kind</b>. Start with Mild for shy students.</p>
+  <div class="tip">🛑 <b>The stop word:</b> anyone can say &ldquo;<b>Too spicy!</b>&rdquo; and the roast stops right away. The asker says sorry and asks a different question.</div>
+</section>
+
+<section id="examples">
+  <h2>4. What does a roast look like? 例子</h2>
+  <p>Read the paragraph, then press the buttons to reveal the roast and the defense. You can project this page in class.</p>
+
+  <div class="box ex" style="margin:12px 0">
+    <span class="chip mild">🌶 Mild</span> <b>Example 1: Bubble tea 🧋</b>
+    <div class="para">My favorite drink is bubble tea. I drink it every weekend with my friends. My favorite is brown sugar milk tea with extra pearls. It is sweet, cold and chewy. It makes me happy after a long week at school. I think it is the best drink in the world.</div>
+    <button class="hotbtn" data-r>🔥 Reveal the roast</button> <button data-d>🛡 Reveal the defense</button>
+    <div class="reveal roast"><span class="lab">Roast question</span>&ldquo;The best drink in the world? Even better than water? Your body would disagree!&rdquo;</div>
+    <div class="reveal def"><span class="lab">Defense</span>&ldquo;Haha, water is important, but water never gives me chewy pearls. Bubble tea wins because it makes me happy.&rdquo;</div>
+  </div>
+
+  <div class="box ex" style="margin:12px 0">
+    <span class="chip med">🌶🌶 Medium</span> <b>Example 2: Hot pot 🍲</b>
+    <div class="para">My favorite food is hot pot. I love it because everyone sits around the table and we talk for hours. I always choose the spicy soup with beef, mushrooms and tofu. The dipping sauce is my secret recipe. When it is cold outside, hot pot makes me warm and happy.</div>
+    <button class="hotbtn" data-r>🔥 Reveal the roast</button> <button data-d>🛡 Reveal the defense</button>
+    <div class="reveal roast"><span class="lab">Roast question</span>&ldquo;You pay money to cook your own dinner? Isn&rsquo;t that a restaurant where YOU are the chef?&rdquo;</div>
+    <div class="reveal def"><span class="lab">Defense</span>&ldquo;Yes, but that is the fun part! I am the chef and the customer, so nobody can complain about the food. Also, the soup does most of the work.&rdquo;</div>
+  </div>
+
+  <div class="box ex" style="margin:12px 0">
+    <span class="chip med">🌶🌶 Medium</span> <b>Example 3: A football star ⚽</b>
+    <div class="para">My favorite player is Lionel Messi. He is small, but he plays like a magician. He won the World Cup and many Ballon d&rsquo;Or awards. He is calm and he never gives up. I watch videos of his best goals every night before I go to sleep.</div>
+    <button class="hotbtn" data-r>🔥 Reveal the roast</button> <button data-d>🛡 Reveal the defense</button>
+    <div class="reveal roast"><span class="lab">Roast question</span>&ldquo;Every night? Isn&rsquo;t that a little too much? Does Messi know that you exist?&rdquo;</div>
+    <div class="reveal def"><span class="lab">Defense</span>&ldquo;Maybe not yet, but learning from the best is smart. One day I will tell him my story, and then he will know!&rdquo;</div>
+  </div>
+
+  <div class="box ex" style="margin:12px 0">
+    <span class="chip hot">🌶🌶🌶 Spicy but kind</span> <b>Example 4: A collectible toy 🧸</b>
+    <div class="para">I love my collectible monster toy. I have three of them and I hang them on my school bag. They are cute and a little strange. When I see them in the morning I smile. My friends say they are funny, but I think they are art.</div>
+    <button class="hotbtn" data-r>🔥 Reveal the roast</button> <button data-d>🛡 Reveal the defense</button>
+    <div class="reveal roast"><span class="lab">Roast question</span>&ldquo;Cute? It has sharp teeth! Why do you love a little monster? Is it a toy or a tiny investment?&rdquo;</div>
+    <div class="reveal def"><span class="lab">Defense</span>&ldquo;It is cute AND strange, and boring things are boring! However, you are right, my wallet is crying a little.&rdquo;</div>
+  </div>
+
+  <h3>Good roast vs. bad roast 好的和不好的吐槽</h3>
+  <div class="box">
+    <table>
+      <tr><td>❌ &ldquo;Your English is bad.&rdquo;</td><td>✅ &ldquo;Why do you always choose the same food? Are you afraid of broccoli?&rdquo;</td></tr>
+      <tr><td>❌ &ldquo;Your grades are bad, so why do you play games?&rdquo; (grades)</td><td>✅ &ldquo;You play for five hours a day? Is your phone charger your best friend?&rdquo;</td></tr>
+      <tr><td>❌ &ldquo;Only stupid people like that singer.&rdquo; (insults a group)</td><td>✅ &ldquo;Why do you like a singer whose songs all sound the same?&rdquo;</td></tr>
+      <tr><td>❌ &ldquo;Your family is poor, so you eat noodles.&rdquo; (family and money)</td><td>✅ &ldquo;Instant noodles again? Is your stomach made of noodles?&rdquo;</td></tr>
+      <tr><td>❌ &ldquo;That is a boring hobby.&rdquo; (a statement, not funny)</td><td>✅ &ldquo;You say fishing is exciting, but you sit still for four hours. Are you fishing or sleeping?&rdquo;</td></tr>
+    </table>
+  </div>
+  <div class="tip">🧠 <b>The formula:</b> pick one <b>big claim</b> or <b>funny detail</b> from the paragraph + turn it into a <b>question</b> + add a <b>little exaggeration</b>.</div>
+</section>
+
+<section id="frames">
+  <h2>5. Sentence starters 句型</h2>
+  <div class="grid2">
+    <div class="box frames"><b>🔥 For asking the roast</b>
+      <ul>
+        <li><b>Really?</b> You like ___? Isn&rsquo;t it ___?</li>
+        <li><b>Wait,</b> you said ___. But what about ___?</li>
+        <li>If ___ is so great, <b>why</b> ___?</li>
+        <li>Are you <b>sure</b> that ___ is the best?</li>
+        <li><b>Doesn&rsquo;t</b> ___ make you ___?</li>
+        <li>You said ___. <b>Is that a joke?</b></li>
+        <li>Is it a ___ or a ___? (a drink or dessert? a toy or an investment?)</li>
+      </ul></div>
+    <div class="box frames"><b>🛡 For defending</b>
+      <ul>
+        <li><b>Good question!</b> Actually, ___ because ___.</li>
+        <li><b>Haha, maybe,</b> but ___.</li>
+        <li>That is true. <b>However,</b> ___.</li>
+        <li><b>I disagree</b> because ___.</li>
+        <li><b>Fair point!</b> But I still think ___.</li>
+        <li><b>You are right,</b> but the best part is ___.</li>
+        <li>I choose ___ <b>because</b> ___, and <b>that is why</b> it is S tier!</li>
+      </ul></div>
+  </div>
+  <h3>Good words for the paragraph</h3>
+  <p>My favorite ___ is ___. &nbsp; I like it <b>because</b>&hellip; &nbsp; <b>It makes me</b> feel&hellip; &nbsp; <b>The best part is</b>&hellip; &nbsp; <b>I think it is the best</b> ___ <b>in the world</b>.</p>
+</section>
+
+<section id="tools">
+  <h2>6. Class tools 课堂工具</h2>
+  <div class="grid2">
+    <div class="box timer">
+      <div class="phase" id="phase">✍️ Write</div>
+      <div class="time" id="time">4:00</div>
+      <div class="bar"><i id="barfill"></i></div>
+      <div class="row" style="justify-content:center">
+        <button class="hotbtn" id="tStart">▶ Start</button><button id="tSkip">⏭ Next phase</button><button id="tReset">↺ Reset</button>
+      </div>
+      <div class="zh" style="margin-top:8px">Phase 1: write (4:00). Phase 2: share, roast and defend (6:00).</div>
+    </div>
+    <div class="box timer">
+      <div class="phase" id="turnLabel">⏱ Turn timer</div>
+      <div class="time" id="turnTime" style="font-size:clamp(48px,10vw,72px)">1:00</div>
+      <div class="row" style="justify-content:center;margin-top:10px">
+        <button class="hotbtn" id="turnStart">▶ Start a student&rsquo;s turn</button><button id="turnReset">↺ Reset</button>
+      </div>
+      <div class="zh" style="margin-top:8px">One minute per student: read, roast, defend.</div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="box">
+      <b>🎲 Topic spinner</b> <span class="zh">(what should I write about?)</span>
+      <div class="out" id="topicOut">Press the button!</div>
+      <button class="gold" id="topicBtn">🎲 Spin a topic</button>
+    </div>
+    <div class="box">
+      <b>🔥 Roast starter</b> <span class="zh">(need an idea for a question?)</span>
+      <div class="out" id="roastOut">Press the button!</div>
+      <button class="hotbtn" id="roastBtn">🔥 Get a roast starter</button>
+    </div>
+    <div class="box">
+      <b>🎯 Who roasts who?</b> <span class="zh">(type the student names, then press)</span>
+      <input id="names" style="width:100%;margin:8px 0;padding:9px;border-radius:10px;border:1px solid var(--line);background:#150f20;color:var(--ink);font:inherit" placeholder="Ana, Ben, Cara, Dan, Eli" value="">
+      <div class="out" id="pairOut" style="font-size:17px">Everyone roasts one person and gets roasted by another.</div>
+      <button class="gold" id="pairBtn">🎯 Make the roast circle</button>
+    </div>
+    <div class="box pad">
+      <b>🔊 Sound pad</b> <span class="zh">(sound effects only)</span>
+      <div class="row" style="margin-top:10px">
+        <button data-s="rim">🥁 Ba-dum-tss</button>
+        <button data-s="burn">🔥 Burn!</button>
+        <button data-s="wah">🎺 Wah-wah</button>
+        <button data-s="clap">👏 Applause</button>
+        <button data-s="ding">🔔 Ding</button>
+        <button data-s="buzz">🛑 Too spicy!</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tips">
+  <h2>7. Teacher tips 教师小贴士</h2>
+  <ul>
+    <li><b>Model it first.</b> Write a short paragraph about something you like, and let the students roast you. It shows them the tone and makes it safe.</li>
+    <li><b>Start mild.</b> The first round should be Mild. Raise the spice only if the class is comfortable.</li>
+    <li><b>Quiet students:</b> let them choose a safe topic and give them a sentence starter card. The roaster can use a frame from section 5.</li>
+    <li><b>Quick fixes:</b> if a question is too harsh, say &ldquo;Roast the choice, not the person. Try again!&rdquo; and ask for a gentler version.</li>
+    <li><b>Make it a game:</b> vote 👍 or 👎 after each defense. The student with the most 👍 wins &ldquo;Best Defense&rdquo; and picks the next topic.</li>
+    <li><b>Level up:</b> for stronger students, ask for 8 to 10 sentences with a counter-argument inside the paragraph, or ask the roaster to follow up with a second question.</li>
+    <li><b>Error correction:</b> take notes while they speak and share two or three common mistakes at the end, without names.</li>
+    <li><b>Follow-up idea:</b> students rewrite their paragraph at home, adding their favorite defense sentence. It becomes a stronger final paragraph.</li>
+  </ul>
+</section>
+</main>
+<footer>Writing &amp; speaking activity &middot; Sat Dec 19 &middot; alexisabano.com</footer>
+
+<script>
+(function(){
+  var soundOn=true, ctx=null;
+  function ac(){ if(!ctx){ var C=window.AudioContext||window.webkitAudioContext; if(C) ctx=new C(); } if(ctx&&ctx.state==='suspended') ctx.resume(); return ctx; }
+  function noise(c,dur){ var n=Math.floor(c.sampleRate*dur), b=c.createBuffer(1,n,c.sampleRate), d=b.getChannelData(0); for(var i=0;i<n;i++) d[i]=Math.random()*2-1; var s=c.createBufferSource(); s.buffer=b; return s; }
+  function env(g,t,a,peak,d){ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(0.0001,t+a+d); }
+  function kick(c,t){ var o=c.createOscillator(),g=c.createGain(); o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(45,t+.12); env(g,t,.003,.9,.16); o.connect(g).connect(c.destination); o.start(t); o.stop(t+.25); }
+  function snare(c,t){ var s=noise(c,.2),f=c.createBiquadFilter(),g=c.createGain(); f.type='highpass'; f.frequency.value=1500; env(g,t,.002,.6,.14); s.connect(f).connect(g).connect(c.destination); s.start(t); var o=c.createOscillator(),g2=c.createGain(); o.type='triangle'; o.frequency.value=190; env(g2,t,.002,.35,.09); o.connect(g2).connect(c.destination); o.start(t); o.stop(t+.15); }
+  function hat(c,t,len){ var s=noise(c,len+.05),f=c.createBiquadFilter(),g=c.createGain(); f.type='highpass'; f.frequency.value=6500; env(g,t,.002,.4,len); s.connect(f).connect(g).connect(c.destination); s.start(t); }
+  function tone(c,t,f,dur,type,vol){ var o=c.createOscillator(),g=c.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t); env(g,t,.01,vol||.3,dur); o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+.1); }
+  var S={
+    rim:function(c,t){ kick(c,t); snare(c,t+.02); snare(c,t+.32); kick(c,t+.32); hat(c,t+.7,.9); },
+    ding:function(c,t){ tone(c,t,880,.6,'sine',.35); tone(c,t+.02,1320,.5,'sine',.2); },
+    burn:function(c,t){ var s=noise(c,1.2),f=c.createBiquadFilter(),g=c.createGain(); f.type='bandpass'; f.Q.value=2; f.frequency.setValueAtTime(800,t); f.frequency.exponentialRampToValueAtTime(5000,t+.9); env(g,t,.05,.5,.9); s.connect(f).connect(g).connect(c.destination); s.start(t); var o=c.createOscillator(),g2=c.createGain(); o.type='sawtooth'; o.frequency.setValueAtTime(260,t); o.frequency.exponentialRampToValueAtTime(700,t+.7); var lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1400; env(g2,t,.1,.18,.7); o.connect(lp).connect(g2).connect(c.destination); o.start(t); o.stop(t+1); },
+    wah:function(c,t){ var notes=[392,370,349,330],d=[.4,.4,.4,.9]; var at=t; for(var i=0;i<4;i++){ var o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter(); o.type='sawtooth'; o.frequency.setValueAtTime(notes[i],at); lp.type='lowpass'; lp.frequency.setValueAtTime(900,at); lp.frequency.exponentialRampToValueAtTime(250,at+d[i]); if(i===3){ var l=c.createOscillator(),lg=c.createGain(); l.frequency.value=6; lg.gain.value=10; l.connect(lg).connect(o.frequency); l.start(at); l.stop(at+d[i]+.1); } env(g,at,.03,.25,d[i]); o.connect(lp).connect(g).connect(c.destination); o.start(at); o.stop(at+d[i]+.1); at+=d[i]; } },
+    clap:function(c,t){ for(var i=0;i<60;i++){ var tt=t+Math.random()*2.0, s=noise(c,.06),f=c.createBiquadFilter(),g=c.createGain(); f.type='bandpass'; f.frequency.value=1200+Math.random()*2500; f.Q.value=.8; env(g,tt,.002,.12*(1-(tt-t)/2.4),.04); s.connect(f).connect(g).connect(c.destination); s.start(tt); } },
+    buzz:function(c,t){ tone(c,t,140,.35,'square',.22); tone(c,t+.4,110,.55,'square',.22); }
+  };
+  function sfx(n){ if(!soundOn) return; var c=ac(); if(!c) return; try{ S[n](c,c.currentTime+.02); }catch(e){} }
+  window.sfx=sfx;
+  var $=function(id){return document.getElementById(id)};
+  $('snd').onclick=function(){ soundOn=!soundOn; this.textContent='🔊 Sound: '+(soundOn?'ON':'OFF'); if(soundOn) sfx('ding'); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-s]'),function(b){ b.onclick=function(){ sfx(b.getAttribute('data-s')); }; });
+
+  // examples reveal
+  Array.prototype.forEach.call(document.querySelectorAll('.ex'),function(ex){
+    var r=ex.querySelector('.reveal.roast'), d=ex.querySelector('.reveal.def');
+    ex.querySelector('[data-r]').onclick=function(){ r.classList.add('show'); sfx('burn'); };
+    ex.querySelector('[data-d]').onclick=function(){ r.classList.add('show'); d.classList.add('show'); sfx('rim'); };
+  });
+
+  // main timer
+  var phases=[{n:'✍️ Write',s:240},{n:'🎤 Share · Roast · Defend',s:360}], pi=0, rem=phases[0].s, run=false, iv=null;
+  function fmt(s){ var m=Math.floor(s/60), x=s%60; return m+':'+(x<10?'0':'')+x; }
+  function draw(){ $('phase').textContent=phases[pi].n; $('time').textContent=fmt(rem); $('barfill').style.width=(100*(phases[pi].s-rem)/phases[pi].s)+'%'; }
+  function stop(){ run=false; clearInterval(iv); $('tStart').textContent='▶ Start'; }
+  function tick(){ rem--; if(rem<=0){ if(pi<phases.length-1){ sfx('ding'); pi++; rem=phases[pi].s; } else { rem=0; stop(); sfx('rim'); $('phase').textContent="⏰ Time's up!"; $('time').textContent='0:00'; $('barfill').style.width='100%'; return; } } draw(); }
+  $('tStart').onclick=function(){ if(rem<=0){ pi=0; rem=phases[0].s; } if(run){ stop(); } else { run=true; this.textContent='⏸ Pause'; ac(); iv=setInterval(tick,1000); } draw(); };
+  $('tSkip').onclick=function(){ if(pi<phases.length-1){ pi++; rem=phases[pi].s; sfx('ding'); draw(); } };
+  $('tReset').onclick=function(){ stop(); pi=0; rem=phases[0].s; draw(); };
+  draw();
+
+  // turn timer
+  var trem=60, trun=false, tiv=null;
+  function tdraw(){ $('turnTime').textContent=fmt(trem); }
+  function tstop(){ trun=false; clearInterval(tiv); }
+  $('turnStart').onclick=function(){ tstop(); trem=60; tdraw(); trun=true; ac(); sfx('ding'); tiv=setInterval(function(){ trem--; tdraw(); if(trem===10) sfx('ding'); if(trem<=0){ tstop(); sfx('buzz'); } },1000); };
+  $('turnReset').onclick=function(){ tstop(); trem=60; tdraw(); };
+
+  // topic spinner
+  var topics=['🍜 Your favorite food','🧋 Your favorite drink','⚽ A sports star or team','🎤 A singer or band','🎮 A game or app','🎬 A movie or TV show','🏙 A city you love','🐶 A pet or animal','🎨 A hobby','📱 A gadget you can&#39;t live without','📚 A school subject','🌦 A season or kind of weather','🛍 A shop or restaurant','🧸 Something you collect','🌏 A place you want to visit','🎒 Something in your bag'];
+  var lastT=-1;
+  $('topicBtn').onclick=function(){ var i; do{ i=Math.floor(Math.random()*topics.length); }while(i===lastT); lastT=i; $('topicOut').innerHTML=topics[i]; sfx('ding'); };
+
+  // roast starters
+  var starters=[
+    ['Really? You like ___? Isn’t it ___?','Haha, maybe, but ___ because ___.'],
+    ['The BEST in the world? Even better than ___?','That is true. However, ___.'],
+    ['Wait, you said ___. But what about ___?','Good question! Actually, ___ because ___.'],
+    ['If ___ is so great, why ___?','Fair point! But I still think ___.'],
+    ['Is it a ___ or a ___?','Both! That is why I love it.'],
+    ['Every day? Doesn’t ___ get boring?','No way! I never get tired of it because ___.'],
+    ['Are you sure ___? Be honest!','I am 100 percent sure, because ___.'],
+    ['You said ___. Is that a joke?','I disagree, because ___.']
+  ];
+  var lastR=-1;
+  $('roastBtn').onclick=function(){ var i; do{ i=Math.floor(Math.random()*starters.length); }while(i===lastR); lastR=i; $('roastOut').innerHTML='<div>🔥 “'+starters[i][0]+'”<br><span style="color:#3fd98a;font-size:16px">🛡 “'+starters[i][1]+'”</span></div>'; sfx('burn'); };
+
+  // roast circle
+  $('pairBtn').onclick=function(){
+    var raw=$('names').value.split(/[,，\n]/).map(function(x){return x.trim()}).filter(Boolean);
+    if(raw.length<2){ $('pairOut').textContent='Type at least 2 names, separated by commas.'; return; }
+    var a=raw.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    var h=''; for(var k=0;k<a.length;k++){ var nx=a[(k+1)%a.length]; h+='<div>'+esc(a[k])+' 🔥 roasts '+esc(nx)+'</div>'; }
+    $('pairOut').innerHTML='<div style="text-align:left">'+h+'</div>'; sfx('rim');
+  };
+  function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+})();
+</script>
+</body>
+</html>
