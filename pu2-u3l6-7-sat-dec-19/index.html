@@ -1604,7 +1604,7 @@ function Bamboozle(root, act){
   }
   // tile types: read aloud, ask for help, or a quiz question
   const tileOrder = shuffle(Array.from({ length: N }, (_, k) => k));
-  const READ_TILES = new Set(tileOrder.slice(0, 8)), HELP_TILES = new Set(tileOrder.slice(8, 16));
+  const READ_TILES = new Set(tileOrder.slice(0, 5)), HELP_TILES = new Set(tileOrder.slice(5, 10)), PASS_TILES = new Set(tileOrder.slice(10, 16));
   const HELPQ = [
     { s: 'You don\u2019t know the word \u201cuniform\u201d.', a: 'What does uniform mean?', o: ['What does uniform mean?', 'Can you repeat that, please?', 'What about a uniform?'] },
     { s: 'The teacher talks very fast. You can\u2019t hear.', a: 'Can you repeat that, please?', o: ['Can you repeat that, please?', 'How do I do this?', 'What does fast mean?'] },
@@ -1650,13 +1650,207 @@ function Bamboozle(root, act){
           el('button', { class: 'btn ghost', onclick: () => { closeModal(); res(false); } }, 'Not yet')));
     }));
   }
+  /* VARIED BAMBOOZLE QUESTIONS --------------------------------------
+     Pictures, gaps, true or false, riddles, unscramble, sounds,
+     missing letters, right sentence, and very short reading passages. */
+  if (!document.getElementById('bzqcss')) document.head.append(el('style', { id: 'bzqcss' },
+    '.bzqPass{background:#fef9c3;border:3px solid #facc15;border-radius:18px;padding:14px 18px;font-weight:800;font-size:clamp(20px,3.2vw,30px);line-height:1.45;color:var(--ink);margin:10px 0;text-align:left}' +
+    '.bzqPass .ico{vertical-align:-5px;margin-right:8px}' +
+    '.bzqPass .ico svg{filter:brightness(.3)}' +
+    '.bzqPics .opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px}' +
+    '.bzqPics .pic{height:clamp(80px,15vh,130px);font-size:clamp(80px,15vh,130px)}' +
+    '.bzqPics .pic img{height:100%;width:auto}' +
+    '.bzqPics .opt small{font-size:clamp(15px,2.2vw,21px);font-weight:900}' +
+    '.bzqLine{min-height:74px;border:3px dashed #a5b4fc;border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:4px 0 14px}' +
+    '.bzqBank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:60px}' +
+    '.bzqW{font-size:clamp(20px,3.4vw,30px);font-weight:900;padding:10px 16px;border-radius:14px;background:#eef0ff;color:var(--ink);box-shadow:0 4px 0 #c9ccf2}' +
+    '.bzqW.in{background:#dbeafe;box-shadow:0 4px 0 #93c5fd}' +
+    '.bzqLine.bad{animation:shake .4s;border-color:#ef4444}' +
+    '.bzqLine.ok{border-color:#22c55e;background:#dcfce7}' +
+    '.bzqTF .opt{font-size:clamp(26px,4.2vw,38px)}' +
+    '.bzqSpell{letter-spacing:.3em;font-size:clamp(34px,6vw,58px)}' +
+    '.tile.pa{outline:4px solid #fde047;outline-offset:-6px}'));
+  const BZQ = {
+    pic: [
+      { p: 'Who is this?', pic: 'job:doctor', o: ['a doctor', 'a cook', 'a farmer'], a: 'a doctor' },
+      { p: 'Who is this?', pic: 'job:nurse+girl', o: ['a nurse', 'a teacher', 'a firefighter'], a: 'a nurse' },
+      { p: 'Who is this?', pic: 'job:firefighter', o: ['a firefighter', 'a dentist', 'a police officer'], a: 'a firefighter' },
+      { p: 'Who is this?', pic: 'job:dentist+girl', o: ['a dentist', 'a farmer', 'a cook'], a: 'a dentist' },
+      { p: 'Who is this?', pic: 'job:cook', o: ['a cook', 'a doctor', 'a teacher'], a: 'a cook' },
+      { p: 'Who is this?', pic: 'job:farmer+girl', o: ['a farmer', 'a nurse', 'a police officer'], a: 'a farmer' },
+      { p: 'What is this place?', pic: 'place:fire station', o: ['a fire station', 'a school', 'a hospital'], a: 'a fire station' },
+      { p: 'What is this place?', pic: 'place:police station', o: ['a police station', 'a kitchen', 'a farm'], a: 'a police station' }
+    ],
+    tap: [
+      { p: 'Where does a firefighter work?', o: ['place:fire station', 'place:school', 'place:hospital'], l: ['fire station', 'school', 'hospital'], a: 0 },
+      { p: 'Where does a cook work?', o: ['place:kitchen', 'place:farm', 'place:police station'], l: ['kitchen', 'farm', 'police station'], a: 0 },
+      { p: 'Where does a farmer work?', o: ['place:farm', 'place:hospital', 'place:school'], l: ['farm', 'hospital', 'school'], a: 0 },
+      { p: 'Your tooth hurts. Who can help?', o: ['job:dentist+girl', 'job:cook', 'job:farmer'], l: ['dentist', 'cook', 'farmer'], a: 0 },
+      { p: 'There is a fire! Who can help?', o: ['job:firefighter', 'job:teacher', 'job:cook'], l: ['firefighter', 'teacher', 'cook'], a: 0 },
+      { p: 'Tap the police officer.', o: ['job:police officer', 'job:doctor', 'job:nurse+girl'], l: ['', '', ''], a: 0 },
+      { p: 'Where do doctors and nurses work?', o: ['place:hospital', 'place:fire station', 'place:kitchen'], l: ['hospital', 'fire station', 'kitchen'], a: 0 }
+    ],
+    gap: [
+      { p: 'A nurse ___ in a hospital.', pic: 'job:nurse+girl', o: ['works', 'work', 'working'], a: 'works' },
+      { p: 'Where ___ the farmer work?', pic: 'job:farmer', o: ['does', 'do', 'is'], a: 'does' },
+      { p: 'Doctors and nurses ___ in a hospital.', pic: 'img:docnurse', o: ['work', 'works', 'is work'], a: 'work' },
+      { p: 'She ___ a white coat.', pic: 'job:doctor', o: ['wears', 'wear', 'wearing'], a: 'wears' },
+      { p: 'Can you ___ me, please?', pic: 'i:speech', o: ['help', 'helps', 'helping'], a: 'help' },
+      { p: 'The police officer works in a police ___.', pic: 'place:police station', o: ['station', 'school', 'kitchen'], a: 'station' },
+      { p: 'A firefighter ___ fires.', pic: 'job:firefighter', o: ['stops', 'stop', 'stopping'], a: 'stops' },
+      { p: 'Where ___ they work?', pic: 'img:hospital', o: ['do', 'does', 'are'], a: 'do' }
+    ],
+    tf: [
+      { p: 'This is a doctor.', pic: 'job:firefighter', a: false, fix: 'This is a firefighter.' },
+      { p: 'This is a school.', pic: 'place:school', a: true },
+      { p: 'This person works in a kitchen.', pic: 'job:cook', a: true },
+      { p: 'This person checks your teeth.', pic: 'job:farmer+girl', a: false, fix: 'A farmer works with animals and plants.' },
+      { p: 'He wears a uniform.', pic: 'job:police officer', a: true },
+      { p: 'She works on a farm.', pic: 'job:dentist+girl', a: false, fix: 'She is a dentist. She checks your teeth.' },
+      { p: 'Firefighters work here.', pic: 'place:fire station', a: true },
+      { p: 'A teacher works in a hospital.', pic: 'job:teacher', a: false, fix: 'A teacher works in a school.' }
+    ],
+    who: [
+      { p: 'I work in a hospital. I wear a white coat. I help sick people. Who am I?', o: ['a doctor', 'a farmer', 'a cook'], a: 'a doctor' },
+      { p: 'I work in a kitchen. I make food for you. Who am I?', o: ['a cook', 'a dentist', 'a police officer'], a: 'a cook' },
+      { p: 'I work on a farm. I have got cows and sheep. Who am I?', o: ['a farmer', 'a teacher', 'a nurse'], a: 'a farmer' },
+      { p: 'I wear a helmet. I stop fires. Who am I?', o: ['a firefighter', 'a cook', 'a doctor'], a: 'a firefighter' },
+      { p: 'I work in a school. I teach children. Who am I?', o: ['a teacher', 'a farmer', 'a dentist'], a: 'a teacher' },
+      { p: 'Open your mouth! I look at your teeth. Who am I?', o: ['a dentist', 'a police officer', 'a cook'], a: 'a dentist' },
+      { p: 'I wear a blue uniform. I control the traffic. Who am I?', o: ['a police officer', 'a nurse', 'a farmer'], a: 'a police officer' }
+    ],
+    order: ['She works in a hospital.', 'Where does he work?', 'Can you help me, please?', 'He wears a blue uniform.',
+      'This person stops fires.', 'The cook works in a kitchen.', 'Can you repeat that, please?', 'I want to be a firefighter.'],
+    sound: [
+      { p: 'Which word starts with the same sound as fish?', o: ['farmer', 'nurse', 'cook'], a: 'farmer' },
+      { p: 'Which word starts with the same sound as dog?', o: ['dentist', 'teacher', 'pirate'], a: 'dentist' },
+      { p: 'Which word starts with the same sound as cat?', o: ['cook', 'nurse', 'farmer'], a: 'cook' },
+      { p: 'Which word rhymes with cook?', o: ['book', 'bike', 'cake'], a: 'book' },
+      { p: 'Clap it! How many parts in fire-fight-er?', o: ['3', '2', '4'], a: '3' },
+      { p: 'Clap it! How many parts in hos-pi-tal?', o: ['3', '2', '1'], a: '3' },
+      { p: 'Clap it! How many parts in den-tist?', o: ['2', '3', '1'], a: '2' }
+    ],
+    letter: [
+      { w: 'dentist', at: 1, o: ['e', 'a', 'o'] },
+      { w: 'farmer', at: 1, o: ['a', 'o', 'u'] },
+      { w: 'nurse', at: 1, o: ['u', 'a', 'o'] },
+      { w: 'doctor', at: 4, o: ['o', 'a', 'e'] },
+      { w: 'teacher', at: 2, o: ['a', 'e', 'i'] },
+      { w: 'school', at: 3, o: ['o', 'u', 'a'] },
+      { w: 'uniform', at: 2, o: ['i', 'e', 'a'] }
+    ],
+    right: [
+      { o: ['He works in a hospital.', 'He work in a hospital.', 'He working in a hospital.'] },
+      { o: ['Where does she work?', 'Where do she work?', 'Where does she works?'] },
+      { o: ['They work in a school.', 'They works in a school.', 'They is work in a school.'] },
+      { o: ['The nurse looks after sick children.', 'The nurse look after sick children.', 'The nurse looking after sick children.'] },
+      { o: ['Can you repeat that, please?', 'Can you repeats that, please?', 'You can repeat that, please?'] },
+      { o: ['What does uniform mean?', 'What do uniform mean?', 'What does uniform means?'] }
+    ],
+    pass: [
+      { t: 'Mr Lee is a farmer. He gets up very early. He feeds the cows and the chickens.', q: 'What does Mr Lee feed?', o: ['the cows and the chickens', 'the cats and the dogs', 'the fish'], a: 'the cows and the chickens' },
+      { t: 'Anna is a nurse. She works in a hospital at night. She looks after sick babies.', q: 'When does Anna work?', o: ['at night', 'in the morning', 'on Sunday'], a: 'at night' },
+      { t: 'Tom\u2019s tooth hurts. His mum takes him to the dentist. The dentist checks his teeth.', q: 'Why does Tom go to the dentist?', o: ['His tooth hurts.', 'He is hungry.', 'He wants a book.'], a: 'His tooth hurts.' },
+      { t: 'Mrs Wang is a cook. She works in a school kitchen. Every day she makes noodles and soup.', q: 'Where does Mrs Wang work?', o: ['in a school kitchen', 'in a hospital', 'on a farm'], a: 'in a school kitchen' },
+      { t: 'There is a fire in a big house! The firefighters come in a red fire engine. They stop the fire with water.', q: 'What colour is the fire engine?', o: ['red', 'blue', 'green'], a: 'red' },
+      { t: 'Sam\u2019s dad is a police officer. He wears a blue uniform and a hat. He controls the traffic.', q: 'What does Sam\u2019s dad wear?', o: ['a blue uniform and a hat', 'a white coat', 'a pirate costume'], a: 'a blue uniform and a hat' },
+      { t: 'Lily falls off her bike. Her knee hurts. A doctor helps her, and now she is OK.', q: 'What hurts?', o: ['her knee', 'her tooth', 'her head'], a: 'her knee' },
+      { t: 'Mr Brown is a teacher. He teaches English and music. His students sing songs every Friday.', q: 'What do the students do every Friday?', o: ['They sing songs.', 'They play football.', 'They cook.'], a: 'They sing songs.' },
+      { t: 'Ben can\u2019t do his homework. He asks his sister, \u201cCan you help me, please?\u201d She helps him.', q: 'Who helps Ben?', o: ['his sister', 'his teacher', 'a doctor'], a: 'his sister' },
+      { t: 'My aunt is a doctor. She works in a big hospital. She wears a white coat.', q: 'What does my aunt wear?', o: ['a white coat', 'a blue uniform', 'a helmet'], a: 'a white coat' },
+      { t: 'Jack doesn\u2019t know the word \u201chelmet\u201d. He asks, \u201cWhat does helmet mean?\u201d The teacher shows him a picture.', q: 'Which word doesn\u2019t Jack know?', o: ['helmet', 'teacher', 'picture'], a: 'helmet' },
+      { t: 'The farmer has got a big farm. There are ten sheep, five cows and one horse.', q: 'How many sheep are there?', o: ['ten', 'five', 'one'], a: 'ten' }
+    ]
+  };
+  function bzMake(k, x){
+    switch (k){
+      case 'pic': return { kind: 'Look and choose', prompt: x.p, pic: x.pic, options: x.o, answer: x.a };
+      case 'tap': return { kind: 'Tap the picture', prompt: x.p, mode: 'pics', options: x.o, labels: x.l, answer: x.o[x.a] };
+      case 'gap': return { kind: 'Fill the gap', prompt: x.p, pic: x.pic, options: x.o, answer: x.a, after: x.p.replace('___', x.a) };
+      case 'tf': return { kind: 'True or false?', prompt: x.p, pic: x.pic, mode: 'tf', options: ['True', 'False'], answer: x.a ? 'True' : 'False', after: x.fix };
+      case 'who': return { kind: 'Who am I?', prompt: x.p, options: x.o, answer: x.a, small: true };
+      case 'order': return { kind: 'Unscramble', prompt: 'Put the words in order.', mode: 'order', answer: x };
+      case 'sound': return { kind: 'Sounds', prompt: x.p, options: x.o, answer: x.a, small: true };
+      case 'letter': { const L = x.w[x.at]; return { kind: 'Which letter is missing?', prompt: (x.w.slice(0, x.at) + '_' + x.w.slice(x.at + 1)), spell: true, options: x.o, answer: L, after: 'The word is ' + x.w + '.' }; }
+      case 'right': return { kind: 'Which sentence is correct?', prompt: 'Which sentence is correct?', options: x.o, answer: x.o[0], long: true };
+      case 'pass': return { kind: 'Read and answer', passage: x.t, prompt: x.q, options: x.o, answer: x.a, long: x.o.some(o => o.length > 14), small: true };
+    }
+  }
+  const BZ_KINDS = ['pic', 'tap', 'gap', 'tf', 'who', 'order', 'sound', 'letter', 'right'];
+  const qDeck = [];
+  { const lists = BZ_KINDS.map(k => shuffle(BZQ[k]).map(x => bzMake(k, x)));
+    for (let more = true; more;){ more = false; shuffle(lists).forEach(l => { const q = l.shift(); if (!q) return; more = true;
+      if (qDeck.length && qDeck[qDeck.length - 1].kind === q.kind && lists.some(m => m !== l && m.length)){ const m = lists.find(m => m !== l && m.length); qDeck.push(m.shift()); } qDeck.push(q); }); } }
+  const passDeck = shuffle(BZQ.pass).map(x => bzMake('pass', x));
+  let qi = 0, pi = 0;
+  function quizTile(me, i, isPass){
+    const q = isPass ? passDeck[pi++ % passDeck.length] : qDeck[qi++ % qDeck.length];
+    return new Promise(res => openModal(b => {
+      let tries = 0, over = false;
+      const fb = el('div', { class: 'fb' });
+      const done = ok => { if (ok === undefined) return; setTimeout(() => { closeModal(); res(ok); }, q.after ? 1900 : 1100); };
+      const good = () => { over = true; Snd.ding(); FX.confetti(40); fb.style.color = '#16a34a';
+        fb.textContent = q.after || pick(['Great job!', 'Correct!', 'Super!', 'Brilliant!', 'Yes!']); done(true); };
+      const miss = () => { tries++; Snd.buzz(); fb.style.color = '#dc2626';
+        const box = b.closest('#modalBox') || b; box.classList.remove('wobble'); void box.offsetWidth; box.classList.add('wobble');
+        if (tries >= (q.options && q.options.length <= 2 ? 1 : 2)){ over = true; fb.innerHTML = '';
+          const show = q.mode === 'pics' ? (q.labels[q.options.indexOf(q.answer)] || 'the green one') : q.answer;
+          fb.append(el('div', null, 'The answer is: ' + show + (q.after && q.mode !== 'order' ? '  ' + q.after : '')),
+            el('button', { class: 'btn', style: { marginTop: '10px' }, onclick: () => { closeModal(); res(false); } }, 'OK'));
+          return true; }
+        fb.textContent = pick(['Oops! Try again!', 'Almost! One more try!', 'Hmm, not that one. Try again!']); return false; };
+      b.append(el('div', { class: 'row', style: { justifyContent: 'space-between' } },
+        el('span', { class: 'qwho', style: { background: colorOf(me.p) } }, me.p.name + '\u2019s question'), el('span', { class: 'note' }, q.kind)),
+        el('div', { class: 'center note', style: { marginTop: '6px' } }, 'Tile ' + (i + 1)));
+      if (q.passage) b.append(el('div', { class: 'bzqPass' }, ic('book', 28), q.passage));
+      if (q.pic) b.append(el('div', { class: 'qpic' }, picEl(q.pic)));
+      const qt = el('div', { class: 'qtext' + (q.spell ? ' bzqSpell' : '') });
+      qt.innerHTML = esc(q.prompt).replace('___', '<span class="blank"></span>');
+      if (q.small) qt.style.fontSize = 'clamp(20px,3.4vw,30px)';
+      b.append(qt);
+      if (q.mode === 'order'){
+        const target = q.answer.split(' ');
+        let words = shuffle(target); for (let g = 0; g < 9 && words.join(' ') === q.answer; g++) words = shuffle(target);
+        const line = el('div', { class: 'bzqLine' }), bank = el('div', { class: 'bzqBank' });
+        const check = () => {
+          if (line.children.length !== target.length) return;
+          const said = [...line.children].map(c => c.textContent).join(' ');
+          if (said === q.answer){ line.classList.add('ok'); good(); return; }
+          line.classList.remove('bad'); void line.offsetWidth; line.classList.add('bad');
+          if (miss()){ line.innerHTML = ''; target.forEach(w => line.append(el('span', { class: 'bzqW in' }, w))); line.classList.remove('bad'); line.classList.add('ok'); bank.innerHTML = ''; return; }
+          setTimeout(() => { [...line.children].forEach(c => { c.classList.remove('in'); bank.append(c); }); line.classList.remove('bad'); }, 700);
+        };
+        words.forEach(w => { const c = el('button', { class: 'bzqW', onclick: () => {
+          if (over) return; Snd.tick();
+          if (c.parentNode === bank){ c.classList.add('in'); line.append(c); check(); } else { c.classList.remove('in'); bank.append(c); }
+        } }, w); bank.append(c); });
+        b.append(line, bank, fb);
+        return;
+      }
+      const grid = el('div', { class: 'opts' + (q.mode === 'pics' ? ' bzqPics' : '') + (q.mode === 'tf' ? ' bzqTF' : '') });
+      const n = q.options.length;
+      grid.style.gridTemplateColumns = q.long ? '1fr' : 'repeat(' + (n === 2 ? 2 : 3) + ',1fr)';
+      const opts = q.mode === 'tf' ? q.options : shuffle(q.options);
+      opts.forEach(o => {
+        const inner = q.mode === 'pics' ? [picEl(o), q.labels[q.options.indexOf(o)] ? el('small', null, q.labels[q.options.indexOf(o)]) : ''] : [String(o)];
+        const bt = el('button', { class: 'opt', onclick: () => {
+          if (over) return;
+          if (o === q.answer){ bt.classList.add('right'); good(); }
+          else { bt.classList.add('wrong'); bt.disabled = true;
+            if (miss()) [...grid.children].forEach(c => { if (c._o === q.answer) c.classList.add('right'); }); }
+        } }, ...inner);
+        bt._o = o; grid.append(bt);
+      });
+      b.append(grid, fb);
+    }));
+  }
   for (let i = 0; i < N; i++){
-    const kind = READ_TILES.has(i) ? ' rd' : HELP_TILES.has(i) ? ' ps' : '';
+    const kind = READ_TILES.has(i) ? ' rd' : HELP_TILES.has(i) ? ' ps' : PASS_TILES.has(i) ? ' pa' : '';
     const b = el('button', { class: 'tile' + kind, style: { background: ['#e11d48', '#2f80ff', '#16a34a', '#a855f7', '#ff7a1a', '#0891b2'][i % 6] } },
-      el('span', { class: 'tnum' }, String(i + 1)), kind === ' rd' ? ic('mic', 18) : kind === ' ps' ? ic('speech', 18) : '');
+      el('span', { class: 'tnum' }, String(i + 1)), kind === ' rd' ? ic('mic', 18) : kind === ' ps' ? ic('speech', 18) : kind === ' pa' ? ic('book', 18) : '');
     b.onclick = async () => {
       if (b.classList.contains('open') || busy) return; busy = true; const me = list[turn];
-      const ok = READ_TILES.has(i) ? await readTile(me) : HELP_TILES.has(i) ? await helpTile(me) : await ask(me.teacher ? null : me.p, { stakes: 'Tile ' + (i + 1) });
+      const ok = READ_TILES.has(i) ? await readTile(me) : HELP_TILES.has(i) ? await helpTile(me) : await quizTile(me, i, PASS_TILES.has(i));
       if (!b.isConnected) return;
       if (!ok){ BZ.shake(b); setMsg('No tile this time. Tile ' + (i + 1) + ' stays closed.'); Snd.boom(); }
       else {
@@ -1788,7 +1982,7 @@ function Bamboozle(root, act){
     finish('Bamboozle winner: ' + all[0].p.name + ' with ' + all[0].pts + ' points! ' + T.p.name + ' came last with ' + T.pts + '.', () => go(act));
   }
   onClean(() => { const l = document.getElementById('bzfx'); if (l) l.innerHTML = ''; });
-  if (window.__TEST) window.__bz = { apply, list, GOOD, BAD };
+  if (window.__TEST) window.__bz = { apply, list, GOOD, BAD, qDeck, passDeck, quizTile };
   drawScores();
 }
 
@@ -2524,12 +2718,129 @@ function SillyStory(root, act){
   menu();
 }
 
+/* 3c. DEPIXELATE JOBS --------------------------------------------
+   Hold the button to make the picture clearer. The longer you hold,
+   the clearer the job, but the fewer stars you can win.             */
+function Depixelate(root, act){
+  if (!document.getElementById('dpxCss')){
+    const st = document.createElement('style'); st.id = 'dpxCss';
+    st.textContent = '.dpxWrap{display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-top:8px}' +
+      '.dpxStage{position:relative;background:#1e1b4b;border-radius:22px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}' +
+      '.dpxStage canvas{display:block;width:min(46vh,360px);height:auto;border-radius:14px;background:#bae6fd}' +
+      '.dpxSide{display:flex;flex-direction:column;gap:14px;align-items:center;min-width:260px;max-width:420px}' +
+      '.dpxPts{font-size:clamp(40px,7vw,72px);font-weight:900;color:#fde047;text-shadow:0 4px 0 #a16207;line-height:1}' +
+      '.dpxPtsLb{color:#fff;font-weight:800;font-size:18px;text-align:center}' +
+      '.dpxStars{display:flex;gap:4px}.dpxStars .ico{transition:opacity .2s,transform .2s}.dpxStars .gone{opacity:.18;transform:scale(.7)}' +
+      '.dpxBar{width:100%;height:18px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}' +
+      '.dpxBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);border-radius:9px}' +
+      '.dpxHold{font-size:clamp(22px,3.6vw,32px);font-weight:900;padding:26px 28px;border-radius:999px;background:linear-gradient(135deg,#f97316,#db2777);color:#fff;box-shadow:0 8px 0 #9d174d;user-select:none;-webkit-user-select:none;touch-action:none;width:100%}' +
+      '.dpxHold.on{transform:translateY(6px) scale(.97);box-shadow:0 2px 0 #9d174d;filter:brightness(1.15)}' +
+      '.dpxHold:disabled{opacity:.45}' +
+      '.dpxAns{width:100%}.dpxAns .opt{display:flex;align-items:center;gap:8px;justify-content:center}' +
+      '.dpxSay{color:#fff;font-weight:900;font-size:clamp(20px,3.2vw,30px);text-align:center}';
+    document.head.append(st);
+  }
+  const JOBLIST = ['teacher', 'police officer', 'doctor', 'nurse', 'firefighter', 'dentist', 'cook', 'farmer'];
+  const FUN = ['', '', '', 'superhero', 'pirate', 'clown', 'popstar', 'beard'];
+  const rounds = shuffle(JOBLIST).map(j => ({ job: j, girl: Math.random() < .5, cos: Math.random() < .35 ? [pick(FUN.filter(Boolean))] : [] }));
+  const BGS = ['#bae6fd', '#fde68a', '#bbf7d0', '#fbcfe8', '#ddd6fe', '#fed7aa'];
+  const MAXP = 5, FULL = 9;            // 5 stars at most; the picture is fully clear after 9 seconds of holding
+  let r = 0, turn = 0;
+  const who = el('div'), count = el('span', { class: 'note' });
+  root.append(header(act, el('div', { class: 'row' }, who, count)));
+  const body = el('div'); root.append(body);
+  const an = j => (/^[aeiou]/.test(j) ? 'an ' : 'a ') + j;
+  function show(){
+    body.innerHTML = ''; who.innerHTML = '';
+    if (r >= rounds.length) return finish('Great guessing! You know all the jobs.', () => go(act));
+    count.textContent = (r + 1) + ' / ' + rounds.length;
+    const R = rounds[r], p = P().length ? P()[turn % P().length] : null; if (p) who.append(turnLabel(p));
+    const W = 380, H = 536;
+    const cv = el('canvas', { width: W, height: H }), ctx = cv.getContext('2d');
+    const small = document.createElement('canvas'), sx = small.getContext('2d');
+    const img = new Image();
+    const bg = pick(BGS);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="' + SVGNS + '" viewBox="5 -12 190 268" width="' + W + '" height="' + H + '"><rect x="5" y="-12" width="190" height="268" fill="' + bg + '"/>' +
+      personSVG(R.job, R.cos, { still: true, girl: R.girl }) + '</svg>');
+    let held = 0, holding = false, done = false;
+    const blockAt = t => Math.max(1, Math.round(64 * Math.pow(Math.max(0, 1 - t / FULL), 1.7)));
+    const ptsAt = t => Math.max(1, MAXP - Math.floor(t / (FULL / MAXP)));
+    function render(block){
+      if (!img.complete || !img.naturalWidth){ ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); return; }
+      if (block <= 1){ ctx.imageSmoothingEnabled = true; ctx.clearRect(0, 0, W, H); ctx.drawImage(img, 0, 0, W, H); return; }
+      const w = Math.max(1, Math.ceil(W / block)), h = Math.max(1, Math.ceil(H / block));
+      small.width = w; small.height = h; sx.imageSmoothingEnabled = true; sx.drawImage(img, 0, 0, w, h);
+      ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, W, H); ctx.drawImage(small, 0, 0, w, h, 0, 0, W, H);
+    }
+    img.onload = () => render(blockAt(held));
+    const ptsN = el('div', { class: 'dpxPts' }, String(MAXP));
+    const stars = el('div', { class: 'dpxStars' }, Array.from({ length: MAXP }, () => ic('star', 34)));
+    const bar = el('i'), barBox = el('div', { class: 'dpxBar' }, bar);
+    const hold = el('button', { class: 'dpxHold' }, ic('search', 30), ' HOLD to see more');
+    const knowBtn = el('button', { class: 'btn gold', style: { width: '100%' } }, ic('bulb', 24), ' I know it!');
+    const ans = el('div', { class: 'dpxAns' }), say = el('div', { class: 'dpxSay' });
+    let lastBlock = -1, lastPts = MAXP, tickAt = 0;
+    function update(){
+      const b = blockAt(held), pts = ptsAt(held);
+      if (b !== lastBlock){ lastBlock = b; render(b); }
+      bar.style.width = Math.min(100, held / FULL * 100) + '%';
+      if (pts !== lastPts){ lastPts = pts; ptsN.textContent = String(pts); Snd.buzz();
+        ptsN.animate([{ transform: 'scale(1.4)', color: '#f87171' }, { transform: 'scale(1)' }], { duration: 400 }); }
+      [...stars.children].forEach((s, i) => s.classList.toggle('gone', i >= pts));
+    }
+    loop(dt => {
+      if (!holding || done || !cv.isConnected) return;
+      held = Math.min(FULL, held + dt);
+      if (performance.now() - tickAt > 260){ tickAt = performance.now(); Snd.tick(); }
+      update();
+      if (held >= FULL){ holding = false; hold.classList.remove('on'); hold.disabled = true; hold.innerHTML = ''; hold.append(ic('sparkle', 30), ' All clear!'); }
+    });
+    const on = e => { if (done || held >= FULL) return; e.preventDefault(); holding = true; hold.classList.add('on'); Snd.whoosh(); };
+    const off = () => { holding = false; hold.classList.remove('on'); };
+    hold.addEventListener('pointerdown', e => { try { hold.setPointerCapture(e.pointerId); } catch(err){} on(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => hold.addEventListener(t, off));
+    hold.addEventListener('contextmenu', e => e.preventDefault());
+    hold.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) on(e); });
+    hold.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') off(); });
+    function reveal(){
+      const from = lastBlock; let k = 0;
+      const steps = [from, Math.ceil(from * .6), Math.ceil(from * .35), Math.ceil(from * .18), 4, 2, 1].filter((v, i, a) => v >= 1 && (i === 0 || v < a[i - 1]));
+      const go2 = () => { if (!cv.isConnected) return; render(steps[k]); if (++k < steps.length) setTimeout(go2, 110); };
+      go2(); bar.style.width = '100%';
+    }
+    function next(){ body.append(el('div', { class: 'row center', style: { marginTop: '12px' } }, el('button', { class: 'btn hot', onclick: () => { r++; turn++; show(); } }, 'Next ', ic('next', 20)))); }
+    knowBtn.onclick = () => {
+      if (done) return; off(); knowBtn.remove(); hold.disabled = true;
+      const opts = shuffle([R.job].concat(shuffle(JOBLIST.filter(j => j !== R.job)).slice(0, 3)));
+      const grid = el('div', { class: 'opts' });
+      opts.forEach(j => grid.append(el('button', { class: 'opt', onclick: e => {
+        if (done) return; done = true; const bt = e.currentTarget; const pts = ptsAt(held);
+        [...grid.children].forEach(x => { x.disabled = true; if (x.dataset.j === R.job) x.classList.add('right'); });
+        reveal();
+        if (j === R.job){ bt.classList.add('right'); Snd.win(); FX.confetti(30 + pts * 20); if (p) addStars(p, pts);
+          GOT.push({ pic: 'job:' + R.job + (R.girl ? '+girl' : ''), text: R.job });
+          say.textContent = 'Yes! ' + (R.cos.length ? 'It\u2019s ' + an(R.job) + ' in a ' + COSTUMES[R.cos[0]].label + ' costume!' : 'It\u2019s ' + an(R.job) + '!') + ' +' + pts + (pts === 1 ? ' star' : ' stars');
+        } else { bt.classList.add('wrong'); Snd.buzz(); say.textContent = 'Oh no! It\u2019s ' + an(R.job) + '. Say it: \u201cIt\u2019s ' + an(R.job) + '.\u201d'; }
+        next();
+      } }, el('span', null, j))));
+      [...grid.children].forEach((x, i) => x.dataset.j = opts[i]);
+      ans.append(el('div', { class: 'dpxPtsLb' }, 'What job is it?'), grid);
+    };
+    const side = el('div', { class: 'dpxSide' }, el('div', { class: 'dpxPtsLb' }, 'Stars you can win'), ptsN, stars, barBox, hold, knowBtn, ans, say);
+    body.append(el('div', { class: 'dpxWrap' }, el('div', { class: 'dpxStage' }, cv), side),
+      el('div', { class: 'note center', style: { marginTop: '10px' } }, 'Hold the button to make the picture clearer. Hold longer and you see more, but you win fewer stars!'));
+    render(blockAt(0)); update();
+  }
+  show();
+}
+
 
 const ACTS = [
   { id: 'lesson',  icon: 'book',    name: 'Lesson: People Who Help Us', desc: 'Teach the jobs, places and phrases from the slides first', color: 'linear-gradient(135deg,#0f766e,#134e4a)', run: Lesson, review: false, needPlayers: false, tag: 'Teach' },
   { id: 'help',    icon: 'help',    name: 'Who Can Help?',     desc: 'Someone needs help! Pick the right person.', color: 'linear-gradient(135deg,#e11d48,#7c2d12)', run: WhoHelps, review: false, tag: 'NEW' },
   { id: 'mix',     icon: 'flask',   name: 'Costume Lab',       desc: 'Mix a job and costume pieces. Make a superhero pirate dentist!', color: 'linear-gradient(135deg,#ec4899,#8b5cf6)', run: MixMake, review: false, tag: 'Mix and Make' },
   { id: 'bam',     icon: 'bomb',    name: 'Bamboozle Blast',   desc: '30 tiles, power-ups and traps. Teacher Alexis plays too!', color: 'linear-gradient(135deg,#7c3aed,#db2777)', run: Bamboozle, tag: 'Bamboozle' },
+  { id: 'depix',   icon: 'search',  name: 'Depixelate Jobs',   desc: 'Hold to make the picture clearer. Guess early for more stars!', color: 'linear-gradient(135deg,#0ea5e9,#7c3aed)', run: Depixelate, review: false, tag: 'NEW' },
   { id: 'readit',  icon: 'mic',     name: 'Read It Like This!', desc: 'Softly, loudly, slowly, fast: one sentence at a time', color: 'linear-gradient(135deg,#f59e0b,#b45309)', run: ReadStyle, review: false, needPlayers: false, tag: 'Reading' },
   { id: 'odd',     icon: 'search',  name: 'Odd One Out',       desc: 'Which one doesn\u2019t belong?', color: 'linear-gradient(135deg,#22c55e,#0f766e)', run: OddOne, review: false, tag: 'Think' },
   { id: 'silly',   icon: 'scroll',  name: 'Silly Story',       desc: 'Pick funny words, then read your crazy story!', color: 'linear-gradient(135deg,#f97316,#db2777)', run: SillyStory, review: false, tag: 'Reading' },
