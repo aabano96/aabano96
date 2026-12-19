@@ -558,6 +558,7 @@ h1.big{font-size:clamp(30px,6vw,58px);margin:6px 0 0;text-align:center;letter-sp
 .pq.bam{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 .pq.bam .tile{min-width:0;overflow:hidden}
 .btn.ghost .ico svg,.sbtn .ico svg,.lgoals .ico svg,.mxb .ico svg{filter:brightness(.2)}
+.ooZh{color:#b45309;font-weight:700;font-size:clamp(16px,2.2vw,22px)}
 </style>
 </head>
 <body>
@@ -578,6 +579,8 @@ h1.big{font-size:clamp(30px,6vw,58px);margin:6px 0 0;text-align:center;letter-sp
    ===================================================================== */
 const SVGNS = 'http://www.w3.org/2000/svg';
 const ICO = {
+  cow: '<ellipse cx="13" cy="13" rx="9" ry="6" fill="#fff" stroke="#1f1b4d" stroke-width="1.2"/><circle cx="11" cy="12" r="2" fill="#1f1b4d"/><circle cx="17" cy="14" r="2.2" fill="#1f1b4d"/><circle cx="4" cy="9" r="4" fill="#fff" stroke="#1f1b4d" stroke-width="1.2"/><ellipse cx="3" cy="11" rx="2.4" ry="1.8" fill="#f9a8d4"/><path d="M8 19v3M18 19v3" stroke="#1f1b4d" stroke-width="2"/>',
+  carrot: '<path d="M12 22L7 8h10z" fill="#f97316" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 8l-3-6M12 8V1M12 8l3-6" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>',
   home: '<path d="M3 11L12 3l9 8v10h-6v-6H9v6H3z" fill="#fff"/>',
   users: '<circle cx="8" cy="8" r="4" fill="#fff"/><circle cx="17" cy="9" r="3" fill="#fde68a"/><path d="M1 21c0-5 3-8 7-8s7 3 7 8z" fill="#fff"/><path d="M14 21c0-3 1-6 4-6s5 3 5 6z" fill="#fde68a"/>',
   sound: '<path d="M3 9h4l6-5v16l-6-5H3z" fill="#fff"/><path d="M16 8q3 4 0 8M19 5q6 7 0 14" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
@@ -2369,14 +2372,16 @@ function MixMake(root, act){
 const ODD = [
   { o: [['doctor', 'job:doctor'], ['nurse', 'job:nurse+girl'], ['dentist', 'job:dentist+girl'], ['hospital', 'place:hospital']], a: 3, w: 'A doctor, a nurse and a dentist are people. A hospital is a place.' },
   { o: [['school', 'place:school'], ['farm', 'place:farm'], ['kitchen', 'place:kitchen'], ['teacher', 'job:teacher']], a: 3, w: 'A school, a farm and a kitchen are places. A teacher is a person.' },
-  { o: [['superhero', 'job:kid+superhero'], ['pirate', 'job:kid+pirate'], ['clown', 'job:kid+clown'], ['police officer', 'job:police officer']], a: 3, w: 'Superhero, pirate and clown are party costumes. A police officer is a real job.' },
-  { o: [['firefighter', 'job:firefighter'], ['fire station', 'place:fire station'], ['fire', 'img:fire'], ['tooth', 'img:tooth']], a: 3, w: 'A firefighter, a fire station and a fire all go together. A tooth is for the dentist!' },
+  { o: [['superhero', 'job:kid+superhero', '\u8d85\u7ea7\u82f1\u96c4'], ['pirate', 'job:kid+pirate', '\u6d77\u76d7'], ['clown', 'job:kid+clown', '\u5c0f\u4e11'], ['police officer', 'job:police officer']], a: 3, w: 'Superhero, pirate and clown are party costumes. A police officer is a real job.' },
+  { o: [['firefighter', 'job:firefighter'], ['fire station', 'place:fire station'], ['fire', 'img:fire'], ['tooth', 'img:tooth']], a: 3, w: 'A firefighter, a fire station and a fire go together. A tooth is for the dentist!' },
   { o: [['cook', 'job:cook'], ['farmer', 'job:farmer+girl'], ['nurse', 'job:nurse+girl'], ['kitchen', 'place:kitchen']], a: 3, w: 'A cook, a farmer and a nurse are jobs. A kitchen is a place.' },
-  { o: [['beard', 'job:kid+beard'], ['moustache', 'job:kid+beard+pirate'], ['pirate hat', 'job:kid+pirate+girl'], ['hospital', 'place:hospital']], a: 3, w: 'A beard, a moustache and a pirate hat make a pirate costume. A hospital is a building!' },
+  { o: [['beard', 'job:kid+beard', '\u80e1\u5b50'], ['moustache', 'job:kid+beard+pirate', '\u5c0f\u80e1\u5b50'], ['pirate hat', 'job:kid+pirate+girl', '\u6d77\u76d7\u5e3d'], ['hospital', 'place:hospital']], a: 3, w: 'A beard, a moustache and a pirate hat make a pirate costume. A hospital is a building!' },
   { o: [['works', 'i:gear'], ['wears', 'i:star'], ['teaches', 'i:book'], ['work', 'i:bolt']], a: 3, w: 'He works, he wears, he teaches: with he or she we add s. \u201cWork\u201d has no s.' },
-  { o: [['dentist', 'job:dentist+girl'], ['tooth', 'img:tooth'], ['teeth', 'place:dentist\u2019s surgery'], ['clown', 'job:kid+clown+girl']], a: 3, w: 'A dentist checks your tooth and teeth. A clown is at the party!' },
-  { o: [['silly', 'job:kid+clown'], ['funny', 'job:kid+sheep+girl'], ['laughing', 'job:kid+popstar'], ['uniform', 'job:police officer']], a: 3, w: 'Silly, funny and laughing are about fun. A uniform is work clothes.' },
-  { o: [['hospital', 'place:hospital'], ['school', 'place:school'], ['fire station', 'place:fire station'], ['nurse', 'job:nurse+girl']], a: 3, w: 'A hospital, a school and a fire station are places. A nurse is a person.' }
+  { o: [['book', 'i:book'], ['ball', 'i:ball'], ['basketball', 'i:basket'], ['police station', 'place:police station']], a: 3, w: 'A book, a ball and a basketball are things you can hold. A police station is a building.' },
+  { o: [['pop star', 'job:kid+popstar+girl', '\u6d41\u884c\u6b4c\u661f'], ['clown', 'job:kid+clown+girl', '\u5c0f\u4e11'], ['sheep costume', 'job:kid+sheep', '\u7f8a\u7684\u670d\u88c5'], ['doctor', 'job:doctor']], a: 3, w: 'Pop star, clown and sheep are costumes for Emily\u2019s party. A doctor is a real job.' },
+  { o: [['cow', 'i:cow'], ['carrot', 'i:carrot'], ['farm', 'place:farm'], ['fire', 'img:fire']], a: 3, w: 'Cows, carrots and a farm go with the farmer. A fire is for the firefighter!' },
+  { o: [['hospital', 'place:hospital'], ['school', 'place:school'], ['fire station', 'place:fire station'], ['nurse', 'job:nurse+girl']], a: 3, w: 'A hospital, a school and a fire station are places. A nurse is a person.' },
+  { o: [['microphone', 'i:mic'], ['pop star', 'job:kid+popstar', '\u6d41\u884c\u6b4c\u661f'], ['sing', 'i:speech'], ['tooth', 'img:tooth']], a: 3, w: 'A pop star sings into a microphone. A tooth has nothing to do with singing!' }
 ];
 function OddOne(root, act){
   const list = shuffle(ODD.slice()); let i = 0, turn = 0;
@@ -2391,14 +2396,14 @@ function OddOne(root, act){
     const order = shuffle(Z.o.map((x, k) => k));
     const grid = el('div', { class: 'ooGrid' }), fb = el('div', { class: 'ooWhy' });
     let tries = 0, done = false;
-    order.forEach(k => { const [w, e] = Z.o[k];
+    order.forEach(k => { const [w, e, zh] = Z.o[k];
       grid.append(el('button', { class: 'ooCard', onclick: ev => {
         if (done) return; const b = ev.currentTarget;
         if (k === Z.a){ done = true; b.classList.add('odd'); [...grid.children].forEach(c => { if (c !== b) c.classList.add('same'); });
           Snd.win(); FX.confetti(50); if (p) addStars(p, tries ? 1 : 2); fb.textContent = Z.w; fb.classList.add('on');
           body.append(el('div', { class: 'row center' }, el('button', { class: 'btn hot', onclick: () => { i++; turn++; show(); } }, 'Next ', ic('next', 20))));
         } else { tries++; b.classList.add('wrong'); b.disabled = true; Snd.buzz(); fb.textContent = 'No, that one belongs. Look again!'; fb.classList.add('on'); }
-      } }, el('span', { class: 'ooE' }, picEl(e)), el('b', null, w))); });
+      } }, el('span', { class: 'ooE' }, picEl(e)), el('b', null, w), zh ? el('small', { class: 'ooZh' }, zh) : '')); });
     body.append(el('div', { class: 'qtext center' }, 'Which one is the odd one out?'), grid, fb);
   }
   show();
