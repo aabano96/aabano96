@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Let's Talk! Speaking and Listening - Sun Dec 20</title>
+<style>
+:root{--ink:#1e1b4b;--mut:#5b5b86;--p:#7c3aed;--pk:#ec4899;--or:#f59e0b;--tl:#14b8a6;--bl:#3b82f6;--gr:#22c55e;--bg:#fff7fb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(circle at 8% 4%,#ffd9ec 0,transparent 38%),radial-gradient(circle at 95% 10%,#d9e6ff 0,transparent 36%),radial-gradient(circle at 50% 100%,#e0ffe9 0,transparent 40%);min-height:100vh;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--p)}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 18px 70px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:800;font-size:14px;color:var(--mut)}
+.pill{background:#fff;border:3px solid var(--ink);border-radius:30px;padding:3px 14px;font-weight:800;font-size:14px;box-shadow:0 3px 0 var(--ink)}
+.sp{margin-left:auto}
+h1{font-size:clamp(34px,7vw,64px);line-height:1;letter-spacing:-.02em;margin:14px 0 8px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--p),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.6vw,21px);color:var(--mut);max-width:640px;margin-bottom:18px}
+.name{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.name input{font:inherit;font-weight:700;padding:10px 16px;border:3px solid var(--ink);border-radius:14px;min-width:200px;background:#fff}
+.btn{display:inline-block;background:var(--p);color:#fff;font-weight:800;border-radius:14px;padding:10px 20px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);transition:.1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.o{background:#fff;color:var(--ink)}.btn.g{background:var(--gr)}.btn.y{background:var(--or);color:var(--ink)}.btn.k{background:var(--pk)}.btn.sm{padding:5px 12px;font-size:14px}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;text-align:left;border:4px solid var(--ink);border-radius:22px;padding:16px 16px 14px;color:#fff;box-shadow:0 7px 0 var(--ink);transition:.12s;min-height:170px;position:relative;overflow:hidden}
+.tile:hover{transform:translateY(-4px)}.tile:active{transform:translateY(3px);box-shadow:0 3px 0 var(--ink)}
+.tile .ic{font-size:44px;line-height:1}.tile h3{font-size:22px;line-height:1.1;margin:8px 0 4px;text-shadow:0 2px 0 rgba(0,0,0,.25)}.tile p{font-size:14.5px;opacity:.95;line-height:1.3;font-weight:600}
+.tile .st{margin-top:auto;padding-top:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.t1{background:linear-gradient(135deg,#7c3aed,#c084fc)}.t2{background:linear-gradient(135deg,#ec4899,#fb7185)}.t3{background:linear-gradient(135deg,#0ea5e9,#22d3ee)}.t4{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:var(--ink)}.t5{background:linear-gradient(135deg,#14b8a6,#4ade80)}.t6{background:linear-gradient(135deg,#6366f1,#818cf8)}.t7{background:linear-gradient(135deg,#ef4444,#fb923c)}.t8{background:linear-gradient(135deg,#d946ef,#f472b6)}
+.t4 h3{text-shadow:none}
+#stage{display:none}#stage.on{display:block}
+.panel{background:#fff;border:4px solid var(--ink);border-radius:22px;padding:20px 22px;box-shadow:0 6px 0 var(--ink);margin:14px 0}
+.panel h2{font-size:clamp(24px,4vw,34px);line-height:1.1;margin-bottom:6px}
+.panel h3{font-size:19px;margin-bottom:4px}
+.mut{color:var(--mut)}
+.big{font-size:clamp(24px,4.5vw,36px);font-weight:800;line-height:1.25}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opt{text-align:left;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:11px 14px;font-weight:700;font-size:18px;box-shadow:0 4px 0 var(--ink)}
+.opt:hover{background:#fff4c9}.opt.ok{background:#b6f2c8}.opt.no{background:#ffc9c9;opacity:.75}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:14px}
+.card{aspect-ratio:1/1.05;border:4px solid var(--ink);border-radius:18px;font-size:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 var(--ink);background:linear-gradient(135deg,var(--c1,#a78bfa),var(--c2,#f0abfc));position:relative}
+.card small{position:absolute;left:8px;top:2px;font-size:13px;font-weight:800;color:#fff}
+.card.done{opacity:.4;filter:grayscale(.6)}
+.tiers{margin-top:12px;border:4px solid var(--ink);border-radius:14px;overflow:hidden}
+.tr{display:flex;min-height:62px;border-bottom:3px solid var(--ink)}.tr:last-child{border-bottom:0}
+.tr .lb{width:62px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;color:var(--ink);border-right:3px solid var(--ink);flex:none}
+.tr .zone{flex:1;display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:#fff;align-content:center;cursor:pointer}
+.tr .zone:hover{background:#faf5ff}
+.it{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:3px 10px;font-weight:700;font-size:16px;box-shadow:0 3px 0 var(--ink)}.it.sel{background:#fde68a;transform:translateY(-3px)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:10px;background:#f3e8ff;border-radius:14px;min-height:60px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chip{background:#ede9fe;border-radius:20px;padding:5px 14px;font-weight:700;font-size:15px}
+.kids{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.scene{position:relative;aspect-ratio:4/3;border:4px solid var(--ink);border-radius:16px;overflow:hidden;cursor:crosshair}
+.scene .o{position:absolute;transform:translate(-50%,-50%);line-height:1;user-select:none}
+.scene .found{position:absolute;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;border:4px solid #22c55e;border-radius:50%;pointer-events:none;animation:pop .3s}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.3)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.die{width:88px;height:88px;border:4px solid var(--ink);border-radius:18px;font-size:46px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 5px 0 var(--ink)}.die.roll{animation:sh .35s}
+@keyframes sh{25%{transform:rotate(-12deg) translateY(-8px)}75%{transform:rotate(12deg)}}
+.dice{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0}.dice div{text-align:center;font-size:12px;font-weight:800;color:var(--mut)}
+.clock{font-size:54px;font-weight:900;font-variant-numeric:tabular-nums}
+.hide{display:none!important}
+body.tm .tonly{display:block!important}
+.tonly{display:none}
+#tp{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:#1e1b4b;color:#fff;z-index:50;transform:translateX(105%);transition:.25s;overflow:auto;padding:18px;box-shadow:-10px 0 30px rgba(0,0,0,.3)}
+#tp.on{transform:none}
+#tp h2{font-size:22px;margin-bottom:8px}#tp h3{font-size:15px;margin:14px 0 6px;color:#fcd34d;text-transform:uppercase;letter-spacing:.08em}
+#tp table{width:100%;border-collapse:collapse;font-size:14px}#tp td,#tp th{padding:4px 6px;border-bottom:1px solid #ffffff22;text-align:left}
+#tp .rt{display:flex;gap:4px;align-items:center;margin:4px 0}#tp .rt b{flex:1;font-size:14px}
+#tp .rt button{width:30px;height:30px;border-radius:8px;background:#ffffff1f;font-weight:800}#tp .rt button.on{background:#fbbf24;color:#1e1b4b}
+#tp textarea{width:100%;min-height:90px;border-radius:10px;border:0;padding:8px;font:inherit;color:#1e1b4b}
+#tp .btn{border-color:#fff;box-shadow:none;margin:4px 4px 0 0}
+.mk{display:none;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap;background:#1e1b4b;color:#fff;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700}
+body.tm .mk{display:flex}.mk button{border-radius:8px;padding:2px 10px;background:#ffffff26;font-weight:800}.mk button.on{background:#fbbf24;color:#1e1b4b}
+.tdot{position:fixed;left:8px;bottom:8px;width:34px;height:34px;border-radius:50%;opacity:.25;background:#1e1b4b;color:#fff;font-size:14px;z-index:40}.tdot:hover{opacity:1}
+.script{background:#fef3c7;border:2px dashed #b45309;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15px}
+.vid{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;gap:6px;margin:8px 0}.dots i{width:12px;height:12px;border-radius:50%;background:#ddd6fe}.dots i.on{background:var(--p)}.dots i.d{background:var(--gr)}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+noscript .nb{background:#ffe4e6;padding:12px;text-align:center;font-weight:700}
+@media(max-width:700px){.opts,.two{grid-template-columns:1fr}.wrap{padding:12px 12px 80px}.tr .lb{width:48px;font-size:22px}}
+</style></head><body>
+<noscript><div class="nb">Please turn on JavaScript to play.</div></noscript>
+<div class="wrap">
+<div class="top"><a class="back" href="/">&larr; Alexis&rsquo; English Classroom</a><span class="sp"></span><span class="pill" id="pts">&#11088; 0</span><button class="btn o sm" id="mute">Sound on</button></div>
+<div id="home">
+<h1>Let&rsquo;s <em>Talk!</em></h1>
+<p class="lead" id="hello">Games, videos, stories and tier lists. Pick anything you like, in any order. First, what&rsquo;s your name?</p>
+<div class="name"><input id="nm" placeholder="Type your name" maxlength="20" autocomplete="off"><button class="btn" id="nmb">That&rsquo;s me!</button></div>
+<div class="hub" id="hub">
+<button class="tile t1" data-a="gtk"><div class="ic">&#127922;</div><h3>All About You</h3><p>Flip a card, answer a question. Then ask me one back!</p><div class="st">Get to know you</div></button>
+<button class="tile t2" data-a="tier"><div class="ic">&#127942;</div><h3>Tier List Talk</h3><p>Rank your favourite things from S to D, then defend your picks.</p><div class="st">Opinions</div></button>
+<button class="tile t3" data-a="watch"><div class="ic">&#127916;</div><h3>Watch &amp; Listen</h3><p>Short British Council videos with listening questions.</p><div class="st">Listening</div></button>
+<button class="tile t4" data-a="lc"><div class="ic">&#127911;</div><h3>Listen &amp; Choose</h3><p>Listen carefully: times, prices, spellings and directions.</p><div class="st">Listening</div></button>
+<button class="tile t5" data-a="pic"><div class="ic">&#128444;&#65039;</div><h3>Picture Talk</h3><p>Find the differences between two pictures and describe them.</p><div class="st">Describing</div></button>
+<button class="tile t6" data-a="ask"><div class="ic">&#127908;</div><h3>Interview Me!</h3><p>Use the cue cards to ask me questions. Then I ask you.</p><div class="st">Asking questions</div></button>
+<button class="tile t7" data-a="dice"><div class="ic">&#127922;</div><h3>Story Dice</h3><p>Roll the dice and tell a crazy story.</p><div class="st">Storytelling</div></button>
+<button class="tile t8" data-a="fun"><div class="ic">&#127881;</div><h3>Fun Pack</h3><p>Would you rather, two truths and a lie, plan a surprise party.</p><div class="st">Just for fun</div></button>
+</div>
+<p class="mut" style="margin-top:18px;font-size:14px">Want more tier lists? <a href="/tier-lists/">Open the big tier lists</a></p>
+</div>
+<div id="stage"><div class="row" style="margin-top:6px"><button class="btn o sm" id="bk">&larr; Back to menu (Esc)</button></div><div id="sb"></div></div>
+</div>
+<button class="tdot" id="td" title="Teacher panel (T)">T</button>
+<div id="tp"></div>
+<canvas id="cf"></canvas>
+<script>
+const GTK=[
+['A1','What is your name, and where do you live?','👋'],['A1','What is your favourite colour? Why?','🎨'],['A1','Do you have any brothers or sisters?','👨‍👩‍👧'],['A1','What do you eat for breakfast?','🥞'],['A1','What animals do you like?','🐶'],['A1','What can you see in your bedroom?','🛏️'],['A1','What is your favourite food?','🍜'],['A1','What time do you get up on school days?','⏰'],
+['A2','What do you usually do at the weekend?','🎮'],['A2','What did you do last weekend?','📅'],['A2','Tell me about your best friend.','🧑‍🤝‍🧑'],['A2','What is your favourite subject at school? Why?','📚'],['A2','What are you going to do after class today?','🕒'],['A2','Describe your favourite place in your home or city.','🏠'],['A2','What music or films do you like? Tell me about one.','🎬'],['A2','What is the weather like today, and what do you do on rainy days?','🌧️'],
+['B1','If you could go anywhere in the world, where would you go? Why?','✈️'],['B1','What is the best thing about your city or country?','🌆'],['B1','Is it better to study alone or with friends? Why?','🤝'],['B1','What would you do if you had a free day tomorrow?','🌟'],['B1','Tell me about a time you were really happy.','😄'],['B1','What do you want to be in the future, and why?','🚀'],['B1','What is something you are learning outside school?','💡'],['B1','Which is more important, friends or family? Why?','💬']
+];
+const TIERS=[
+{id:'school',t:'School Life',e:'🎒',items:[['Maths','➗'],['English','🔤'],['PE','⚽'],['Art','🎨'],['Music','🎵'],['Science','🔬'],['History','🏛️'],['Computer class','💻'],['Lunch break','🍱'],['Homework','📝'],['Exams','😰'],['School trips','🚌']]},
+{id:'weekend',t:'Weekend Fun',e:'🎉',items:[['Watching movies','🎬'],['Shopping','🛍️'],['Gaming','🎮'],['Sleeping late','😴'],['Playing sports','🏀'],['Reading','📖'],['Seeing friends','👯'],['Cooking','🍳'],['Bubble tea','🧋'],['Karaoke','🎤'],['Drawing','✏️'],['Hiking','🥾']]},
+{id:'food',t:'Food',e:'🍕',items:[['Pizza','🍕'],['Fried chicken','🍗'],['Hotpot','🍲'],['Dumplings','🥟'],['Ice cream','🍦'],['Burgers','🍔'],['Noodles','🍜'],['Sushi','🍣'],['Cake','🍰'],['French fries','🍟'],['Fruit','🍓'],['Salad','🥗']]},
+{id:'pets',t:'Pets I Want',e:'🐾',items:[['Dog','🐶'],['Cat','🐱'],['Rabbit','🐰'],['Hamster','🐹'],['Fish','🐠'],['Bird','🐦'],['Turtle','🐢'],['Horse','🐴'],['Panda','🐼'],['Dolphin','🐬'],['Frog','🐸'],['Dragon','🐉']]}
+];
+const TTALK=['Why is {A} in {T}? Use "because".','Which one was the hardest to choose? Why?','Is {A} better than {B}? Say why. ("I think … is better than … because …")','Tell me about the last time you did or ate {A}.','Which two things are the most different? Compare them.','Change one thing from the top to the bottom. Explain why.'];
+const VID=[
+{id:'plans',t:'Making plans',e:'🎳',who:'Gemma and Makayla',url:'https://learnenglishteens.britishcouncil.org/skills/speaking/a2-speaking/making-plans',pre:'Two friends plan a surprise for a birthday. What things could they do together? Say 3 ideas.',
+ q:[['Whose birthday are they planning for?',['Jack','Sam','Makayla','Gemma'],0],['When is Jack\'s birthday?',['Next week','This weekend','Yesterday','Next month'],0],['Why do they not go to the cinema?',['It is closed for a holiday this week','They saw a film last week and it was not funny','Jack says he hates all films','It costs too much for them'],1],['Which activity does Jack not like?',['Bowling','Shopping','Ice skating','Swimming'],2],['What time do they meet on Saturday?',['3 o\'clock','2 o\'clock','4 o\'clock','5 o\'clock'],0]],
+ say:['Plan a surprise for your best friend. Use: How about …? / What about …? / That sounds great!','What do you do for your friends\' birthdays?']},
+{id:'family',t:'Talking about your family',e:'👨‍👩‍👧‍👦',who:'Sam and Jack',url:'https://learnenglishteens.britishcouncil.org/skills/speaking/a2-speaking/talking-about-your-family',pre:'Two friends talk about a brother. What do you say when you talk about your family? Say 3 things.',
+ q:[['Who sent Sam the new game?',['His brother Rob','His friend Jack','His dad','His mum'],0],['Where does Rob live?',['New York','London','Mexico','Paris'],0],['How old is Rob?',['23','18','32','25'],0],['Where is Rob\'s mum from?',['Mexico','America','England','Canada'],0],['How do Sam and Rob often talk?',['By Skype','By letter','By phone call only','By email only'],0]],
+ say:['Tell me about your family. Who is in it? What do they like?','Do you have a cousin, an uncle or a grandparent you love? Tell me about them.']},
+{id:'opinion',t:'Giving your opinion',e:'🍿',who:'Gemma and Jack',url:'https://learnenglishteens.britishcouncil.org/skills/speaking/a2-speaking/giving-your-opinion',pre:'Two friends talk about films. How do you say that you liked or did not like something? Say 3 phrases.',
+ q:[['Which film did Jack see with his sister?',['Friends Forever','Tornado Express','Double Revenge','Maximum Risk'],0],['What did Jack think of it?',['It was boring','It was brilliant','It was scary','It was funny'],0],['What does Gemma say about Tornado Express?',['It was brilliant and exciting','It was boring and too long','It was too scary for her','She has not seen it yet'],0],['Who does Gemma not like?',['The star of Double Revenge','Jack\'s sister','Her teacher','The star of Tornado Express'],0],['What do they decide to do?',['Watch Double Revenge together some time','Go bowling on Saturday afternoon','Go to see Friends Forever again','Ask Jack\'s sister to come'],0]],
+ say:['Tell me about a film or a show you saw. Was it good? Why? Why not?','Do you agree or disagree with Gemma about the star? Explain.']}
+];
+const LC=[
+{q:'What time does the film start?',o:['4:15','5:15','5:50','5:45'],a:1,s:'Boy: What time does the film start? Girl: At a quarter past five.'},
+{q:'How much is the T-shirt?',o:['£12.15','£15.20','£12.50','£2.50'],a:2,s:'Customer: How much is this T-shirt? Assistant: It is twelve pounds fifty.'},
+{q:'Which day will they meet?',o:['Tuesday','Thursday','Saturday','Sunday'],a:1,s:'Let us meet on Thursday, not Tuesday. Tuesday is too busy.'},
+{q:'How do you spell her name?',o:['Emilie','Emely','Amily','Emily'],a:3,s:'My name is Emily. That is E, M, I, L, Y.'},
+{q:'Where is the post office?',o:['Next to the café','Next to the bank','Opposite the school','Behind the café'],a:0,s:'Go straight, then turn left at the bank. The post office is next to the café.'},
+{q:'What will they do today?',o:['Go to the park','Play games at home','Go shopping','Visit grandma'],a:1,s:'It is raining, so we will stay at home and play games.'},
+{q:'What is her phone number?',o:['0785 419 632','0785 491 632','0758 419 632','0785 419 623'],a:0,s:'My number is zero seven eight five, four one nine, six three two.'},
+{q:'Which pet is brown?',o:['The cat','The dog','The rabbit','The fish'],a:1,s:'I have two pets. A dog called Max and a cat called Luna. Max is brown and Luna is white.'}
+];
+const SC={
+park:{bg:'linear-gradient(#bfe8ff 55%,#9be37a 55%)',a:[['🌳',12,42,60],['🌳',86,38,68],['☀️',50,10,52],['🐕',30,76,38],['🧒',58,70,42],['🪁',64,26,34],['🦆',80,84,28],['🚲',14,80,36],['🧺',44,86,28],['⛲',50,50,38]],
+  d:[{x:30,y:76,a:'a dog',b:'a cat',n:['🐈',38]},{x:64,y:26,a:'a kite in the sky',b:'no kite',n:null},{x:50,y:10,a:'the sun',b:'a cloud',n:['☁️',52]},{x:14,y:80,a:'a bike',b:'a scooter',n:['🛴',36]},{x:86,y:68,a:'no balloon',b:'a red balloon',n:['🎈',34],add:true}]},
+room:{bg:'linear-gradient(#fde7f3 60%,#e7c9a5 60%)',a:[['🛏️',20,66,64],['🪟',72,24,54],['🖼️',32,22,38],['🧸',22,54,30],['🎒',80,78,36],['💡',50,10,30],['📚',60,56,34],['🐈',50,84,34],['🪴',92,56,36]],
+  d:[{x:22,y:54,a:'a teddy bear on the bed',b:'a robot on the bed',n:['🤖',30]},{x:50,y:84,a:'a cat on the floor',b:'no cat',n:null},{x:60,y:56,a:'books',b:'a game controller',n:['🎮',34]},{x:50,y:10,a:'a light bulb',b:'a candle',n:['🕯️',30]},{x:10,y:84,a:'no plant on the floor',b:'a cactus',n:['🌵',34],add:true}]}
+};
+const CUE=[
+{t:'Cinema',e:'🎬',c:['where','what time','who with','favourite film','popcorn?'],ex:['Where do you go to the cinema?','What time do films start?','Who do you go with?','What is your favourite film?','Do you like popcorn?']},
+{t:'Birthday',e:'🎂',c:['when','cake','present','party','who comes'],ex:['When is your birthday?','What cake do you like?','What present do you want?','Do you have a party?','Who comes to your party?']},
+{t:'Holiday',e:'🏖️',c:['where','how long','who with','weather','activities'],ex:['Where do you go on holiday?','How long is your holiday?','Who do you go with?','What is the weather like?','What do you do there?']},
+{t:'Sport',e:'⚽',c:['favourite sport','how often','where','team?','watch on TV?'],ex:['What is your favourite sport?','How often do you play?','Where do you play?','Are you in a team?','Do you watch sport on TV?']},
+{t:'Food',e:'🍕',c:['favourite','breakfast','cook?','restaurant','price'],ex:['What is your favourite food?','What do you eat for breakfast?','Can you cook?','Which restaurant do you like?','How much is a meal there?']},
+{t:'Pets',e:'🐱',c:['have a pet?','name','what it eats','where it sleeps','want a pet?'],ex:['Do you have a pet?','What is its name?','What does it eat?','Where does it sleep?','What pet do you want?']},
+{t:'School',e:'🏫',c:['subjects','teacher','lunch','after school','clubs'],ex:['What subjects do you have?','Who is your favourite teacher?','What do you eat for lunch?','What do you do after school?','Are there any clubs?']},
+{t:'Shopping',e:'🛍️',c:['what to buy','where','how much','who with','online?'],ex:['What do you like to buy?','Where do you shop?','How much was the last thing you bought?','Who do you go with?','Do you shop online?']}
+];
+const DICE=[['Who',['🐻','🦸‍♀️','👽','🐉','🧙‍♀️','🐼','🤖','🦄']],['Where',['🏖️','🏫','🏰','🌋','🚀','🏪','🌲','🏔️']],['Thing',['🔑','🎁','📱','🍕','🗺️','🧳','🎈','⚽']],['Weather',['☀️','🌧️','⛈️','❄️','🌪️','🌈','🌫️','💨']],['Feeling',['😄','😱','😢','😴','😡','🤩','😳','🥳']]];
+const WYR=['Would you rather live on a boat or in a treehouse?','Would you rather have a pet dragon or a pet unicorn?','Would you rather never do homework or never take exams?','Would you rather fly or be invisible?','Would you rather eat only pizza or only noodles for a year?','Would you rather have summer all year or winter all year?','Would you rather be able to talk to animals or speak every language?','Would you rather have a robot friend or a magic bag?','Would you rather go to the beach or the mountains?','Would you rather lose your phone or lose your shoes for a week?','Would you rather meet your favourite singer or your favourite actor?','Would you rather have a day with no school or a day with no phone?','Would you rather be very tall or very small for one day?','Would you rather have a snow day or a beach day?','Would you rather be a famous YouTuber or a famous scientist?','Would you rather travel to the past or to the future?'];
+const PARTY=[['Where?',['At the bowling alley','At her house','In the park','At a café']],['When?',['Saturday afternoon','Friday evening','Sunday morning','After school']],['Food?',['Pizza and cake','Bubble tea and snacks','Hotpot','Fruit and sandwiches']],['Present?',['A book','A necklace','An art set','Concert tickets']]];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={name:'',pts:0,gtk:[],marks:[],listen:{},rate:{g:0,p:0,i:0},notes:'',seen:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('ket1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ket1',JSON.stringify(S))}catch(e){}};
+/* sound + confetti */
+let AC,mute=false;
+function beep(f,d,t='triangle',v=.07,w=0){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);const s=AC.currentTime+w;o.start(s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.stop(s+d)}catch(e){}}
+const sfx={ok:()=>[659,784,1046].forEach((f,i)=>beep(f,.14,'triangle',.08,i*.08)),no:()=>{beep(250,.14);beep(200,.2,'triangle',.07,.12)},tap:()=>beep(520,.05,'square',.04),win:()=>[523,659,784,1046,1318].forEach((f,i)=>beep(f,.2,'triangle',.08,i*.1)),flip:()=>{beep(400,.06,'square',.04);beep(600,.08,'square',.04,.06)},roll:()=>[300,340,380,420].forEach((f,i)=>beep(f,.05,'square',.04,i*.05))};
+$('#mute').onclick=()=>{mute=!mute;$('#mute').textContent=mute?'Sound off':'Sound on'};
+const cf=$('#cf'),cx=cf.getContext('2d');let parts=[];const rs=()=>{cf.width=innerWidth;cf.height=innerHeight};rs();addEventListener('resize',rs);
+function burst(n=60,em){const C=['#7c3aed','#ec4899','#f59e0b','#14b8a6','#3b82f6'];for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight/2.4,vx:(Math.random()-.5)*16,vy:-Math.random()*13-3,l:60+rnd(30),c:pick(C),e:em&&Math.random()<.25?em:null})}
+(function tick(){cx.clearRect(0,0,cf.width,cf.height);parts=parts.filter(p=>p.l>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.5;p.l--;if(p.e){cx.font='22px serif';cx.fillText(p.e,p.x,p.y)}else{cx.fillStyle=p.c;cx.fillRect(p.x,p.y,8,8)}}requestAnimationFrame(tick)})();
+const addPts=n=>{S.pts+=n;save();$('#pts').textContent='⭐ '+S.pts};
+/* nav */
+let CUR=null;
+function show(a){CUR=a;$('#home').classList.add('hide');$('#stage').classList.add('on');window.scrollTo(0,0);({gtk,tier,watch,lc,pic,ask,dice,fun})[a]()}
+function home(){CUR=null;$('#stage').classList.remove('on');$('#home').classList.remove('hide');window.scrollTo(0,0);tClose()}
+$('#bk').onclick=home;$$('#hub .tile').forEach(b=>b.onclick=()=>{sfx.tap();show(b.dataset.a)});
+function hello(){if(S.name){$('#hello').innerHTML=`Hi, <b>${esc(S.name)}</b>! Pick anything you like, in any order. Every activity is a chance to talk.`;$('#nm').value=S.name}$('#pts').textContent='⭐ '+S.pts}
+$('#nmb').onclick=()=>{const v=$('#nm').value.trim();if(!v)return;S.name=v;save();sfx.ok();burst(40,'🎉');hello()};
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('#nmb').click()});
+const body=h=>{$('#sb').innerHTML=h};
+/* teacher marks (visible in teacher mode) */
+function marks(act,label){return `<div class="mk" data-act="${act}"><span>Teacher: ${esc(label||'How did it go?')}</span><button data-v="2">Clear</button><button data-v="1">With help</button><button data-v="0">Not yet</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.mk button');if(!b)return;const m=b.parentElement;const act=m.dataset.act;S.marks.push({act,v:+b.dataset.v});save();m.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sfx.tap();tRender()});
+/* 1 get to know */
+let G={deck:[],open:-1};
+function gtk(){const lv=l=>shuf(GTK.filter(x=>x[0]===l));G.deck=[...lv('A1').slice(0,5),...lv('A2').slice(0,6),...lv('B1').slice(0,5)];G.deck=shuf(G.deck).map(x=>({q:x,done:false}));G.open=-1;gtkR()}
+function gtkR(){const C=['#a78bfa,#f0abfc','#fb7185,#fdba74','#38bdf8,#a7f3d0','#fbbf24,#fde68a','#34d399,#86efac'];
+ const left=G.deck.filter(d=>!d.done).length;
+ let h=`<div class="panel"><h2>All About You</h2><p class="mut">Pick a card. Answer it with as many details as you can. When you finish, you can ask <b>me</b> the same question!</p><p class="mut" style="margin-top:4px">Cards left: ${left}</p><div class="flip" id="fl"></div></div>`;
+ if(G.open>=0){const d=G.deck[G.open];h+=`<div class="panel" id="gq"><div class="big">${d.q[2]} ${esc(d.q[1])}</div><div class="row"><button class="btn y" id="gh">Hint</button><button class="btn o" id="gp">Pass</button><button class="btn k" id="gm">Now I ask you!</button><button class="btn g" id="gd">Done</button></div><div id="gha" class="chips hide"></div>${marks('gtk-'+d.q[0],'Level '+d.q[0])}</div>`}
+ body(h);G.deck.forEach((d,i)=>{const b=document.createElement('button');b.className='card'+(d.done?' done':'');b.style.setProperty('--c1',C[i%5].split(',')[0]);b.style.setProperty('--c2',C[i%5].split(',')[1]);b.innerHTML=`<small>${i+1}</small>${d.done?'✔':'?'}`;b.onclick=()=>{if(d.done)return;sfx.flip();G.open=i;gtkR()};$('#fl').appendChild(b)});
+ if(G.open>=0){const d=G.deck[G.open];$('#gh').onclick=()=>{const H={A1:['I am … / I live in …','I like … because …'],A2:['Last weekend I … / I usually …','Because … / Then … / After that …'],B1:['I would … because …','In my opinion … / I think …']}[d.q[0]];$('#gha').classList.remove('hide');$('#gha').innerHTML=H.map(x=>`<span class="chip">${esc(x)}</span>`).join('')};
+  $('#gp').onclick=()=>{S.gtk.push({l:d.q[0],v:0});d.done=true;G.open=-1;save();gtkR()};
+  $('#gm').onclick=()=>{sfx.ok();$('#gm').textContent='Now you ask me the same question!'};
+  $('#gd').onclick=()=>{const m=document.querySelector('#gq .mk button.on');S.gtk.push({l:d.q[0],v:m?+m.dataset.v:2});d.done=true;G.open=-1;addPts(1);sfx.ok();save();if(G.deck.every(x=>x.done)){burst(120,'⭐');sfx.win()}gtkR()}}}
+/* 2 tier list */
+let T={l:null,sel:null,pl:{}};
+function tier(){if(!T.l){let h=`<div class="panel"><h2>Tier List Talk</h2><p class="mut">Pick a topic. S is the best, D is the worst. Tap an item, then tap the tier where it goes.</p><div class="opts" id="tl"></div><p class="mut" style="margin-top:14px">Want more? <a href="/tier-lists/">Open the big tier lists</a></p></div>`;body(h);TIERS.forEach(t=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`${t.e} ${esc(t.t)}`;b.onclick=()=>{T.l=t;T.sel=null;T.pl={};tier()};$('#tl').appendChild(b)});return}
+ const L=T.l,names=['S','A','B','C','D'],cols=['#ff7f7f','#ffbf7f','#ffdf7f','#bfff7f','#7fbfff'];
+ const placed=Object.keys(T.pl).length;
+ body(`<div class="panel"><h2>${L.e} ${esc(L.t)}</h2><div class="tiers" id="tt"></div><div class="pool" id="pp"></div><div class="row"><button class="btn o sm" id="tb">Other topics</button><button class="btn y sm" id="tr">Reset</button><button class="btn g" id="tk" ${placed>=6?'':'disabled style="opacity:.4"'}>Talk about it! (${placed}/12)</button></div><div id="tq"></div>${marks('tier','Talk about it')}</div>`);
+ names.forEach((n,i)=>{const r=document.createElement('div');r.className='tr';r.innerHTML=`<div class="lb" style="background:${cols[i]}">${n}</div><div class="zone" data-t="${n}"></div>`;$('#tt').appendChild(r)});
+ L.items.forEach((it,k)=>{const b=document.createElement('button');b.className='it'+(T.sel===k?' sel':'');b.textContent=it[1]+' '+it[0];b.onclick=e=>{e.stopPropagation();if(T.pl[k]&&T.sel!==null&&T.sel!==k){T.pl[T.sel]=T.pl[k];T.sel=null}else if(T.pl[k]){delete T.pl[k]}else T.sel=T.sel===k?null:k;sfx.tap();tier()};(T.pl[k]?$(`.zone[data-t="${T.pl[k]}"]`):$('#pp')).appendChild(b)});
+ $$('.zone').forEach(z=>z.onclick=()=>{if(T.sel===null)return;T.pl[T.sel]=z.dataset.t;T.sel=null;sfx.ok();tier()});
+ $('#tb').onclick=()=>{T.l=null;tier()};$('#tr').onclick=()=>{T.pl={};T.sel=null;tier()};
+ $('#tk').onclick=()=>{const ks=shuf(Object.keys(T.pl));const A=L.items[ks[0]][0],B=L.items[ks[1]][0];const tp=T.pl[ks[0]];const q=shuf(TTALK).slice(0,3).map(x=>x.replace('{A}',A).replace('{B}',B).replace('{T}',tp+' tier'));addPts(2);sfx.win();burst(50,'🏆');$('#tq').innerHTML='<div class="panel" style="background:#fef3c7">'+q.map(x=>`<div class="big" style="font-size:22px;margin:6px 0">${esc(x)}</div>`).join('')+'</div>'}}
+/* 3 watch */
+let V={i:null,st:'menu',n:0,sc:0,ans:[]};
+function watch(){V={i:null,st:'menu',n:0,sc:0,ans:[]};watchR()}
+function watchR(){
+ if(V.st==='menu'){let h=`<div class="panel"><h2>Watch &amp; Listen</h2><p class="mut">Pick a video from the British Council. First guess, then watch it in a new tab, then come back and answer. You can pick them in any order.</p><div class="opts" id="vm"></div></div>`;body(h);VID.forEach((v,i)=>{const b=document.createElement('button');b.className='opt';const r=S.listen[v.id];b.innerHTML=`${v.e} ${esc(v.t)}<br><span class="mut" style="font-size:14px">${esc(v.who)}${r?' · score '+r.c+'/'+r.t:''}</span>`;b.onclick=()=>{V.i=i;V.st='pre';watchR()};$('#vm').appendChild(b)});return}
+ const v=VID[V.i];
+ if(V.st==='pre'){body(`<div class="panel"><h2>${v.e} ${esc(v.t)}</h2><p class="mut">${esc(v.who)}</p><div class="big" style="margin-top:10px">Before you watch: ${esc(v.pre)}</div><div class="row"><button class="btn" id="vn">Ready to watch</button></div>${marks('vid-pre','Speaking before the video')}</div>`);$('#vn').onclick=()=>{V.st='go';watchR()};return}
+ if(V.st==='go'){body(`<div class="panel"><h2>${v.e} Watch the video</h2><p class="mut">The video opens on the British Council website in a new tab. Watch it once (or twice!), then come back here. You can turn on the subtitles.</p><div class="row"><a class="btn y" href="${v.url}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)">Open the video</a><button class="btn g" id="vd">I watched it</button></div></div>`);$('#vd').onclick=()=>{V.st='q';V.n=0;V.sc=0;watchR()};return}
+ if(V.st==='q'){const q=v.q[V.n];const O=shuf(q[1].map((x,i)=>({x,ok:i===q[2]})));
+  body(`<div class="panel"><div class="dots">${v.q.map((_,i)=>`<i class="${i<V.n?'d':i===V.n?'on':''}"></i>`).join('')}</div><div class="big">${V.n+1}. ${esc(q[0])}</div><div class="opts" id="vo"></div></div>`);
+  let lock=false;O.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o.x;b.onclick=()=>{if(lock)return;lock=true;b.classList.add(o.ok?'ok':'no');if(o.ok){V.sc++;sfx.ok()}else{sfx.no();[...$('#vo').children].forEach(c=>{if(c.textContent===q[1][q[2]])c.classList.add('ok')})}setTimeout(()=>{V.n++;if(V.n>=v.q.length){S.listen[v.id]={c:V.sc,t:v.q.length};addPts(V.sc);save();V.st='say';burst(70,'🎧');sfx.win()}watchR()},900)};$('#vo').appendChild(b)});return}
+ if(V.st==='say'){const say=shuf(v.say);body(`<div class="panel"><h2>You got ${V.sc} out of ${v.q.length}!</h2><div class="big" style="margin-top:8px">Now you speak:</div>${say.map(x=>`<div class="big" style="font-size:22px;margin:10px 0">🎤 ${esc(x)}</div>`).join('')}${marks('vid-say','Speaking after the video')}<div class="row"><button class="btn" id="vm2">Another video</button><button class="btn o" id="vh">Menu</button></div></div>`);$('#vm2').onclick=()=>{V.st='menu';watchR()};$('#vh').onclick=home}}
+/* 4 listen and choose */
+let L4={i:0,sc:0,order:[],sh:false};
+function lc(){L4={i:0,sc:0,order:shuf(LC),sh:false};lcR()}
+function say(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=slow?.7:.85;speechSynthesis.speak(u)}catch(e){}}
+function lcR(){if(L4.i>=L4.order.length){S.listen.lc={c:L4.sc,t:L4.order.length};addPts(L4.sc);save();burst(90,'🎧');sfx.win();body(`<div class="panel"><h2>${L4.sc} out of ${L4.order.length}!</h2><p class="mut">Great listening.</p><div class="row"><button class="btn" id="a1">Play again</button><button class="btn o" id="a2">Menu</button></div>${marks('lc','Overall')}</div>`);$('#a1').onclick=lc;$('#a2').onclick=home;return}
+ const it=L4.order[L4.i];const O=shuf(it.o.map((x,i)=>({x,ok:i===it.a})));
+ body(`<div class="panel"><div class="dots">${L4.order.map((_,i)=>`<i class="${i<L4.i?'d':i===L4.i?'on':''}"></i>`).join('')}</div><h2>🎧 Listen, then choose</h2><div class="row"><button class="btn y" id="pl">Play the audio</button><button class="btn o" id="ps">Play slowly</button></div><div class="big" style="margin-top:14px">${esc(it.q)}</div><div class="opts" id="lo"></div><div class="tonly script"><b>Teacher script (read aloud if you prefer):</b> ${esc(it.s)}</div></div>`);
+ $('#pl').onclick=()=>say(it.s);$('#ps').onclick=()=>say(it.s,true);let lock=false;
+ O.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o.x;b.onclick=()=>{if(lock)return;lock=true;b.classList.add(o.ok?'ok':'no');if(o.ok){L4.sc++;sfx.ok()}else{sfx.no();[...$('#lo').children].forEach(c=>{if(c.textContent===it.o[it.a])c.classList.add('ok')})}setTimeout(()=>{L4.i++;lcR()},900)};$('#lo').appendChild(b)})}
+/* 5 picture talk */
+let P={s:'park',f:{}};
+function pic(){P.f={};picR()}
+function picR(){const sc=SC[P.s],n=Object.keys(P.f).length;
+ const draw=(vers)=>sc.a.map(o=>{let e=o[0],x=o[1],y=o[2],sz=o[3];if(vers==='b'){const d=sc.d.find(d=>Math.abs(d.x-x)<2&&Math.abs(d.y-y)<2&&!d.add);if(d){if(!d.n)return'';e=d.n[0];sz=d.n[1]}}return `<span class="o" style="left:${x}%;top:${y}%;font-size:${sz}px">${e}</span>`}).join('')+(vers==='b'?sc.d.filter(d=>d.add).map(d=>`<span class="o" style="left:${d.x}%;top:${d.y}%;font-size:${d.n[1]}px">${d.n[0]}</span>`).join(''):'');
+ const mk=()=>Object.keys(P.f).map(k=>{const d=sc.d[k];return `<span class="found" style="left:${d.x}%;top:${d.y}%"></span>`}).join('');
+ body(`<div class="panel"><h2>Picture Talk: find 5 differences</h2><p class="mut">Tap the places where the pictures are different. Each time, say a sentence: "In picture A there is … but in picture B there is …".</p><div class="row"><button class="btn ${P.s==='park'?'':'o'} sm" id="s1">The park</button><button class="btn ${P.s==='room'?'':'o'} sm" id="s2">The bedroom</button><span class="pill">Found ${n} / 5</span></div><div class="two" style="margin-top:12px"><div><b>A</b><div class="scene" id="sa" style="background:${sc.bg}">${draw('a')}${mk()}</div></div><div><b>B</b><div class="scene" id="sbb" style="background:${sc.bg}">${draw('b')}${mk()}</div></div></div><div id="pm" class="big" style="font-size:22px;margin-top:12px;min-height:40px"></div>${marks('pic','Describing pictures')}<div class="row tonlyrow"><button class="btn o sm" id="ptalk">Describe picture A: What can you see?</button></div></div>`);
+ $('#s1').onclick=()=>{P.s='park';P.f={};picR()};$('#s2').onclick=()=>{P.s='room';P.f={};picR()};
+ const click=e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;let hit=-1;sc.d.forEach((d,i)=>{if(Math.hypot((d.x-x),(d.y-y)*.75)<9)hit=i});
+  if(hit>=0&&!P.f[hit]){P.f[hit]=1;sfx.ok();addPts(1);const d=sc.d[hit];if(Object.keys(P.f).length===5){burst(100,'🔍');sfx.win()}picR();$('#pm').innerHTML=`In picture A there is ${esc(d.a)}. In picture B there is ${esc(d.b)}.`}else if(hit<0){sfx.no()}};
+ $('#sa').onclick=click;$('#sbb').onclick=click;
+ $('#ptalk').onclick=()=>{$('#pm').innerHTML='Say 5 things you can see. Where are they? ("There is a … next to the …")'}}
+/* 6 interview me */
+let Q={i:0,mode:'ask'};
+function ask(){Q.i=0;askR()}
+function askR(){const c=CUE[Q.i%CUE.length];
+ body(`<div class="panel"><h2>Interview Me!</h2><p class="mut">Choose who asks. Use the five cue words to make five questions.</p><div class="row"><button class="btn ${Q.mode==='ask'?'':'o'} sm" id="m1">You ask me</button><button class="btn ${Q.mode==='ans'?'':'o'} sm" id="m2">I ask you</button></div>
+ <div class="panel" style="background:#ede9fe"><div class="big">${c.e} ${esc(c.t)}</div><div class="chips">${c.c.map(x=>`<span class="chip" style="font-size:19px">${esc(x)}</span>`).join('')}</div><div class="row"><button class="btn y sm" id="qh">Show example questions</button></div><div id="qe" class="hide" style="margin-top:8px">${c.ex.map(x=>`<div class="say2" style="padding:3px 0;font-weight:700">${esc(x)}</div>`).join('')}</div>${marks('ask-'+Q.mode,Q.mode==='ask'?'Asking questions':'Answering')}</div>
+ <div class="row"><button class="btn" id="qn">Next card</button><button class="btn o" id="qp">Back</button></div></div>`);
+ $('#m1').onclick=()=>{Q.mode='ask';askR()};$('#m2').onclick=()=>{Q.mode='ans';askR()};$('#qh').onclick=()=>$('#qe').classList.toggle('hide');$('#qn').onclick=()=>{Q.i=(Q.i+1)%CUE.length;sfx.flip();askR()};$('#qp').onclick=()=>{Q.i=(Q.i+CUE.length-1)%CUE.length;askR()}}
+/* 7 dice */
+let D={v:[],lvl:'past'};
+function dice(){D.v=DICE.map(()=>null);diceR()}
+function diceR(){body(`<div class="panel"><h2>Story Dice</h2><p class="mut">Roll the dice. Use the pictures to tell a story. Try to say 5 sentences or more!</p><div class="row"><button class="btn ${D.lvl==='past'?'':'o'} sm" id="d1">Past: "Yesterday…"</button><button class="btn ${D.lvl==='fut'?'':'o'} sm" id="d2">Future: "Tomorrow…"</button></div><div class="dice">${DICE.map((d,i)=>`<div><div class="die" id="di${i}">${D.v[i]||'❓'}</div>${d[0]}</div>`).join('')}</div><div class="row" style="justify-content:center"><button class="btn k" id="dr">🎲 Roll!</button><button class="btn y" id="dt">Start the timer (60s)</button><span class="clock" id="dc">1:00</span></div>${marks('dice','Storytelling')}</div>`);
+ $('#d1').onclick=()=>{D.lvl='past';diceR()};$('#d2').onclick=()=>{D.lvl='fut';diceR()};
+ $('#dr').onclick=()=>{sfx.roll();DICE.forEach((d,i)=>{const e=$('#di'+i);e.classList.remove('roll');void e.offsetWidth;e.classList.add('roll');D.v[i]=pick(d[1]);setTimeout(()=>{e.textContent=D.v[i]},300)})};
+ let t=60,iv=null;$('#dt').onclick=()=>{clearInterval(iv);t=60;iv=setInterval(()=>{t--;const c=$('#dc');if(!c||t<0){clearInterval(iv);return}c.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(t===0){beep(440,.6);clearInterval(iv)}},1000)}}
+/* 8 fun pack */
+let F={m:'menu',i:0,pi:0,plan:[]};
+function fun(){F={m:'menu',i:0,pi:0,plan:[]};funR()}
+function funR(){
+ if(F.m==='menu'){body(`<div class="panel"><h2>Fun Pack</h2><div class="opts" id="fm"></div></div>`);[['wyr','🤔 Would You Rather'],['ttl','🕵️ Two Truths and a Lie'],['party','🎈 Plan a Surprise Party']].forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x[1];b.onclick=()=>{F.m=x[0];F.i=0;F.pi=0;F.plan=[];F.o=shuf(WYR);funR()};$('#fm').appendChild(b)});return}
+ if(F.m==='wyr'){body(`<div class="panel"><h2>Would You Rather</h2><div class="big" style="margin:14px 0">${esc(F.o[F.i%F.o.length])}</div><p class="mut">Choose one and explain why. Use "because". Then ask me!</p><div class="row"><button class="btn" id="wn">Next</button><button class="btn o" id="wb">Menu</button></div>${marks('wyr','Giving reasons')}</div>`);$('#wn').onclick=()=>{F.i++;sfx.flip();funR()};$('#wb').onclick=()=>{F.m='menu';funR()};return}
+ if(F.m==='ttl'){body(`<div class="panel"><h2>Two Truths and a Lie</h2><p class="mut">Say three sentences about yourself. Two are true and one is a lie. I guess which one is the lie!</p><div class="chips"><span class="chip">I have …</span><span class="chip">I can …</span><span class="chip">Last year I …</span><span class="chip">I have never …</span></div><div class="row"><button class="btn y" id="tt">Prepare for 30 seconds</button><span class="clock" id="tc">0:30</span></div><div class="row"><button class="btn o" id="wb">Menu</button></div>${marks('ttl','Making sentences')}</div>`);$('#wb').onclick=()=>{F.m='menu';funR()};let t=30,iv;$('#tt').onclick=()=>{clearInterval(iv);t=30;iv=setInterval(()=>{t--;const c=$('#tc');if(!c||t<0){clearInterval(iv);return}c.textContent='0:'+String(t).padStart(2,'0');if(t===0){beep(440,.6);clearInterval(iv)}},1000)};return}
+ if(F.m==='party'){if(F.pi>=PARTY.length){burst(100,'🎈');sfx.win();body(`<div class="panel"><h2>It's a plan! 🎉</h2><div class="big" style="margin:10px 0">${F.plan.map((p,i)=>PARTY[i][0].replace('?','')+': '+p).join(' · ')}</div><p class="mut">Now tell me the whole plan: "We are going to …"</p>${marks('party','Planning')}<div class="row"><button class="btn" id="pr">Plan another</button><button class="btn o" id="wb">Menu</button></div></div>`);$('#pr').onclick=()=>{F.pi=0;F.plan=[];funR()};$('#wb').onclick=()=>{F.m='menu';funR()};return}
+  const c=PARTY[F.pi];body(`<div class="panel"><h2>Plan a surprise party for your best friend</h2><div class="dots">${PARTY.map((_,i)=>`<i class="${i<F.pi?'d':i===F.pi?'on':''}"></i>`).join('')}</div><div class="big">${esc(c[0])}</div><p class="mut">Suggest: "How about …?" · Agree: "That sounds great!" · Disagree: "I'm not sure, because …"</p><div class="opts" id="po"></div></div>`);c[1].forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x;b.onclick=()=>{F.plan.push(x);F.pi++;sfx.ok();funR()};$('#po').appendChild(b)})}}
+/* teacher panel */
+const CRIT=[['g','Grammar and vocabulary'],['p','Pronunciation'],['i','Interactive communication']];
+function tClose(){$('#tp').classList.remove('on');document.body.classList.remove('tm')}
+function tToggle(){const on=!$('#tp').classList.contains('on');$('#tp').classList.toggle('on',on);document.body.classList.toggle('tm',on);if(on)tRender()}
+const pct=(c,t)=>t?Math.round(c/t*100):null;
+function tRender(){if(!$('#tp').classList.contains('on'))return;
+ const lv={A1:[0,0,0],A2:[0,0,0],B1:[0,0,0]};S.gtk.forEach(g=>{lv[g.l][g.v==2?0:g.v==1?1:2]++});
+ const mk={};S.marks.forEach(m=>{const k=m.act.replace(/^gtk-.*/,'gtk');if(k==='gtk')return;mk[k]=mk[k]||[0,0,0];mk[k][m.v==2?0:m.v==1?1:2]++});
+ let lc=0,lt=0;Object.values(S.listen).forEach(r=>{lc+=r.c;lt+=r.t});const lp=pct(lc,lt);
+ const sp=[];S.gtk.forEach(g=>sp.push(g.v));S.marks.forEach(m=>sp.push(m.v));const spv=sp.length?(sp.reduce((a,b)=>a+b,0)/sp.length/2*100):null;
+ const cr=Object.values(S.rate).filter(x=>x>0);const ca=cr.length?cr.reduce((a,b)=>a+b,0)/cr.length:null;
+ let band='Not enough data yet';const parts=[];if(lp!==null)parts.push(lp);if(spv!==null)parts.push(spv);if(ca!==null)parts.push((ca-1)/4*100);
+ if(parts.length>=2){const m=parts.reduce((a,b)=>a+b,0)/parts.length;band=m<35?'Below A2 (A1 to A1+)':m<55?'A2 developing':m<75?'A2 secure, ready for KET with practice':'A2 strong, moving towards B1'}
+ const gl=l=>`${l}: clear ${lv[l][0]}, help ${lv[l][1]}, not yet ${lv[l][2]}`;
+ $('#tp').innerHTML=`<button class="btn sm" style="float:right" onclick="tClose()">Close</button><h2>Teacher panel</h2><p style="font-size:13px;opacity:.8">Only you need this. Press T to open or close. Use the yellow Teacher bar under each activity to tag how she did.</p>
+ <h3>Suggested route (minutes)</h3><p style="font-size:14px">All About You 8 · Tier List Talk 8 · Watch &amp; Listen (2 videos) 14 · Listen &amp; Choose 6 · Picture Talk 7 · Interview Me! 7 · Story Dice or Fun Pack 7 · wrap-up and notes 3</p>
+ <h3>Snapshot</h3><table><tr><td>Name</td><td><b>${esc(S.name||'-')}</b></td></tr><tr><td>Listening</td><td>${lp===null?'-':lp+'% ('+lc+'/'+lt+')'}</td></tr><tr><td>Speaking marks</td><td>${spv===null?'-':Math.round(spv)+'%'}</td></tr><tr><td>Criteria avg</td><td>${ca===null?'-':ca.toFixed(1)+' / 5'}</td></tr><tr><td>Estimate</td><td><b>${esc(band)}</b></td></tr></table>
+ <h3>Get to know: questions by level</h3><div style="font-size:14px">${['A1','A2','B1'].map(gl).join('<br>')}</div>
+ <h3>Other activities</h3><div style="font-size:14px">${Object.keys(mk).length?Object.keys(mk).map(k=>`${esc(k)}: clear ${mk[k][0]}, help ${mk[k][1]}, not yet ${mk[k][2]}`).join('<br>'):'No marks yet'}</div>
+ <h3>Listening scores</h3><div style="font-size:14px">${Object.keys(S.listen).length?Object.keys(S.listen).map(k=>`${esc(k)}: ${S.listen[k].c}/${S.listen[k].t}`).join('<br>'):'None yet'}</div>
+ <h3>Rate (1 to 5)</h3>${CRIT.map(c=>`<div class="rt"><b>${c[1]}</b>${[1,2,3,4,5].map(n=>`<button class="${S.rate[c[0]]===n?'on':''}" data-r="${c[0]}" data-n="${n}">${n}</button>`).join('')}</div>`).join('')}
+ <h3>Notes: what I learned about her</h3><textarea id="tn" placeholder="Interests, family, goals, mistakes to fix…">${esc(S.notes)}</textarea>
+ <div style="margin-top:10px"><button class="btn sm" id="tcp">Copy summary</button><button class="btn sm" id="trs">Reset all</button></div>`;
+ $$('#tp [data-r]').forEach(b=>b.onclick=()=>{S.rate[b.dataset.r]=+b.dataset.n;save();tRender()});
+ $('#tn').oninput=e=>{S.notes=e.target.value;save()};
+ $('#tcp').onclick=()=>{const t=`Speaking and listening snapshot for ${S.name||'student'}\nListening: ${lp===null?'-':lp+'%'}\nSpeaking marks: ${spv===null?'-':Math.round(spv)+'%'}\nCriteria: Grammar and vocabulary ${S.rate.g||'-'}, Pronunciation ${S.rate.p||'-'}, Interactive communication ${S.rate.i||'-'}\nEstimate: ${band}\n${['A1','A2','B1'].map(gl).join('\n')}\nNotes: ${S.notes}`;try{navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}$('#tcp').textContent='Copied!'};
+ $('#trs').onclick=()=>{if(confirm('Clear all saved results?')){const nm=S.name;S={name:nm,pts:0,gtk:[],marks:[],listen:{},rate:{g:0,p:0,i:0},notes:'',seen:{}};save();hello();tRender()}}}
+$('#td').onclick=tToggle;
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key==='t'||e.key==='T')tToggle();if(e.key==='Escape'){if($('#tp').classList.contains('on'))tClose();else if(CUR)home()}});
+window.onerror=function(m){const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;background:#ec4899;color:#fff;padding:8px;font:14px sans-serif;z-index:99';d.textContent='Something went wrong. Please reload the page.';document.body.appendChild(d)};
+hello();
+</script></body></html>
