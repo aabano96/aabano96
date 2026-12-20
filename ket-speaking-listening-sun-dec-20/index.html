@@ -79,6 +79,9 @@ body.tm .mk{display:flex}.mk button{border-radius:7px;padding:3px 11px;backgroun
 .tdot{position:fixed;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;opacity:.2;background:var(--ink);color:#fff;font-size:12px;z-index:40}.tdot:hover{opacity:1}
 .script{background:#fff7e0;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}
 .dots{display:flex;gap:6px;margin:8px 0}.dots i{width:10px;height:10px;border-radius:50%;background:#cbd5e1}.dots i.on{background:var(--acc)}.dots i.d{background:var(--gr)}
+.card.turn{animation:turn .32s ease-in forwards}@keyframes turn{to{transform:rotateY(90deg) scale(1.08)}}
+.fcw{perspective:1200px;margin-bottom:8px}.fc{background:linear-gradient(135deg,#0b1220,#1e3a8a);color:#fff;border-radius:18px;padding:34px 30px;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:0 14px 30px rgba(15,23,42,.25);backface-visibility:hidden}.fc .lv{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#7dd3fc;font-weight:800}.fc.fin{animation:flin .6s cubic-bezier(.2,.8,.2,1)}@keyframes flin{from{transform:rotateY(-100deg) scale(.85);opacity:0}60%{opacity:1}to{transform:none}}
+.flip{perspective:900px}
 #cf{display:none}
 noscript .nb{background:#fee2e2;padding:12px;text-align:center;font-weight:700}
 #mtop{display:none}
@@ -187,11 +190,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('.mk button');if(
 /* 1 get to know */
 let G={deck:[],open:-1};
 function gtk(){const lv=l=>shuf(GTK.filter(x=>x[0]===l));G.deck=[...lv('A1').slice(0,5),...lv('A2').slice(0,6),...lv('B1').slice(0,5)];G.deck=shuf(G.deck).map(x=>({q:x,done:false}));G.open=-1;gtkR()}
-function gtkR(){const C=['#a78bfa,#f0abfc','#fb7185,#fdba74','#38bdf8,#a7f3d0','#fbbf24,#fde68a','#34d399,#86efac'];
+function gtkR(){const fr=G.fresh;const C=['#a78bfa,#f0abfc','#fb7185,#fdba74','#38bdf8,#a7f3d0','#fbbf24,#fde68a','#34d399,#86efac'];
  const left=G.deck.filter(d=>!d.done).length;
  let h=`<div class="panel"><h2>All About You</h2><p class="mut">Pick a card. Answer it with as many details as you can. When you finish, you can ask <b>me</b> the same question!</p><p class="mut" style="margin-top:4px">Cards left: ${left}</p><div class="flip" id="fl"></div></div>`;
- if(G.open>=0){const d=G.deck[G.open];h+=`<div class="panel" id="gq"><div class="big">${esc(d.q[1])}</div><div class="row"><button class="btn y" id="gh">Hint</button><button class="btn o" id="gp">Pass</button><button class="btn k" id="gm">Now I ask you!</button><button class="btn g" id="gd">Done</button></div><div id="gha" class="chips hide"></div>${marks('gtk-'+d.q[0],'Level '+d.q[0])}</div>`}
- body(h);G.deck.forEach((d,i)=>{const b=document.createElement('button');b.className='card'+(d.done?' done':'');b.style.setProperty('--c1',C[i%5].split(',')[0]);b.style.setProperty('--c2',C[i%5].split(',')[1]);b.innerHTML=`<small>${i+1}</small>${d.done?'✓':'?'}`;b.onclick=()=>{if(d.done)return;sfx.flip();G.open=i;gtkR()};$('#fl').appendChild(b)});
+ if(G.open>=0){const d=G.deck[G.open];h+=`<div class="panel" id="gq"><div class="fcw"><div class="fc${G.fresh?' fin':''}"><span class="lv">Question</span><div class="big">${esc(d.q[1])}</div></div></div><div class="row"><button class="btn y" id="gh">Hint</button><button class="btn o" id="gp">Pass</button><button class="btn k" id="gm">Now I ask you!</button><button class="btn g" id="gd">Done</button></div><div id="gha" class="chips hide"></div>${marks('gtk-'+d.q[0],'Level '+d.q[0])}</div>`}
+ body(h);G.fresh=0;G.deck.forEach((d,i)=>{const b=document.createElement('button');b.className='card'+(d.done?' done':'');b.style.setProperty('--c1',C[i%5].split(',')[0]);b.style.setProperty('--c2',C[i%5].split(',')[1]);b.innerHTML=`<small>${i+1}</small>${d.done?'✓':'?'}`;b.onclick=()=>{if(d.done||G.busy)return;G.busy=1;sfx.flip();b.classList.add('turn');setTimeout(()=>{G.busy=0;G.open=i;G.fresh=1;gtkR()},320)};$('#fl').appendChild(b)});
  if(G.open>=0){const d=G.deck[G.open];$('#gh').onclick=()=>{const H={A1:['I am … / I live in …','I like … because …'],A2:['Last weekend I … / I usually …','Because … / Then … / After that …'],B1:['I would … because …','In my opinion … / I think …']}[d.q[0]];$('#gha').classList.remove('hide');$('#gha').innerHTML=H.map(x=>`<span class="chip">${esc(x)}</span>`).join('')};
   $('#gp').onclick=()=>{S.gtk.push({l:d.q[0],v:0});d.done=true;G.open=-1;save();gtkR()};
   $('#gm').onclick=()=>{sfx.ok();$('#gm').textContent='Now you ask me the same question!'};
