@@ -1,0 +1,580 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Macau Files - Tue Dec 22</title>
+<style>
+:root{--ink:#0f1b33;--bg:#edf1f8;--card:#fff;--line:#d6dded;--gold:#f5b82e;--rose:#e11d74;--jade:#0d9488;--blue:#3b6cf6;--mut:#5a6784;--side:#0a1428;--gr:#16a34a;--red:#dc2626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--blue)}
+#nav{position:fixed;left:0;top:0;bottom:0;width:238px;z-index:20;background:var(--side);display:flex;flex-direction:column;gap:2px;padding:22px 14px;overflow-y:auto}
+#nav .brand{font-weight:900;font-size:21px;color:#fff;margin:0 8px 20px;cursor:pointer;line-height:1.1}
+#nav .brand span{display:block;color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-top:5px;font-weight:700}
+#nav a{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:14.5px;font-weight:600;color:#9aa8c4;padding:9px 12px;border-radius:10px;cursor:pointer;transition:.15s}
+#nav a b{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.1);font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+#nav a:hover{color:#fff;background:rgba(255,255,255,.07)}#nav a.on{background:var(--gold);color:var(--ink)}#nav a.on b{background:rgba(0,0,0,.15)}
+#nav .foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:2px}#nav .foot a{font-size:13px}
+main.wrap{margin-left:238px;max-width:1060px;padding:36px 36px 90px}
+.eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#92400e;background:#fdecc0;border-radius:6px;padding:4px 10px;margin-bottom:14px}
+h1{font-size:clamp(36px,5.6vw,60px);margin:0 0 12px;font-weight:900}
+.lead{font-size:19px;color:var(--mut);max-width:640px;margin-bottom:20px}
+.name{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.name input,.fld{font:inherit;font-weight:600;padding:10px 15px;border:1px solid var(--line);border-radius:12px;min-width:200px;background:#fff}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:15px;border-radius:12px;padding:11px 20px;transition:.15s;text-decoration:none}
+.btn:hover{background:#26324d}.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.o:hover{border-color:var(--ink)}
+.btn.g{background:var(--jade)}.btn.y{background:var(--gold);color:var(--ink)}.btn.k{background:var(--rose)}.btn.b{background:var(--blue)}.btn.sm{padding:7px 14px;font-size:13.5px}.btn[disabled]{opacity:.4;cursor:default}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.tile{display:grid;grid-template-columns:44px 1fr;gap:3px 14px;align-items:start;text-align:left;background:var(--card);border-radius:16px;padding:18px;transition:.16s;border:1px solid var(--line)}
+.tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.12);border-color:var(--gold)}
+.tile .n{grid-row:1/4;width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--gold);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+.tile:nth-child(3n+2) .n{background:var(--jade);color:#fff}.tile:nth-child(3n) .n{background:var(--rose);color:#fff}
+.tile h3{font-size:18px}.tile p{font-size:14px;color:var(--mut);line-height:1.4}
+.tile .tg{justify-self:start;margin-top:6px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:#eef1f8;border-radius:5px;padding:3px 8px}
+#stage{display:none}#stage.on{display:block}
+.panel{background:var(--card);border-radius:18px;padding:26px 28px;box-shadow:0 2px 0 rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.07);margin:0 0 16px}
+.panel h2{font-size:clamp(25px,3.4vw,34px);margin-bottom:8px;font-weight:900}.panel h3{font-size:18px;margin-bottom:4px}
+.mut{color:var(--mut)}.big{font-size:clamp(20px,3vw,27px);line-height:1.3;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.opts{display:grid;grid-template-columns:1fr;gap:9px;margin-top:14px}.opts.two{grid-template-columns:1fr 1fr}
+.opt{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:600;font-size:16.5px;transition:.12s;line-height:1.4}
+.opt:hover{border-color:var(--blue);background:#f5f8ff}.opt.ok{background:#dcfce7;border-color:var(--gr)}.opt.no{background:#fee2e2;border-color:var(--red)}.opt.sel{background:#e0e9ff;border-color:var(--blue)}.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:13px 16px;border-radius:12px;background:#f1f5fb;font-size:15.5px}.fb.ok{background:#e7f8ee}.fb.no{background:#fdeaea}.fb b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{background:#eef1f8;border-radius:9px;padding:6px 13px;font-weight:600;font-size:14.5px;border:1px solid var(--line)}
+.pill{display:inline-block;padding:5px 13px;background:#fff;border-radius:10px;font-size:13px;font-weight:700;color:var(--mut);border:1px solid var(--line)}.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dots{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap}.dots i{width:10px;height:10px;border-radius:50%;background:#cbd5e1}.dots i.on{background:var(--blue)}.dots i.d{background:var(--gr)}.dots i.x{background:var(--red)}
+.passage{font-size:18px;line-height:1.75;background:#fbfaf6;border:1px solid #ece6d4;border-radius:14px;padding:22px 26px;margin:12px 0 20px}.passage p{margin-bottom:12px}.passage h3{font-size:22px;margin-bottom:10px}
+.gl{border-bottom:2px dotted var(--gold);cursor:help;position:relative;font-weight:600}.gl:focus{outline:none}.gl:focus::after,.gl:hover::after{content:attr(data-g);position:absolute;left:0;top:100%;margin-top:4px;background:var(--ink);color:#fff;padding:6px 10px;border-radius:8px;font-size:13.5px;font-weight:500;line-height:1.35;white-space:normal;width:max-content;max-width:240px;z-index:15}
+.qn{display:inline-block;background:var(--ink);color:var(--gold);width:26px;height:26px;border-radius:8px;text-align:center;line-height:26px;font-size:13px;margin-right:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}.stat{background:#f1f5fb;border-radius:12px;padding:10px 14px}.stat b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between}.bar{height:9px;border-radius:5px;background:#dbe3f1;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--jade);transition:width .5s}.bar i.low{background:var(--rose)}.bar i.mid{background:var(--gold)}
+.dl{font-size:12px;font-weight:800;margin-left:6px}.dl.p{color:var(--gr)}.dl.n{color:var(--red)}
+table.tb{border-collapse:collapse;width:100%;font-size:15.5px;margin:10px 0}table.tb th,table.tb td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}table.tb th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.chart{display:flex;align-items:flex-end;gap:12px;height:170px;margin:14px 0 6px;padding:0 4px;border-bottom:2px solid var(--ink)}.chart div{flex:1;background:var(--blue);border-radius:6px 6px 0 0;position:relative;min-width:30px}.chart div span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:13px;font-weight:800}.chart div:nth-child(even){background:var(--jade)}.cl{display:flex;gap:12px;font-size:13px;font-weight:700;color:var(--mut);text-align:center}.cl span{flex:1}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}.who div{background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}.who div b{display:block;font-size:15.5px}
+.alloc{display:grid;grid-template-columns:1fr 150px 40px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.alloc input[type=range]{width:100%}.alloc em{font-style:normal;font-weight:800;text-align:right}
+.ind{margin:6px 0}.ind b{display:flex;justify-content:space-between;font-size:13.5px}
+.sus{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}.sus button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:.12s}.sus button:hover{border-color:var(--rose)}.sus button.on{border-color:var(--rose);background:#fff0f6}.sus button b{display:block;font-size:15.5px}.sus button span{font-size:12.5px;color:var(--mut)}
+.msg{max-width:92%;padding:11px 15px;border-radius:14px;margin:8px 0;font-size:16px;line-height:1.45}.msg.q{background:#e0e9ff;margin-left:auto;border-bottom-right-radius:3px}.msg.a{background:#f1f5fb;border-bottom-left-radius:3px}
+.ev{background:#fff8e5;border:1px solid #f0d58a;border-radius:12px;padding:11px 14px;margin:8px 0;font-size:15px}.ev b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#92400e}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}.bt{aspect-ratio:1.15;border-radius:14px;background:var(--ink);color:var(--gold);font-weight:900;font-size:22px;border:1px solid var(--ink);transition:.15s}.bt:hover{transform:translateY(-3px);background:var(--blue);color:#fff}.bt.done{background:#cbd5e1;color:#64748b;pointer-events:none;font-size:13px;line-height:1.2;padding:4px}
+.sc2{display:flex;gap:12px;flex-wrap:wrap}.sc2 div{flex:1;min-width:140px;background:#f1f5fb;border-radius:12px;padding:10px 14px;border:2px solid transparent}.sc2 div.turn{border-color:var(--gold);background:#fff8e5}.sc2 b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.sc2 span{font-size:26px;font-weight:900}
+.hide{display:none!important}.tonly{display:none}body.tm .tonly{display:block!important}
+#tp{position:fixed;right:0;top:0;bottom:0;width:min(450px,100%);background:#0a1428;color:#fff;z-index:50;transform:translateX(105%);transition:.25s;overflow:auto;padding:20px;box-shadow:-10px 0 30px rgba(0,0,0,.3)}#tp.on{transform:none}
+#tp h2{font-size:22px;margin-bottom:8px}#tp h3{font-size:12px;margin:16px 0 6px;color:var(--gold);text-transform:uppercase;letter-spacing:.12em}#tp table{width:100%;border-collapse:collapse;font-size:14px}#tp td{padding:5px 6px;border-bottom:1px solid #ffffff22}#tp textarea{width:100%;min-height:90px;border-radius:10px;border:0;padding:8px;font:inherit;color:var(--ink)}#tp .btn{background:#1e293b;margin:4px 4px 0 0}#tp p,#tp li{font-size:14px}#tp ul{padding-left:18px}
+.tdot{position:fixed;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;opacity:.2;background:var(--ink);color:#fff;font-size:12px;z-index:40}.tdot:hover{opacity:1}
+noscript .nb{background:#fee2e2;padding:12px;text-align:center;font-weight:700}
+@media(max-width:860px){#nav{position:static;width:auto;flex-direction:row;overflow-x:auto;padding:10px;gap:4px;align-items:center}#nav .brand{margin:0 10px 0 4px;white-space:nowrap;font-size:17px}#nav .brand span,#nav .foot{display:none}#nav a{white-space:nowrap;padding:7px 11px;font-size:13.5px}#nav a b{display:none}
+main.wrap{margin-left:0;padding:20px 14px 80px}.opts.two{grid-template-columns:1fr}.panel{padding:20px 17px}.passage{padding:16px 16px;font-size:17px}.alloc{grid-template-columns:1fr 40px}.alloc input{grid-column:1/3}.board{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<noscript><div class="nb">Please turn on JavaScript to use this page.</div></noscript>
+<nav id="nav"><div class="brand" id="brand">The Macau Files<span>Think &middot; Read &middot; Solve</span></div><a data-a="ooo"><b>1</b>Think Twice</a><a data-a="read"><b>2</b>Reading Room</a><a data-a="vault"><b>3</b>Word Vault</a><a data-a="sound"><b>4</b>Sound Lab</a><a data-a="gram"><b>5</b>Grammar Clinic</a><a data-a="case"><b>6</b>Case Study: Visitors</a><a data-a="sim"><b>7</b>Simulations</a><a data-a="myst"><b>8</b>The Last Take</a><a data-a="bam"><b>9</b>Bamboozle Arena</a><div class="foot"><a href="/">Alexis&rsquo; English Classroom</a><a id="mute" style="cursor:pointer">Sound on</a></div></nav>
+<main class="wrap">
+<div id="home">
+<span class="eyebrow">English &middot; Macau</span>
+<h1>The Macau Files</h1>
+<p class="lead" id="hello">Readings, puzzles, simulations and a mystery, all connected to Macau. Choose any file to open, in any order.</p>
+<div class="name"><input id="nm" placeholder="Your name" maxlength="20" autocomplete="off"><button class="btn y" id="nmb">Continue</button></div>
+<div class="hub" id="hub"><button class="tile" data-a="ooo"><span class="n">1</span><h3>Think Twice</h3><p>Odd one out, with a second question: explain the rule.</p><span class="tg">Reasoning</span></button><button class="tile" data-a="read"><span class="n">2</span><h3>Reading Room</h3><p>Three texts about Macau and film, with questions that need thinking.</p><span class="tg">Reading</span></button><button class="tile" data-a="vault"><span class="n">3</span><h3>Word Vault</h3><p>Vocabulary from earlier lessons, in tricky contexts.</p><span class="tg">Vocabulary</span></button><button class="tile" data-a="sound"><span class="n">4</span><h3>Sound Lab</h3><p>Word stress, vowels and spelling patterns.</p><span class="tg">Phonics</span></button><button class="tile" data-a="gram"><span class="n">5</span><h3>Grammar Clinic</h3><p>Choose, spot and repair. Careful: some sentences are fine.</p><span class="tg">Grammar</span></button><button class="tile" data-a="case"><span class="n">6</span><h3>Case Study: Visitors</h3><p>Read the data, hear the stakeholders, plan a budget.</p><span class="tg">Data and planning</span></button><button class="tile" data-a="sim"><span class="n">7</span><h3>Simulations</h3><p>Run a hotel in a typhoon or produce a film on location.</p><span class="tg">Decisions</span></button><button class="tile" data-a="myst"><span class="n">8</span><h3>The Last Take</h3><p>A murder on a film set. Interview, investigate, accuse.</p><span class="tg">Mystery</span></button><button class="tile" data-a="bam"><span class="n">9</span><h3>Bamboozle Arena</h3><p>Mixed questions, power-ups and steals. One or two players.</p><span class="tg">Game</span></button></div>
+</div>
+<div id="stage"><div class="row" style="margin:0 0 14px"><button class="btn o sm" id="bk">&larr; All files (Esc)</button></div><div id="sb"></div></div>
+</main>
+<button class="tdot" id="td" title="Teacher panel (T)">T</button>
+<div id="tp"></div>
+<script>
+const READS=[
+{id:'r1',title:'A City With Two Accents',tag:'Heritage',
+ p:['Walk through the centre of Macau and you will see street signs in two languages: Chinese above, Portuguese below. Look down, though, and the pavement tells a third story. The wavy black-and-white stones of Senado Square were laid by hand, one small piece at a time, in a style that began in Portugal.',
+ 'Macau was {administered|managed and governed} by Portugal for more than four centuries, until 1999, and its historic centre joined the UNESCO World Heritage List in 2005. Portuguese is still an official language, yet only a small minority of residents speak it at home. Most of the signs, then, are less about daily communication than about identity.',
+ 'Food shows the same pattern, but with an important {twist|an unexpected change in the idea}. A Macau egg tart resembles the Portuguese pastel de nata, but the filling is lighter and the top is darker, adapted in the late 1980s to suit local taste. Macanese dishes such as African chicken combine ingredients from Portugal, India, Africa and southern China. Tourists often call this "fusion", but historians prefer to be careful with the word. Fusion suggests that two clean, separate things were melted together on purpose. Macanese cooking, they argue, grew slowly, kitchen by kitchen, as families solved ordinary problems with whatever they could find.',
+ 'That distinction matters for the city\u2019s future. If heritage is treated as a performance for visitors, it risks becoming a set: a pretty background with nobody living in front of it. If it is treated as a living habit, it has to keep changing, and some changes will upset people who want the past to stay exactly as it is. Neither choice is comfortable. Perhaps that is why the city is so interesting.'],
+ q:[
+ ['Why does the writer say the signs are "less about daily communication than about identity"?',['Few residents speak Portuguese at home, so the signs are symbolic','Visitors cannot read Chinese, so the signs are mainly written for their benefit','The government wants Portuguese to become more widely used in daily life again','Most residents prefer the Portuguese street names to the Chinese ones'],0,'The writer has just said that only a small minority speak Portuguese at home. Signs that few people need for communication must be doing a different job: showing who the city is.'],
+ ['According to historians, why is "fusion" a misleading word for Macanese cooking?',['The dishes contain too many different ingredients to be described by one simple word','It suggests deliberate mixing, but the cooking developed gradually','Tourists use the word to describe food that is not authentic','Portuguese and Chinese cooking are too similar to be fused'],1,'Paragraph 3: fusion suggests two clean things melted together on purpose, whereas Macanese cooking "grew slowly".'],
+ ['In the last paragraph, "a set" suggests heritage that is',['too expensive for most local people to repair','copied from a similar city in another country','organised and controlled by the government','attractive but empty of real life'],3,'A film set looks real from the front but nobody lives there. The writer warns of heritage that is only a pretty background.'],
+ ['The writer says that the Macau egg tart is identical to the Portuguese pastel de nata.',['True','False','Not given'],1,'The text says it resembles it, but the filling is lighter and the top is darker. So it is not identical.'],
+ ['Most residents of Macau learn Portuguese at school.',['True','False','Not given'],2,'The text only says that a small minority speak it at home. Nothing is said about schools.'],
+ ['What is the writer\u2019s attitude in the final two sentences?',['Worried that the city will lose its identity completely','Critical of historians who defend old traditions so strongly','Hopeful, but admitting that there is no easy answer','Certain that living heritage is the better choice'],2,'"Neither choice is comfortable" shows there is no easy answer; "so interesting" shows a positive, curious tone.']
+ ]},
+{id:'r2',title:'Too Many Visitors?',tag:'Tourism and data',
+ p:['Macau covers about 33 square kilometres, less than many city parks, and fewer than 700,000 people live in it. In 2019 it received nearly 40 million visits. Do the sum: on an average day that is more than a hundred thousand visitors, and public holidays are far busier.',
+ 'Then, in 2020, travel stopped. Arrivals fell below six million, and the narrow streets of the old city were suddenly quiet. Some residents enjoyed the peace. Shop owners and taxi drivers did not. The pandemic showed both sides of a famous dilemma: the same crowds that block the pavements also pay the rent.',
+ 'By 2024, arrivals had climbed back to roughly 35 million, but planners say the aim is no longer "more" but "better". A large share of visitors still stay for less than a day and spend most of that time in a handful of famous places, so the pressure is {concentrated|focused in one small area} while the economic benefit is thin. Proposals include encouraging overnight stays, promoting quieter districts such as Coloane, and limiting the size of tour groups in the historic centre.',
+ 'Critics reply that limits treat the symptom. If a city advertises itself as an easy day trip, they say, it should not be surprised when people treat it like one.'],
+ q:[
+ ['The writer says that on an average day in 2019 there were "more than a hundred thousand visitors". Which calculation supports this?',['40 million \u00f7 12 months','40 million \u00f7 365 days','33 million \u00f7 700,000 residents','700,000 residents \u00f7 40 million'],1,'Nearly 40 million visits in a year, divided by 365 days, is about 109,000 a day.'],
+ ['What does the writer mean by "the same crowds that block the pavements also pay the rent"?',['Landlords charge visitors money for using the public pavements','Residents earn extra money by renting their rooms to tourists','Businesses depend on the very people who cause the crowds','Pavements are too narrow for both visitors and residents'],2,'The crowds are annoying, but their spending supports local businesses, which is the dilemma.'],
+ ['In paragraph 3, what is the problem with visitors who stay for less than a day?',['They damage the historic buildings more than other visitors','They bring problems but little income to the city as a whole','They are unwilling to visit any areas outside the historic centre','They do not respect local rules and customs'],1,'The pressure is concentrated in a few places "while the economic benefit is thin".'],
+ ['Which statement is BEST supported by the text?',['Limiting the size of tour groups would completely solve the crowding problem.','Visitor numbers in 2024 were still below the 2019 level.','Most residents were happy when the visitors disappeared in 2020.','The government has already banned day trips to the city.'],1,'Roughly 35 million in 2024 is lower than nearly 40 million in 2019. The other statements go beyond the text.'],
+ ['What is the critics\u2019 main argument in the last paragraph?',['Day trips should be made much cheaper for local families.','Tourism should not be advertised abroad until the problem is solved.','The way the city markets itself helps create the problem.','Tour groups are not really the main cause of the crowding in the old town.'],2,'If the city sells itself as an easy day trip, it should expect day-trippers. They want the cause fixed, not only the symptom.'],
+ ['Which word best replaces "thin" in "the economic benefit is thin"?',['limited','weak in design','unattractive','fast'],0,'Thin here is figurative: there is not much economic benefit.']
+ ]},
+{id:'r3',title:'The Studio Next Door',tag:'Film and technology (an invented feature)',
+ p:['The students of the (invented) Harbour Film Academy expect a green box when they enter Studio B for the first time. Instead they find a curved wall of LED panels, twelve metres wide, showing a Lisbon street at sunrise. When the camera moves, the street moves with it, {precisely|exactly} as a real street would.',
+ '"On a green screen, you act solely with your imagination, and the background is added months later," says the head of the programme. "Here the actors can actually see the world they are standing in." That changes the performance, but it also changes the budget. A {cutting-edge|the newest and most advanced} wall costs a fortune, so the Academy shares it with three other schools and rents it to advertising companies at weekends.',
+ 'Not everyone is convinced. A veteran cinematographer who visited last spring admired the results, yet warned students not to treat technology as a shortcut. "A realistic background will not save a weak scene," he said. "It simply removes one excuse."',
+ 'Nevertheless, the cast of the Academy\u2019s first graduate film, shot entirely in Studio B, says the experience was easier than expected. One actor admitted that within an hour he had forgotten the Lisbon street was only light.'],
+ q:[
+ ['Why does the Academy rent the LED wall to advertising companies?',['It wants students to learn how to work with professionals','It needs to pay for an expensive piece of equipment','It cannot find enough student films to shoot on the wall','Advertisers insisted on using the school\u2019s studio for their filming'],1,'The wall "costs a fortune", so it is shared and rented out to help with the cost.'],
+ ['According to the head of the programme, what is the main advantage of the LED wall for actors?',['They can see the setting they are performing in','They no longer need to memorise long speeches','The background can be changed easily after the filming is done','They do not have to change position when the camera moves'],0,'"Here the actors can actually see the world they are standing in."'],
+ ['What does the cinematographer mean by "it simply removes one excuse"?',['A good background makes bad acting more obvious','The technology is too complicated for young filmmakers','Poor scenes can no longer be blamed on a bad set','Students will stop worrying about their budgets'],2,'If the background is realistic, you cannot say a scene failed because the setting looked fake. Weak scenes must be blamed on something else.'],
+ ['The cinematographer is critical of the LED wall.',['True','False','Not given'],1,'He "admired the results" but warned about overreliance. He is cautious, not critical of the wall itself.'],
+ ['The Academy\u2019s graduate film was shot partly on location in Lisbon.',['True','False','Not given'],1,'It was "shot entirely in Studio B", and the Lisbon street was only light.'],
+ ['Which of these would the head of the programme most probably agree with?',['LED walls will soon make all green screens completely unnecessary.','Technology can affect performers, not only the way a film looks.','Realistic backgrounds matter more than good writing.','Students should avoid using expensive equipment until they have graduated.'],1,'He says the wall "changes the performance". The other statements are stronger than anything in the text.']
+ ]}
+];
+
+/* items, odd index, rule options (first = correct), note */
+const OOO=[
+{t:'Technology words',it:['virtual','cutting-edge','far-reaching','realistic','vocational'],odd:4,r:["The others describe technology or its effects; this one is about education, so it does not share the feature of the other four", "This is the only word that is not an adjective, unlike the other four in the set", "This is the only word with more than four syllables when we count them carefully", "This is the only word that is never used to talk about people or what they do"],n:'All five are adjectives, so word class does not help. Vocational means connected with training for a job.'},
+{t:'Getting more or less',it:['maximize','expand','gain','acquire','minimize'],odd:4,r:["It is the only verb that means to make smaller, unlike the others", "This is the only word in the set that is not a verb at all, unlike all the others", "This is the only word that always needs an object after it in a sentence", "This is the only word that comes from Latin, while the others come from Old English"],n:'Acquire may look odd because it is about getting, not growing. But maximize, expand, gain and acquire all describe getting more. Minimize means to reduce.'},
+{t:'Idioms',it:['a piece of cake','a walk in the park','child\u2019s play','a tough nut to crack','plain sailing'],odd:3,r:["The other four all describe something easy", "The other four idioms all contain the name of a food or something eaten at meals", "The other four idioms all describe a kind of movement or travelling", "This is the only idiom in the set that is really a metaphor"],n:'A tough nut to crack is a difficult problem. The others describe something easy.'},
+{t:'Heritage',it:['Senado Square','A-Ma Temple','Ruins of St Paul\u2019s','Mount Fortress','Venetian Macao'],odd:4,r:["It is a modern resort; the others are in the Historic Centre, which means it does not belong with the other four", "It is the only place in the set that charges visitors an entrance fee", "It is the only place in the set named after a famous person from history", "It is the only place in the set on the Macau Peninsula rather than on an island"],n:'The Historic Centre of Macao (UNESCO, 2005) includes the first four. The Venetian is a modern resort in Cotai, opened in 2007.'},
+{t:'Food and origin',it:['African chicken','minchi','serradura','bacalhau','wonton noodles'],odd:4,r:["It is Cantonese; the others show Portuguese influence, unlike the rest", "It is the only dish of the five that contains meat as a main ingredient", "It is the only dish that is traditionally served cold or at room temperature", "It is the only dish that cannot easily be found in Macau restaurants"],n:'Wonton noodles are a classic Cantonese dish. The others are Macanese or Portuguese. The odd one is about origin, not about whether you can eat it in Macau.'},
+{t:'Same structure',it:['Hardly had she left when it began to rain.','Not only did he win, he broke a record.','Rarely do we eat out on weekdays.','Had I known, I would have called you.','She rarely eats out on weekdays.'],odd:4,r:["The others put the auxiliary before the subject", "The others all use a past tense form in the main clause of the sentence", "The others are all negative sentences with a negative meaning overall", "The others are all conditional sentences with an if-clause in them"],n:'The first four use inversion for emphasis or formality. The last one is an ordinary statement. Not all of them are conditionals, so that rule fails.'},
+{t:'Sound: vowel',it:['class','cast','grass','mass','past'],odd:3,r:["It has /\\u00e6/; the others have /\\u0251\\u02d0/, which makes it different from all of the others", "It is the only word in the set with a silent letter in its spelling", "It is the only word in the set with a double consonant at the end", "It is the only word that rhymes with the word fast in British English"],n:'class, cast, grass and past have /\u0251\u02d0/. Mass has the short vowel /\u00e6/.'},
+{t:'Sound: stress',it:['technology','photography','biology','psychology','creativity'],odd:4,r:["The main stress is on a different syllable in this set", "It has fewer syllables than any of the other words in the set", "It is the only word in the set that is not a noun at all", "It is the only word in the set that ends in the sound /\\u026a/ instead of /i/"],n:'The first four have the main stress on the second syllable (-ology, -ography). Creativity has its main stress on the fourth, before -ity.'},
+{t:'Spelling',it:['debt','doubt','climb','comb','castle'],odd:4,r:["The silent letter is t; in the others it is b", "It is the only word of the five that contains any silent letter at all", "It is the only word with the vowel sound /\\u0251\\u02d0/ in British English", "It is the only word of the five that has three syllables when spoken"],n:'Debt, doubt, climb and comb all have a silent b. Castle has a silent t. Comb and climb also have two or one syllable, so the number of syllables is not the rule.'},
+{t:'Film production',it:['green screen','LED wall','virtual set','CGI','practical effect'],odd:4,r:["It is made for real on set; the others are digital, so it stands apart from the rest of the group", "It is the cheapest of the five techniques for a small production", "It is the only technique here that needs real actors to be present", "It is the only one of the five that no longer appears in modern films"],n:'Green screen, LED wall, virtual set and CGI all rely on computers. A practical effect is a real, physical effect such as an explosion on set.'},
+{t:'Geography',it:['Taipa','Coloane','Cotai','Zhuhai','Macau Peninsula'],odd:3,r:["It is a mainland city; the others are parts of Macau here", "It is the only place in the set that is an island rather than part of the mainland", "It is the only place in the set that is not close to the sea", "It is the only place in the set that has no connection to Portugal"],n:'Cotai is reclaimed land between Taipa and Coloane, and is part of Macau. Zhuhai is a city in Guangdong, next to the border.'},
+{t:'Same root, different meaning',it:['economy','economic','economics','economist','economical'],odd:4,r:["It means careful with money; the others are about the subject", "It is the only word in the set that has a plural form in everyday use", "It is the only word in the set that is an adjective rather than a noun", "It is the only word in the set with a different stress pattern from the others"],n:'Economical means cheap or not wasteful ("an economical car"). Economic is the adjective for the economy. Both are adjectives, so word class is not the rule.'}
+];
+
+/* [sentence, options, correctIdx, explain] */
+const VOC=[
+['After three days of talks, the crew finally managed to ___ a better contract.',['negotiate','mediate','discuss','request'],0,'Negotiate = to reach an agreement by discussion. You discuss a topic, but you negotiate a deal.'],
+['You must ___ written permission before filming inside a protected building.',['obtain','contain','retain','maintain'],0,'Obtain = to get. These four look similar but only obtain fits "permission".'],
+['We do not yet have ___ evidence to accuse anyone.',['sufficient','efficient','proficient','deficient'],0,'Sufficient = enough.'],
+['The festival survives only because of ___ from local businesses.',['sponsorship','scholarship','partnership','ownership'],0,'Sponsorship = money given by a company to support an event, often for advertising.'],
+['Under no ___ should you open that door.',['circumstances','conditions','situations','occasions'],0,'"Under no circumstances" is a fixed phrase meaning never.'],
+['Teenagers can be very ___ about exams.',['emotional','emotion','emotionally','emotions'],0,'An adjective is needed after "be very".'],
+['The charity focuses on helping the ___ in remote villages.',['impoverished','impoverish','impoverishing','impoverishment'],0,'"The impoverished" = very poor people. Adjective used as a noun.'],
+['The city decided to ___ a new rule limiting tour groups.',['adopt','adapt','adept','admit'],0,'Adopt = to start using. Adapt = to change something so it fits.'],
+['Good planning helps ___ the risk of delays.',['minimize','minimum','minimal','minimally'],0,'"Help" is followed by a verb here.'],
+['Government ___ on public transport rose sharply last year.',['expenditure','expense','expansion','expedition'],0,'Expenditure = the total amount of money spent. "Expenditure on" is the standard pattern.'],
+['To ___ profit, the company cut its research budget. It was a mistake.',['maximize','magnify','multiply','exaggerate'],0,'Maximize = to make as large as possible.'],
+['The judge gave him the ___ of the doubt.',['benefit','advantage','profit','favour'],0,'"The benefit of the doubt" is a fixed idiom.'],
+['It was an ___ coincidence that both witnesses were away that week.',['unfortunate','unfortunately','misfortune','unfortunates'],0,'An adjective is needed before the noun.'],
+['It takes years to ___ the skill of acting against an empty screen.',['acquire','require','inquire','enquire'],0,'Acquire = to gain a skill or object. Require = to need.'],
+['Everything went ___ until the lights failed.',['smoothly','smooth','smoother','smoothness'],0,'An adverb describes how "went".'],
+['To communicate ___, you need to know your audience.',['effectively','effective','effected','affective'],0,'An adverb is needed after communicate.'],
+['Only trained staff are allowed to ___ the winch.',['operate','cooperate','separate','generate'],0,'Operate = to use a machine.'],
+['The company plans to ___ into three new cities next year.',['expand','expend','expel','expose'],0,'Expand = to become larger.'],
+['It took her a week to ___ a clear plan for the shoot.',['formulate','formalize','fabricate','fascinate'],0,'Formulate = to develop an idea or plan carefully.'],
+['The decision was based ___ on cost, not on quality.',['solely','sorely','solidly','soundly'],0,'Solely = only.'],
+['The two proposals are ___ the same. Only the names are different.',['essentially','essential','essence','essentials'],0,'Essentially = basically.'],
+['The fight scene was carefully ___. Every step had been rehearsed.',['choreographed','photographed','paragraphed','autographed'],0,'Choreographed = planned movement, like dance.'],
+['Because of the storm, the meeting was held in a ___ room online.',['virtual','visual','virtuous','vertical'],0,'Virtual = existing on a computer, not physically.'],
+['The new law will have ___ consequences for small businesses.',['far-reaching','far-fetched','far-sighted','far-off'],0,'Far-reaching = affecting many things widely. Far-fetched means unlikely.'],
+['Be ___: nobody finishes a feature film in a week.',['realistic','real','reality','realistically'],0,'Be + adjective.'],
+['The camera and the LED wall move ___ together.',['precisely','previously','presumably','practically'],0,'Precisely = exactly.'],
+['It used to take weeks to ___ a physical set.',['construct','instruct','obstruct','destruct'],0,'Construct = to build.'],
+['The show was so popular that it led to a ___ about the villain\u2019s childhood.',['spin-off','remake','trailer','sequel'],0,'A spin-off is a new show based on a character or idea from an earlier one.'],
+['The plan was risky. ___, we decided to go ahead.',['Nevertheless','Moreover','Therefore','Besides'],0,'Nevertheless = despite that.'],
+['Building a full LED studio can cost an arm and a leg. What does this mean?',['It is very expensive.','It is dangerous.','It needs a lot of workers.','It takes a long time.'],0,'Cost an arm and a leg = be extremely expensive.'],
+['LED wall technology burst onto the scene after a hit TV series used it. What does "burst onto the scene" mean?',['became suddenly noticed','caused a sudden accident','was invented by accident','became cheaper very quickly'],0,'To burst onto the scene = to suddenly become noticed or popular.'],
+['Which sentence uses "cast" correctly?',['The whole cast learned to act in front of an empty wall.','The studio cast the whole film in only three weeks.','He cast a new camera for the crew yesterday afternoon.','The cast of the old building was destroyed in the storm.'],0,'Cast (noun) = all the actors in a production.'],
+['Which sentence uses "cutting-edge" correctly?',['The lab is famous for its cutting-edge research.','Be careful with the cutting-edge of the knife.','She has a cutting-edge in the final exam this year.','The film was cutting-edge for almost three whole hours.'],0,'Cutting-edge = the newest and most advanced.'],
+['Which sentence uses "recall" correctly?',['I cannot recall where I put the script.','Please recall me to bring the camera tomorrow morning.','The actor recalled to the stage by the director.','We recalled the whole film in a single day.'],0,'Recall = to remember. You remind someone, you recall something yourself.'],
+['Which sentence uses "describe" correctly?',['She describes green screen acting as the purest form of acting.','She described me the new green screen in detail.','He described about the new studio to the students.','They described to us that studio as the best.'],0,'Describe + object + as. You cannot add "about" or "me" directly.']
+];
+
+const GRM=[
+['If I ___ harder at school, I would have a better job now.',['had studied','studied','would have studied','have studied'],0,'Mixed conditional: past condition (if + past perfect), present result (would + verb).'],
+['The studio is said ___ more than two hundred people.',['to employ','employing','that employ','employed'],0,'Passive reporting: is said + to-infinitive.'],
+['Not only ___ the film win an award, it also broke box-office records.',['did','has','does','was'],0,'After "Not only" at the start, use inversion. The sentence is in the past, so: did + subject + base verb.'],
+['I wish I ___ the camera yesterday.',['had brought','brought','would bring','have brought'],0,'Wish about the past: past perfect.'],
+['The rope was cut. Someone ___ it on purpose.',['must have cut','can have cut','should cut','must cut'],0,'Strong deduction about the past: must have + past participle.'],
+['The actress, ___ was nervous, forgot her lines.',['who','that','whom','whose'],0,'Non-defining relative clause (with commas): "who", never "that".'],
+['___ the instructions, he started the winch.',['Having read','To have read','Having been reading','Read'],0,'A participle clause showing the first of two completed actions: Having + past participle.'],
+['She asked me where ___.',['I had been the night before','had I been the night before','was I the night before','I have been the night before'],0,'Reported question: statement word order and backshift.'],
+['The more crowded the streets became, ___ the residents felt.',['the angrier','angrier','the more angry than','angrier than'],0,'Double comparative: the + comparative, the + comparative.'],
+['We ___ a small flat near the harbour when I was a child.',['used to have','would have','were having','have had'],0,'"Would" cannot be used for states; "used to" can.'],
+['I regret ___ you that your flight is cancelled.',['to tell','telling','to have told','tell'],0,'Regret + to-infinitive = sorry to say (announcing bad news now).'],
+['By the time the film is released, they ___ it for three years.',['will have been editing','would have been editing','will be edit','had been editing'],0,'Future perfect continuous: activity continuing up to a future point.'],
+['It is high time we ___ about the safety of the equipment.',['thought','think','will think','are thinking'],0,'"It is high time" + past simple, referring to now.'],
+['Had I known about the typhoon, I ___ the flight.',['would have cancelled','will cancel','would cancel','cancelled'],0,'Inverted third conditional (Had I known = If I had known).']
+];
+/* spot the mistake: chunks, index of mistake, -1 if none */
+const SPOT=[
+[['If I would have known','about the typhoon,','I would have','stayed at home.'],0,'In a third conditional, the if-clause uses past perfect: "If I had known".'],
+[['The majority of visitors','was happy','with the new rules','at the border.'],1,'"The majority of visitors" takes a plural verb: "were".'],
+[['He suggested','to take','a taxi','to the airport.'],1,'Suggest + -ing (or that + clause): "suggested taking".'],
+[['Despite of','the heavy rain,','the crew','continued filming.'],0,'"Despite" is never followed by "of". Use "Despite" or "In spite of".'],
+[['There is','a lot of','equipments','on the stage.'],2,'"Equipment" is uncountable and has no plural.'],
+[['She has been waiting','for him','since','two hours.'],2,'Use "for" with a period of time, "since" with a starting point.'],
+[['Had I known','about the delay,','I would have booked','a later flight.'],-1,'This sentence is correct: an inverted third conditional.'],
+[['Neither of','the two actors','was','available that week.'],-1,'Correct: "neither of the two" with a singular verb.']
+];
+
+/* stress: [word, syllables, stressedIndex, ipa] */
+const STR=[
+['opportunity',['op','por','tu','ni','ty'],2,'/\u02cc\u0252p\u0259\u02c8tju\u02d0n\u0259ti/'],
+['negotiate',['ne','go','ti','ate'],1,'/n\u026a\u02c8\u0261\u0259\u028a\u0283ie\u026at/'],
+['expenditure',['ex','pen','di','ture'],1,'/\u026ak\u02c8spend\u026at\u0283\u0259/'],
+['sufficient',['suf','fi','cient'],1,'/s\u0259\u02c8f\u026a\u0283nt/'],
+['circumstance',['cir','cum','stance'],0,'/\u02c8s\u025c\u02d0k\u0259mst\u00e6ns/'],
+['unfortunate',['un','for','tu','nate'],1,'/\u028cn\u02c8f\u0254\u02d0t\u0283\u0259n\u0259t/'],
+['vocational',['vo','ca','tion','al'],1,'/v\u0259\u028a\u02c8ke\u026a\u0283\u0259nl/'],
+['sponsorship',['spon','sor','ship'],0,'/\u02c8sp\u0252ns\u0259\u0283\u026ap/'],
+['essentially',['es','sen','tial','ly'],1,'/\u026a\u02c8sen\u0283\u0259li/'],
+['creativity',['cre','a','tiv','i','ty'],2,'/\u02cckri\u02d0e\u026a\u02c8t\u026av\u0259ti/'],
+['technology',['tech','nol','o','gy'],1,'/tek\u02c8n\u0252l\u0259d\u0292i/'],
+['equipment',['e','quip','ment'],1,'/\u026a\u02c8kw\u026apm\u0259nt/'],
+['choreographed',['chor','e','o','graphed'],0,'/\u02c8k\u0252ri\u0259\u0261r\u0251\u02d0ft/'],
+['precisely',['pre','cise','ly'],1,'/pr\u026a\u02c8sa\u026asli/'],
+['virtual',['vir','tu','al'],0,'/\u02c8v\u025c\u02d0t\u0283u\u0259l/'],
+['realistic',['re','a','lis','tic'],2,'/\u02ccr\u026a\u0259\u02c8l\u026ast\u026ak/'],
+['delivery',['de','liv','er','y'],1,'/d\u026a\u02c8l\u026av\u0259ri/'],
+['ingredient',['in','gre','di','ent'],1,'/\u026an\u02c8\u0261ri\u02d0di\u0259nt/'],
+['emotional',['e','mo','tion','al'],1,'/\u026a\u02c8m\u0259\u028a\u0283\u0259nl/'],
+['acquire',['ac','quire'],1,'/\u0259\u02c8kwa\u026a\u0259/'],
+['previous',['pre','vi','ous'],0,'/\u02c8pri\u02d0vi\u0259s/'],
+['formulate',['for','mu','late'],0,'/\u02c8f\u0254\u02d0mjule\u026at/']
+];
+/* odd vowel/sound sets: [[word,ipa]...], odd index, note */
+const SND=[
+[[['class','/kl\u0251\u02d0s/'],['cast','/k\u0251\u02d0st/'],['grass','/\u0261r\u0251\u02d0s/'],['mass','/m\u00e6s/']],3,'British English: three words have /\u0251\u02d0/, mass has /\u00e6/.'],
+[[['shoot','/\u0283u\u02d0t/'],['route','/ru\u02d0t/'],['group','/\u0261ru\u02d0p/'],['foot','/f\u028at/']],3,'Three words have the long /u\u02d0/. Foot has the short /\u028a/.'],
+[[['though','/\u00f0\u0259\u028a/'],['show','/\u0283\u0259\u028a/'],['slow','/sl\u0259\u028a/'],['now','/na\u028a/']],3,'Three words have /\u0259\u028a/. Now has /a\u028a/, even though the spelling "ow" is the same.'],
+[[['mention','/\u02c8men\u0283n/'],['nation','/\u02c8ne\u026a\u0283n/'],['station','/\u02c8ste\u026a\u0283n/'],['question','/\u02c8kwest\u0283\u0259n/']],3,'-tion is usually /\u0283n/, but after s it is /t\u0283\u0259n/: question, suggestion.'],
+[[['measure','/\u02c8me\u0292\u0259/'],['pleasure','/\u02c8ple\u0292\u0259/'],['vision','/\u02c8v\u026a\u0292n/'],['sugar','/\u02c8\u0283\u028a\u0261\u0259/']],3,'Three words have the sound /\u0292/. Sugar begins with /\u0283/.'],
+[[['enough','/\u026a\u02c8n\u028cf/'],['tough','/t\u028cf/'],['rough','/r\u028cf/'],['though','/\u00f0\u0259\u028a/']],3,'-ough is unpredictable. In enough, tough and rough it is /\u028cf/. In though it is /\u0259\u028a/.'],
+[[['work','/w\u025c\u02d0k/'],['world','/w\u025c\u02d0ld/'],['word','/w\u025c\u02d0d/'],['wore','/w\u0254\u02d0/']],3,'After w, "or" is usually /\u025c\u02d0/ (work, word, world). Wore has /\u0254\u02d0/.'],
+[[['fear','/f\u026a\u0259/'],['beer','/b\u026a\u0259/'],['here','/h\u026a\u0259/'],['hair','/he\u0259/']],3,'Three words have /\u026a\u0259/. Hair has /e\u0259/.'],
+[[['watched','/w\u0252t\u0283t/'],['helped','/helpt/'],['laughed','/l\u0251\u02d0ft/'],['wanted','/\u02c8w\u0252nt\u026ad/']],3,'-ed is pronounced /t/ after voiceless sounds, but /\u026ad/ after t or d.'],
+[[['think','/\u03b8\u026a\u014bk/'],['three','/\u03b8ri\u02d0/'],['thank','/\u03b8\u00e6\u014bk/'],['this','/\u00f0\u026as/']],3,'Think, three and thank begin with the voiceless /\u03b8/. This begins with the voiced /\u00f0/.']
+];
+/* IPA to sentence: ipa, options (first = correct), note */
+const DEC=[
+['/\u00f0\u0259 k\u0251\u02d0st \u0259\u02c8ra\u026avd \u0252n ta\u026am/',['The cast arrived on time.','The cost arrived on time.','The cat arrived on time.','The cast arrived in time.'],'/k\u0251\u02d0st/ = cast, /k\u0252st/ = cost, /k\u00e6t/ = cat; and /\u0252n/ is on, /\u026an/ is in.'],
+['/\u0283i\u02d0 \u02c8l\u026avz n\u026a\u0259 \u00f0\u0259 \u02c8h\u0251\u02d0b\u0259/',['She lives near the harbour.','She leaves near the harbour.','She loves near the harbour.','She lived near the harbour.'],'/l\u026avz/ = lives; /li\u02d0vz/ = leaves; /l\u028cvz/ = loves.'],
+['/a\u026a s\u0254\u02d0 \u0259 \u02c8l\u0251\u02d0d\u0292 \u0283i\u02d0p/',['I saw a large sheep.','I saw a large ship.','I saw a large chip.','I saw a large sheet.'],'/\u0283i\u02d0p/ = sheep; /\u0283\u026ap/ = ship; /t\u0283\u026ap/ = chip; /\u0283i\u02d0t/ = sheet.'],
+['/\u00f0\u0259 \u02c8k\u00e6p \u026az \u0252n \u00f0\u0259 \u02c8te\u026abl/',['The cap is on the table.','The cup is on the table.','The cop is on the table.','The cape is on the table.'],'/k\u00e6p/ cap, /k\u028cp/ cup, /k\u0252p/ cop, /ke\u026ap/ cape.'],
+['/hi\u02d0 \u02c8w\u025c\u02d0ks \u026an \u0259 \u02c8stju\u02d0di\u0259\u028a/',['He works in a studio.','He walks in a studio.','He wakes in a studio.','He looks in a studio.'],'/w\u025c\u02d0ks/ works, /w\u0254\u02d0ks/ walks, /we\u026aks/ wakes, /l\u028aks/ looks.']
+];
+
+/* choice: [label, [d0,d1,d2,d3], outcome, flag?] */
+const SIMS=[
+{id:'sig8',title:'Signal 8',sub:'Duty manager, Hotel Estrela (fictional)',
+ intro:'A typhoon is approaching Macau. You are the duty manager of a hotel with 380 guests and 62 staff on shift. Every decision costs something. Watch the four numbers.',
+ stats:['Safety','Budget','Guest trust','Staff energy'],start:[60,60,60,70],
+ scenes:[
+ {t:'3:00 pm. Typhoon Signal 3 has been raised. The forecast says Signal 8 within five hours. The pool deck is full of guests. What is your first move?',c:[
+  ['Close the pool deck and move lower-floor guests upstairs now, before any official warning',[15,-8,-8,-3],'Some guests complain about being moved. By evening everyone is on safe floors and you have a head start.','early'],
+  ['Wait for the Signal 8 notice, then act at full speed',[-8,6,4,-4],'The hotel saves money and guests enjoy the afternoon. But at six o\u2019clock everything has to happen at once.','late'],
+  ['Send half the staff home early so they can reach their families before the buses stop',[-5,3,-4,16],'Morale jumps. But the hotel will be short-handed at the worst moment.','short']]},
+ {t:'6:00 pm. Signal 8 is raised. The generator has fuel for about ten hours. Extra fuel costs three times the normal price because everyone wants it.',c:[
+  ['Buy extra fuel at the high price immediately',[8,-14,3,-2],'The tanks are full. Your accountant is not smiling.'],
+  ['Switch off lifts, pool pumps and the ballroom to save fuel',[4,3,-8,-2],'Fuel will last longer, but guests are unhappy about climbing stairs in the dark.'],
+  ['Do nothing. Ten hours is probably enough',[-12,5,0,2],'You save money. Everyone hopes the storm will not last past four in the morning.']]},
+ {t:'8:00 pm. Forty day-trippers arrive from the ferry terminal. Transport has stopped and every room is booked.',c:[
+  ['Open the ballroom as a shelter with blankets and snacks, free of charge',[3,-12,10,-8],'Word spreads that your hotel helped strangers. Staff are exhausted by midnight.'],
+  ['Offer the ballroom, but charge a small fee for food and blankets',[2,5,-6,-4],'Some pay quietly, others are angry. A few say they will never return.'],
+  ['Direct them to the government shelter, a fifteen-minute walk away',[-14,6,-12,4],'The walk takes forty minutes in the wind. A tourist is slightly hurt. Local news hears about it.']]},
+ {t:'10:00 pm. An 82-year-old guest has run out of heart medication. The pharmacy is 800 metres away and winds are at gale force. A young porter, Ah-Fai, volunteers to go.',c:[
+  ['Let him go with a rope, a radio and a clear time limit',[-14,-3,6,-5],'He returns safely after an anxious hour. You know it could have gone very differently.'],
+  ['Call the emergency line and keep the guest calm until help arrives',[4,0,-4,2],'The line is busy. Help takes ninety minutes. The guest is stable, but frightened.'],
+  ['Ask over the loudspeaker whether any guest is a doctor or nurse',[8,0,6,-4],'A retired nurse on the ninth floor steps forward and manages the situation with first-aid supplies.']]},
+ {t:'1:00 am. A guest posts online: "Hotel Estrela fed us noodles during a typhoon. Disgusting." The post is spreading fast.',c:[
+  ['Reply publicly. Explain the situation, thank the staff and invite complaints privately',[0,0,8,-2],'Many people support the hotel. The guest quietly deletes the post in the morning.'],
+  ['Ignore it. Stay focused on the emergency',[4,0,-8,2],'You have more important things to do, but the post is shared two thousand times.'],
+  ['Offer the guest a free night to stop the criticism',[0,-8,-2,0],'The guest is happy. Other guests notice and ask for free nights as well.']]},
+ {t:'7:00 am. Signal 8 has been lowered to Signal 3. There are three centimetres of water in the lobby and two broken windows. A hundred and twenty guests want to leave.',c:[
+  ['Reopen all services at nine to show that everything is normal',[-10,10,6,-6],'Guests are relieved. An inspector later finds a damaged ceiling on the third floor.'],
+  ['Inspect first. Keep guests in safe areas until engineers have checked every floor',[12,-6,-4,-4],'It takes five hours. Some guests miss flights, but nobody is injured.'],
+  ['Open only the ground-floor café and inspect the other floors in stages',[6,0,2,-3],'A sensible compromise. Not everyone is happy, but nobody blames you.']]}
+ ]},
+{id:'loc',title:'On Location',sub:'Producer, a short film about the last old bakery',
+ intro:'You are producing a six-minute short film about the last old bakery in a Macau neighbourhood. The festival deadline is fixed and the budget is small. Four numbers decide how it ends.',
+ stats:['Budget','Film quality','Schedule','Crew morale'],start:[60,50,60,60],
+ scenes:[
+ {t:'The key scene takes place on the old street outside the bakery. How do you film it?',c:[
+  ['Shoot on the real street at dawn. You need a permit and must manage the crowds',[-8,14,-8,-4],'The street looks beautiful. Getting the permit took three days and the crew is tired.'],
+  ['Rent the Academy\u2019s LED wall and construct a virtual version of the street',[-14,8,8,4],'The wall is cutting-edge and fast to use, but expensive. Actors say it feels strangely real.'],
+  ['Use a green screen and add the background later',[6,-4,-10,-6],'Cheap on the day. But the actors struggle without a setting, and the edit will take much longer.']]},
+ {t:'Casting. The main character is a baker in his sixties. Who plays him?',c:[
+  ['A well-known TV actor, expensive and with a very tight schedule',[-16,12,-6,4],'He is excellent, but you can only shoot with him for two days.'],
+  ['A film student with strong references from his teachers',[8,-2,2,6],'He is enthusiastic and cheap, though the performance needs a lot of direction.'],
+  ['A real retired baker from the neighbourhood, who has never acted',[4,6,-4,8],'Charming and truthful on screen. But he forgets lines and needs many takes.']]},
+ {t:'An egg-tart company offers sponsorship money if its logo appears clearly in the shop scene.',c:[
+  ['Accept and let them choose where the logo appears',[12,-6,0,-2],'The money helps, but the director says the shot now looks like an advertisement.'],
+  ['Decline politely and keep full creative control',[0,2,0,2],'Nothing changes. The producer worries about money for the rest of the week.'],
+  ['Accept, but negotiate that the logo is small and in the background',[7,-1,0,0],'They agree, on condition that you thank them in the credits. Nobody is delighted, nobody is angry.']]},
+ {t:'Rain on the last shooting day. The scene is outdoors. The equipment is not waterproof.',c:[
+  ['Shoot anyway, using covers and a small tent for the camera',[-6,6,0,-8],'The footage has a lovely wet shine. One light is damaged by water.'],
+  ['Postpone by one day and pay the crew an extra day',[-12,2,-10,4],'The weather is perfect the next day, but the schedule becomes very tight.'],
+  ['Rewrite the scene so that rain becomes part of the story',[0,8,-4,0],'It takes the writers an evening. The scene is better, though some of the crew think it is risky.']]},
+ {t:'The footage is rough, and the festival deadline is in ten days.',c:[
+  ['Ask for an extension and hope that the festival agrees',[0,6,10,2],'They refuse politely. You lose two days but, luckily, the editor works fast.'],
+  ['Cut a subplot and focus on the central story',[0,8,6,-2],'Shorter and stronger. One actor is disappointed that his scene was deleted.'],
+  ['Work through the nights to finish everything as planned',[0,10,4,-14],'Quality is excellent. The crew say, quietly, that they will not work for you again.']]}
+ ]}
+];
+
+const CASE={
+ years:['2019','2020','2021','2022','2023','2024'],vals:[39.4,5.9,7.7,5.7,28.2,34.9],
+ q:[
+ ['Between which two consecutive years did the number of visits grow the most?',['2022 to 2023','2023 to 2024','2020 to 2021','2021 to 2022'],0,'From 5.7 to 28.2 million is an increase of about 22.5 million, much more than any other year.'],
+ ['Which statement is best supported by the chart?',['Visits in 2024 were about 90% of the 2019 level.','Visits in 2024 were noticeably higher than they had been in 2019.','Visits fell by roughly half between the years 2019 and 2020.','Visits in 2021 were already close to the normal level seen before.'],0,'34.9 \u00f7 39.4 is about 0.89. The 2019 to 2020 fall was about 85%, not half. The others contradict the chart.'],
+ ['Why might "visits per resident" be a more useful measure of pressure on local life than total visits?',['Because it compares visitors with the number of residents','Because it shows how much money each individual visitor spends in the shops','Because it is much easier for the government to collect than total visits','Because it removes day-trippers and other short visits from the count entirely'],0,'Dividing by the population shows how many visitors each resident must "share" the city with.']
+ ],
+ who:[['Mrs Leong, 68','Lives above a shop in the old centre. "I cannot reach the market at weekends. The pavement is full of tour groups."'],['Mr Sou, 45','Owns a small café near the ruins. "Half my income comes from visitors who stay for an hour. I need them, but I also need space."'],['Ms Tam, 38','City planner. "We cannot simply close the doors. We want visitors to spread out and stay longer."'],['Ah-Kit, 29','Tour guide. "Visitors say the same three places are too crowded. They would love a quieter route if someone showed them."']],
+ ind:['Resident comfort','Visitor experience','Business income','Heritage protection'],
+ meas:[
+ ['Limit the size of tour groups in the historic centre',[3,-1,-2,1.5]],
+ ['New bus routes to Coloane and Taipa Village',[1,1.5,1.5,.5]],
+ ['Restore historic buildings',[.5,1.5,.5,3]],
+ ['Residents\u2019 discount days at local attractions',[2,0,-.5,0]],
+ ['Incentives for overnight hotel stays',[-.5,.5,2.5,0]],
+ ['Crowd management: signs, staff and queue systems',[1.5,2,.5,.5]]
+ ],
+ stake:[['Mrs Leong',[.6,0,.1,.3]],['Mr Sou',[.1,.2,.6,.1]],['Ms Tam',[.25,.25,.25,.25]],['Ah-Kit',[.1,.5,.3,.1]]]
+};
+
+const MY={
+ title:'The Last Take',
+ brief:['It is Saturday morning at L\u00f3tus Film Studio in Taipa (a fictional studio). Last night at about 9:47 pm, the director, Rui Carvalho, died on the green-screen stage when a heavy lighting rig fell on him. He was rehearsing his final scene alone, standing on a green X mark.','At first, everyone said it was an accident. Then the safety engineer found that the rig had been released on purpose, from the stage-left control panel, with a key card that can {override|ignore a safety rule} the normal safety lock.','You are the detective. Interview the people, check the evidence, and decide who did it. Not everyone is telling the truth, and not every {suspect|person who may have committed the crime} has a {motive|a reason to commit the crime}.'],
+ people:[
+ {id:'kwan',name:'Kwan Sio-fong',role:'Chief rigger',bio:'45. Responsible for the lights and ropes. Had a public argument with Rui on Thursday.',qs:[
+  {q:'Where were you at 9:46 pm?',a:'At the warehouse in Ka-Ho, collecting a spare winch motor. I left at 9:20. I was nowhere near the stage.',un:['gate']},
+  {q:'You argued with Rui. Why?',a:'Everyone knows that. He blamed me in front of the crew for a delay. He said he would never hire me again. I was angry, yes. But being angry is not the same as having a {motive|a reason to commit a crime}.'},
+  {q:'Your card released the rig. How do you explain that?',req:'panel',a:'I left card K-07 in the crew key box at six o\u2019clock. I forgot it. Anyone in the crew could have picked it up.',un:['box'],ev:['box_hint']},
+  {q:'Who knows the key-box code?',a:'Crew and management only. Me, Dani, Helena, the producer. The actors don\u2019t know it. Actors are not allowed in the crew room.'},
+  {q:'Did anyone ask about the override card recently?',a:'Helena asked me last week how the override works. She said it was for a safety scene in the script. I explained it. Why does that matter?'}]},
+ {id:'mei',name:'Mei Lin Chan',role:'Lead actress',bio:'29. Her last scene was rewritten by Rui the day before.',qs:[
+  {q:'Where were you between 9:30 and 10:00?',a:'In the make-up chair with Joana, getting my hair ready for the final scene. I never left the room.'},
+  {q:'Rui rewrote your ending. Were you angry?',a:'Furious! He cut my last speech. But angry people shout. They don\u2019t drop lighting rigs on people. I told him so to his face at six o\u2019clock.'},
+  {q:'Why did you try to enter the crew room at 9:05?',req:'door',a:'I was looking for my revised pages. Someone told me they were in there. The door refused my card and I went straight back. I have never been inside that room.'},
+  {q:'Do you know the key-box code?',a:'What key box? Actors can\u2019t even open that door. I don\u2019t know what is in there.'},
+  {q:'Did anyone speak to you before the accident?',a:'Helena brought me tea at about 9:20 and said Rui would rehearse alone at a quarter to ten. She stayed five minutes. She is always so kind.'}]},
+ {id:'tom',name:'Tom\u00e1s Ribeiro',role:'Producer',bio:'50. Controls the money. Rui planned to leave for a rival studio.',qs:[
+  {q:'Where were you at 9:46 pm?',a:'On the roof terrace, on a call with an investor, Ms Ho. We talked from 9:35 for about fourteen minutes.',un:['wifi']},
+  {q:'Did you have a conflict with Rui?',a:'Business is business. Rui wanted to take the film to a rival studio and take the investors with him. I would lose a great deal of money. That is a motive, I know. But I was on the phone.'},
+  {q:'Who has access to the crew room?',a:'Crew and management. I have a card too, but I haven\u2019t used it today. Check the door log if you like.',un:['door']},
+  {q:'Did Rui send you anything yesterday?',a:'An email at 5:30 about screenplay credits and contracts. I have not read it properly. It is still in my inbox.',un:['draft']},
+  {q:'Can anyone confirm you were on the terrace?',a:'Ms Ho can. And the terrace has a camera. And my phone will show where I was.'}]},
+ {id:'dani',name:'Dani Wong',role:'VFX supervisor',bio:'33. Built the studio\u2019s control software. Rui wanted to drop his LED-wall plan.',qs:[
+  {q:'Where were you at 9:46 pm?',a:'In the control room, monitoring a long render. I did not leave my desk after half past nine.',un:['ctrl']},
+  {q:'Rui wanted to cancel the LED wall. Did that upset you?',a:'It cost me a month of work. But I would never kill for software.'},
+  {q:'You entered the crew room at 8:55. Why?',req:'door',a:'The coffee machine is in there. Two minutes. Check the log: I didn\u2019t go back.'},
+  {q:'Do you understand the override system?',a:'Of course. I helped design the panel software. That is why I know it needs a physical card. I don\u2019t have a rigger\u2019s card.'},
+  {q:'Was there anything unusual this week?',a:'Helena was very nervous all week. I think she was afraid her contract would not be renewed.'}]},
+ {id:'hel',name:'Helena Sousa',role:'Assistant director',bio:'31. Rui\u2019s right hand. She was the first on the scene and called the ambulance.',qs:[
+  {q:'Where were you at 9:46 pm?',a:'I went out at nine for noodles at Mr Lam\u2019s stall. When I got back to the stage door I heard a terrible noise and screaming. I ran in and found Rui. I called the ambulance at once.',un:['receipt']},
+  {q:'What time did you get back?',a:'About a quarter to ten. I don\u2019t look at my watch when I\u2019m hungry.'},
+  {q:'Did you go into the crew room tonight?',a:'No. I haven\u2019t been in the crew room since lunch.'},
+  {q:'What was your relationship with Rui?',a:'He was a genius. Difficult, of course. But we got on very well. I would never hurt him.'},
+  {q:'The log says your card opened the crew-room door at 9:41.',req:'door',a:'Oh. Did it? I just remembered. I went to leave my coat. It was nothing. I forgot, that\u2019s all.',ev:['lie']},
+  {q:'Why did you tell Mei Lin that Rui would rehearse alone?',req:'mei5',a:'I was just being friendly. Everyone knew he rehearsed alone. It is a famous habit.'},
+  {q:'You say you heard screaming. Is that possible?',req:'sound',a:'I\u2026 perhaps it was only the noise. Or I imagined it. I was very shocked.',ev:['lie2']}]},
+ {id:'joa',name:'Joana Pires',role:'Make-up artist (witness)',bio:'Not a suspect. She was with Mei Lin that evening.',qs:[
+  {q:'Was Mei Lin with you all evening?',a:'From nine until about half past nine. I went to get tea at 9:35. Mei Lin stayed in the chair because her hair was set. I was back at 9:55 and she was still there.'},
+  {q:'Can you hear the stage from here?',a:'No. The whole stage is {soundproofed|made so that no sound can pass through}. You can stand at the door and hear nothing.',un:['sound'],ev:['sound']}]}
+ ],
+ items:[
+ {id:'scene',label:'Examine the stage',t:'The scene',x:'Rui was standing on a green X mark. The rig\u2019s brake was released electrically at 9:46 pm. The doctor says death occurred between 9:45 and 9:50. The safety lock should have prevented the release because someone was on stage.'},
+ {id:'panel',label:'Stage-left panel log',t:'Control panel',x:'9:46 pm: override release. Card used: K-07 (Kwan Sio-fong, chief rigger). Only rigger override cards can bypass the safety lock.'},
+ {id:'gate',label:'Gate camera',t:'Gate camera',x:'Kwan\u2019s van leaves at 9:20 pm and returns at 10:30 pm. A warehouse receipt is signed at 9:40 pm for one spare winch motor. Kwan was away from the studio.',needs:'gate'},
+ {id:'box',label:'Crew key box',t:'Crew key box',x:'The box is in the crew room and has a coded lock. Card K-07 was placed in it at 6:00 pm and stayed there until evening. To use that card you had to get into the crew room and know the code.',needs:'box'},
+ {id:'door',label:'Crew-room door log',t:'Door log',x:'8:55 pm Dani Wong, in.   9:05 pm Mei Lin Chan, ACCESS DENIED.   9:41 pm Helena Sousa, in.   9:44 pm Helena Sousa, out.   No other entries between 8:30 and 10:00.',needs:'door'},
+ {id:'wifi',label:'Phone and Wi-Fi records',t:'Phone records',x:'Tom\u00e1s\u2019s phone was connected to the roof-terrace Wi-Fi from 9:30 to 9:55. Ms Ho confirms the call from 9:35 to 9:49. The stage-left panel is in the opposite wing, a four-minute walk away.',needs:'wifi'},
+ {id:'ctrl',label:'Control-room camera',t:'Control room camera',x:'Dani Wong is visible at his desk from 9:30 to 10:00. He does not leave his chair. The control room is 40 metres from the stage-left panel.',needs:'ctrl'},
+ {id:'receipt',label:'Noodle stall receipt',t:'Receipt',x:'Mr Lam\u2019s Noodles. Receipt time: 9:12 pm. Mr Lam remembers Helena and says she left "at about twenty past nine". The stall is a five-minute walk from the studio.',needs:'receipt'},
+ {id:'draft',label:'Rui\u2019s email draft',t:'Rui\u2019s email to Tom\u00e1s, 5:30 pm',x:'"Helena\u2019s rewrite of the third act is excellent. Use it, but the credit should read \u2018Written by Rui Carvalho\u2019. Also, do not renew her contract in January."',needs:'draft'},
+ {id:'sound',label:'Soundproofing report',t:'Soundproofing',x:'The stage walls and the stage door are fully soundproofed. Nothing from inside can be heard in the corridor or outside the door.',needs:'sound'}
+ ],
+ ans:{who:'hel',
+  motive:['Rui planned to take credit for her writing and end her contract','She wanted to become the next director of the film after the accident','Rui owed her a large amount of money that he refused to repay','She was jealous of Mei Lin\u2019s success in the leading role'],
+  proof:['She denied entering the crew room, but the log shows she did, and she claimed to hear a sound the stage cannot let out','Her noodle receipt is timed at 9:12, so she could not have been back at the studio before 9:46','She was the first person to arrive at the scene and the one who called the ambulance','She was seen by two witnesses walking down the corridor towards the stage at 9:46']},
+ phrasebook:[['Where were you at ...?','asking about whereabouts'],['Can anyone confirm that?','checking an alibi'],['How do you explain ...?','challenging a statement'],['You said ..., but the log shows ...','pointing out a contradiction'],['Who had access to ...?','finding opportunity'],['What was your relationship with ...?','finding motive'],['I was nowhere near ...','denying presence'],['That proves nothing.','defending yourself']],
+ quiz:[
+ ['Can anyone ___ that you were on the terrace?',['confirm','conform','confess','conclude'],'Confirm = say that something is true.'],
+ ['She had a strong ___, but a perfect alibi.',['motive','motion','motor','mention'],'Motive = a reason for committing a crime.'],
+ ['The police found no ___ that anyone else had entered the room.',['evidence','evident','evidently','evidences'],'Evidence is uncountable.'],
+ ['His story ___ the camera footage. They cannot both be true.',['contradicts','contrasts','contacts','conducts'],'To contradict = to say the opposite of something else.'],
+ ['She tried to ___ the safety lock by using a special card.',['override','overlook','overtake','overact'],'Override = to ignore or cancel a rule or system.'],
+ ['A false clue that leads investigators in the wrong direction is called a red ___.',['herring','heron','herd','hearing'],'A red herring = a misleading clue.'],
+ ['Do you have an ___ for the time of the murder?',['alibi','album','alley','alibis'],'An alibi is proof that you were somewhere else.'],
+ ['Nobody could have heard anything. The room was completely ___.',['soundproofed','sound-checked','sound-proven','soundly proof'],'Soundproofed = made so that sound cannot pass.']
+ ]
+};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fmt=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,(m,w,g)=>'<span class="gl" tabindex="0" data-g="'+g+'">'+w+'</span>');
+let S={name:'',sc:{},notes:'',my:{found:{},asked:{},log:{},mark:{},flags:{}}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('mac1')||'{}'))}catch(e){}
+S.my=S.my||{found:{},asked:{},log:{},mark:{},flags:{}};
+const save=()=>{try{localStorage.setItem('mac1',JSON.stringify(S))}catch(e){}};
+/* sound */
+let AC,mute=false;
+function beep(f,d,t='triangle',v=.07,w=0){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);const s=AC.currentTime+w;o.start(s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.stop(s+d)}catch(e){}}
+const sfx={ok:()=>[659,784,1046].forEach((f,i)=>beep(f,.14,'triangle',.08,i*.08)),no:()=>{beep(250,.14);beep(200,.2,'triangle',.07,.12)},tap:()=>beep(520,.05,'square',.04),win:()=>[523,659,784,1046,1318].forEach((f,i)=>beep(f,.2,'triangle',.08,i*.1)),pow:()=>[400,600,900].forEach((f,i)=>beep(f,.1,'sawtooth',.05,i*.07)),bomb:()=>{beep(120,.3,'sawtooth',.09);beep(80,.4,'sawtooth',.09,.1)},clue:()=>{beep(880,.08,'sine',.07);beep(1180,.12,'sine',.07,.09)}};
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+$('#mute').onclick=()=>{mute=!mute;$('#mute').textContent=mute?'Sound off':'Sound on'};
+/* navigation */
+let CUR=null;const body=h=>{$('#sb').innerHTML=h};
+const AREAS=()=>({ooo,read,vault,sound,gram,case:caseS,sim,myst,bam});
+function show(a){CUR=a;$$('#nav a[data-a]').forEach(x=>x.classList.toggle('on',x.dataset.a===a));$('#home').classList.add('hide');$('#stage').classList.add('on');window.scrollTo(0,0);AREAS()[a]()}
+function home(){CUR=null;$$('#nav a[data-a]').forEach(x=>x.classList.remove('on'));$('#stage').classList.remove('on');$('#home').classList.remove('hide');window.scrollTo(0,0);tClose();try{speechSynthesis.cancel()}catch(e){}}
+$('#bk').onclick=home;$('#brand').onclick=home;$$('#hub .tile,#nav a[data-a]').forEach(b=>b.onclick=()=>{sfx.tap();show(b.dataset.a)});
+function hello(){if(S.name){$('#hello').innerHTML='Hello, <b>'+esc(S.name)+'</b>. Choose any file to open, in any order.';$('#nm').value=S.name}}
+$('#nmb').onclick=()=>{const v=$('#nm').value.trim();if(!v)return;S.name=v;save();sfx.ok();hello()};
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('#nmb').click()});
+const rec=(k,c,t)=>{S.sc[k]={c,t};save()};
+/* generic quiz: items [{pre,prompt,opts:[{t,ok}],ex,cols}] */
+function quiz(o){let i=0,c=0,log=[];const n=o.items.length;
+ const draw=()=>{if(i>=n){rec(o.key,c,n);sfx.win();body(`<div class="panel"><h2>${esc(o.title)}: ${c} out of ${n}</h2>${o.after?'<p class="mut">'+o.after+'</p>':''}<div class="dots">${log.map(x=>'<i class="'+(x?'d':'x')+'"></i>').join('')}</div><div class="row"><button class="btn y" id="qa">Try again</button><button class="btn o" id="qb">Back</button></div></div>`);$('#qa').onclick=()=>o.again?o.again():quiz(o);$('#qb').onclick=o.back||home;return}
+  const it=o.items[i],O=it.keep?it.opts:shuf(it.opts);
+  body(`${it.pre||''}<div class="panel"><div class="dots">${o.items.map((_,k)=>'<i class="'+(k<i?(log[k]?'d':'x'):k===i?'on':'')+'"></i>').join('')}</div><div class="big"><span class="qn">${i+1}</span>${it.html?it.prompt:fmt(it.prompt)}</div><div class="opts ${it.cols?'two':''}" id="qo"></div><div id="qf"></div></div>`);
+  let lock=false;O.forEach(x=>{const b=document.createElement('button');b.className='opt';b.innerHTML=it.ipa?esc(x.t):fmt(x.t);b.onclick=()=>{if(lock)return;lock=true;const ok=!!x.ok;b.classList.add(ok?'ok':'no');if(!ok)[...$('#qo').children].forEach(k=>{if(O[[...$('#qo').children].indexOf(k)].ok)k.classList.add('ok')});[...$('#qo').children].forEach(k=>k.disabled=true);ok?(c++,sfx.ok()):sfx.no();log.push(ok);
+   $('#qf').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':'Not quite'}</b>${fmt(it.ex||'')}</div><div class="row"><button class="btn y" id="qn">${i+1>=n?'See result':'Next'}</button></div>`;$('#qn').onclick=()=>{i++;draw()};if(it.after)it.after(ok)};$('#qo').appendChild(b)})};
+ draw()}
+/* 1 Think Twice */
+function ooo(){const sets=shuf(OOO);let i=0,pts=0,tot=0,log=[];
+ const draw=()=>{if(i>=sets.length){rec('ooo',pts,tot);sfx.win();body(`<div class="panel"><h2>Think Twice: ${pts} out of ${tot}</h2><p class="mut">One point for the odd one out, one for the reason.</p><div class="row"><button class="btn y" id="a1">Play again</button><button class="btn o" id="a2">Back</button></div></div>`);$('#a1').onclick=ooo;$('#a2').onclick=home;return}
+  const s=sets[i],items=shuf(s.it.map((t,k)=>({t,odd:k===s.odd})));
+  body(`<div class="panel"><div class="dots">${sets.map((_,k)=>'<i class="'+(k<i?'d':k===i?'on':'')+'"></i>').join('')}</div><span class="pill">${esc(s.t)}</span><div class="big" style="margin-top:10px">Which one is the odd one out?</div><div class="opts two" id="o1"></div><div id="o2"></div></div>`);
+  let lock=false;items.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=()=>{if(lock)return;lock=true;tot++;x.odd?(pts++,b.classList.add('ok'),sfx.ok()):(b.classList.add('no'),sfx.no());if(!x.odd)[...$('#o1').children].forEach((k,j)=>{if(items[j].odd)k.classList.add('sel')});
+   const R=shuf([{t:s.r[0],ok:1},...shuf(s.r.slice(1)).slice(0,2).map(t=>({t}))]);
+   $('#o2').innerHTML='<div class="big" style="margin-top:18px;font-size:20px">Now explain: what is the rule?</div><div class="opts" id="o3"></div><div id="o4"></div>';
+   let l2=false;R.forEach(r=>{const bb=document.createElement('button');bb.className='opt';bb.textContent=r.t;bb.onclick=()=>{if(l2)return;l2=true;tot++;r.ok?(pts++,bb.classList.add('ok'),sfx.ok()):(bb.classList.add('no'),sfx.no());[...$('#o3').children].forEach((k,j)=>{k.disabled=true;if(R[j].ok)k.classList.add('ok')});
+    $('#o4').innerHTML=`<div class="fb"><b>Why</b>${fmt(s.n)}</div><div class="row"><button class="btn y" id="nx">${i+1>=sets.length?'See result':'Next'}</button></div>`;$('#nx').onclick=()=>{i++;draw()}};$('#o3').appendChild(bb)})};$('#o1').appendChild(b)})};
+ draw()}
+/* 2 Reading Room */
+function read(){body(`<div class="panel"><h2>Reading Room</h2><p class="mut">Read carefully. Tap a dotted word for its meaning. The questions need thinking, not just finding words.</p><div class="opts" id="rl"></div></div>`);
+ READS.forEach(r=>{const b=document.createElement('button');b.className='opt';const s=S.sc['read.'+r.id];b.innerHTML=`<b>${esc(r.title)}</b><br><span class="mut" style="font-size:14px">${esc(r.tag)}${s?' · '+s.c+'/'+s.t:''}</span>`;b.onclick=()=>{sfx.tap();readOne(r)};$('#rl').appendChild(b)})}
+function readOne(r){const pre=`<div class="panel"><h2>${esc(r.title)}</h2><div class="passage">${r.p.map(p=>'<p>'+fmt(p)+'</p>').join('')}</div></div>`;
+ quiz({key:'read.'+r.id,title:r.title,back:read,again:()=>readOne(r),after:'Answers can be discussed. Which question was the hardest, and why?',items:r.q.map(q=>({pre,prompt:q[0],opts:q[1].map((t,k)=>({t,ok:k===q[2]})),ex:q[3]}))})}
+/* 3 Word Vault */
+function vault(){body(`<div class="panel"><h2>Word Vault</h2><p class="mut">Words from earlier lessons: school and community, and film and green screen. Every option looks possible. Check the grammar, the collocation and the meaning.</p><div class="opts" id="vm"></div></div>`);
+ [['Quick run: 10 random questions',10],['Full vault: all questions',VOC.length]].forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x[0];b.onclick=()=>{sfx.tap();const run=()=>quiz({key:'vault',title:'Word Vault',back:vault,again:run,items:shuf(VOC).slice(0,x[1]).map(q=>({prompt:q[0],opts:q[1].map((t,k)=>({t,ok:k===q[2]})),ex:q[3],cols:q[1].every(t=>t.length<16)}))});run()};$('#vm').appendChild(b)})}
+/* 4 Sound Lab */
+function sound(){body(`<div class="panel"><h2>Sound Lab</h2><p class="mut">Word stress, vowels and spelling. Tap Listen to hear a British voice (if your device has one).</p><div class="opts" id="sm"></div></div>`);
+ [['Stress Hunt','Which syllable has the main stress?',stressGame],['Sound Sort','Which word has a different sound?',sortGame],['Decode the IPA','Read the symbols and find the sentence.',decGame]].forEach(x=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+x[0]+'</b><br><span class="mut" style="font-size:14px">'+x[1]+'</span>';b.onclick=()=>{sfx.tap();x[2]()};$('#sm').appendChild(b)})}
+function stressGame(){const W=shuf(STR).slice(0,10);let i=0,c=0;
+ const draw=()=>{if(i>=W.length){rec('sound.stress',c,W.length);sfx.win();body(`<div class="panel"><h2>Stress Hunt: ${c} out of ${W.length}</h2><div class="row"><button class="btn y" id="a1">Again</button><button class="btn o" id="a2">Sound Lab</button></div></div>`);$('#a1').onclick=stressGame;$('#a2').onclick=sound;return}
+  const w=W[i];body(`<div class="panel"><div class="dots">${W.map((_,k)=>'<i class="'+(k<i?'d':k===i?'on':'')+'"></i>').join('')}</div><div class="big" style="font-size:34px">${esc(w[0])}</div><div class="row"><button class="btn o sm" id="pl">Listen</button></div><p class="mut" style="margin-top:12px">Tap the stressed syllable.</p><div class="row" id="sy"></div><div id="sf"></div></div>`);
+  $('#pl').onclick=()=>say(w[0]);let lock=false;w[1].forEach((s,k)=>{const b=document.createElement('button');b.className='btn o';b.textContent=s;b.onclick=()=>{if(lock)return;lock=true;const ok=k===w[2];b.className='btn '+(ok?'g':'k');if(!ok)$('#sy').children[w[2]].className='btn g';ok?(c++,sfx.ok()):sfx.no();say(w[0]);$('#sf').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':'Not quite'}</b>${esc(w[0])} ${esc(w[3])}: the main stress is on <b style="display:inline;text-transform:none;letter-spacing:0;font-size:inherit">${esc(w[1][w[2]])}</b>.</div><div class="row"><button class="btn y" id="nx">Next</button></div>`;$('#nx').onclick=()=>{i++;draw()}};$('#sy').appendChild(b)})};draw()}
+function sortGame(){const W=shuf(SND);let i=0,c=0;
+ const draw=()=>{if(i>=W.length){rec('sound.sort',c,W.length);sfx.win();body(`<div class="panel"><h2>Sound Sort: ${c} out of ${W.length}</h2><div class="row"><button class="btn y" id="a1">Again</button><button class="btn o" id="a2">Sound Lab</button></div></div>`);$('#a1').onclick=sortGame;$('#a2').onclick=sound;return}
+  const s=W[i],items=shuf(s[0].map((w,k)=>({w,odd:k===s[1]})));body(`<div class="panel"><div class="dots">${W.map((_,k)=>'<i class="'+(k<i?'d':k===i?'on':'')+'"></i>').join('')}</div><div class="big">Which word has a different sound?</div><div class="opts two" id="so"></div><div id="sf"></div></div>`);
+  let lock=false;items.forEach(x=>{const row=document.createElement('div');row.style.cssText='display:flex;gap:6px';const b=document.createElement('button');b.className='opt';b.style.flex='1';b.textContent=x.w[0];const p=document.createElement('button');p.className='btn o sm';p.textContent='Listen';p.onclick=e=>{e.stopPropagation();say(x.w[0])};row.append(b,p);b.onclick=()=>{if(lock)return;lock=true;x.odd?(c++,b.classList.add('ok'),sfx.ok()):(b.classList.add('no'),sfx.no());items.forEach((y,j)=>{const bt=$('#so').children[j].firstChild;bt.innerHTML=esc(y.w[0])+' <span class="mut">'+esc(y.w[1])+'</span>';if(y.odd)bt.classList.add('ok')});$('#sf').innerHTML=`<div class="fb"><b>Why</b>${esc(s[2])}</div><div class="row"><button class="btn y" id="nx">Next</button></div>`;$('#nx').onclick=()=>{i++;draw()}};$('#so').appendChild(row)})};draw()}
+function decGame(){const run=()=>quiz({key:'sound.dec',title:'Decode the IPA',back:sound,again:run,after:'Read each sentence aloud, slowly, exactly as the symbols show.',items:shuf(DEC).map(d=>({html:1,prompt:'<span style="font-size:26px">'+esc(d[0])+'</span>',opts:d[1].map((t,k)=>({t,ok:k===0})),ex:d[2],cols:1}))});run()}
+/* 5 Grammar Clinic */
+function gram(){body(`<div class="panel"><h2>Grammar Clinic</h2><p class="mut">Choose the correct form, or find the mistake. Careful: sometimes there is no mistake.</p><div class="opts" id="gm"></div></div>`);
+ [['Choose the correct form','14 sentences, four options',()=>{const run=()=>quiz({key:'gram.choose',title:'Grammar: choose',back:gram,again:run,items:shuf(GRM).map(q=>({prompt:q[0],opts:q[1].map((t,k)=>({t,ok:k===q[2]})),ex:q[3],cols:q[1].every(t=>t.length<20)}))});run()}],['Spot the mistake','Tap the part that is wrong, or say there is no mistake',spot]].forEach(x=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+x[0]+'</b><br><span class="mut" style="font-size:14px">'+x[1]+'</span>';b.onclick=()=>{sfx.tap();x[2]()};$('#gm').appendChild(b)})}
+function spot(){const W=shuf(SPOT);let i=0,c=0;
+ const draw=()=>{if(i>=W.length){rec('gram.spot',c,W.length);sfx.win();body(`<div class="panel"><h2>Spot the mistake: ${c} out of ${W.length}</h2><div class="row"><button class="btn y" id="a1">Again</button><button class="btn o" id="a2">Grammar Clinic</button></div></div>`);$('#a1').onclick=spot;$('#a2').onclick=gram;return}
+  const s=W[i];body(`<div class="panel"><div class="dots">${W.map((_,k)=>'<i class="'+(k<i?'d':k===i?'on':'')+'"></i>').join('')}</div><p class="mut">Which part is wrong?</p><div class="row" id="sp" style="margin-top:10px;gap:8px"></div><div class="row"><button class="btn o sm" id="nm2">There is no mistake</button></div><div id="sf"></div></div>`);
+  let lock=false;const fin=k=>{if(lock)return;lock=true;const ok=k===s[1];ok?(c++,sfx.ok()):sfx.no();[...$('#sp').children].forEach((b,j)=>{b.disabled=true;if(j===s[1])b.classList.add('ok');else if(j===k)b.classList.add('no')});if(s[1]===-1)$('#nm2').classList.add('ok');else if(k===-1)$('#nm2').classList.add('no');$('#sf').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':'Not quite'}</b>${esc(s[2])}</div><div class="row"><button class="btn y" id="nx">Next</button></div>`;$('#nx').onclick=()=>{i++;draw()}};
+  s[0].forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.style.fontSize='19px';b.textContent=t;b.onclick=()=>fin(k);$('#sp').appendChild(b)});$('#nm2').onclick=()=>fin(-1)};draw()}
+/* 6 Case study */
+function caseS(){const st=window._cs||(window._cs={tab:0,alloc:[0,0,0,0,0,0]});
+ const tabs=['1. The data','2. The people','3. Your plan','4. Present it'];
+ const head=`<div class="panel"><h2>Case Study: Too Many Visitors?</h2><div class="row" style="margin:6px 0 0">${tabs.map((t,i)=>`<button class="pill ${st.tab===i?'on':''}" data-t="${i}">${t}</button>`).join('')}</div></div>`;
+ const bind=()=>$$('[data-t]').forEach(b=>b.onclick=()=>{st.tab=+b.dataset.t;sfx.tap();caseS()});
+ if(st.tab===0){const mx=Math.max(...CASE.vals);body(head+`<div class="panel"><h3>Visits to Macau per year (millions)</h3><div class="chart">${CASE.vals.map(v=>`<div style="height:${v/mx*100}%"><span>${v}</span></div>`).join('')}</div><div class="cl">${CASE.years.map(y=>`<span>${y}</span>`).join('')}</div><p class="mut" style="margin-top:10px;font-size:13px">Approximate figures from official tourism statistics, rounded for classroom use. Macau\u2019s population is under 700,000 and its area is about 33 square kilometres.</p></div><div id="cq"></div>`);bind();
+  const start=()=>{const items=CASE.q.map(q=>({pre:head+'<div class="panel"><h3>Visits to Macau (millions)</h3><div class="chart">'+CASE.vals.map(v=>`<div style="height:${v/mx*100}%"><span>${v}</span></div>`).join('')+'</div><div class="cl">'+CASE.years.map(y=>`<span>${y}</span>`).join('')+'</div></div>',prompt:q[0],opts:q[1].map((t,k)=>({t,ok:k===q[2]})),ex:q[3]}));quiz({key:'case.data',title:'Reading the data',back:()=>caseS(),again:start,items})};
+  $('#cq').innerHTML='<div class="panel"><button class="btn y" id="gq">Answer 3 data questions</button></div>';$('#gq').onclick=start}
+ else if(st.tab===1){body(head+`<div class="panel"><h3>Four views of the same city</h3><div class="who">${CASE.who.map(w=>`<div><b>${esc(w[0])}</b>${esc(w[1])}</div>`).join('')}</div><p class="mut">Before you plan: whose problem is the most urgent? Whose voice is easiest to forget? Which two people want opposite things?</p></div>`);bind()}
+ else if(st.tab===2){const calc=()=>{const A=st.alloc;return CASE.ind.map((_,j)=>Math.max(0,Math.min(100,Math.round(25+1.2*CASE.meas.reduce((s,m,k)=>s+m[1][j]*Math.sqrt(A[k]),0)))))};
+  const draw=()=>{const A=st.alloc,used=A.reduce((a,b)=>a+b,0),I=calc();const sat=CASE.stake.map(s=>Math.round(s[1].reduce((a,w,j)=>a+w*I[j],0)));
+   body(head+`<div class="panel"><h3>Spend 100 points</h3><p class="mut">Each measure can receive at most 40 points. More points help less and less. Every measure has a cost somewhere else.</p><div id="al"></div><div class="row"><span class="pill ${used===100?'on':''}" id="rem">Used ${used} / 100</span><button class="btn o sm" id="rs">Reset</button></div></div>
+   <div class="panel"><h3>Effects on the city</h3>${CASE.ind.map((n,j)=>`<div class="ind"><b><span>${esc(n)}</span><span>${I[j]}</span></b><div class="bar"><i class="${I[j]<35?'low':I[j]<55?'mid':''}" style="width:${I[j]}%"></i></div></div>`).join('')}</div>
+   <div class="panel"><h3>Would they support your plan?</h3><div class="who">${CASE.stake.map((s,k)=>`<div><b>${esc(s[0])}: ${sat[k]>=55?'supports':sat[k]>=45?'undecided':'opposes'}</b><span class="mut">score ${sat[k]}</span></div>`).join('')}</div>${used===100?`<p><b>${sat.filter(x=>x>=55).length} of 4</b> support your plan. ${sat.filter(x=>x<45).length?'Think: can you defend the people who oppose it?':'Think: is this plan really fair, or just easy to agree with?'}</p>`:'<p class="mut">Use all 100 points to see the committee\u2019s reaction.</p>'}</div>`);bind();
+   const box=$('#al');CASE.meas.forEach((m,k)=>{const r=document.createElement('div');r.className='alloc';r.innerHTML=`<span>${esc(m[0])}</span><input type="range" min="0" max="40" step="5" value="${A[k]}"><em>${A[k]}</em>`;const inp=r.querySelector('input');inp.oninput=()=>{const o=A.reduce((a,b,j)=>j===k?a:a+b,0);let v=+inp.value;if(o+v>100)v=100-o;A[k]=v;st.alloc=A;sfx.tap();draw()};box.appendChild(r)});
+   $('#rs').onclick=()=>{st.alloc=[0,0,0,0,0,0];draw()}};draw()}
+ else{body(head+`<div class="panel"><h3>Present your plan</h3><p class="mut">Speak for one minute. Then answer your teacher\u2019s challenge questions.</p><div class="chips"><span class="chip">Our top priority is &hellip; because &hellip;</span><span class="chip">This would reduce &hellip; but the downside is &hellip;</span><span class="chip">To balance this, we propose &hellip;</span><span class="chip">I gave nothing to &hellip; because &hellip;</span><span class="chip">The people who may oppose this are &hellip;</span></div><p class="mut" style="margin-top:14px">Challenge questions (for the teacher):</p><div class="tonly"><ul style="padding-left:20px"><li>Why did you give nothing, or very little, to one measure?</li><li>Who loses most under your plan? Is that fair?</li><li>Mrs Leong says it is not enough. What do you say to her?</li><li>What would you change if the budget were cut by 30%?</li><li>What evidence would you want before you trust this plan?</li></ul></div><p class="mut">Teacher: press T to show the challenge questions.</p></div>`);bind()}}
+/* 7 Simulations */
+function sim(){body(`<div class="panel"><h2>Simulations</h2><p class="mut">There is no perfect answer. Every choice changes the numbers, and the numbers change the ending.</p><div class="opts" id="sl"></div></div>`);
+ SIMS.forEach(s=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+esc(s.title)+'</b><br><span class="mut" style="font-size:14px">'+esc(s.sub)+'</span>';b.onclick=()=>{sfx.tap();simRun(s)};$('#sl').appendChild(b)})}
+function simRun(s){let i=-1,v=s.start.slice(),hist=[],flags={};
+ const bars=d=>`<div class="stats">${s.stats.map((n,k)=>`<div class="stat"><b><span>${esc(n)}</span><span>${Math.max(0,Math.min(100,v[k]))}${d?`<span class="dl ${d[k]>0?'p':'n'}">${d[k]>0?'+':''}${d[k]||''}</span>`:''}</span></b><div class="bar"><i class="${v[k]<30?'low':v[k]<50?'mid':''}" style="width:${Math.max(0,Math.min(100,v[k]))}%"></i></div></div>`).join('')}</div>`;
+ const draw=(d,out)=>{if(i<0){body(`<div class="panel"><h2>${esc(s.title)}</h2><p class="mut">${esc(s.sub)}</p><p>${esc(s.intro)}</p>${bars()}<div class="row"><button class="btn y" id="st">Begin</button><button class="btn o" id="bb">Back</button></div></div>`);$('#st').onclick=()=>{i=0;draw()};$('#bb').onclick=sim;return}
+  if(i>=s.scenes.length){const mn=Math.min(...v),av=Math.round(v.reduce((a,b)=>a+b,0)/v.length),hi=v.indexOf(Math.max(...v)),lo=v.indexOf(mn);S.sc['sim.'+s.id]={c:av,t:100};save();sfx.win();
+   const head=mn<=15?'A crisis':av>=62?'A strong result':av>=48?'A fair result, with costs':'A difficult outcome';
+   body(`<div class="panel"><h2>${head}</h2>${bars()}<p>Your strongest number was <b>${esc(s.stats[hi])}</b>. Your weakest was <b>${esc(s.stats[lo])}</b>. ${mn<=15?'One number collapsed, and it changed what was possible at the end.':'Nothing collapsed, but nothing was free either.'}</p><div class="fb"><b>Discuss</b>Which decision would you change, and why? What was the main trade-off? Use: "I prioritised &hellip; because &hellip;", "The consequence was &hellip;", "If I could go back, I would &hellip;".</div><div class="row"><button class="btn y" id="ag">Play again</button><button class="btn o" id="bb">Back</button></div></div>`);$('#ag').onclick=()=>simRun(s);$('#bb').onclick=sim;return}
+  const sc=s.scenes[i];body(`<div class="panel"><div class="dots">${s.scenes.map((_,k)=>'<i class="'+(k<i?'d':k===i?'on':'')+'"></i>').join('')}</div>${bars(d)}${out?`<div class="fb"><b>What happened</b>${esc(out)}</div><div class="row"><button class="btn y" id="nx">${i+1>=s.scenes.length?'See the ending':'Next'}</button></div>`:`<div class="big">${esc(sc.t)}</div><div class="opts" id="sc"></div>`}</div>`);
+  if(out){$('#nx').onclick=()=>{i++;draw()};return}
+  shuf(sc.c).forEach(c=>{const b=document.createElement('button');b.className='opt';b.textContent=c[0];b.onclick=()=>{c[1].forEach((x,k)=>v[k]+=x);if(c[3])flags[c[3]]=1;c[1].some(x=>x<-10)?sfx.no():sfx.ok();draw(c[1],c[2])};$('#sc').appendChild(b)})};draw()}
+/* 8 Mystery */
+let MT=0;
+function myst(){const M=S.my,tabs=['Briefing','People','Evidence','Accuse'];
+ const head=`<div class="panel"><h2>${esc(MY.title)}</h2><div class="row" style="margin:6px 0 0">${tabs.map((t,i)=>`<button class="pill ${MT===i?'on':''}" data-m="${i}">${t}</button>`).join('')}<span class="pill">Evidence found: ${Object.keys(M.found).length} / ${MY.items.length}</span></div></div>`;
+ const bind=()=>$$('[data-m]').forEach(b=>b.onclick=()=>{MT=+b.dataset.m;sfx.tap();myst()});
+ if(MT===0){body(head+`<div class="panel">${MY.brief.map(p=>'<p style="margin-bottom:12px;font-size:17px">'+fmt(p)+'</p>').join('')}<h3 style="margin-top:14px">Detective\u2019s phrasebook</h3><div class="who">${MY.phrasebook.map(p=>`<div><b>${esc(p[0])}</b><span class="mut">${esc(p[1])}</span></div>`).join('')}</div><div class="row"><button class="btn y" id="go">Start the investigation</button></div></div>`);bind();$('#go').onclick=()=>{MT=1;myst()}}
+ else if(MT===1){const sel=window._ps||null;
+  body(head+`<div class="panel"><h3>Choose a person to interview</h3><div class="sus" id="su"></div></div><div id="iv"></div>`);bind();
+  MY.people.forEach(p=>{const b=document.createElement('button');const mk=M.mark[p.id]||0;b.className=sel===p.id?'on':'';b.innerHTML=`<b>${esc(p.name)}</b><span>${esc(p.role)}</span><span style="display:block;margin-top:4px;font-weight:700;color:${['#64748b','#16a34a','#dc2626'][mk]}">${['Unmarked','Cleared','Suspicious'][mk]}</span>`;b.onclick=()=>{window._ps=p.id;sfx.tap();myst()};$('#su').appendChild(b)});
+  if(sel){const p=MY.people.find(x=>x.id===sel),lg=M.log[sel]=M.log[sel]||[];
+   const okq=(q,i)=>!q.req||M.found[q.req]||M.asked[q.req];
+   $('#iv').innerHTML=`<div class="panel"><div class="row" style="margin:0 0 6px"><h3 style="margin:0">${esc(p.name)}, ${esc(p.role)}</h3><button class="btn o sm" id="mkb">Mark: ${['Unmarked','Cleared','Suspicious'][M.mark[sel]||0]}</button></div><p class="mut">${esc(p.bio)}</p><div id="th">${lg.map(x=>`<div class="msg q">${fmt(x[0])}</div><div class="msg a">${fmt(x[1])}</div>`).join('')}</div><h3 style="margin-top:14px">Ask a question</h3><div class="opts" id="qs"></div></div>`;
+   $('#mkb').onclick=()=>{M.mark[sel]=((M.mark[sel]||0)+1)%3;save();sfx.tap();myst()};
+   p.qs.forEach((q,i)=>{if(lg.some(x=>x[2]===i))return;const open=okq(q,i);const b=document.createElement('button');b.className='opt';b.disabled=!open;b.style.opacity=open?1:.45;b.textContent=open?q.q:'Locked: find more evidence first';b.onclick=()=>{lg.push([q.q,q.a,i]);M.asked[p.id+(i+1)]=1;(q.un||[]).forEach(u=>M.flags[u]=1);if(q.ev)q.ev.forEach(e=>M.flags[e]=1);save();sfx.clue();myst()};$('#qs').appendChild(b)})}}
+ else if(MT===2){body(head+`<div class="panel"><h3>Evidence</h3><p class="mut">Some evidence becomes available only when you ask the right question. Compare it with what people told you.</p><div id="ev"></div></div>`);bind();
+  MY.items.forEach(it=>{const open=!it.needs||M.flags[it.needs];const d=document.createElement('div');if(M.found[it.id]){d.className='ev';d.innerHTML=`<b>${esc(it.t)}</b>${fmt(it.x)}`}else{d.style.margin='8px 0';const b=document.createElement('button');b.className='opt';b.style.width='100%';b.disabled=!open;b.style.opacity=open?1:.45;b.textContent=open?it.label:'Not available yet: ask the right questions';b.onclick=()=>{M.found[it.id]=1;save();sfx.clue();myst()};d.appendChild(b)}$('#ev').appendChild(d)})}
+ else{const A=window._ac||(window._ac={w:null,m:null,p:null,done:0});const sel=(k,v)=>{A[k]=v;sfx.tap();myst()};
+  if(A.done){body(head+`<div class="panel"><h2>Case closed</h2><p style="font-size:17px">Helena Sousa wrote the screenplay\u2019s third act. Rui planned to credit himself and end her contract. She took Kwan\u2019s override card from the crew key box at 9:41, released the rig at 9:46 and then arrived "just in time" to call the ambulance. She lied about the crew room and claimed to have heard a sound that the soundproofed stage could not let out.</p><p class="mut">Why was she hard to find? Kwan looked guilty, Mei Lin had a motive and a denied card, Tom\u00e1s needed Rui\u2019s money, and Dani knew the system. Everyone except Helena had solid evidence against the opportunity.</p><div class="row"><button class="btn y" id="qz">Language check: 8 questions</button><button class="btn o" id="rs">Restart the case</button></div></div>`);bind();
+   $('#qz').onclick=()=>{const run=()=>quiz({key:'myst.lang',title:'Detective language',back:()=>myst(),again:run,items:MY.quiz.map(q=>({prompt:q[0],opts:q[1].map((t,k)=>({t,ok:k===0})),ex:q[2],cols:1}))});run()};
+   $('#rs').onclick=()=>{S.my={found:{},asked:{},log:{},mark:{},flags:{}};window._ps=null;window._ac=null;MT=0;save();myst()};return}
+  body(head+`<div class="panel"><h3>1. Who did it?</h3><div class="sus" id="a1"></div><h3>2. What was the motive?</h3><div class="opts" id="a2"></div><h3 style="margin-top:14px">3. What is your strongest proof?</h3><div class="opts" id="a3"></div><div class="row"><button class="btn k" id="sub" ${A.w&&A.m!==null&&A.p!==null?'':'disabled'}>Make the accusation</button></div><div id="ar"></div></div>`);bind();
+  MY.people.filter(p=>p.id!=='joa').forEach(p=>{const b=document.createElement('button');b.className=A.w===p.id?'on':'';b.innerHTML=`<b>${esc(p.name)}</b><span>${esc(p.role)}</span>`;b.onclick=()=>sel('w',p.id);$('#a1').appendChild(b)});
+  if(!A.mo)A.mo=shuf(MY.ans.motive.map((t,k)=>[t,k]));if(!A.pr)A.pr=shuf(MY.ans.proof.map((t,k)=>[t,k]));
+  A.mo.forEach(x=>{const b=document.createElement('button');b.className='opt'+(A.m===x[1]?' sel':'');b.textContent=x[0];b.onclick=()=>sel('m',x[1]);$('#a2').appendChild(b)});A.pr.forEach(x=>{const b=document.createElement('button');b.className='opt'+(A.p===x[1]?' sel':'');b.textContent=x[0];b.onclick=()=>sel('p',x[1]);$('#a3').appendChild(b)});
+  $('#sub').onclick=()=>{const w=A.w===MY.ans.who,m=A.m===0,p=A.p===0;if(w&&m&&p){A.done=1;sfx.win();S.sc['myst']={c:1,t:1};save();myst()}else{sfx.no();$('#ar').innerHTML=`<div class="fb no"><b>Not yet</b>${w?'You have the right person, but your motive or proof is not strong enough.':'That does not stand up. Look again at who had both the opportunity and the means, and compare the statements with the logs.'} Check the evidence and try again.</div>`}}}}
+/* 9 Bamboozle */
+const FACTS=[
+['Macau returned to Chinese administration in which year?',['1999','1997','2005','1989'],0,'1999. (1997 is the year of Hong Kong\u2019s return.)'],
+['The Historic Centre of Macao joined the UNESCO World Heritage List in',['2005','1999','2012','1987'],0,'2005.'],
+['Cotai was created by',['reclaiming land between two islands','a volcanic eruption','a bridge to the mainland','moving the sea wall'],0,'Cotai is reclaimed land between Taipa and Coloane.'],
+['Macau\u2019s area is roughly',['33 square kilometres','133 square kilometres','13 square kilometres','330 square kilometres'],0,'About 33 square kilometres.'],
+['The wavy black-and-white pavement in Senado Square follows a Portuguese style called',['cal\u00e7ada portuguesa','azulejo','terrazzo','mosaico'],0,'Cal\u00e7ada portuguesa. Azulejo is painted tilework.'],
+['What is the main advantage of an LED wall over a green screen for actors?',['They can see the setting around them','It costs much less to build','It needs no cameras','It removes the need for lighting'],0,'Actors see a realistic background instead of an empty green space.'],
+['In 2019 Macau received nearly',['40 million visits','4 million visits','14 million visits','400 million visits'],0,'Nearly 40 million, in a city of fewer than 700,000 people.'],
+['Which of these is Cantonese rather than Macanese in origin?',['wonton noodles','African chicken','minchi','serradura'],0,'Wonton noodles are a classic Cantonese dish.']
+];
+function bamQ(){const out=[];const ct=(a)=>({vo:0,gr:0,oo:0,so:0,fa:0,sp:0,...a});
+ const V=shuf(VOC).slice(0,6).map(q=>({h:fmt(q[0]),o:q[1].map((t,k)=>({t,ok:k===q[2]})),e:q[3]}));
+ const G=shuf(GRM).slice(0,4).map(q=>({h:fmt(q[0]),o:q[1].map((t,k)=>({t,ok:k===q[2]})),e:q[3]}));
+ const O=shuf(OOO).slice(0,3).map(s=>({h:'Odd one out ('+esc(s.t)+'). Which one does not belong?',o:s.it.map((t,k)=>({t,ok:k===s.odd})),e:s.n}));
+ const SO=shuf(STR).slice(0,2).map(w=>({h:'Which syllable carries the main stress in <b>'+esc(w[0])+'</b> '+esc(w[3])+'?',o:w[1].map((t,k)=>({t,ok:k===w[2]})),e:esc(w[0])+': stress on "'+w[1][w[2]]+'".'}));
+ const SS=shuf(SND).slice(0,2).map(s=>({h:'Which word has a different sound?',o:s[0].map((w,k)=>({t:w[0],ok:k===s[1]})),e:s[2]}));
+ const F=shuf(FACTS).slice(0,3).map(q=>({h:esc(q[0]),o:q[1].map((t,k)=>({t,ok:k===q[2]})),e:q[3]}));
+ return shuf([...V,...G,...O,...SO,...SS,...F]).slice(0,20)}
+const PRZ=[['+100',100],['+100',100],['+100',100],['+100',100],['+150',150],['+150',150],['+200',200],['+200',200],['+200',200],['+300',300],['+300',300],['+500',500],['DOUBLE next',0,'dbl'],['STEAL 200',0,'stl'],['SWAP SCORES',0,'swp'],['BOMB -200',0,'bmb'],['BOMB -200',0,'bmb'],['GO AGAIN +100',100,'ag'],['+100',100],['+200',200]];
+let BG=null;
+function bam(){if(!BG||BG.over){body(`<div class="panel"><h2>Bamboozle Arena</h2><p class="mut">Twenty tiles. Each hides a question from all the files. Answer correctly to open the prize: points, a double, a steal, a swap or a bomb.</p><div class="row"><input class="fld" id="n1" value="${esc(S.name||'Annabelle')}" maxlength="14"><input class="fld" id="n2" value="Alexis" maxlength="14"></div><div class="row"><button class="btn y" id="p2">Two players</button><button class="btn o" id="p1">One player</button></div></div>`);
+  const go=solo=>{BG={names:[$('#n1').value||'Player 1',solo?'':($('#n2').value||'Player 2')],solo,sc:[0,0],t:0,dbl:[0,0],q:bamQ(),pr:shuf(PRZ),done:{},over:0,open:null};bam()};$('#p2').onclick=()=>go(0);$('#p1').onclick=()=>go(1);return}
+ const G=BG,n=G.solo?1:2,left=20-Object.keys(G.done).length;
+ const score=`<div class="sc2">${G.names.slice(0,n).map((nm,i)=>`<div class="${G.t===i?'turn':''}"><b>${esc(nm)}${G.dbl[i]?' (double)':''}</b><span>${G.sc[i]}</span></div>`).join('')}</div>`;
+ if(left===0){G.over=1;const w=G.solo?-1:(G.sc[0]===G.sc[1]?-2:G.sc[0]>G.sc[1]?0:1);sfx.win();body(`<div class="panel"><h2>${G.solo?'Final score: '+G.sc[0]:w===-2?'A draw':esc(G.names[w])+' wins'}</h2>${score}<div class="row"><button class="btn y" id="ag">Play again</button><button class="btn o" id="bb">Back</button></div></div>`);$('#ag').onclick=()=>{BG=null;bam()};$('#bb').onclick=home;return}
+ if(G.open!==null){const q=G.q[G.open],O=shuf(q.o);body(`<div class="panel">${score}<div class="big" style="margin-top:14px">${q.h}</div><div class="opts ${O.every(x=>x.t.length<22)?'two':''}" id="bo"></div><div id="bf"></div></div>`);let lock=false;
+  O.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=()=>{if(lock)return;lock=true;[...$('#bo').children].forEach((k,j)=>{k.disabled=true;if(O[j].ok)k.classList.add('ok')});if(!x.ok)b.classList.add('no');
+   const idx=G.open,i=G.t,j=1-i;let msg,lab,again=false;
+   if(x.ok){const p=G.pr[idx];sfx.ok();if(p[2]==='bmb'){G.sc[i]=Math.max(0,G.sc[i]-200);msg='Correct, but it hides a BOMB: -200.';lab='Bomb';sfx.bomb()}else if(p[2]==='dbl'){G.dbl[i]=1;msg='Correct. Your next prize will be doubled.';lab='Double';sfx.pow()}else if(p[2]==='stl'){if(G.solo){G.sc[i]+=200;msg='Correct: +200.';lab='+200'}else{const t=Math.min(200,G.sc[j]);G.sc[j]-=t;G.sc[i]+=t;msg='Correct. STEAL: you take '+t+' points from '+G.names[j]+'.';lab='Steal';sfx.pow()}}else if(p[2]==='swp'){if(G.solo){G.sc[i]+=300;msg='Correct: +300.';lab='+300'}else{[G.sc[0],G.sc[1]]=[G.sc[1],G.sc[0]];msg='Correct. SWAP: the scores are exchanged.';lab='Swap';sfx.pow()}}else{let v=p[1];if(G.dbl[i]){v*=2;G.dbl[i]=0}G.sc[i]+=v;msg='Correct: +'+v+'.';lab='+'+v;if(p[2]==='ag')again=true}}
+   else{sfx.no();msg='Not this time. The tile is gone.';lab='X'}
+   G.done[idx]=lab;$('#bf').innerHTML=`<div class="fb ${x.ok?'ok':'no'}"><b>${x.ok?'Correct':'Not quite'}</b>${msg}<br><span class="mut">${fmt(q.e||'')}</span></div><div class="row"><button class="btn y" id="nx">Continue</button></div>`;
+   $('#nx').onclick=()=>{G.open=null;if(!G.solo&&!again)G.t=1-G.t;bam()}};$('#bo').appendChild(b)});return}
+ body(`<div class="panel">${score}<p class="mut" style="margin-top:10px">${esc(G.names[G.t])}, choose a tile. ${left} left.</p><div class="board" id="bd"></div></div>`);
+ for(let k=0;k<20;k++){const b=document.createElement('button');b.className='bt'+(G.done[k]?' done':'');b.textContent=G.done[k]||(k+1);b.onclick=()=>{sfx.tap();G.open=k;bam()};$('#bd').appendChild(b)}}
+/* teacher panel */
+function tClose(){$('#tp').classList.remove('on');document.body.classList.remove('tm')}
+function tToggle(){const on=!$('#tp').classList.contains('on');$('#tp').classList.toggle('on',on);document.body.classList.toggle('tm',on);if(on)tRender()}
+const LBL={ooo:'Think Twice','read.r1':'Reading 1: Two Accents','read.r2':'Reading 2: Visitors','read.r3':'Reading 3: Studio','vault':'Word Vault','sound.stress':'Stress Hunt','sound.sort':'Sound Sort','sound.dec':'Decode IPA','gram.choose':'Grammar: choose','gram.spot':'Grammar: spot','case.data':'Case study: data','sim.sig8':'Sim: Signal 8 (average)','sim.loc':'Sim: On Location (average)','myst':'Mystery solved','myst.lang':'Detective language'};
+function tRender(){if(!$('#tp').classList.contains('on'))return;
+ const rows=Object.keys(S.sc).map(k=>`<tr><td>${esc(LBL[k]||k)}</td><td>${S.sc[k].c} / ${S.sc[k].t}</td></tr>`).join('')||'<tr><td colspan="2">Nothing played yet</td></tr>';
+ $('#tp').innerHTML=`<button class="btn sm" style="float:right" onclick="tClose()">Close</button><h2>Teacher panel</h2><p>Press T to open or close.</p>
+ <h3>Suggested route (minutes)</h3><p>Think Twice 5 &middot; Reading Room (one text) 9 &middot; Word Vault quick run 6 &middot; Sound Lab 5 &middot; Grammar Clinic 5 &middot; Case Study 10 &middot; The Last Take 15 &middot; Bamboozle 5. Simulations are optional: swap one in for the Case Study, or use as homework.</p>
+ <h3>Scores</h3><table>${rows}</table>
+ <h3>Mystery solution (spoiler)</h3><p id="sp1" style="cursor:pointer;filter:blur(6px)">The killer is Helena Sousa. Rui planned to credit her screenplay rewrite to himself and not renew her contract. Kwan&rsquo;s override card K-07 was left in the crew key box; the door log shows only Helena entered the crew room between 8:55 and 10:00 after Dani (9:41, out 9:44). Kwan was away (gate camera), Dani was on the control-room camera, Tom&aacute;s was on the roof call, Mei Lin was denied entry. Helena lied ("not in the crew room since lunch") and claimed she heard screaming, but the stage is soundproofed. Tap to reveal.</p>
+ <h3>Notes</h3><textarea id="tn" placeholder="Strengths, mistakes, words to review">${esc(S.notes||'')}</textarea><div style="margin-top:8px"><button class="btn sm" id="tcp">Copy summary</button><button class="btn sm" id="trs">Reset saved data</button></div>`;
+ $('#sp1').onclick=e=>e.target.style.filter='none';$('#tn').oninput=e=>{S.notes=e.target.value;save()};
+ $('#tcp').onclick=()=>{const t='Lesson summary for '+(S.name||'student')+'\n'+Object.keys(S.sc).map(k=>(LBL[k]||k)+': '+S.sc[k].c+'/'+S.sc[k].t).join('\n')+'\nNotes: '+S.notes;try{navigator.clipboard.writeText(t)}catch(e){}$('#tcp').textContent='Copied'};
+ $('#trs').onclick=()=>{if(confirm('Clear all saved results and the case progress?')){const nm=S.name;S={name:nm,sc:{},notes:'',my:{found:{},asked:{},log:{},mark:{},flags:{}}};save();window._ps=null;window._ac=null;hello();tRender()}}}
+$('#td').onclick=tToggle;
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='t'||e.key==='T')tToggle();if(e.key==='Escape'){if($('#tp').classList.contains('on'))tClose();else if(CUR)home()}});
+window.onerror=function(){if($('#errb'))return;const d=document.createElement('div');d.id='errb';d.style.cssText='position:fixed;top:0;left:0;right:0;background:#e11d74;color:#fff;padding:8px;font:14px sans-serif;z-index:99;text-align:center';d.textContent='Something went wrong. Please reload the page.';document.body.appendChild(d)};
+hello();
+
+</script></body></html>
