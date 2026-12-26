@@ -127,16 +127,60 @@ main.wrap{margin-left:0;padding:20px 14px 80px}.opts.two{grid-template-columns:1
 .tabsb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .dl{font-weight:800;font-size:12.5px;margin-left:6px}.dl.p{color:#166534}.dl.n{color:#b91c1c}
 @media(max-width:860px){.vs{grid-template-columns:76px 1fr}}
+
+.jb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;background:#050d2e;padding:8px;border-radius:18px;margin-top:12px;perspective:900px}
+.jh{background:linear-gradient(180deg,#2547c9,#0a2380);color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(9px,1.45vw,14px);line-height:1.15;text-align:center;display:flex;align-items:center;justify-content:center;padding:8px 3px;min-height:62px;border-radius:10px;animation:jdrop .6s cubic-bezier(.2,.9,.3,1.2) both;overflow-wrap:anywhere}
+.jt{border:0;border-radius:10px;background:linear-gradient(180deg,#2b52e0,#102a9a);color:#ffd447;font:900 clamp(17px,3.4vw,36px)/1 "Inter",sans-serif;aspect-ratio:1.3;text-shadow:0 2px 0 #0006;box-shadow:inset 0 0 0 2px #ffffff26,0 4px 0 #061552;animation:jflip .6s both;transition:transform .15s,filter .15s;cursor:pointer;min-width:0}
+.jt:hover:not(:disabled),.jt:focus-visible{transform:translateY(-3px) scale(1.05);filter:brightness(1.25);outline:0}
+.jt:disabled{background:#0a1a63;color:transparent;box-shadow:none;cursor:default;opacity:.3;text-shadow:none}
+@keyframes jdrop{from{transform:translateY(-40px) rotateX(60deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes jflip{from{transform:rotateY(90deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.jp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.jp div{background:#0f1b33;color:#fff;border-radius:14px;padding:10px 14px;border:2px solid transparent;transition:.25s;position:relative;overflow:hidden}
+.jp div b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9fb0d4}.jp div span{font:900 28px/1.1 "Inter",sans-serif;color:#ffd447}
+.jp div.turn{border-color:#ffd447;box-shadow:0 0 0 4px #ffd44733,0 0 24px #ffd44755;transform:translateY(-2px)}
+.jp div.turn::after{content:"Picks next";position:absolute;right:8px;top:8px;font-size:10px;font-weight:800;color:#0f1b33;background:#ffd447;border-radius:6px;padding:1px 6px}
+.jtitle{font:900 clamp(30px,6vw,60px)/1 "Inter",sans-serif;color:#ffd447;text-shadow:0 4px 0 #0a2380,0 0 30px #2547c9;animation:jpulse 2.4s ease-in-out infinite;text-align:center;margin:8px 0}
+@keyframes jpulse{50%{transform:scale(1.04)}}
+#jo{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 50% 30%,#2547c9,#07124a 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;overflow:auto}
+#jo .jc{max-width:860px;width:100%;text-align:center}
+#jo .jcat{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9fb0d4;font-size:14px}
+#jo .jval{font:900 44px/1 "Inter",sans-serif;color:#ffd447;margin:4px 0 12px}
+#jo .jq{font-weight:700;font-size:clamp(22px,4vw,36px);line-height:1.3;margin:6px 0 18px;animation:jup .5s both}
+#jo .jwho{display:inline-block;background:#ffd447;color:#0f1b33;font-weight:900;border-radius:999px;padding:5px 18px;animation:jpulse 1.2s infinite;margin-bottom:10px}
+#jo .jopts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#jo .jopts button{background:#fff;color:#0f1b33;font-weight:800;font-size:clamp(16px,2.6vw,22px);border:0;border-radius:14px;padding:16px 12px;box-shadow:0 5px 0 #0007;transition:transform .12s;animation:jup .5s both}
+#jo .jopts button:hover:not(:disabled){transform:translateY(-3px)}
+#jo .jopts button.ok{background:#22c55e;color:#fff;animation:jpop .5s}
+#jo .jopts button.no{background:#ef4444;color:#fff;animation:jshake .45s}
+#jo .jopts button:disabled:not(.ok):not(.no){opacity:.35}
+#jo .jopts button small{opacity:.55;margin-right:6px}
+.jtm{height:10px;border-radius:6px;background:#ffffff26;overflow:hidden;margin:0 auto 14px;max-width:520px}.jtm i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#ffd447,#ef4444);background-size:300% 100%;width:100%}
+#jo .jfb{margin-top:16px;font-size:17px;animation:jup .4s both}#jo .jfb b{color:#ffd447}
+#jo .jbtn{background:#ffd447;color:#0f1b33;font-weight:900;border:0;border-radius:12px;padding:12px 26px;font-size:17px;margin-top:14px;box-shadow:0 4px 0 #0007}
+#jo .jdd{font:900 clamp(40px,10vw,96px)/1 "Inter",sans-serif;color:#ffd447;animation:jddp 1.2s ease-in-out infinite;text-shadow:0 0 40px #ffd447}
+#jo input[type=range]{width:min(420px,90%);accent-color:#ffd447}
+#jo .jstrip{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}#jo .jstrip span{background:#ffffff1f;border-radius:10px;padding:4px 12px;font-weight:700}#jo .jstrip b{color:#ffd447}
+.jpod{display:flex;gap:14px;align-items:flex-end;justify-content:center;height:230px;margin:18px 0}
+.jpod div{width:min(120px,28%);border-radius:12px 12px 0 0;background:linear-gradient(180deg,#ffd447,#e0a800);color:#0f1b33;text-align:center;font-weight:900;display:flex;flex-direction:column;justify-content:flex-start;padding-top:8px;height:0;animation:jgrow 1.2s cubic-bezier(.2,.9,.3,1.1) forwards}
+@keyframes jup{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes jpop{50%{transform:scale(1.08)}}
+@keyframes jshake{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes jddp{50%{transform:scale(1.12) rotate(-2deg)}}
+@keyframes jgrow{to{height:var(--h)}}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
+@media(max-width:600px){.jb{gap:4px;padding:5px}.jh{min-height:52px;padding:6px 1px}#jo .jopts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.jt,.jh,.jtitle,#jo *{animation:none!important}}
 </style></head><body>
 <noscript><div class="nb">Please turn on JavaScript to use this page.</div></noscript>
-<nav id="nav"><div class="brand" id="brand">The Leak<span>Investigate &middot; Argue &middot; Play</span></div><a data-a="case"><b>1</b>The Leak</a><a data-a="talk"><b>2</b>Debate Deck</a><a data-a="arena"><b>3</b>Language Arena</a><a data-a="logic"><b>4</b>Logic Lab</a><a data-a="sound"><b>5</b>Sound Lab</a><a data-a="bam"><b>6</b>Bamboozle</a><div class="foot"><a href="/">Alexis&rsquo; English Classroom</a><a id="mute" style="cursor:pointer">Sound on</a></div></nav>
+<nav id="nav"><div class="brand" id="brand">The Leak<span>Investigate &middot; Argue &middot; Play</span></div><a data-a="case"><b>1</b>The Leak</a><a data-a="talk"><b>2</b>Debate Deck</a><a data-a="arena"><b>3</b>Language Arena</a><a data-a="logic"><b>4</b>Logic Lab</a><a data-a="sound"><b>5</b>Sound Lab</a><a data-a="bam"><b>6</b>Bamboozle</a><a data-a="jep"><b>7</b>World Showdown</a><a data-a="lesson"><b>8</b>Lesson: Big Questions</a><a data-a="feud"><b>9</b>Top Answers</a><div class="foot"><a href="/">Alexis&rsquo; English Classroom</a><a id="mute" style="cursor:pointer">Sound on</a></div></nav>
 <main class="wrap">
 <div id="home">
 <span class="eyebrow">C1 &middot; Mystery &middot; Discussion &middot; Games</span>
 <h1>The Leak at Halden &amp; Moss</h1>
 <p class="lead" id="hello">A design studio&rsquo;s secret product has just appeared on a tech blog. Investigate, argue, play. Open the files in any order.</p>
 <div class="name"><input id="nm" placeholder="Your name" maxlength="20" autocomplete="off"><button class="btn y" id="nmb">Continue</button></div>
-<div class="hub" id="hub"><button class="tile" data-a="case"><span class="n">1</span><h3>The Leak at Halden &amp; Moss</h3><p>A confidential file reaches the press. Four suspects, eight pieces of evidence, one logical answer.</p><span class="tg">Mystery</span></button><button class="tile" data-a="talk"><span class="n">2</span><h3>Debate Deck</h3><p>Cards to draw and argue about. Opinions, dilemmas, one-minute talks and phrases to upgrade your answers.</p><span class="tg">Speaking</span></button><button class="tile" data-a="arena"><span class="n">3</span><h3>Language Arena</h3><p>Vocabulary, collocations, paraphrase duels, register swaps and sentence repair.</p><span class="tg">Language</span></button><button class="tile" data-a="logic"><span class="n">4</span><h3>Logic Lab</h3><p>Deduction puzzles, spot the flaw in the argument and odd one out with a second question.</p><span class="tg">Reasoning</span></button><button class="tile" data-a="sound"><span class="n">5</span><h3>Sound Lab</h3><p>Word stress, tricky vowels and silent letters, and reading IPA.</p><span class="tg">Phonics</span></button><button class="tile" data-a="bam"><span class="n">6</span><h3>Bamboozle</h3><p>Twenty tiles, three players. Irene, Isaac and Alexis fight it out with steals, swaps and bombs.</p><span class="tg">Game</span></button></div>
+<div class="hub" id="hub"><button class="tile" data-a="case"><span class="n">1</span><h3>The Leak at Halden &amp; Moss</h3><p>A confidential file reaches the press. Four suspects, eight pieces of evidence, one logical answer.</p><span class="tg">Mystery</span></button><button class="tile" data-a="talk"><span class="n">2</span><h3>Debate Deck</h3><p>Cards to draw and argue about. Opinions, dilemmas, one-minute talks and phrases to upgrade your answers.</p><span class="tg">Speaking</span></button><button class="tile" data-a="arena"><span class="n">3</span><h3>Language Arena</h3><p>Vocabulary, collocations, paraphrase duels, register swaps and sentence repair.</p><span class="tg">Language</span></button><button class="tile" data-a="logic"><span class="n">4</span><h3>Logic Lab</h3><p>Deduction puzzles, spot the flaw in the argument and odd one out with a second question.</p><span class="tg">Reasoning</span></button><button class="tile" data-a="sound"><span class="n">5</span><h3>Sound Lab</h3><p>Word stress, tricky vowels and silent letters, and reading IPA.</p><span class="tg">Phonics</span></button><button class="tile" data-a="bam"><span class="n">6</span><h3>Bamboozle</h3><p>Twenty tiles, three players. Irene, Isaac and Alexis fight it out with steals, swaps and bombs.</p><span class="tg">Game</span></button><button class="tile" data-a="jep"><span class="n">7</span><h3>World Showdown</h3><p>A big quiz board: China, the world, science, food, words and landmarks. Daily doubles and a final wager.</p><span class="tg">Game</span></button><button class="tile" data-a="lesson"><span class="n">8</span><h3>Lesson: Big Questions</h3><p>Phrases, short readings, odd one out, tier lists and three short videos with discussion.</p><span class="tg">Lesson</span></button><button class="tile" data-a="feud"><span class="n">9</span><h3>Top Answers</h3><p>A family-feud style game. Guess what 100 people said.</p><span class="tg">Game</span></button></div>
 </div>
 </div>
 <div id="stage"><div class="row" style="margin:0 0 14px"><button class="btn o sm" id="bk">&larr; All files (Esc)</button></div><div id="sb"></div></div>
@@ -443,6 +487,133 @@ const CASEQ=[
 ['What did the draft email promise a rival firm?',['Knowledge of the Tern','A copy of the file','A meeting with Priya','A discount on parts'],0,'\u201cI know the Tern better than anyone.\u201d'],
 ['Which suspect\u2019s statement was broken by the badge log?',['Marcus','Priya','Tessa','Dan'],0,'He said he was out until 14:15 but badged in at 13:50.']];
 
+/* ===== WORLD SHOWDOWN ===== */
+const JEP=[
+{c:'China: Past and Place',q:[
+['Which is the longest river in China?',['The Yangtze','The Yellow River','The Pearl River','The Mekong'],'The Yangtze is about 6,300 km long, the longest in Asia.'],
+['Which dynasty built most of the Great Wall that visitors see today?',['Ming','Han','Tang','Yuan'],'The Ming rebuilt and strengthened the wall from the 14th century.'],
+['Which city is the capital of Sichuan province?',['Chengdu','Chongqing','Kunming','Xi\u2019an'],'Chengdu is also the home of the giant panda breeding centre.'],
+['Who unified China in 221 BC and became its first emperor?',['Qin Shi Huang','Han Wudi','Kublai Khan','Tang Taizong'],'He standardised writing, weights, measures and even cart axles.'],
+['The Grand Canal links Beijing with which southern city?',['Hangzhou','Guangzhou','Nanjing','Wuhan'],'It is the longest artificial waterway in the world, over 1,700 km.']]},
+{c:'Around the World',q:[
+['Which is the largest ocean on Earth?',['The Pacific','The Atlantic','The Indian','The Arctic'],'The Pacific covers about a third of the planet\u2019s surface.'],
+['What is the capital of Australia?',['Canberra','Sydney','Melbourne','Perth'],'Canberra was purpose-built as a compromise between Sydney and Melbourne.'],
+['Which river flows through the city of Cairo?',['The Nile','The Congo','The Niger','The Zambezi'],'The Nile is one of the two longest rivers in the world.'],
+['Which is the world\u2019s largest landlocked country?',['Kazakhstan','Mongolia','Chad','Bolivia'],'Kazakhstan has no coast at all, but is bigger than Western Europe.'],
+['Which narrow strait separates Spain from Morocco?',['Gibraltar','Hormuz','Malacca','Bering'],'Only about 14 km of water separates Europe and Africa here.']]},
+{c:'Science and Nature',q:[
+['What is the chemical symbol for gold?',['Au','Ag','Go','Gd'],'Au comes from the Latin word aurum.'],
+['Which planet is best known for its bright rings?',['Saturn','Mars','Venus','Mercury'],'Saturn\u2019s rings are made mostly of ice and rock.'],
+['Which gas do plants take in for photosynthesis?',['Carbon dioxide','Oxygen','Nitrogen','Hydrogen'],'Plants use carbon dioxide and sunlight, and release oxygen.'],
+['About how fast does light travel in a vacuum?',['300,000 km per second','30,000 km per second','3,000,000 km per second','3,000 km per second'],'Light takes about eight minutes to reach us from the Sun.'],
+['What is the boundary around a black hole called, beyond which nothing can escape?',['The event horizon','The corona','The singularity','The photosphere'],'Not even light can come back from beyond the event horizon.']]},
+{c:'Food and Festivals',q:[
+['Which festival is famous for eating mooncakes?',['Mid-Autumn Festival','Dragon Boat Festival','Lantern Festival','Qingming'],'Families gather to admire the full moon and share mooncakes.'],
+['Which country is famous for sushi?',['Japan','Thailand','Vietnam','Korea'],'Sushi began as a way to preserve fish in fermented rice.'],
+['The Dragon Boat Festival remembers which ancient poet?',['Qu Yuan','Li Bai','Du Fu','Confucius'],'People race boats and eat zongzi in his memory.'],
+['Paella is a traditional dish of which country?',['Spain','Italy','Portugal','Greece'],'It comes from Valencia and is cooked in a wide, shallow pan.'],
+['Which very expensive spice comes from the flower of a crocus?',['Saffron','Turmeric','Cardamom','Vanilla'],'Each flower gives only three tiny threads, picked by hand.']]},
+{c:'Words and Language',q:[
+['What do we call a word that means the opposite of another word?',['An antonym','A synonym','A homonym','An acronym'],'Hot and cold are antonyms.'],
+['How many official languages does the United Nations have?',['Six','Four','Eight','Ten'],'Arabic, Chinese, English, French, Russian and Spanish.'],
+['Which language has the most native speakers in the world?',['Mandarin Chinese','English','Spanish','Hindi'],'English has the most speakers overall, if learners are counted.'],
+['Which of these English words comes from Chinese?',['Ketchup','Chocolate','Yogurt','Coffee'],'Ketchup is thought to come from a Hokkien word for fish sauce.'],
+['What is the study of the origin of words called?',['Etymology','Entomology','Epistemology','Ecology'],'Entomology is the study of insects: a common mix-up.']]},
+{c:'Arts and Landmarks',q:[
+['In which city is the Eiffel Tower?',['Paris','Rome','Vienna','Madrid'],'It was built for the 1889 World\u2019s Fair.'],
+['Who painted the Mona Lisa?',['Leonardo da Vinci','Michelangelo','Raphael','Rembrandt'],'It hangs in the Louvre in Paris.'],
+['Which Chinese dynasty is most famous for the poets Li Bai and Du Fu?',['Tang','Song','Qin','Ming'],'Many consider the Tang the golden age of Chinese poetry.'],
+['The Terracotta Army was discovered in 1974 near which city?',['Xi\u2019an','Luoyang','Nanjing','Kaifeng'],'There are thousands of life-size soldiers, and no two faces are the same.'],
+['Which architect designed the Sagrada Fam\u00edlia in Barcelona?',['Antoni Gaud\u00ed','Le Corbusier','Frank Gehry','Santiago Calatrava'],'Construction began in 1882 and is still not finished.']]}];
+const JFIN=['Which ancient trade network linked China with the Mediterranean?',['The Silk Road','The Spice Route','The Amber Road','The Royal Road'],'The Silk Road carried silk, paper, ideas and religions across Asia.'];
+
+/* ===== FAMILY FEUD: answers ranked by "100 people"; each [display, points, [keywords]] */
+const FEUD=[
+{q:'Name something people take on a long train or plane journey.',a:[['Phone',30,['phone','mobile','iphone']],['Snacks',22,['snack','food','chips','candy','fruit','noodle']],['Headphones',16,['headphone','earphone','earbud','music']],['Book',12,['book','novel','kindle','read']],['Water',10,['water','drink','tea','bottle']],['Charger / power bank',6,['charger','power','battery']]]},
+{q:'Name something you do to stay awake while studying.',a:[['Drink coffee or tea',34,['coffee','tea','caffeine','drink']],['Take a short break',20,['break','rest','walk']],['Wash your face',14,['wash','face','water','cold']],['Listen to music',12,['music','song']],['Stand up and move',12,['stand','move','exercise','stretch','walk']],['Eat a snack',8,['snack','eat','food']]]},
+{q:'Name a reason people move to another city.',a:[['A better job',38,['job','work','career','salary']],['University or study',24,['school','study','universit','college','education']],['Family',14,['family','parent','marriage','spouse','partner','love']],['Lower cost of living',12,['cost','cheap','rent','price','money','housing']],['Better weather or air',8,['weather','air','climate','pollution']],['Adventure',4,['adventure','change','new','explore']]]},
+{q:'Name something you would find in a typical Chinese kitchen.',a:[['Rice cooker',32,['rice cooker','cooker']],['Chopsticks',24,['chopstick']],['Wok',20,['wok','pan']],['Soy sauce',12,['soy','sauce','vinegar']],['Kettle',8,['kettle']],['Steamer',4,['steam']]]},
+{q:'Name a skill that will be very important in the future.',a:[['Using AI',30,['ai','artificial','tech','computer','coding','program','digital']],['Communication',22,['communicat','speak','talk','language','english']],['Critical thinking',16,['think','problem','analy','logic','reason']],['Creativity',14,['creativ','imagin','design','art']],['Teamwork',10,['team','cooperat','collab']],['Adapting to change',8,['adapt','flexib','change','learn']]]},
+{q:'Name something that is a problem in big cities.',a:[['Traffic',36,['traffic','jam','car','commut']],['Pollution',22,['pollut','air','smog','noise']],['High prices',16,['price','rent','cost','expensive','housing','money']],['Crowds',14,['crowd','people','population']],['Stress',8,['stress','pressure','busy','fast']],['Lack of green space',4,['green','park','tree','space','nature']]]},
+{q:'Name a hobby people do alone.',a:[['Reading',28,['read','book']],['Gaming',24,['game','gaming','video']],['Drawing or painting',14,['draw','paint','art','sketch']],['Running or hiking',12,['run','jog','hik','walk','exercise']],['Listening to music',12,['music','listen','song','instrument','piano','guitar']],['Cooking',10,['cook','bak','food']]]},
+{q:'Name a place people take photos on holiday.',a:[['Famous landmark',34,['landmark','tower','monument','wall','temple','palace','museum','famous']],['Beach',20,['beach','sea','ocean','coast']],['Mountains',16,['mountain','hill','view','peak']],['Restaurant or food',14,['food','restaurant','cafe','meal','dish']],['Hotel',10,['hotel','room','hostel']],['Airport',6,['airport','station','plane']]]}];
+
+/* ===== LESSON: BIG QUESTIONS ===== */
+const WARM=[
+['Which invention of the last fifty years could you least do without? Convince your partner.','Without ..., my life would be ...'],
+['Some people say that machines will soon do most jobs. Is that exciting or frightening?','On the one hand ... on the other hand ...'],
+['If you could ask one person from history a single question, who and what?','I would ask ... because ...'],
+['Is it better to have a few close friends or many acquaintances? Why?','To a certain extent ...'],
+['What is a rule in your school or country that you would change, and what is the catch?','The problem with this rule is ...']];
+const PHR1=[
+['weigh up the pros and cons','to think about the good and bad points before deciding','We need to weigh up the pros and cons before we move abroad.','Weigh up a decision you made this year.'],
+['play devil\u2019s advocate','to argue against an idea, only to test it','Let me play devil\u2019s advocate: what if nobody buys it?','Play devil\u2019s advocate against your partner\u2019s first answer.'],
+['set a precedent','to create an example that others will follow later','If we make an exception now, we will set a precedent.','Name a decision that set a precedent.'],
+['a mixed blessing','something with both good and bad sides','Fame can be a mixed blessing.','What is a mixed blessing in your daily life?'],
+['at the expense of','harming one thing in order to gain another','He built his career at the expense of his health.','Give an example of progress at the expense of something.'],
+['come to terms with','to slowly accept something difficult','She is still coming to terms with the news.','What is hard to come to terms with?'],
+['in the long run','over a long period; eventually','Cheap shoes cost more in the long run.','What will matter in the long run?'],
+['raise the question of','to make people start asking about something','The scandal raises the question of who is in control.','What does AI raise the question of?'],
+['hold water','(of an argument) to be logical and convincing','His excuse does not hold water.','Which popular argument does not hold water?'],
+['the bottom line','the most important fact in the end','The bottom line is that we cannot afford it.','What is the bottom line of your last decision?'],
+['a grey area','a situation not clearly covered by rules','Using AI for homework is still a grey area.','Describe a grey area in modern life.'],
+['draw the line at','to refuse to go beyond a limit','I will help, but I draw the line at lying.','Where do you draw the line at work?']];
+const PHRQ=[
+['Before we sign anything, let\u2019s ___.',['weigh up the pros and cons','play devil\u2019s advocate for a minute','draw the line at spending','set a precedent for later']],
+['I do not really believe it; I am just ___ to test your argument.',['playing devil\u2019s advocate','drawing the line','holding water','weighing the pros']],
+['If we allow one exception, we may ___ that everybody will demand.',['set a precedent','come to terms','hold water','draw the line']],
+['Cheap clothes are ___: good for our wallets, bad for the planet.',['a mixed blessing','a grey area','the bottom line','a precedent']],
+['The company grew ___ its workers\u2019 health.',['at the expense of','in the long run','for the sake of','as a result of']],
+['It took her months to ___ the loss of her job.',['come to terms with','weigh up','draw the line at','raise the question of']],
+['Prices may rise now, but ___ the policy will save money.',['in the long run','at the last minute','by the way','on the spot']],
+['The leak ___ whether companies should monitor staff.',['raises the question of','holds water','plays devil\u2019s advocate','draws the line at']],
+['His excuse did not ___: the badge log proved him wrong.',['hold water','set a precedent','weigh up','come to terms']],
+['We can talk all day, but ___ is that there is no budget.',['the bottom line','a grey area','a mixed blessing','the long run']],
+['The law does not say whether drones may film in gardens. It is ___.',['a grey area','the bottom line','a mixed blessing','a precedent']],
+['I am happy to help, but I ___ lying to the client.',['draw the line at','come to terms with','weigh up the pros of','raise the question of']]];
+const TXT=[
+{id:'a',title:'The Four-Day Week',tag:'Written for this lesson',p:['Consider a small design firm in Lisbon that moved to a four-day week without cutting salaries. The managers expected chaos. Instead, meetings got shorter, emails got clearer, and sick days fell by a third.','Critics, however, argue that such results do not necessarily apply everywhere. A factory cannot simply stop its machines on Fridays, and a hospital cannot close for a day. In such places a shorter week might mean longer shifts, not more rest.','Supporters reply that no single model fits all. Some firms compress the same hours into four longer days, while others genuinely reduce them. What matters, they say, is judging staff by results rather than by hours at a desk. The bottom line may be less about the calendar than about trust.'],
+ q:[['What happened at the Lisbon firm?',['Meetings were shorter and absence fell.','Salaries were cut and meetings grew much longer.','Managers lost control of the whole staff.','Emails became more frequent.'],'Meetings and emails improved and sick days fell by a third.'],
+  ['Why do critics mention factories and hospitals?',['Some jobs cannot close.','Those workers dislike their own managers.','They earn too little money already, critics say.','They have never tried a short week anywhere.'],'Machines and patients do not stop on Fridays, so the idea may not transfer.'],
+  ['In paragraph 3, \u201ccompress\u201d means to',['fit into a shorter time','make smaller in size','press down hard','remove completely'],'Compress the same hours into four days: same work time, fewer days.'],
+  ['What is the writer\u2019s attitude?',['Balanced.','Strongly in favour of the four-day week.','Angry with the critics.','Uninterested in the topic.'],'The writer reports critics and supporters without choosing a side.'],
+  ['What does the last sentence suggest?',['Trust matters more than the calendar.','The calendar is the main cause of the whole problem.','Staff should work fewer hours at any cost to firms.','Trust is impossible to measure in practice.'],'\u201cLess about the calendar than about trust\u201d: trust is the deeper issue.']]},
+{id:'b',title:'Paper or Screen?',tag:'Written for this lesson',p:['Sales of e-readers have risen steadily, yet many people insist that paper books are irreplaceable. Part of the appeal is physical: the weight of a book, the smell of its pages, the satisfaction of seeing how far you have got.','Some research suggests there may be more to it. A few studies have found that readers recall the order of events in a story better on paper, possibly because they can feel where they are in the book. Other studies, however, find little difference once readers are used to screens.','Whatever the truth, one point is clear: the best format is the one that gets you reading. For a commuter, a thousand books in a pocket may be a blessing. For a student writing an essay, a heavy textbook full of sticky notes may be just as valuable.'],
+ q:[['What does \u201cirreplaceable\u201d suggest about paper books?',['Nothing can replace them.','They are far too expensive to replace.','They break easily.','Nobody buys them any more.'],'Irreplaceable means that no substitute is as good.'],
+  ['How does the writer treat the research?',['As interesting but unproven.','As clear proof that paper is better.','As final proof that screens are better.','As completely unreliable.'],'\u201cSome research suggests\u201d and \u201cother studies find little difference\u201d: mixed evidence.'],
+  ['\u201cWhatever the truth\u201d means',['whichever view is right','if the truth were known','although it is not true','since nobody knows'],'It introduces a point that stays valid whichever side is right.'],
+  ['The writer would most likely agree that',['the best format depends on the reader.','everyone should switch to e-readers soon.','paper books will disappear very soon.','students should avoid all textbooks.'],'The commuter and the student have different needs.'],
+  ['In the last paragraph, \u201ca blessing\u201d means',['an advantage','a prayer','a rule','a surprise'],'A thousand books in a pocket is a clear advantage for a commuter.']]}];
+const OOO2=[
+{t:'Capital cities',it:['Beijing','Tokyo','Seoul','Sydney','Bangkok'],odd:3,r:['It is not a capital','It is not in Asia','It has the smallest population of the five','It is the only one built on an island'],n:'Canberra is the capital of Australia. The others are capitals.'},
+{t:'Elements',it:['iron','copper','zinc','carbon','tin'],odd:3,r:['It is a non-metal; the others are metals','It is the only one that is a liquid','It is the only one used in making coins today','It is the only one that does not exist in nature'],n:'Carbon is a non-metal. Iron, copper, zinc and tin are metals.'},
+{t:'Chinese inventions',it:['paper','printing','compass','gunpowder','telescope'],odd:4,r:['It is not one of the Four Great Inventions','It was invented long before all the others','It was invented in the Ming Dynasty','It is the only one that is not a tool'],n:'The Four Great Inventions are paper, printing, the compass and gunpowder. The telescope developed in Europe.'},
+{t:'Rivers',it:['Danube','Rhine','Volga','Amazon','Seine'],odd:3,r:['It is not in Europe','It is the shortest of the five','It does not flow into a sea','It flows through no capital city at all'],n:'The Amazon is in South America. The others are European rivers.'},
+{t:'Contrast or reason?',it:['although','whereas','despite','while','because'],odd:4,r:['It gives a reason; the others show contrast','It is the only one that can start a sentence','It is the only conjunction in the set','It is followed by a noun'],n:'Because explains a reason. Although, whereas, despite and while show contrast.'},
+{t:'Numbers',it:['27','64','125','81','8'],odd:3,r:['It is not a cube number','It is the only odd number','It is the only one with two digits','It is not a multiple of three'],n:'27, 64, 125 and 8 are cubes (3, 4, 5 and 2 cubed). 81 is a square of 9.'},
+{t:'Changes of state',it:['evaporation','condensation','melting','photosynthesis','freezing'],odd:3,r:['It is a process in plants','It needs a lot of heat','It produces a gas','It is the only one with five syllables or more'],n:'Photosynthesis is how plants make food. The others are changes of state.'},
+{t:'Instruments',it:['violin','cello','guzheng','flute','harp'],odd:3,r:['You blow into it; the others have strings','It is the only Western instrument of the set','It is the only one played standing up','It is the only one with a wooden body'],n:'The flute is a wind instrument. Violin, cello, guzheng and harp have strings.'},
+{t:'Languages',it:['Spanish','French','Italian','Portuguese','German'],odd:4,r:['It is Germanic; the others come from Latin','It is spoken in only one single country','It has no official status in Europe','It is not written in the Latin alphabet'],n:'German is a Germanic language. The others are Romance languages.'},
+{t:'Landscape and events',it:['plateau','canyon','delta','peninsula','tsunami'],odd:4,r:['It is an event, not a landform','It is the only one found in deserts only','It is found only near coasts','It is a word from Spanish'],n:'A tsunami is a giant wave. The others are landforms.'},
+{t:'Positive or negative?',it:['determined','stubborn','persistent','tenacious','resolute'],odd:1,r:['It has a negative meaning','It is the only one that describes things','It is the only one that is a noun','It is the only one used in formal writing'],n:'Stubborn is a criticism. The others praise strong will.'},
+{t:'The prefix un-',it:['unfair','unhappy','unique','unlikely','unkind'],odd:2,r:['Un- is not negative here','It is the only adjective','It is the only word with three syllables','It has the stress on the first syllable'],n:'Unique means one of a kind. The others mean not fair, not happy, not likely and not kind.'}];
+const VID=[
+{t:'Do Robots Deserve Rights? What If Machines Become Conscious?',ch:'Kurzgesagt \u2013 In a Nutshell',len:'about 6\u00bd minutes',url:'https://www.youtube.com/watch?v=DHyUYg8X31c',q:'Kurzgesagt Do Robots Deserve Rights? What if Machines Become Conscious?',
+ pre:['Could a very advanced computer ever feel pain? How would we know?','Why do animals have some rights? Where do those rights come from?'],
+ watch:['Notice the toaster example. What does the narrator use it to show?','What does the video link rights to?','Who might profit from keeping robots without rights?'],
+ lang:[['conscious','Being aware of yourself and the world.'],['to deserve','to have earned something by your behaviour or situation'],['to exploit','to use someone or something unfairly for your own benefit'],['to suffer','to experience pain or hardship']],
+ after:[['Understand','Why does the video say that being conscious may not be enough to deserve rights?'],['Understand','Why is a toaster a clever example?'],['Analyse','Compare the way we treat animals with the way we might treat machines. What is similar, what is different?'],['Analyse','Who gains and who loses if robots never get rights?'],['Debate','If a robot says it is in pain, how could we ever check?'],['Debate','Should a company be allowed to switch off a conscious AI? Where would you draw the line?']]},
+{t:'The Egg \u2013 A Short Story',ch:'Kurzgesagt \u2013 In a Nutshell',len:'just over 8 minutes',url:'https://www.youtube.com/results?search_query=Kurzgesagt+The+Egg+A+Short+Story',q:'Kurzgesagt The Egg A Short Story',
+ pre:['Imagine that every person you meet is a past or future version of you. How would you treat people?','Do stories have to be true to be useful?'],
+ watch:['Who is the narrator talking to?','What is the universe compared to?','What is the final message of the story?'],
+ lang:[['to mature','to grow into a fully developed person'],['to reincarnate','to be born again in a new body'],['perspective','a particular way of seeing something'],['empathy','the ability to feel what someone else feels']],
+ after:[['Understand','What is the \u201cegg\u201d in the story, and why does the narrator say there are so many lives?'],['Understand','How does the story explain suffering?'],['Analyse','How would the story change the way people treat each other?'],['Analyse','Some traditions in Asia also include ideas of rebirth. What is similar and what is different?'],['Debate','Would you rather believe this story or not? Why?'],['Debate','Can a made-up story still teach a useful lesson about real life?']]},
+{t:'Why Earth Is a Prison and How to Escape It',ch:'Kurzgesagt \u2013 In a Nutshell',len:'about 7 minutes',url:'https://www.youtube.com/results?search_query=Kurzgesagt+Why+Earth+Is+a+Prison+and+How+to+Escape+It',q:'Kurzgesagt Why Earth Is a Prison and How to Escape It',
+ pre:['Why is it so hard to leave Earth?','Is it right to spend money on space while Earth has problems?'],
+ watch:['Note two reasons why leaving Earth is so hard.','Note one idea for making it easier.','What does the title mean?'],
+ lang:[['gravity','the force that pulls things towards Earth'],['to escape','to get away from a place or situation'],['to launch','to send a rocket into the air'],['feasible','possible to do']],
+ after:[['Understand','Why does the video compare Earth to a prison?'],['Understand','Which idea for escaping did you find most realistic?'],['Analyse','Who benefits when countries invest in space? Who might lose?'],['Analyse','What can be gained from space research that we use here on Earth?'],['Debate','Should humans try to live on another planet, or fix this one first?'],['Debate','Which country will lead space exploration in your lifetime? Argue your case.']]}];
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -455,14 +626,14 @@ const save=()=>{try{localStorage.setItem('lk1',JSON.stringify(S))}catch(e){}};
 /* sound */
 let AC,mute=false;
 function beep(f,d,t='triangle',v=.07,w=0){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);const s=AC.currentTime+w;o.start(s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.stop(s+d)}catch(e){}}
-const sfx={ok:()=>[659,784,1046].forEach((f,i)=>beep(f,.14,'triangle',.08,i*.08)),no:()=>{beep(250,.14);beep(200,.2,'triangle',.07,.12)},tap:()=>beep(520,.05,'square',.04),win:()=>[523,659,784,1046,1318].forEach((f,i)=>beep(f,.2,'triangle',.08,i*.1)),pow:()=>[400,600,900].forEach((f,i)=>beep(f,.1,'sawtooth',.05,i*.07)),bomb:()=>{beep(120,.3,'sawtooth',.09);beep(80,.4,'sawtooth',.09,.1)},clue:()=>{beep(880,.08,'sine',.07);beep(1180,.12,'sine',.07,.09)}};
+const sfx={tick:()=>beep(900,.03,'square',.03),whoosh:()=>{beep(300,.12,'sawtooth',.04);beep(600,.12,'sawtooth',.04,.06);beep(1200,.14,'sawtooth',.03,.12)},dd:()=>[392,523,659,784,1046,784,1046,1318].forEach((f,i)=>beep(f,.16,'square',.06,i*.09)),buzz:()=>{beep(110,.35,'sawtooth',.09);beep(100,.35,'square',.06,.02)},coin:()=>{beep(988,.07,'square',.06);beep(1319,.25,'square',.06,.07)},ok:()=>[659,784,1046].forEach((f,i)=>beep(f,.14,'triangle',.08,i*.08)),no:()=>{beep(250,.14);beep(200,.2,'triangle',.07,.12)},tap:()=>beep(520,.05,'square',.04),win:()=>[523,659,784,1046,1318].forEach((f,i)=>beep(f,.2,'triangle',.08,i*.1)),pow:()=>[400,600,900].forEach((f,i)=>beep(f,.1,'sawtooth',.05,i*.07)),bomb:()=>{beep(120,.3,'sawtooth',.09);beep(80,.4,'sawtooth',.09,.1)},clue:()=>{beep(880,.08,'sine',.07);beep(1180,.12,'sine',.07,.09)}};
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
 $('#mute').onclick=()=>{mute=!mute;$('#mute').textContent=mute?'Sound off':'Sound on'};
 /* navigation */
 let CUR=null;const body=h=>{$('#sb').innerHTML=h};
-const AREAS=()=>({case:caseF,talk,arena,logic,sound,bam});
+const AREAS=()=>({case:caseF,talk,arena,logic,sound,bam,jep:showdown,lesson,feud});
 function show(a){CUR=a;$$('#nav a[data-a]').forEach(x=>x.classList.toggle('on',x.dataset.a===a));$('#home').classList.add('hide');$('#stage').classList.add('on');window.scrollTo(0,0);AREAS()[a]()}
-function home(){CUR=null;$$('#nav a[data-a]').forEach(x=>x.classList.remove('on'));$('#stage').classList.remove('on');$('#home').classList.remove('hide');window.scrollTo(0,0);tClose();try{speechSynthesis.cancel()}catch(e){}}
+function home(){try{jKill()}catch(e){}CUR=null;$$('#nav a[data-a]').forEach(x=>x.classList.remove('on'));$('#stage').classList.remove('on');$('#home').classList.remove('hide');window.scrollTo(0,0);tClose();try{speechSynthesis.cancel()}catch(e){}}
 $('#bk').onclick=home;$('#brand').onclick=home;$$('#hub .tile,#nav a[data-a]').forEach(b=>b.onclick=()=>{sfx.tap();show(b.dataset.a)});
 function hello(){if(S.name){$('#hello').innerHTML='Hello, <b>'+esc(S.name)+'</b>. Choose any file to open, in any order.';$('#nm').value=S.name}}
 $('#nmb').onclick=()=>{const v=$('#nm').value.trim();if(!v)return;S.name=v;save();sfx.ok();hello()};
@@ -477,8 +648,8 @@ function quiz(o){let i=0,c=0,log=[];const n=o.items.length;
    $('#qf').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':'Not quite'}</b>${fmt(it.ex||'')}</div><div class="row"><button class="btn y" id="qn">${i+1>=n?'See result':'Next'}</button></div>`;$('#qn').onclick=()=>{i++;draw()};if(it.after)it.after(ok)};$('#qo').appendChild(b)})};
  draw()}
 /* 1 Think Twice */
-function ooo(){const sets=shuf(OOO);let i=0,pts=0,tot=0,log=[];
- const draw=()=>{if(i>=sets.length){rec('ooo',pts,tot);sfx.win();body(`<div class="panel"><h2>Think Twice: ${pts} out of ${tot}</h2><p class="mut">One point for the odd one out, one for the reason.</p><div class="row"><button class="btn y" id="a1">Play again</button><button class="btn o" id="a2">Back</button></div></div>`);$('#a1').onclick=ooo;$('#a2').onclick=logic;return}
+function ooo(SRC,backFn,key){SRC=SRC||OOO;backFn=backFn||logic;key=key||'ooo';const sets=shuf(SRC);let i=0,pts=0,tot=0,log=[];
+ const draw=()=>{if(i>=sets.length){rec(key,pts,tot);sfx.win();body(`<div class="panel"><h2>Think Twice: ${pts} out of ${tot}</h2><p class="mut">One point for the odd one out, one for the reason.</p><div class="row"><button class="btn y" id="a1">Play again</button><button class="btn o" id="a2">Back</button></div></div>`);$('#a1').onclick=()=>ooo(SRC,backFn,key);$('#a2').onclick=backFn;return}
   const s=sets[i],items=shuf(s.it.map((t,k)=>({t,odd:k===s.odd})));
   body(`<div class="panel"><div class="dots">${sets.map((_,k)=>'<i class="'+(k<i?'d':k===i?'on':'')+'"></i>').join('')}</div><span class="pill">${esc(s.t)}</span><div class="big" style="margin-top:10px">Which one is the odd one out?</div><div class="opts two" id="o1"></div><div id="o2"></div></div>`);
   let lock=false;items.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=()=>{if(lock)return;lock=true;tot++;x.odd?(pts++,b.classList.add('ok'),sfx.ok()):(b.classList.add('no'),sfx.no());if(!x.odd)[...$('#o1').children].forEach((k,j)=>{if(items[j].odd)k.classList.add('sel')});
@@ -613,10 +784,129 @@ function bam(){if(!BG||BG.over){body(`<div class="panel"><h2>Bamboozle</h2><p cl
  body(`<div class="panel">${score}<p class="mut" style="margin-top:10px">${esc(G.names[G.t])}, choose a tile. ${left} left.</p><div class="board" id="bd"></div></div>`);
  for(let k=0;k<20;k++){const b=document.createElement('button');b.className='bt'+(G.done[k]?' done':'');b.textContent=G.done[k]||(k+1);b.onclick=()=>{sfx.tap();G.open=k;bam()};$('#bd').appendChild(b)}}
 
+/* ===== WORLD SHOWDOWN ===== */
+const jm=n=>(n<0?'\u2212$':'$')+Math.abs(n);
+let SJ=null,jTimer=0,jRaf=0,jKeyFn=null;
+const jRM=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
+function jKill(){cancelAnimationFrame(jRaf);clearInterval(jTimer);jRaf=0;const o=document.getElementById('jo');if(o)o.remove();const c=document.getElementById('cf');if(c)c.remove();if(jKeyFn){document.removeEventListener('keydown',jKeyFn);jKeyFn=null}}
+function showdown(){jKill();SJ=null;body(`<div class="panel" style="text-align:center"><div class="jtitle">WORLD SHOWDOWN</div><p class="mut">Thirty clues about China and the world. Pick a tile, answer to win its value. A wrong answer costs the same, and the next player may steal. Watch for a Daily Double.</p><div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap" id="jn"></div><p class="mut" style="font-size:13.5px">Leave a name empty to play with fewer players. Keys 1 to 4 choose an answer.</p><div class="row" style="justify-content:center"><button class="btn y" id="js">Start the game</button></div></div>`);
+ const last=(S.jep&&S.jep.names)||['Irene','Isaac','Alexis'];
+ last.concat(['','','']).slice(0,3).forEach((n,i)=>{const e=document.createElement('input');e.className='inp';e.value=n;e.maxLength=14;e.id='jn'+i;e.placeholder='Player '+(i+1);e.style.cssText='width:150px;text-align:center;font-weight:700';$('#jn').appendChild(e)});
+ $('#js').onclick=()=>{const names=[0,1,2].map(i=>$('#jn'+i).value.trim()).filter(Boolean);if(!names.length)return;sfx.win();jStart(names)}}
+function jStart(names){const keys=[];JEP.forEach((c,i)=>c.q.forEach((_,j)=>{if(j>0)keys.push(i+'.'+j)}));const dd=shuf(keys).slice(0,2);
+ SJ={names,sc:names.map(()=>0),t:Math.floor(Math.random()*names.length),used:{},dd,left:30};S.jep={names};save();jBoard()}
+function jCards(){return '<div class="jp" id="jpl">'+SJ.names.map((n,i)=>`<div class="${i===SJ.t?'turn':''}"><b>${esc(n)}</b><span data-i="${i}">${jm(SJ.sc[i])}</span></div>`).join('')+'</div>'}
+function jCount(i,from,to){const e=document.querySelector('#jpl span[data-i="'+i+'"]');if(!e)return;if(jRM()||from===to){e.textContent=jm(to);return}const t0=performance.now(),d=700;const f=n=>{const p=Math.min(1,(n-t0)/d);e.textContent=jm(Math.round(from+(to-from)*p));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function jBoard(){jKill();let h='<div class="panel" style="padding:12px"><div class="jb">';
+ JEP.forEach(c=>h+=`<div class="jh">${esc(c.c)}</div>`);
+ for(let r=0;r<5;r++)JEP.forEach((c,i)=>{const k=i+'.'+r,u=SJ.used[k];h+=`<button class="jt" data-k="${k}" ${u?'disabled':''} style="animation:jdrop .6s ${(i*5+r)*.03}s both">${u?'':'$'+(r+1)*100}</button>`});
+ h+='</div>'+jCards()+`<div class="row" style="justify-content:space-between;margin-top:10px"><span class="mut">${SJ.left} clues left</span><span class="mut"><b>${esc(SJ.names[SJ.t])}</b> picks next</span><button class="btn o sm" id="jq">Quit</button></div></div>`;
+ body(h);$('#jq').onclick=()=>{jKill();SJ=null;showdown()};
+ $$('.jt').forEach(b=>b.onclick=()=>{sfx.whoosh();jClue(b.dataset.k,b)});
+ if(SJ.left<=0)jFinal()}
+function jOverlay(){jKill();const o=document.createElement('div');o.id='jo';document.body.appendChild(o);return o}
+function jScore(i,d){const from=SJ.sc[i];SJ.sc[i]+=d;return from}
+function jClue(k,tile){const [ci,ri]=k.split('.').map(Number),c=JEP[ci],q=c.q[ri],val=(ri+1)*100,isDD=SJ.dd.includes(k);
+ const o=jOverlay();const rect=tile?tile.getBoundingClientRect():null;
+ const order=[SJ.t].concat(SJ.names.map((_,i)=>i).filter(i=>i!==SJ.t));let pi=0,dead={};
+ const O=shuf(q[1].map((t,j)=>({t,ok:j===0})));
+ const grow=el=>{if(!rect||jRM())return;const r=el.getBoundingClientRect(),sx=rect.width/r.width,sy=rect.height/r.height;el.animate([{transform:`translate(${rect.left+rect.width/2-(r.left+r.width/2)}px,${rect.top+rect.height/2-(r.top+r.height/2)}px) scale(${sx},${sy})`,opacity:.1},{transform:'none',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'})};
+ const finish=(who,delta,msg,good)=>{clearInterval(jTimer);cancelAnimationFrame(jRaf);SJ.used[k]=1;SJ.left--;let from=null;if(who>=0){from=jScore(who,delta);SJ.t=(delta>0)?who:SJ.t}
+  [...o.querySelectorAll('.jopts button')].forEach((b,j)=>{b.disabled=true;if(O[j].ok)b.classList.add('ok')});
+  const fb=o.querySelector('.jfb');fb.innerHTML=`<b>${msg}</b><br>${fmt(q[2])}<br><button class="jbtn" id="jx">Back to the board</button>`;if(good){sfx.win();jBurst(o)}
+  const tm=o.querySelector('.jtm');if(tm)tm.style.visibility='hidden';
+  const back=()=>{document.removeEventListener('keydown',kf);jKeyFn=null;o.animate([{opacity:1},{opacity:0}],{duration:jRM()?1:250}).onfinish=()=>{o.remove();jBoard();if(who>=0)jCount(who,from,SJ.sc[who])}};
+  $('#jx').onclick=back;const kf=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();back()}};document.removeEventListener('keydown',jKeyFn);jKeyFn=kf;setTimeout(()=>document.addEventListener('keydown',kf),300)};
+ const answer=wager=>{const p=order[pi],v=wager||val;
+  const left=order.slice(pi+1).length;
+  o.innerHTML=`<div class="jc"><div class="jcat">${esc(c.c)}</div><div class="jval">$${v}</div>${isDD?'':'<div class="jtm"><i></i></div>'}<div class="jwho">${esc(SJ.names[p])}${pi>0?' (steal)':''}</div><div class="jq">${esc(q[0])}</div><div class="jopts"></div><div class="jfb"></div></div>`;
+  const jc=o.querySelector('.jc');if(pi===0)grow(jc);let done=false;
+  const next=(why)=>{pi++;if(isDD||pi>=order.length){finish(-1,0,why==='t'?'Time is up. No points this time.':'Nobody got it.',false)}else{sfx.tap();answer()}};
+  O.forEach((x,j)=>{const b=document.createElement('button');b.innerHTML='<small>'+(j+1)+'</small>'+esc(x.t);b.style.animationDelay=(.15+j*.08)+'s';if(dead[j])b.disabled=true;
+   b.onclick=()=>{if(done||b.disabled)return;done=true;clearInterval(jTimer);cancelAnimationFrame(jRaf);
+    if(x.ok){b.classList.add('ok');sfx.coin();sfx.ok();finish(p,v,SJ.names[p]+' is correct! +$'+v,true)}
+    else{b.classList.add('no');sfx.buzz();dead[j]=1;const from=jScore(p,-v);setTimeout(()=>{if(isDD||pi+1>=order.length){finish(p,0,'Not this time. \u2212$'+v,false)}else{pi++;answer()}},900)}};
+   o.querySelector('.jopts').appendChild(b)});
+  const kf=e=>{const n=+e.key;if(n>=1&&n<=4){const b=o.querySelectorAll('.jopts button')[n-1];if(b)b.click()}};
+  document.removeEventListener('keydown',jKeyFn);jKeyFn=kf;document.addEventListener('keydown',kf);
+  if(!isDD){const bar=o.querySelector('.jtm i'),T=20000,t0=performance.now();const f=n=>{if(done)return;const pr=Math.min(1,(n-t0)/T);bar.style.width=(100-pr*100)+'%';bar.style.backgroundPosition=(pr*100)+'% 0';if(pr>.75&&(n|0)%1000<20&&!o._t){o._t=1;sfx.tick();setTimeout(()=>o._t=0,900)}if(pr>=1){done=true;sfx.buzz();next('t')}else jRaf=requestAnimationFrame(f)};jRaf=requestAnimationFrame(f)}}
+ if(isDD){const p=SJ.t,mx=Math.max(500,SJ.sc[p]);sfx.dd();
+  o.innerHTML=`<div class="jc"><div class="jdd">DAILY DOUBLE!</div><p style="font-size:20px;margin:12px 0">${esc(SJ.names[p])}, how much do you want to risk?</p><div class="jcat">${esc(c.c)}</div><input type="range" id="wg" min="100" max="${mx}" step="100" value="${Math.min(mx,Math.max(100,Math.round(mx/2/100)*100))}"><div class="jval" id="wv" style="margin-top:10px"></div><button class="jbtn" id="wa">All in</button> <button class="jbtn" id="wo">Lock it in</button></div>`;
+  const wv=()=>{$('#wv').textContent='$'+$('#wg').value};wv();$('#wg').oninput=wv;$('#wa').onclick=()=>{$('#wg').value=mx;wv()};$('#wo').onclick=()=>{sfx.tap();answer(+$('#wg').value)}}
+ else answer()}
+function jFinal(){const o=jOverlay();const P=SJ.names.map((n,i)=>i).filter(i=>true);const W={},A={};let step=0;
+ const wag=()=>{const i=P[step];const mx=Math.max(0,SJ.sc[i]);o.innerHTML=`<div class="jc"><div class="jdd" style="font-size:clamp(34px,8vw,70px)">FINAL ROUND</div><div class="jcat" style="margin:10px 0">Category: History and trade</div><p style="font-size:20px"><b>${esc(SJ.names[i])}</b>, score ${jm(SJ.sc[i])}. How much will you wager?</p>${mx>0?`<input type="range" id="wg" min="0" max="${mx}" step="50" value="${Math.round(mx/2/50)*50}"><div class="jval" id="wv" style="margin-top:10px"></div>`:'<p class="mut" style="color:#9fb0d4">You have nothing to wager, so you play for fun.</p>'}<button class="jbtn" id="wo">Lock it in</button></div>`;
+  if(mx>0){const wv=()=>{$('#wv').textContent='$'+$('#wg').value};wv();$('#wg').oninput=wv}
+  $('#wo').onclick=()=>{W[i]=mx>0?+$('#wg').value:0;sfx.tap();step++;if(step>=P.length){step=0;ans()}else wag()}};
+ const O=shuf(JFIN[1].map((t,j)=>({t,ok:j===0})));
+ const ans=()=>{const i=P[step];o.innerHTML=`<div class="jc"><div class="jcat">Final question \u00b7 answer in secret</div><div class="jwho">${esc(SJ.names[i])}</div><div class="jq">${esc(JFIN[0])}</div><div class="jopts"></div></div>`;
+  O.forEach((x,j)=>{const b=document.createElement('button');b.innerHTML='<small>'+(j+1)+'</small>'+esc(x.t);b.onclick=()=>{A[i]=x.ok;sfx.tap();step++;if(step>=P.length)rev();else{o.innerHTML='<div class="jc"><div class="jq">Pass the screen to <b style="color:#ffd447">'+esc(SJ.names[P[step]])+'</b></div><button class="jbtn" id="jn2">Ready</button></div>';$('#jn2').onclick=ans}};o.querySelector('.jopts').appendChild(b)})};
+ const rev=()=>{P.forEach(i=>{SJ.sc[i]+=A[i]?W[i]:-W[i]});o.innerHTML=`<div class="jc"><div class="jcat">The answer</div><div class="jq" style="font-size:clamp(28px,6vw,48px);color:#ffd447">${esc(JFIN[1][0])}</div><p>${fmt(JFIN[2])}</p><div class="jstrip">${P.map(i=>`<span>${esc(SJ.names[i])}: <b>${A[i]?'+':'\u2212'}$${W[i]}</b></span>`).join('')}</div><button class="jbtn" id="jw">See the winner</button></div>`;sfx.win();$('#jw').onclick=podium};
+ const podium=()=>{const order=P.slice().sort((a,b)=>SJ.sc[b]-SJ.sc[a]);const mx=Math.max(1,...SJ.sc);const win=order[0];
+  o.innerHTML=`<div class="jc"><div class="jcat">The winner</div><div class="jdd" style="font-size:clamp(34px,8vw,72px)">${esc(SJ.names[win])}</div><div class="jpod">${order.map((i,r)=>`<div style="--h:${Math.max(50,Math.round(190*Math.max(0,SJ.sc[i])/mx))}px;animation-delay:${(order.length-1-r)*.5}s"><span style="font-size:13px">${esc(SJ.names[i])}</span><span style="font-size:22px">${jm(SJ.sc[i])}</span></div>`).join('')}</div><p class="mut" style="color:#9fb0d4">Great work. Now say one thing you learned today.</p><button class="jbtn" id="pa">Play again</button> <button class="jbtn" id="pb">Back to the lesson</button></div>`;
+  rec('showdown',Math.max(0,SJ.sc[win]),0);jBurst(o,true);$('#pa').onclick=()=>{jKill();showdown()};$('#pb').onclick=()=>{jKill();SJ=null;home()}};
+ wag()}
+function jBurst(host,big){if(jRM())return;let c=document.getElementById('cf');if(c)c.remove();c=document.createElement('canvas');c.id='cf';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d'),N=big?160:60,col=['#ffd447','#22c55e','#2547c9','#ef4444','#fff'];
+ const P=[...Array(N)].map(()=>({x:c.width/2,y:c.height*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,r:Math.random()*6+3,c:col[Math.random()*5|0],a:Math.random()*6}));let f=0;
+ const t=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++f<(big?220:110))requestAnimationFrame(t);else c.remove()};t()}
+
+/* ===== FAMILY FEUD: Top Answers ===== */
+let FF=null;
+function feud(){body(`<div class="panel" style="text-align:center"><div class="jtitle" style="font-size:clamp(28px,5.5vw,52px)">TOP ANSWERS</div><p class="mut">We asked 100 people. Guess the most popular answers! Take turns. Three strikes ends the round. Alexis is the judge.</p><div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap" id="fn"></div><div class="row" style="justify-content:center"><button class="btn y" id="fs">Start</button> <button class="btn o" id="fb2">Back</button></div></div>`);
+ const last=(S.jep&&S.jep.names)||['Irene','Isaac','Alexis'];last.concat(['','','']).slice(0,3).forEach((n,i)=>{const e=document.createElement('input');e.className='inp';e.value=n;e.maxLength=14;e.id='fn'+i;e.style.cssText='width:150px;text-align:center;font-weight:700';$('#fn').appendChild(e)});
+ $('#fb2').onclick=lesson;$('#fs').onclick=()=>{const names=[0,1,2].map(i=>$('#fn'+i).value.trim()).filter(Boolean);if(!names.length)return;sfx.win();FF={names,sc:names.map(()=>0),r:0,order:shuf(FEUD).slice(0,5)};fRound()}}
+function fRound(){const R=FF.order[FF.r];let turn=FF.r%FF.names.length,strikes=0,pts=0,shown={};
+ const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,' ');
+ body(`<div class="panel" style="background:#07124a;color:#fff"><div class="mut" style="color:#9fb0d4;text-align:center">Round ${FF.r+1} of ${FF.order.length}</div><div class="big" style="text-align:center;color:#fff;font-size:clamp(20px,3.6vw,30px)">${esc(R.q)}</div><div class="jp" id="jpl">${FF.names.map((n,i)=>`<div data-t="${i}"><b>${esc(n)}</b><span data-i="${i}">${FF.sc[i]}</span></div>`).join('')}</div><div id="fbd" style="display:grid;gap:8px;margin:14px 0"></div><div id="fst" style="text-align:center;font:900 34px/1 Inter,sans-serif;color:#ef4444;min-height:38px"></div><div class="row" style="justify-content:center"><input class="inp" id="fg" placeholder="Type your answer" style="max-width:300px"><button class="btn y" id="fgo">Answer</button></div><div id="fj" class="row" style="justify-content:center;flex-wrap:wrap"></div><div class="row" style="justify-content:center"><button class="btn o sm" id="frv">Reveal all</button></div></div>`);
+ const bd=$('#fbd');R.a.forEach((a,i)=>{const d=document.createElement('div');d.style.cssText='display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#2b52e0,#102a9a);border-radius:10px;padding:12px 16px;font-weight:800;font-size:18px;perspective:600px';d.innerHTML='<span class="fa"><b style="background:#0a1a63;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;margin-right:10px">'+(i+1)+'</b><span class="ft" style="opacity:0">'+esc(a[0])+'</span></span><span class="fp" style="color:#ffd447;opacity:0">'+a[1]+'</span>';bd.appendChild(d)});
+ const mark=()=>{$$('#jpl div').forEach(d=>d.classList.toggle('turn',+d.dataset.t===turn))};mark();
+ const reveal=(i,by)=>{if(shown[i])return;shown[i]=1;const d=bd.children[i];d.animate(jRM()?[{opacity:1}]:[{transform:'rotateX(90deg)'},{transform:'none'}],{duration:450});d.querySelector('.ft').style.opacity=1;d.querySelector('.fp').style.opacity=1;if(by>=0){pts+=R.a[i][1];FF.sc[by]+=R.a[i][1];$('#jpl span[data-i="'+by+'"]').textContent=FF.sc[by]}};
+ const fin=()=>{R.a.forEach((_,i)=>{if(!shown[i]){reveal(i,-1);bd.children[i].style.opacity=.6}});$('#fg').disabled=$('#fgo').disabled=true;$('#fj').innerHTML='';const nx=document.createElement('button');nx.className='btn y';nx.textContent=FF.r+1>=FF.order.length?'See the result':'Next round';nx.onclick=()=>{FF.r++;if(FF.r>=FF.order.length)fEnd();else fRound()};$('#fj').appendChild(nx);sfx.win()};
+ const adv=()=>{turn=(turn+1)%FF.names.length;mark();$('#fg').value='';$('#fg').focus()};
+ const miss=()=>{strikes++;sfx.buzz();$('#fst').textContent='\u2715 '.repeat(strikes);const s=$('#fst');if(!jRM())s.animate([{transform:'scale(1.8)'},{transform:'none'}],{duration:350});
+  if(strikes>=3||Object.keys(shown).length>=R.a.length)fin();else{adv();judge()}};
+ const judge=()=>{$('#fj').innerHTML=''};
+ const hit=(i)=>{reveal(i,turn);sfx.coin();sfx.ok();$('#fj').innerHTML='';if(Object.keys(shown).length>=R.a.length)fin();else adv()};
+ const go=()=>{const g=norm($('#fg').value).trim();if(!g)return;let f=-1;R.a.forEach((a,i)=>{if(f<0&&!shown[i]&&a[2].some(k=>g.includes(k)||(g.length>3&&k.includes(g))))f=i});
+  if(f>=0)hit(f);else{$('#fj').innerHTML='<span class="mut" style="color:#9fb0d4;width:100%;text-align:center">No match. Judge: is it close to one of these?</span>';R.a.forEach((a,i)=>{if(shown[i])return;const b=document.createElement('button');b.className='btn o sm';b.textContent=a[0];b.onclick=()=>hit(i);$('#fj').appendChild(b)});const n=document.createElement('button');n.className='btn k sm';n.textContent='Strike';n.onclick=()=>{$('#fj').innerHTML='';miss()};$('#fj').appendChild(n)}};
+ $('#fgo').onclick=go;$('#fg').addEventListener('keydown',e=>{if(e.key==='Enter')go()});$('#frv').onclick=fin;$('#fg').focus()}
+function fEnd(){const o=FF.names.map((n,i)=>[n,FF.sc[i]]).sort((a,b)=>b[1]-a[1]);rec('feud',o[0][1],0);sfx.win();body(`<div class="panel" style="text-align:center"><div class="jtitle" style="font-size:clamp(26px,5vw,46px)">${esc(o[0][0])} wins!</div><div class="jstrip" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${o.map(x=>`<span style="background:#eef;border-radius:10px;padding:6px 14px;font-weight:800">${esc(x[0])}: ${x[1]}</span>`).join('')}</div><p class="mut">Discuss: which answer surprised you most? Which answer would Chinese people give differently from people in another country?</p><div class="row" style="justify-content:center"><button class="btn y" id="a1">Play again</button><button class="btn o" id="a2">Back to the lesson</button></div></div>`);jBurst(document.body,true);$('#a1').onclick=feud;$('#a2').onclick=lesson}
+
+/* ================= 1 LESSON: BIG QUESTIONS ================= */
+function lesson(){menu('Lesson: Big Questions','A guided lesson to go through together. Work in order, or jump around.',[
+ ['1. Warm-up talk','Five prompts to get you speaking.',lWarm],
+ ['2. Key phrases','Twelve C1 phrases for discussing big ideas, with practice.',lPhr],
+ ['3. Reading A: The Four-Day Week','A short text, five questions.',()=>lRead(0)],
+ ['4. Reading B: Paper or Screen?','A short text, five questions.',()=>lRead(1)],
+ ['5. Odd one out','Twelve sets from general knowledge.',()=>ooo(OOO2,lesson,'ooo2')],
+ ['6. Tier List Talk','Rank, then defend your choices. Your earlier tier lists, with new questions.',lTier],
+ ['7. Video Club','Three short videos with discussion questions.',vclub],['8. World Showdown','The quiz-board game.',showdown],['9. Top Answers','Family-feud style game.',feud]])}
+function lWarm(){let i=0;const draw=()=>{const w=WARM[i];body(`<div class="panel"><div class="dots">${WARM.map((_,k)=>'<i class="'+(k<i?'d':k===i?'on':'')+'"></i>').join('')}</div><div class="big" style="font-size:24px;margin:14px 0;line-height:1.35">${esc(w[0])}</div><div class="exam"><div class="cat">Sentence starter</div><p style="font-style:italic">${esc(w[1])}</p></div><p class="mut">Speak for 30 seconds. Your partner asks one follow-up question.</p><div class="row"><button class="btn y" id="nx">${i+1>=WARM.length?'Finish':'Next prompt'}</button><button class="btn o" id="bk2">Back to lesson</button></div></div>`);
+  $('#nx').onclick=()=>{sfx.tap();i++;if(i>=WARM.length)lesson();else draw()};$('#bk2').onclick=lesson};draw()}
+function lPhr(){body(`<div class="panel"><h2>Key phrases</h2><p class="mut">Tap a phrase. Read the meaning and example, then do the speaking task.</p><div class="sym" id="pg" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))"></div></div><div id="pd"></div><div class="panel"><button class="btn y" id="pp">Practise the phrases</button> <button class="btn o" id="pb">Back to lesson</button></div>`);
+ PHR1.forEach(p=>btn('',`<b style="font-size:16px;font-family:inherit">${esc(p[0])}</b>`,()=>{sfx.tap();say(p[0]);$('#pd').innerHTML=`<div class="panel"><h2>${esc(p[0])}</h2><div class="exam"><div class="cat">Meaning</div><p style="font-size:18px">${esc(p[1])}</p></div><p style="margin-top:10px;font-size:17px"><b>Example:</b> ${esc(p[2])}</p><div class="joke">Your turn: ${esc(p[3])}</div><div class="row"><button class="btn o sm" id="pl">Listen</button></div></div>`;$('#pl').onclick=()=>say(p[2]);$('#pd').scrollIntoView({behavior:'smooth',block:'nearest'})},$('#pg')));
+ $('#pp').onclick=()=>quizOf('les.phr','Phrase practice',lPhr,PHRQ.map(q=>({prompt:q[0],opts:q[1].map((t,k)=>({t,ok:k===0})),ex:'The phrase is: '+q[1][0]+'. Make a new sentence with it.'})),'Use three of the phrases in the next discussion.');$('#pb').onclick=lesson}
+function lRead(k){const r=TXT[k];const pre=`<div class="panel"><span class="pill">${esc(r.tag)}</span><h2 style="margin-top:8px">${esc(r.title)}</h2><div class="passage">${r.p.map(p=>'<p>'+fmt(p)+'</p>').join('')}</div></div>`;
+ const run=()=>quiz({key:'les.read.'+r.id,title:r.title,back:lesson,again:run,after:'Discuss: do you agree with the writer? Which point was most convincing?',items:r.q.map(q=>({pre,prompt:q[0],opts:q[1].map((t,j)=>({t,ok:j===0})),ex:q[2]}))});run()}
+const TLS=[['drinks','Chinese Drinks'],['food','Food'],['snacks','Snacks and Noodles'],['chains','Restaurants and Shops'],['hobbies','Hobbies'],['travel','Travel']];
+const TQ1=['Defend your top tier. Start with: \u201cWhat sets ... apart is ...\u201d','Which item is the most overrated? Make your case.','How would a visitor from abroad rank these? Why might their view differ from yours?','Which item has changed most in popularity over the last ten years? Why?','Move one item up or down two tiers. Make a convincing case.','Your partner plays devil\u2019s advocate against your top tier. Respond.','Is a ranking ever objective? What would the criteria have to be?','Rank again using the criterion \u201cvalue to society\u201d instead of taste. What changes?'];
+let TK=0;
+function lTier(){body(`<div class="panel"><h2>Tier List Talk</h2><p class="mut">Choose a topic. Rank the items from S (best) to D, then defend your choices. These are the tier lists from earlier lessons.</p><div class="opts" id="tl"></div><div class="row"><button class="btn o" id="tb">Back to lesson</button></div></div>`);$('#tb').onclick=lesson;
+ TLS.forEach(t=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+esc(t[1])+'</b>';b.onclick=()=>{sfx.tap();lTierOne(t)};$('#tl').appendChild(b)})}
+function lTierOne(t){const link='/tier-lists/'+t[0]+'/';body(`<div class="panel"><div class="row" style="margin:0 0 8px"><button class="btn o sm" id="tb">All topics</button><a class="btn o sm" href="${link}" target="_blank" rel="noopener">Open in a new tab</a></div><h2>${esc(t[1])}</h2><iframe src="${link}" title="${esc(t[1])} tier list" style="width:100%;height:min(78vh,760px);border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:8px"></iframe><div class="exam"><div class="cat">Discussion</div><div class="big" style="font-size:21px" id="tq">${esc(TQ1[TK])}</div></div><div class="row"><button class="btn y sm" id="tn">Next question</button></div></div>`);
+ $('#tb').onclick=lTier;$('#tn').onclick=()=>{TK=(TK+1)%TQ1.length;$('#tq').textContent=TQ1[TK];sfx.tap()}}
+/* ----- Video Club ----- */
+function vclub(){menu('Video Club','Three short videos, 6 to 8 minutes each. Watch together, pause to discuss, and use the questions after.',VID.map((v,i)=>[v.t,v.ch+' \u00b7 '+v.len,()=>vOne(i)]).concat([['Back to lesson','',lesson]]))}
+function vOne(i,tab){const v=VID[i];tab=tab||'pre';const T=[['pre','Before'],['watch','While watching'],['lang','Words'],['after','After']];
+ const content={pre:()=>v.pre.map(q=>`<div class="exam"><p style="font-size:18px">${esc(q)}</p></div>`).join(''),watch:()=>'<p class="mut">Take notes as you watch. Pause whenever you like.</p>'+v.watch.map((q,k)=>`<div class="exam" style="background:#eef4ff;border-color:#c7d7f5"><b>${k+1}.</b> ${esc(q)}</div>`).join(''),
+  lang:()=>v.lang.map(l=>`<div class="exam"><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p></div>`).join('')+'<p class="mut">Use two of these words in your discussion.</p>',after:()=>['Understand','Analyse','Debate'].map(L=>`<div class="cath">${L}<i></i></div>`+v.after.filter(a=>a[0]===L).map(a=>`<div class="exam" style="background:#fff"><p style="font-size:18px">${esc(a[1])}</p></div>`).join('')).join('')};
+ body(`<div class="panel"><button class="btn o sm" id="vb">All videos</button><h2 style="margin-top:10px">${esc(v.t)}</h2><p class="mut">${esc(v.ch)} \u00b7 ${esc(v.len)}</p><div class="row"><a class="btn y" href="${v.url}" target="_blank" rel="noopener">Watch on YouTube</a></div><p class="mut" style="font-size:13.5px;margin-top:8px">If the link does not open, search for: <i>${esc(v.q)}</i>. Turn on English captions to help.</p><div class="row" style="margin:12px 0 0;gap:6px;flex-wrap:wrap">${T.map(t=>`<button class="pill ${tab===t[0]?'on':''}" data-vt="${t[0]}">${t[1]}</button>`).join('')}</div></div><div class="panel">${content[tab]()}</div>`);
+ $('#vb').onclick=vclub;$$('[data-vt]').forEach(b=>b.onclick=()=>{sfx.tap();vOne(i,b.dataset.vt)})}
+
 /* ================= teacher panel ================= */
 function tClose(){$('#tp').classList.remove('on');document.body.classList.remove('tm')}
 function tToggle(){const on=!$('#tp').classList.contains('on');$('#tp').classList.toggle('on',on);document.body.classList.toggle('tm',on);if(on)tRender()}
-const LBL={case:'Mystery (stars)','case.lang':'Language from the case','arena.forge':'Word Forge','arena.coll':'Collocation Clash','arena.para':'Paraphrase Duel','arena.reg':'Register Swap','arena.fix':'Fix the Sentence','arena.blitz':'Blitz','logic.puz':'Deduction puzzles','logic.flaw':'Spot the Flaw',ooo:'Think Twice','sound.stress':'Stress Hunt','sound.sort':'Sound Sort','sound.dec':'Decode the IPA'};
+const LBL={showdown:'World Showdown (best score)',feud:'Top Answers (best score)',ooo2:'General odd one out','les.phr':'Key phrases','les.read.a':'Reading A','les.read.b':'Reading B',case:'Mystery (stars)','case.lang':'Language from the case','arena.forge':'Word Forge','arena.coll':'Collocation Clash','arena.para':'Paraphrase Duel','arena.reg':'Register Swap','arena.fix':'Fix the Sentence','arena.blitz':'Blitz','logic.puz':'Deduction puzzles','logic.flaw':'Spot the Flaw',ooo:'Think Twice','sound.stress':'Stress Hunt','sound.sort':'Sound Sort','sound.dec':'Decode the IPA'};
 function tRender(){if(!$('#tp').classList.contains('on'))return;
  const rows=Object.keys(S.sc).map(k=>`<tr><td>${esc(LBL[k]||k)}</td><td>${S.sc[k].c} / ${S.sc[k].t}</td></tr>`).join('')||'<tr><td colspan="2">Nothing played yet</td></tr>';
  $('#tp').innerHTML=`<button class="btn sm" style="float:right" onclick="tClose()">Close</button><h2>Teacher panel</h2><p>Press T to open or close.</p>
@@ -628,7 +918,7 @@ function tRender(){if(!$('#tp').classList.contains('on'))return;
  <h3>Notes</h3><textarea id="tn" placeholder="Strengths, mistakes, words to review">${esc(S.notes||'')}</textarea><div style="margin-top:8px"><button class="btn sm" id="tcp">Copy summary</button><button class="btn sm" id="trs">Reset saved data</button></div>`;
  $('#sp1').onclick=e=>e.target.style.filter='none';$('#tn').oninput=e=>{S.notes=e.target.value;save()};
  $('#tcp').onclick=()=>{const t='Lesson summary\n'+Object.keys(S.sc).map(k=>(LBL[k]||k)+': '+S.sc[k].c+'/'+S.sc[k].t).join('\n')+'\nEvidence opened: '+Object.keys(S.lk.op).length+'/'+EVK.length+'\nNotes: '+S.notes;try{navigator.clipboard.writeText(t)}catch(e){}$('#tcp').textContent='Copied'};
- $('#trs').onclick=()=>{if(confirm('Clear all saved results and the case progress?')){const nm=S.name;S={name:nm,sc:{},notes:'',lk:{op:{},asked:{},done:{},ch:0,tab:'ch',pts:0,al:{}},seen:{}};save();window._ac=null;BG=null;DK=null;hello();tRender()}}}
+ $('#trs').onclick=()=>{if(confirm('Clear all saved results and the case progress?')){const nm=S.name;S={name:nm,sc:{},notes:'',lk:{op:{},asked:{},done:{},ch:0,tab:'ch',pts:0,al:{}},seen:{}};SJ=null;FF=null;save();window._ac=null;BG=null;DK=null;hello();tRender()}}}
 $('#td').onclick=tToggle;
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='t'||e.key==='T')tToggle();if(e.key==='Escape'){if($('#tp').classList.contains('on'))tClose();else if(CUR)home()}});
 window.onerror=function(){if($('#errb'))return;const d=document.createElement('div');d.id='errb';d.style.cssText='position:fixed;top:0;left:0;right:0;background:#e11d74;color:#fff;padding:8px;font:14px sans-serif;z-index:99;text-align:center';d.textContent='Something went wrong. Please reload the page.';document.body.appendChild(d)};
