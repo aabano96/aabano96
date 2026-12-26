@@ -1,0 +1,637 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Leak at Halden &amp; Moss - Sat Dec 26</title>
+<style>
+:root{--ink:#0f1b33;--bg:#edf1f8;--card:#fff;--line:#d6dded;--gold:#f5b82e;--rose:#e11d74;--jade:#0d9488;--blue:#3b6cf6;--mut:#5a6784;--side:#0a1428;--gr:#16a34a;--red:#dc2626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--blue)}
+#nav{position:fixed;left:0;top:0;bottom:0;width:238px;z-index:20;background:var(--side);display:flex;flex-direction:column;gap:2px;padding:22px 14px;overflow-y:auto}
+#nav .brand{font-weight:900;font-size:21px;color:#fff;margin:0 8px 20px;cursor:pointer;line-height:1.1}
+#nav .brand span{display:block;color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-top:5px;font-weight:700}
+#nav a{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:14.5px;font-weight:600;color:#9aa8c4;padding:9px 12px;border-radius:10px;cursor:pointer;transition:.15s}
+#nav a b{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.1);font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+#nav a:hover{color:#fff;background:rgba(255,255,255,.07)}#nav a.on{background:var(--gold);color:var(--ink)}#nav a.on b{background:rgba(0,0,0,.15)}
+#nav .foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:2px}#nav .foot a{font-size:13px}
+main.wrap{margin-left:238px;max-width:1060px;padding:36px 36px 90px}
+.eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#92400e;background:#fdecc0;border-radius:6px;padding:4px 10px;margin-bottom:14px}
+h1{font-size:clamp(36px,5.6vw,60px);margin:0 0 12px;font-weight:900}
+.lead{font-size:19px;color:var(--mut);max-width:640px;margin-bottom:20px}
+.name{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.name input,.fld{font:inherit;font-weight:600;padding:10px 15px;border:1px solid var(--line);border-radius:12px;min-width:200px;background:#fff}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:15px;border-radius:12px;padding:11px 20px;transition:.15s;text-decoration:none}
+.btn:hover{background:#26324d}.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.o:hover{border-color:var(--ink)}
+.btn.g{background:var(--jade)}.btn.y{background:var(--gold);color:var(--ink)}.btn.k{background:var(--rose)}.btn.b{background:var(--blue)}.btn.sm{padding:7px 14px;font-size:13.5px}.btn[disabled]{opacity:.4;cursor:default}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.tile{display:grid;grid-template-columns:44px 1fr;gap:3px 14px;align-items:start;text-align:left;background:var(--card);border-radius:16px;padding:18px;transition:.16s;border:1px solid var(--line)}
+.tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.12);border-color:var(--gold)}
+.tile .n{grid-row:1/4;width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--gold);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+.tile:nth-child(3n+2) .n{background:var(--jade);color:#fff}.tile:nth-child(3n) .n{background:var(--rose);color:#fff}
+.tile h3{font-size:18px}.tile p{font-size:14px;color:var(--mut);line-height:1.4}
+.tile .tg{justify-self:start;margin-top:6px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:#eef1f8;border-radius:5px;padding:3px 8px}
+#stage{display:none}#stage.on{display:block}
+.panel{background:var(--card);border-radius:18px;padding:26px 28px;box-shadow:0 2px 0 rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.07);margin:0 0 16px}
+.panel h2{font-size:clamp(25px,3.4vw,34px);margin-bottom:8px;font-weight:900}.panel h3{font-size:18px;margin-bottom:4px}
+.mut{color:var(--mut)}.big{font-size:clamp(20px,3vw,27px);line-height:1.3;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.opts{display:grid;grid-template-columns:1fr;gap:9px;margin-top:14px}.opts.two{grid-template-columns:1fr 1fr}
+.opt{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:600;font-size:16.5px;transition:.12s;line-height:1.4}
+.opt:hover{border-color:var(--blue);background:#f5f8ff}.opt.ok{background:#dcfce7;border-color:var(--gr)}.opt.no{background:#fee2e2;border-color:var(--red)}.opt.sel{background:#e0e9ff;border-color:var(--blue)}.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:13px 16px;border-radius:12px;background:#f1f5fb;font-size:15.5px}.fb.ok{background:#e7f8ee}.fb.no{background:#fdeaea}.fb b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{background:#eef1f8;border-radius:9px;padding:6px 13px;font-weight:600;font-size:14.5px;border:1px solid var(--line)}
+.pill{display:inline-block;padding:5px 13px;background:#fff;border-radius:10px;font-size:13px;font-weight:700;color:var(--mut);border:1px solid var(--line)}.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dots{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap}.dots i{width:10px;height:10px;border-radius:50%;background:#cbd5e1}.dots i.on{background:var(--blue)}.dots i.d{background:var(--gr)}.dots i.x{background:var(--red)}
+.passage{font-size:18px;line-height:1.75;background:#fbfaf6;border:1px solid #ece6d4;border-radius:14px;padding:22px 26px;margin:12px 0 20px}.passage p{margin-bottom:12px}.passage h3{font-size:22px;margin-bottom:10px}
+.gl{border-bottom:2px dotted var(--gold);cursor:help;position:relative;font-weight:600}.gl:focus{outline:none}.gl:focus::after,.gl:hover::after{content:attr(data-g);position:absolute;left:0;top:100%;margin-top:4px;background:var(--ink);color:#fff;padding:6px 10px;border-radius:8px;font-size:13.5px;font-weight:500;line-height:1.35;white-space:normal;width:max-content;max-width:240px;z-index:15}
+.qn{display:inline-block;background:var(--ink);color:var(--gold);width:26px;height:26px;border-radius:8px;text-align:center;line-height:26px;font-size:13px;margin-right:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}.stat{background:#f1f5fb;border-radius:12px;padding:10px 14px}.stat b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between}.bar{height:9px;border-radius:5px;background:#dbe3f1;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--jade);transition:width .5s}.bar i.low{background:var(--rose)}.bar i.mid{background:var(--gold)}
+.dl{font-size:12px;font-weight:800;margin-left:6px}.dl.p{color:var(--gr)}.dl.n{color:var(--red)}
+table.tb{border-collapse:collapse;width:100%;font-size:15.5px;margin:10px 0}table.tb th,table.tb td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}table.tb th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.chart{display:flex;align-items:flex-end;gap:12px;height:170px;margin:14px 0 6px;padding:0 4px;border-bottom:2px solid var(--ink)}.chart div{flex:1;background:var(--blue);border-radius:6px 6px 0 0;position:relative;min-width:30px}.chart div span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:13px;font-weight:800}.chart div:nth-child(even){background:var(--jade)}.cl{display:flex;gap:12px;font-size:13px;font-weight:700;color:var(--mut);text-align:center}.cl span{flex:1}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}.who div{background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}.who div b{display:block;font-size:15.5px}
+.alloc{display:grid;grid-template-columns:1fr 150px 40px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.alloc input[type=range]{width:100%}.alloc em{font-style:normal;font-weight:800;text-align:right}
+.ind{margin:6px 0}.ind b{display:flex;justify-content:space-between;font-size:13.5px}
+.sus{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}.sus button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:.12s}.sus button:hover{border-color:var(--rose)}.sus button.on{border-color:var(--rose);background:#fff0f6}.sus button b{display:block;font-size:15.5px}.sus button span{font-size:12.5px;color:var(--mut)}
+.msg{max-width:92%;padding:11px 15px;border-radius:14px;margin:8px 0;font-size:16px;line-height:1.45}.msg.q{background:#e0e9ff;margin-left:auto;border-bottom-right-radius:3px}.msg.a{background:#f1f5fb;border-bottom-left-radius:3px}
+.ev{background:#fff8e5;border:1px solid #f0d58a;border-radius:12px;padding:11px 14px;margin:8px 0;font-size:15px}.ev b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#92400e}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}.bt{aspect-ratio:1.15;border-radius:14px;background:var(--ink);color:var(--gold);font-weight:900;font-size:22px;border:1px solid var(--ink);transition:.15s}.bt:hover{transform:translateY(-3px);background:var(--blue);color:#fff}.bt.done{background:#cbd5e1;color:#64748b;pointer-events:none;font-size:13px;line-height:1.2;padding:4px}
+.sc2{display:flex;gap:12px;flex-wrap:wrap}.sc2 div{flex:1;min-width:140px;background:#f1f5fb;border-radius:12px;padding:10px 14px;border:2px solid transparent}.sc2 div.turn{border-color:var(--gold);background:#fff8e5}.sc2 b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.sc2 span{font-size:26px;font-weight:900}
+.hide{display:none!important}.tonly{display:none}body.tm .tonly{display:block!important}
+#tp{position:fixed;right:0;top:0;bottom:0;width:min(450px,100%);background:#0a1428;color:#fff;z-index:50;transform:translateX(105%);transition:.25s;overflow:auto;padding:20px;box-shadow:-10px 0 30px rgba(0,0,0,.3)}#tp.on{transform:none}
+#tp h2{font-size:22px;margin-bottom:8px}#tp h3{font-size:12px;margin:16px 0 6px;color:var(--gold);text-transform:uppercase;letter-spacing:.12em}#tp table{width:100%;border-collapse:collapse;font-size:14px}#tp td{padding:5px 6px;border-bottom:1px solid #ffffff22}#tp textarea{width:100%;min-height:90px;border-radius:10px;border:0;padding:8px;font:inherit;color:var(--ink)}#tp .btn{background:#1e293b;margin:4px 4px 0 0}#tp p,#tp li{font-size:14px}#tp ul{padding-left:18px}
+.tdot{position:fixed;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;opacity:.2;background:var(--ink);color:#fff;font-size:12px;z-index:40}.tdot:hover{opacity:1}
+noscript .nb{background:#fee2e2;padding:12px;text-align:center;font-weight:700}
+@media(max-width:860px){#nav{position:static;width:auto;flex-direction:row;overflow-x:auto;padding:10px;gap:4px;align-items:center}#nav .brand{margin:0 10px 0 4px;white-space:nowrap;font-size:17px}#nav .brand span,#nav .foot{display:none}#nav a{white-space:nowrap;padding:7px 11px;font-size:13.5px}#nav a b{display:none}
+main.wrap{margin-left:0;padding:20px 14px 80px}.opts.two{grid-template-columns:1fr}.panel{padding:20px 17px}.passage{padding:16px 16px;font-size:17px}.alloc{grid-template-columns:1fr 40px}.alloc input{grid-column:1/3}.board{grid-template-columns:repeat(4,1fr)}}
+
+.spr{display:block;image-rendering:pixelated}
+.port{width:84px;height:84px;border-radius:16px;background:linear-gradient(160deg,#dbe7ff,#f3e8ff);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:2px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.15);flex:none}
+.port.sm{width:46px;height:46px;border-radius:12px}
+.scene{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#dfe6ef}
+.scene svg.lab{display:block;width:100%;height:auto}
+.hs{cursor:pointer;outline:none}.hs rect.z{fill:rgba(245,184,46,0);stroke:rgba(245,184,46,0);stroke-width:3;stroke-dasharray:6 4;transition:.15s}
+.hs:hover rect.z,.hs:focus rect.z{fill:rgba(245,184,46,.18);stroke:#f5b82e}
+.hs .lb{opacity:0;transition:.15s;pointer-events:none}.hs:hover .lb,.hs:focus .lb{opacity:1}
+.pin circle{fill:#16a34a;stroke:#fff;stroke-width:2}.pin text{fill:#fff;font:800 12px sans-serif}
+.hint{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin:10px 0 0}
+.exam{background:#fff8e5;border:1px solid #f0d58a;border-radius:14px;padding:14px 16px;margin-top:14px}
+.exam h3{font-size:17px}.exam .cat{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#92400e}
+.who2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.who2 button{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;transition:.12s}
+.who2 button:hover{border-color:var(--rose)}.who2 button.on{border-color:var(--rose);background:#fff0f6}.who2 b{display:block;font-size:14.5px;line-height:1.2}.who2 span{font-size:12px;color:var(--mut)}
+.mk2{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 6px;margin-top:3px}.mk2.c{background:#dcfce7;color:#166534}.mk2.s{background:#fee2e2;color:#991b1b}.mk2.u{background:#eef1f8;color:var(--mut)}
+.talk{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:start}
+.qs{display:flex;flex-direction:column;gap:7px;margin-top:12px}.qs .opt{font-size:15.5px;padding:9px 14px}.qs .opt.lock{opacity:.55;border-style:dashed;cursor:default}.qs .opt.done{background:#f1f5fb;color:var(--mut)}
+.ctr{display:inline-block;background:#fee2e2;color:#991b1b;font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 8px;margin-top:6px}
+.evg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:8px}
+.evc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+.evc h4{font-size:15px;display:flex;justify-content:space-between;gap:8px}.evc .id{font-size:11px;font-weight:800;color:#92400e;background:#fdecc0;border-radius:5px;padding:1px 6px;height:max-content}
+.pins{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}.pins button{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:2px 7px 2px 3px;font-size:12px;font-weight:700;background:#f6f8fc}.pins button.p{background:#fee2e2;border-color:#ef4444}.pins button.m{background:#dcfce7;border-color:#16a34a}
+.pins .port{width:24px;height:24px;border-radius:7px;border:0;box-shadow:none}
+.cath{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:18px 0 0;display:flex;align-items:center;gap:8px}.cath i{flex:1;height:1px;background:var(--line)}
+.tl{position:relative;margin:12px 0 0 12px;padding-left:22px;border-left:3px solid var(--ink)}.tl .e{position:relative;margin:0 0 12px;font-size:15px}.tl .e::before{content:"";position:absolute;left:-30px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}.tl .e b{font-size:13px;color:var(--ink);background:#fdecc0;border-radius:6px;padding:1px 7px;margin-right:6px}.tl .e.gap::before{background:#fee2e2;border-color:var(--red)}.tl .e.gap{color:#991b1b;font-weight:700}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}.pick button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}.pick button.on{border-color:var(--blue);background:#e0e9ff}
+.map{position:relative;width:100%;aspect-ratio:16/9.4;border-radius:16px;overflow:hidden;background:#cfe3c2;border:1px solid var(--line);background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);background-size:5% 8%}
+.zone{position:absolute;border-radius:12px;background:#f4efe3;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.12);padding:6px 8px;font-size:12px;font-weight:800;color:#334155;overflow:hidden;cursor:pointer;transition:.15s}.zone:hover{box-shadow:0 0 0 3px var(--gold)}.zone.sel{box-shadow:0 0 0 3px var(--blue)}
+.zone small{display:block;font-weight:600;color:var(--mut);font-size:10.5px}
+.zone.z-gym{background:#e8dcc4}.zone.z-lab{background:#dcebf3}.zone.z-cafe{background:#f6e3d3}.zone.z-lib{background:#e6dff0}.zone.z-office{background:#dde8da}.zone.z-gate{background:#e5e7eb}
+.crowd{position:absolute;left:6px;right:6px;bottom:4px;display:flex;flex-wrap:wrap;gap:0 1px;align-items:flex-end}
+.crowd .spr{width:15px;height:auto}
+.ev2{position:absolute;right:6px;top:5px;display:flex;gap:4px}.ev2 i{font-style:normal;background:var(--rose);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.stf{position:absolute;width:11%;transition:left .7s cubic-bezier(.4,1.3,.5,1),top .7s cubic-bezier(.4,1.3,.5,1);z-index:5;pointer-events:none;animation:bob 1.1s steps(2) infinite}.stf .spr{width:100%;height:auto}.stf.sel{filter:drop-shadow(0 0 4px var(--blue))}
+@keyframes bob{50%{margin-top:-3px}}
+.stfc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}.sc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;display:flex;gap:10px}.sc.sel{border-color:var(--blue);background:#f5f8ff}.sc b{font-size:15px}.sc select{margin-top:6px;font:inherit;font-size:14px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);width:100%}
+.sk{display:flex;gap:6px;font-size:11px;font-weight:800;color:var(--mut);margin-top:3px;flex-wrap:wrap}.sk span{background:#eef1f8;border-radius:5px;padding:1px 6px}.sk span.hi{background:#fdecc0;color:#92400e}
+.en{display:inline-flex;gap:2px;margin-left:4px;vertical-align:middle}.en i{width:8px;height:8px;border-radius:2px;background:#cbd5e1}.en i.on{background:var(--jade)}.en i.lo{background:var(--rose)}
+.evn{background:#fff;border:1px solid var(--line);border-left:5px solid var(--rose);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px}.evn b{font-size:15.5px}.evn .nd{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#eef1f8;border-radius:5px;padding:1px 7px;margin-left:6px}
+.res{border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px}.res.g{background:#e7f8ee}.res.m{background:#fff8e5}.res.b{background:#fdeaea}
+@media(max-width:860px){.talk{grid-template-columns:1fr}.stf{width:15%}.map{aspect-ratio:1/1.05}.zone{font-size:10.5px;padding:4px 5px}.zone small{font-size:9.5px}.crowd .spr{width:11px}}
+
+.ico{display:inline-block;vertical-align:middle;flex:none}
+.hud{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#0f1b33;color:#fff;border-radius:14px;padding:10px 16px}
+.hud b{font-size:21px}.hud .h{display:flex;gap:2px;align-items:center}.hud .lb{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9fb0d4;font-weight:800;margin-right:4px}
+.vs{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:end;margin:16px 0 10px}
+.bubble{position:relative;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 16px;font-size:18px;font-weight:600;line-height:1.4}
+.bubble::before{content:"";position:absolute;left:-13px;bottom:20px;border:10px solid transparent;border-right-color:var(--ink);border-left:0}
+.chip2{display:inline-flex;gap:6px;align-items:center;background:#eef1f8;border-radius:999px;padding:3px 12px 3px 8px;font-weight:700;font-size:13.5px}
+.tmr{height:10px;border-radius:6px;background:#e5e7eb;overflow:hidden;margin:8px 0 12px}.tmr i{display:block;height:100%;background:var(--jade);width:100%}
+.hcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.hcs button{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;transition:.12s}.hcs button:hover:not(:disabled){border-color:var(--rose);transform:translateY(-2px)}.hcs button.ok{border-color:var(--jade);background:#e7f8ee}.hcs button.no{border-color:var(--red);background:#fdeaea}.hcs b{font-size:15.5px}
+.sk2{display:flex;gap:8px;margin-top:4px;font-size:13px;font-weight:800;color:#334155;flex-wrap:wrap}.sk2 span{display:inline-flex;gap:2px;align-items:center;background:#eef1f8;border-radius:8px;padding:0 6px 0 2px}
+.floatp{font-size:26px;font-weight:900;color:var(--jade);animation:fl 1s forwards;text-align:center;margin:4px 0}@keyframes fl{from{transform:scale(.6);opacity:0}30%{transform:scale(1.2);opacity:1}to{transform:scale(1);opacity:1}}
+.stars{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.sym{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}.sym button{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;transition:.12s}.sym button:hover{border-color:var(--rose);transform:translateY(-2px)}.sym b{display:block;font:700 28px/1.1 "Segoe UI","DejaVu Sans",sans-serif;color:var(--ink)}.sym span{display:block;font-size:13.5px;color:var(--mut);margin-top:3px}
+.ipa{font:700 30px/1.2 "Segoe UI","DejaVu Sans",sans-serif;letter-spacing:.02em;color:var(--ink)}
+.tw{font-size:24px;font-weight:800;line-height:1.35;margin:10px 0}
+.joke{background:#fff8e5;border:1px dashed #e0b84b;border-radius:12px;padding:8px 12px;margin-top:10px;font-weight:700}
+.tabsb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dl{font-weight:800;font-size:12.5px;margin-left:6px}.dl.p{color:#166534}.dl.n{color:#b91c1c}
+@media(max-width:860px){.vs{grid-template-columns:76px 1fr}}
+</style></head><body>
+<noscript><div class="nb">Please turn on JavaScript to use this page.</div></noscript>
+<nav id="nav"><div class="brand" id="brand">The Leak<span>Investigate &middot; Argue &middot; Play</span></div><a data-a="case"><b>1</b>The Leak</a><a data-a="talk"><b>2</b>Debate Deck</a><a data-a="arena"><b>3</b>Language Arena</a><a data-a="logic"><b>4</b>Logic Lab</a><a data-a="sound"><b>5</b>Sound Lab</a><a data-a="bam"><b>6</b>Bamboozle</a><div class="foot"><a href="/">Alexis&rsquo; English Classroom</a><a id="mute" style="cursor:pointer">Sound on</a></div></nav>
+<main class="wrap">
+<div id="home">
+<span class="eyebrow">C1 &middot; Mystery &middot; Discussion &middot; Games</span>
+<h1>The Leak at Halden &amp; Moss</h1>
+<p class="lead" id="hello">A design studio&rsquo;s secret product has just appeared on a tech blog. Investigate, argue, play. Open the files in any order.</p>
+<div class="name"><input id="nm" placeholder="Your name" maxlength="20" autocomplete="off"><button class="btn y" id="nmb">Continue</button></div>
+<div class="hub" id="hub"><button class="tile" data-a="case"><span class="n">1</span><h3>The Leak at Halden &amp; Moss</h3><p>A confidential file reaches the press. Four suspects, eight pieces of evidence, one logical answer.</p><span class="tg">Mystery</span></button><button class="tile" data-a="talk"><span class="n">2</span><h3>Debate Deck</h3><p>Cards to draw and argue about. Opinions, dilemmas, one-minute talks and phrases to upgrade your answers.</p><span class="tg">Speaking</span></button><button class="tile" data-a="arena"><span class="n">3</span><h3>Language Arena</h3><p>Vocabulary, collocations, paraphrase duels, register swaps and sentence repair.</p><span class="tg">Language</span></button><button class="tile" data-a="logic"><span class="n">4</span><h3>Logic Lab</h3><p>Deduction puzzles, spot the flaw in the argument and odd one out with a second question.</p><span class="tg">Reasoning</span></button><button class="tile" data-a="sound"><span class="n">5</span><h3>Sound Lab</h3><p>Word stress, tricky vowels and silent letters, and reading IPA.</p><span class="tg">Phonics</span></button><button class="tile" data-a="bam"><span class="n">6</span><h3>Bamboozle</h3><p>Twenty tiles, three players. Irene, Isaac and Alexis fight it out with steals, swaps and bombs.</p><span class="tg">Game</span></button></div>
+</div>
+</div>
+<div id="stage"><div class="row" style="margin:0 0 14px"><button class="btn o sm" id="bk">&larr; All files (Esc)</button></div><div id="sb"></div></div>
+</main>
+<button class="tdot" id="td" title="Teacher panel (T)">T</button>
+<div id="tp"></div>
+<script>
+/* ---------- pixel sprites (original characters) ---------- */
+function spr(o,px,portrait){o=o||{};const r=[];const R=(x,y,w,h,c)=>r.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>');
+ const sk=o.sk||'#f1c7a0',hr=o.hair||'#2b1b12',tp=o.top||'#3b6cf6',bt=o.bot||'#334155',sh=o.shoe||'#1f2937';
+ if(!portrait)R(3,23.3,10,.7,'rgba(0,0,0,.18)');
+ R(5,17,3,5,bt);R(8,17,3,5,bt);R(5,22,3,2,sh);R(8,22,3,2,sh);
+ if(o.pack)R(2,11,2,5,o.pack);
+ R(4,10,8,7,tp);R(3,10,1,6,tp);R(12,10,1,6,tp);R(3,16,1,1,sk);R(12,16,1,1,sk);
+ if(o.coat){R(4,10,8,10,'#f8fafc');R(7,10,2,10,'#e2e8f0');R(3,10,1,8,'#f8fafc');R(12,10,1,8,'#f8fafc');R(3,18,1,1,sk);R(12,18,1,1,sk)}
+ if(o.overall){R(5,12,6,6,o.overall);R(5,10,1,2,o.overall);R(10,10,1,2,o.overall);R(6,13,4,2,'rgba(0,0,0,.15)')}
+ if(o.blazer){R(4,10,8,7,o.blazer);R(7,10,2,5,'#f8fafc');R(3,10,1,6,o.blazer);R(12,10,1,6,o.blazer)}
+ R(7,9,2,1,sk);R(5,3,6,6,sk);R(4,5,1,2,sk);R(11,5,1,2,sk);
+ const hs=o.hs||'short';
+ if(o.hood){R(4,2,8,8,tp);R(5,4,6,4,'#1f2937');R(7,9,2,1,tp)}
+ else{
+  if(hs==='short'){R(5,2,6,2,hr);R(4,3,1,2,hr);R(11,3,1,2,hr)}
+  if(hs==='long'){R(5,2,6,2,hr);R(4,3,1,10,hr);R(11,3,1,10,hr)}
+  if(hs==='bun'){R(5,2,6,2,hr);R(4,3,1,3,hr);R(11,3,1,3,hr);R(7,0,2,2,hr)}
+  if(hs==='curly'){R(4,1,8,3,hr);R(3,3,1,4,hr);R(12,3,1,4,hr);R(4,4,1,2,hr);R(11,4,1,2,hr)}
+  if(hs==='pony'){R(5,2,6,2,hr);R(4,3,1,3,hr);R(11,3,1,3,hr);R(12,4,2,6,hr)}
+  if(hs==='cap'){R(5,3,6,1,hr);R(4,1,8,3,o.cap||'#dc2626');R(3,4,10,1,'rgba(0,0,0,.28)')}
+  if(hs==='bald'){R(5,3,6,1,hr)}
+  if(hs==='grey'){R(5,2,6,2,'#b8bec9');R(4,3,1,3,'#b8bec9');R(11,3,1,3,'#b8bec9')}
+  R(6,6,1,1,'#111');R(9,6,1,1,'#111');
+  const m=o.mood||'n',mc='#b4533f';
+  if(m==='smile'){R(6,7,1,1,mc);R(7,8,2,1,mc);R(9,7,1,1,mc)}
+  else if(m==='sad'){R(7,7,2,1,mc);R(6,8,1,1,mc);R(9,8,1,1,mc)}
+  else if(m==='angry'){R(6,5,2,1,hr);R(9,5,2,1,hr);R(7,8,2,1,mc)}
+  else R(7,8,2,1,mc);
+  if(o.stache)R(6,7,4,1,hr);
+  if(o.glasses){r.push('<rect x="5.4" y="5.4" width="2.6" height="2.4" fill="rgba(190,225,255,.55)" stroke="#111" stroke-width=".45"/><rect x="8.4" y="5.4" width="2.6" height="2.4" fill="rgba(190,225,255,.55)" stroke="#111" stroke-width=".45"/>')}
+ }
+ if(o.tie){R(7,10,2,1,o.tie);R(7.5,11,1,4,o.tie)}
+ if(o.lan){R(7,10,1,3,o.lan);R(6.5,13,2,1.5,'#fff')}
+ if(o.cam){R(5,10,1,3,'#111');R(10,12,4,3,'#111');R(11,12.5,2,2,'#64748b')}
+ if(o.whistle){R(7,10,1,2,'#cbd5e1');R(7,12,2,1,'#fbbf24')}
+ if(o.tote){R(12,12,3,5,'#e5e7eb');R(12,11,1,1,'#9ca3af');R(14,11,1,1,'#9ca3af');R(13,12,1,4,'#dc2626')}
+ if(o.towel){R(3,9,10,1.5,'#38bdf8')}
+ if(o.badge){R(9,11,2,2,'#f5b82e')}
+ if(o.stars)R(5,23,1,1,'#f5b82e');
+ return '<svg class="spr" viewBox="'+(portrait?'1.5 0.5 13 14':'0 0 16 24')+'" width="'+px+'" height="'+(portrait?px*14/13:px*1.5)+'" shape-rendering="crispEdges" role="img" aria-label="'+esc(o.n||'character')+'">'+r.join('')+'</svg>'}
+const CH={
+ priya:{n:'Priya Nair',sk:'#c68e5c',hair:'#1b1210',hs:'long',top:'#0d9488',bot:'#334155',glasses:1,mood:'sad',lan:'#e11d74',shoe:'#fbcfe8'},
+ nora:{n:'Nora Bell',sk:'#f1c7a0',hair:'#6b3f1d',hs:'bun',top:'#9ca3af',bot:'#1e293b',mood:'n',tote:1,shoe:'#f8fafc',stars:1},
+ leo:{n:'Leo Marsh',sk:'#e7b88c',hair:'#3a2a1a',hs:'cap',cap:'#dc2626',top:'#dc2626',bot:'#1e293b',mood:'angry',pack:'#1e3a8a'},
+ eli:{n:'Eli Santos',sk:'#b97d4e',hair:'#0f0f0f',hs:'short',top:'#6b7280',bot:'#0ea5e9',towel:1,mood:'smile',shoe:'#e5e7eb'},
+ theo:{n:'Theo Park',sk:'#f0c9a0',hair:'#111827',hs:'curly',top:'#f59e0b',bot:'#374151',cam:1,glasses:1,mood:'smile'},
+ dalton:{n:'Mr. Dalton',sk:'#d8a275',hair:'#111',hs:'grey',stache:1,top:'#475569',overall:'#64748b',bot:'#334155',mood:'n',shoe:'#78350f'},
+ okafor:{n:'Mr. Okafor',sk:'#8a5a38',hair:'#111',hs:'short',coat:1,glasses:1,top:'#ffffff',bot:'#374151',mood:'sad',lan:'#0d9488'},
+ reyes:{n:'Ms. Reyes',sk:'#e0ae84',hair:'#2b1b12',hs:'long',blazer:'#7c3aed',top:'#7c3aed',bot:'#1f2937',mood:'n',badge:1},
+ brandt:{n:'Coach Brandt',sk:'#e7b88c',hair:'#6b4423',hs:'short',top:'#16a34a',bot:'#111827',whistle:1,stache:1,mood:'smile'},
+ cho:{n:'Ms. Cho',sk:'#f1c7a0',hair:'#0b0b0b',hs:'pony',top:'#ec4899',bot:'#374151',mood:'smile',lan:'#f5b82e'},
+ hood:{n:'Hooded figure',hood:1,top:'#9ca3af',bot:'#1e293b',tote:1,shoe:'#f8fafc',stars:1},
+ annabelle:{n:'Annabelle',sk:'#f1c7a0',hair:'#1b1210',hs:'long',top:'#0d9488',bot:'#334155',glasses:1,mood:'smile',lan:'#f5b82e',shoe:'#f8fafc'},
+ isabelle:{n:'Isabelle',sk:'#f1c7a0',hair:'#3a2418',hs:'pony',top:'#fbbf24',bot:'#ec4899',mood:'smile',shoe:'#fda4af'},
+ mom:{n:'Mom',sk:'#e7b88c',hair:'#2b1b12',hs:'bun',top:'#a78bfa',bot:'#475569',mood:'n',shoe:'#1f2937'},
+ ken:{n:'Uncle Ken',sk:'#d8a275',hair:'#111',hs:'short',stache:1,top:'#2563eb',bot:'#374151',mood:'smile',shoe:'#78350f'},
+ lam:{n:'Mr. Lam',sk:'#e7b88c',hair:'#111',hs:'grey',glasses:1,top:'#16a34a',bot:'#334155',mood:'n',shoe:'#1f2937'},
+ mia:{n:'Cousin Mia',sk:'#f1c7a0',hair:'#5b2a86',hs:'long',top:'#9333ea',bot:'#1e293b',mood:'n',shoe:'#f8fafc'},
+ parent:{n:'Parent',sk:'#e7b88c',hair:'#3a2a1a',hs:'short',top:'#b45309',bot:'#374151',mood:'angry'},
+ exhibitor:{n:'Exhibitor',sk:'#f1c7a0',hair:'#111',hs:'short',top:'#f8fafc',bot:'#334155',glasses:1,mood:'sad'},
+ kid:{n:'Child',sk:'#f1c7a0',hair:'#6b3f1d',hs:'pony',top:'#f472b6',bot:'#3b82f6',mood:'sad'},
+ judge:{n:'Judge',sk:'#c68e5c',hair:'#999',hs:'grey',blazer:'#1f2937',top:'#1f2937',bot:'#111827',glasses:1,mood:'angry'},
+ reporter:{n:'Reporter',sk:'#e0ae84',hair:'#0b0b0b',hs:'short',top:'#0ea5e9',bot:'#1f2937',cam:1,mood:'smile'}
+};
+const face=(k,px)=>'<span class="port'+(px&&px<60?' sm':'')+'">'+spr(CH[k],px||84,true)+'</span>';
+let _cr=1;const crowdSpr=()=>{const sk=['#f1c7a0','#c68e5c','#8a5a38','#e7b88c'],tp=['#3b6cf6','#dc2626','#16a34a','#f59e0b','#7c3aed','#0ea5e9','#ec4899'],hr=['#111','#3a2a1a','#6b3f1d','#1b1210'],hs=['short','long','curly','bun'];
+ return spr({sk:pick(sk),top:pick(tp),hair:pick(hr),hs:pick(hs),bot:'#334155'},15)};
+
+
+/* ---------- icons ---------- */
+function ico(n,px){px=px||28;const P={
+ envelope:'<rect x="3" y="6" width="18" height="13" rx="2" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#92400e" stroke-width="1.5"/>',
+ drawer:'<rect x="3" y="5" width="18" height="14" rx="2" fill="#d6c3a1" stroke="#78350f" stroke-width="1.5"/><rect x="9" y="11" width="6" height="2.5" rx="1" fill="#a855f7"/><path d="M5 8h14" stroke="#78350f"/>',
+ camera:'<rect x="4" y="3" width="16" height="18" rx="3" fill="#475569"/><circle cx="12" cy="10" r="4" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/><circle cx="12" cy="10" r="1.5" fill="#38bdf8"/><circle cx="12" cy="17" r="1.3" fill="#fbbf24"/>',
+ cake:'<rect x="4" y="12" width="16" height="8" rx="1.5" fill="#f9a8d4" stroke="#9d174d" stroke-width="1.3"/><rect x="4" y="12" width="16" height="3" fill="#fff"/><rect x="11" y="6" width="2" height="6" fill="#fbbf24"/><circle cx="12" cy="5" r="1.4" fill="#ef4444"/>',
+ phone:'<rect x="6" y="2" width="12" height="20" rx="3" fill="#1f2937"/><rect x="8" y="5" width="8" height="12" rx="1" fill="#7dd3fc"/><circle cx="12" cy="9" r="2" fill="#fde68a"/><path d="M9.5 15c1-2 4-2 5 0" fill="#e11d74"/>',
+ towel:'<rect x="5" y="3" width="14" height="18" rx="2" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.3"/><rect x="5" y="8" width="14" height="2.5" fill="#38bdf8"/><rect x="5" y="14" width="14" height="2.5" fill="#38bdf8"/>',
+ ticket:'<path d="M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4z" fill="#fca5a5" stroke="#991b1b" stroke-width="1.4"/><path d="M14 7v10" stroke="#991b1b" stroke-dasharray="2 2"/>',
+ magnifier:'<circle cx="10" cy="10" r="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/><path d="M15 15l6 6" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/>',
+ heart:'<path d="M12 21s-8-5.5-8-11a4.5 4.5 0 018-2.7A4.5 4.5 0 0120 10c0 5.5-8 11-8 11z" fill="#ef4444"/>',
+ heartx:'<path d="M12 21s-8-5.5-8-11a4.5 4.5 0 018-2.7A4.5 4.5 0 0120 10c0 5.5-8 11-8 11z" fill="#e5e7eb" stroke="#9ca3af"/>',
+ shield:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.3"/><path d="M8 12l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>',
+ flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3" fill="#99f6e4" stroke="#0f766e" stroke-width="1.5"/><path d="M7.5 15h9" stroke="#0f766e"/>',
+ people:'<circle cx="7" cy="8" r="3" fill="#f59e0b"/><circle cx="17" cy="8" r="3" fill="#ec4899"/><circle cx="12" cy="10" r="3.4" fill="#3b82f6"/><path d="M2 20c0-3 2-5 5-5M22 20c0-3-2-5-5-5M6.5 21c0-4 2.5-6 5.5-6s5.5 2 5.5 6" fill="#3b82f6"/>',
+ flame:'<path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-4 2-7 2 1 3 2 4-5z" fill="#f97316"/><path d="M12 12c1 2 3 3 3 5a3 3 0 01-6 0c0-2 2-2 3-5z" fill="#fde047"/>',
+ star:'<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fbbf24" stroke="#b45309" stroke-width="1"/>',
+ starx:'<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>',
+ clock:'<circle cx="12" cy="12" r="9" fill="#fff" stroke="#334155" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="#334155" stroke-width="2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 11c.7.6 1 1.3 1 2h5c0-.7.3-1.4 1-2A6 6 0 0012 3z" fill="#fde047" stroke="#a16207" stroke-width="1.4"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3" fill="#475569"/><path d="M5 11a7 7 0 0014 0M12 18v4" fill="none" stroke="#475569" stroke-width="2"/>',
+ flag:'<path d="M5 3v18" stroke="#334155" stroke-width="2"/><path d="M5 4h13l-3 4 3 4H5z" fill="#ef4444"/>',
+ speaker:'<path d="M4 9v6h4l5 4V5L8 9z" fill="#3b82f6"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11" fill="none" stroke="#3b82f6" stroke-width="2"/>'};
+ return '<svg class="ico" viewBox="0 0 24 24" width="'+px+'" height="'+px+'" role="img" aria-label="'+n+'">'+(P[n]||'')+'</svg>'}
+
+/* ===== THE LEAK AT HALDEN & MOSS ===== */
+const SUSP={priya:{n:'Priya Nair',r:'Product lead',sp:'reyes'},marcus:{n:'Marcus Cole',r:'Senior engineer',sp:'okafor'},tessa:{n:'Tessa Wu',r:'Marketing manager',sp:'cho'},dan:{n:'Dan Kovac',r:'Freelance designer',sp:'brandt'}};
+const SK=Object.keys(SUSP);
+const SAYS={
+ priya:['I was on a call with our supplier. Check the phone log.','I opened the file first, at nine. That is my job.'],
+ marcus:['I went out for lunch at one o\u2019clock.','I only got back at about quarter past two, after the leak.'],
+ tessa:['I printed handouts for my stand-up.','Then I went straight into the meeting room.'],
+ dan:['I was in the client meeting all afternoon.','My laptop stayed on my desk. I forgot to lock it. Sorry.']};
+const EVD={
+ E1:{ic:'magnifier',t:'The leaked photo',x:'Taken at 13:58 on a phone. It shows a monitor, not a printout. The title bar reads: Viewing as D. Kovac.',rd:'Irene'},
+ E2:{ic:'camera',t:'Meeting-room recording',x:'Dan is on a client video call from 13:30 to 14:15. Camera on. He never leaves the room.',rd:'Isaac'},
+ E3:{ic:'phone',t:'Desk phone log',x:'Priya\u2019s office phone: call with a supplier, 13:45 to 14:10.',rd:'Irene'},
+ E4:{ic:'clock',t:'Printer log and calendar',x:'Tessa printed four copies at 13:52. Her stand-up ran 13:55 to 14:20. Six people attended.',rd:'Isaac'},
+ E5:{ic:'shield',t:'Side-door badge log',x:'Marcus Cole badged in through the side door at 13:50.',rd:'Irene'},
+ E6:{ic:'ticket',t:'Caf\u00e9 receipt',x:'Caf\u00e9 Lune, 13:12, one sandwich. Marcus\u2019s card. The caf\u00e9 is eight minutes\u2019 walk away.',rd:'Isaac'},
+ E7:{ic:'envelope',t:'Draft email',x:'Found on the shared tablet, saved under Marcus\u2019s login: \u201cHappy to talk. I know the Tern better than anyone.\u201d To a recruiter at Ardent Labs, a rival.',rd:'Irene'},
+ E8:{ic:'drawer',t:'IT report',x:'Dan\u2019s laptop was left unlocked at 13:30. The auto-lock is switched off. His desk is two metres from Marcus\u2019s.',rd:'Isaac'}};
+const EVK=Object.keys(EVD);
+const CH1=[
+{t:'The leak',who:['priya'],story:['Thursday, 14:20. The tech blog TechTonic publishes page 3 of a secret document: the specs for Halden & Moss\u2019s new headphones, the Tern.','Priya Nair, the product lead, is furious. Only four people could open the file. You are the investigators.'],ev:['E1'],
+ q:{p:'The leak is a photo of a screen. What does this mean for the printer log?',o:['The printer is probably not the source of the leak.','The printer log proves who the leaker is.','Photos of screens cannot be traced at all.','Only the person who printed it could have photographed it.'],ex:'The leaker photographed a monitor, so a paper copy was not needed. Printing is a distraction. The title bar, however, is a real clue.'}},
+{t:'Four statements',who:SK,talk:1,story:['Each suspect gives a short statement. Tap each one and listen.'],
+ q:{p:'Which sentence reports Marcus\u2019s statement accurately?',o:['Marcus claimed that he had been out for lunch until quarter past two.','Marcus claimed that he is out for lunch until quarter past two.','Marcus claimed he would be out for lunch since quarter past two.','Marcus claimed that he went to out for lunch until quarter past two.'],ex:'Reported speech backshifts the tense: he went out, so he had been out. Claim that + clause.'}},
+{t:'Evidence locker',who:['dan'],locker:1,story:['Eight items. Open them in any order. Take turns reading each one aloud, then tell your partner what it proves, in your own words.'],
+ q:{p:'Which item directly contradicts what a suspect said?',o:['The badge log, against Marcus\u2019s statement.','The phone log, against Priya\u2019s statement.','The recording, against Dan\u2019s statement.','The printer log, against Tessa\u2019s statement.'],ex:'Marcus said he was out until 14:15, but he badged in at 13:50. The other three logs support what those people said.'}},
+{t:'Alibi board',who:SK,board:1,story:['Decide who could have been at Dan\u2019s desk at 13:58. For each person choose one status.']},
+{t:'The accusation',who:['marcus'],acc:1,story:['Name the leaker, choose two pieces of evidence that prove it, and explain the motive.']}];
+const BSTAT=['Alibi confirmed','No alibi','Alibi broken by evidence'];
+const BKEY={priya:0,tessa:0,dan:0,marcus:2};
+const BWHY={priya:'Priya was on a supplier call from 13:45 to 14:10 (phone log).',tessa:'Tessa left the printer at 13:52 and sat in a stand-up with six people from 13:55 (calendar).',dan:'Dan was on camera in the client meeting from 13:30 to 14:15 (recording).',marcus:'Marcus said he returned at 14:15, but the badge log shows 13:50. His alibi is broken.'};
+const MOT1=[{t:'He wanted to impress a rival company that might hire him.',ok:1},{t:'He wanted to get Priya into trouble with the CEO.'},{t:'He believed the public had a right to know about the Tern.'}];
+const WHY1={priya:'Priya was on a phone call at 13:58, confirmed by the log. She also opened the file first, but that only shows access.',tessa:'Tessa printed handouts, but the photo shows a screen. She was in a stand-up at 13:58.',dan:'Dan\u2019s account was used, but Dan was on camera in a meeting. Somebody else used his unlocked laptop.'};
+const SOLVED1='Marcus Cole. The photo shows Dan\u2019s account (E1), but Dan was on camera in a meeting (E2), so someone else used his unlocked laptop (E8). Priya and Tessa both have alibis (E3, E4). Marcus said he was out until 14:15, yet he badged in at 13:50 (E5). The draft email gives him a motive (E7): a job at a rival firm.';
+const EPI1='Priya confronted Marcus with the badge log. He said nothing for a long minute. The blog took the page down that evening, but the damage was done. Marcus had hoped the leak would be blamed on a freelancer who could not defend himself.';
+const LANGQ1=[
+['There is a glaring ___ between his statement and the badge log.',['discrepancy','discretion','discrimination','disruption'],'A discrepancy is a difference between two things that should match.'],
+['The recording ___ Dan\u2019s story: he never left the room.',['corroborates','collaborates','contradicts','celebrates'],'To corroborate is to give extra evidence that supports something.'],
+['His alibi did not stand up to close ___.',['scrutiny','scrutinise','scrutinising','scrutinised'],'Scrutiny is a noun: careful examination. Close scrutiny is a collocation.'],
+['It is ___ that someone borrowed Dan\u2019s session, since the laptop was unlocked.',['plausible','plausibly','plausibility','plausive'],'After \u201cIt is\u201d we need an adjective. Plausible means likely to be true.'],
+['The evidence is ___: it suggests guilt without proving it.',['circumstantial','conclusive','tangible','unanimous'],'Circumstantial evidence points to something but does not prove it.'],
+['Marcus tried to ___ suspicion onto Dan.',['deflect','reflect','neglect','defect'],'To deflect is to turn something away from yourself.'],
+['He had a strong ___: a job offer from a rival firm.',['motive','motion','motor','emotion'],'A motive is a reason for doing something, especially a wrong thing.'],
+['Nobody could ___ him of the leak without proof.',['accuse','blame','charge','condemn'],'We accuse someone of something. Blame is followed by for; charge by with.']];
+/* ===== DEBATE DECK ===== */
+const DECK=[
+['Tech and trust','Is privacy already dead? Argue your side.'],
+['Tech and trust','Should companies be allowed to read their employees\u2019 work emails?'],
+['Tech and trust','Would you give up your phone for a month for a large sum of money? What would you miss most?'],
+['Tech and trust','Is it ever right to share a secret you were told in confidence?'],
+['Tech and trust','Social media has made people more informed. Discuss.'],
+['Tech and trust','Should AI be allowed to make hiring decisions?'],
+['Tech and trust','Does anonymity online bring out the best or the worst in people?'],
+['Tech and trust','Is there too much information in the world today?'],
+['Work and loyalty','Whistleblowing: heroism or betrayal? When does it become right?'],
+['Work and loyalty','Is loyalty to a company a virtue or a trap?'],
+['Work and loyalty','You discover your boss is cutting corners on safety. What are your options?'],
+['Work and loyalty','Should salaries be made public inside a company?'],
+['Work and loyalty','Is it fair to judge a person by their worst professional mistake?'],
+['Work and loyalty','Would you take a better-paid job that bored you?'],
+['Work and loyalty','Do freelancers get a fair deal, or the shortest straw?'],
+['Work and loyalty','Is competition within a team healthy or harmful?'],
+['Evidence and truth','How much evidence would you need before you accused a friend of lying?'],
+['Evidence and truth','Is it better to let a guilty person go free than to punish an innocent one?'],
+['Evidence and truth','Can we ever be sure what really happened in the past?'],
+['Evidence and truth','Why do rumours spread faster than corrections?'],
+['Evidence and truth','Are first impressions reliable? Give an example from your own life.'],
+['Evidence and truth','Should journalists always protect their sources?'],
+['Society and change','Is progress always for the better? Name a counter-example.'],
+['Society and change','Will remote work change cities for good?'],
+['Society and change','What invention of the last twenty years has changed daily life most?'],
+['Society and change','Should people be paid for caring for relatives?'],
+['Society and change','Is nostalgia a comfort or an obstacle?'],
+['Society and change','Do big cities make people lonelier, or less lonely?'],
+['Society and change','Should everyone learn to code?'],
+['Society and change','Is it still worth going to university?'],
+['What would you do?','You find a wallet with a lot of cash and no ID. Walk us through your decision.'],
+['What would you do?','A friend asks you to lie to protect them. What do you say?'],
+['What would you do?','You could read one person\u2019s mind for a day. Whose, and why?'],
+['What would you do?','You are offered a promotion that means moving abroad alone. Decide, and justify it.'],
+['What would you do?','You spot a mistake in a colleague\u2019s work that will make them look bad. Tell them or tell the boss?'],
+['What would you do?','You can change one law tomorrow. Which, and what is the catch?'],
+['What would you do?','Your closest friend asks for an honest opinion of their business idea. You think it will fail.'],
+['What would you do?','You are the only witness to something minor but illegal. Do you speak up?'],
+['One-minute talk','Talk for one minute: the most useful thing you have ever lost.'],
+['One-minute talk','Talk for one minute: a rule you would break and a rule you would never break.'],
+['One-minute talk','Talk for one minute: describe your city to someone who has never left home.'],
+['One-minute talk','Talk for one minute: the best piece of advice you ignored.'],
+['One-minute talk','Talk for one minute: why people should (or should not) keep a diary.'],
+['One-minute talk','Talk for one minute: an object that tells a story about you.'],
+['One-minute talk','Talk for one minute: a time you changed your mind about something important.'],
+['One-minute talk','Talk for one minute: the pros and cons of being well known.']];
+const UPG=[['Granted, ... but ...','Granted, it saves time, but it costs trust.'],['That said, ...','That said, there are exceptions.'],['To a certain extent, ...','To a certain extent, I agree.'],['I\u2019d argue that ...','I\u2019d argue that responsibility lies with the company.'],['What strikes me is ...','What strikes me is how quickly people forget.'],['It could be said that ...','It could be said that secrecy protects creativity.'],['Admittedly, ...','Admittedly, I have no hard evidence.'],['On balance, ...','On balance, I would stay silent.'],['The flip side is ...','The flip side is that nobody feels safe.'],['I\u2019d take issue with ...','I\u2019d take issue with the word \u201calways\u201d.'],['It boils down to ...','It boils down to who you trust.'],['Far from being ..., it is ...','Far from being harmless, it is deeply unfair.']];
+const FOLLOW=['Isaac, do you agree? Give one reason.','Irene, do you agree? Give one reason.','Alexis asks: can you give an example from real life?','Alexis asks: what is the strongest argument against your view?','Partner: summarise what you just heard in one sentence.','Partner: ask one follow-up question.','Switch sides: argue the opposite for 30 seconds.'];
+/* ===== LANGUAGE ARENA ===== */
+const FORGE=[
+['The minister\u2019s explanation did not ___ with the facts.',['tally','tie','tune','tackle'],'To tally with is to match or agree with.'],
+['She has a real ___ for spotting mistakes that others overlook.',['knack','knot','knock','kink'],'A knack is a special skill or talent.'],
+['After the data breach the company came under heavy ___.',['scrutiny','scrutinise','scrutinising','scrutinised'],'Scrutiny is the noun: close, critical examination.'],
+['His rise to the top was ___: three promotions in two years.',['meteoric','meteorological','metaphoric','metallic'],'A meteoric rise is extremely fast, like a meteor.'],
+['He was ___ to admit that he had made a mistake.',['reluctant','reluctance','resilient','relevant'],'Be reluctant to + verb: not wanting to do something.'],
+['The two reports are ___: one says profits rose, the other says they fell.',['contradictory','complementary','comparable','compulsory'],'Contradictory means that the two cannot both be true.'],
+['The new law has serious ___ for small businesses.',['implications','imitations','indications','inflictions'],'Implications are the possible effects or consequences.'],
+['We need to ___ the figures before the report goes out.',['verify','vindicate','verbalise','ventilate'],'To verify is to check that something is true or correct.'],
+['It was an ___ decision: whatever she chose, someone would be upset.',['unenviable','unreliable','unavoidable','unbearable'],'An unenviable task is one nobody would want.'],
+['The journalist refused to ___ the name of her source.',['disclose','dispose','displace','discard'],'To disclose is to make secret information known.'],
+['She answered so ___ that nobody knew whether she agreed.',['ambiguously','ambitiously','ambulantly','anonymously'],'Ambiguously: in a way that can be understood in more than one way.'],
+['The scandal ___ the company\u2019s reputation for years.',['tarnished','tapered','tarried','tangled'],'To tarnish is to damage something\u2019s good name.'],
+['There is no ___ evidence that the treatment works.',['conclusive','conclude','concluding','conclusion'],'Conclusive evidence leaves no room for doubt.'],
+['They reached a ___ after weeks of difficult talks.',['compromise','comprehension','comprise','compromising'],'To reach a compromise: both sides give something up.'],
+['His apology was ___: he did not mean a word of it.',['insincere','insecure','insensitive','insignificant'],'Insincere: not meaning what you say.'],
+['The results were broadly ___ with our expectations.',['in line','in time','in touch','in case'],'In line with: similar to, or agreeing with.']];
+const COLL=[
+['to ___ a conclusion',['draw','make','take','do'],'We draw a conclusion.'],
+['to ___ a low profile',['keep','hold','make','put'],'Keep a low profile: avoid attention.'],
+['to shift the ___',['blame','guilt','fault line','charge'],'To shift the blame onto someone is to make them seem responsible.'],
+['to go to great ___',['lengths','length','heights','extents'],'Go to great lengths: make a very big effort.'],
+['beyond reasonable ___',['doubt','proof','argument','reason'],'Beyond reasonable doubt: the legal standard of proof.'],
+['to turn a blind ___ to something',['eye','look','sight','gaze'],'Turn a blind eye: deliberately ignore.'],
+['to bear a strong ___ to someone',['resemblance','semblance','resentment','assembly'],'Bear a resemblance to: look like.'],
+['a conflict of ___',['interest','interests','intention','inquiry'],'Conflict of interest: your personal gain clashes with your duty.'],
+['to hold someone ___ for something',['accountable','answering','blameful','charged'],'Hold someone accountable: make them responsible.'],
+['to give someone the benefit of the ___',['doubt','trust','chance','truth'],'Benefit of the doubt: assume innocence without proof.']];
+const PARA=[
+['The decision was a foregone conclusion.',['The result was obvious before it was announced.','The decision was made in a great hurry by the board.','The decision was certain to cause public anger.','Nobody could decide the final outcome.']],
+['She bent over backwards to help us.',['She did far more than anyone could expect.','She fell over while she was trying to help us.','She helped us very reluctantly in the end.','She helped us only when somebody asked her.']],
+['He was caught red-handed.',['He was caught in the very act of doing it.','He had hurt both of his hands badly.','He was angry about the accusation.','He was caught after a long chase through town.']],
+['The plan fell through.',['The plan did not go ahead as arranged.','The plan changed completely at the last minute.','The plan was approved by everybody.','The plan was kept secret from the press.']],
+['I take your point, but I\u2019m not convinced.',['I see your argument, but I still disagree.','I accept your argument completely and without reservation.','I did not hear what you said to me.','I am too tired to discuss it tonight.']],
+['It is a double-edged sword.',['It has both advantages and disadvantages for people.','It is very dangerous for everyone who uses it.','It is extremely useful in most situations.','It is often misunderstood by the public.']],
+['The report glosses over the main issue.',['The report treats the main issue too lightly.','The report explains the issue in great detail.','The report makes the issue sound a lot worse.','The report ignores every other issue.']],
+['He is hardly a stranger to controversy.',['He has been involved in controversy before.','He avoids all controversy whenever he can.','Nobody has ever heard of him.','The press dislikes everything he does.']],
+['Few would argue otherwise.',['Most people would agree.','Few people agree.','Nobody wants to argue.','People are arguing already.']],
+['She is anything but shy.',['She is not shy at all.','She is slightly shy, but she hides it.','She is shy on some occasions only.','She is shy only with strangers.']]];
+const REG=[
+['We need to find out what went wrong.',['We need to establish what went wrong.','We need to work out what\u2019s gone wrong here.','We need to dig around and see what happened.','We need to check out what went wrong.']],
+['The boss turned down our offer.',['The director declined our offer.','The director said no way to our offer.','The director blew off our offer completely.','The director shut our offer straight down.']],
+['We\u2019ll look into it.',['We will investigate the matter.','We will take a quick peek at it.','We will sort it out for you.','We will have a poke around later.']],
+['There\u2019s loads of evidence.',['There is substantial evidence.','There is a heap of evidence, honestly.','There is tons of evidence about it.','There\u2019s plenty of stuff to show.']],
+['He got a pay rise.',['He received a salary increase.','He got a much bigger cheque.','He scored a lot more money.','He was given some extra cash.']],
+['She let the cat out of the bag.',['She disclosed the secret inadvertently.','She spilled the beans.','She blabbed.','She gave the whole game away.']],
+['Sorry to bother you.',['I apologise for the inconvenience.','Sorry for all the hassle, mate.','Soz to trouble you.','My bad for the interruption.']],
+['To cut a long story short, we lost.',['In summary, we were unsuccessful.','Long story short, we lost.','Basically, it all went badly wrong.','To sum it up quickly, we flopped.']]];
+const FIXS=[
+['If I had known about the leak, I would have warned her.','If I would have known about the leak, I would have warned her.','If I knew about the leak, I would have warned her.','If I have known about the leak, I would warn her.','Third conditional: if + past perfect, would have + past participle.'],
+['Not only did she find the file, but she also deleted it.','Not only she found the file, but she also deleted it.','Not only she did find the file, but also she deleted it.','Not only did she found the file, but she also deleted it.','After a negative adverbial at the start we invert: did she find.'],
+['Neither of the two suspects has an alibi.','Neither of the two suspects have a alibi.','Neither of the two suspects have an alibis.','Neither from the two suspects has an alibi.','Neither of + plural noun usually takes a singular verb in formal English; alibi takes an.'],
+['The evidence, which is mostly circumstantial, was rejected.','The evidence, that is mostly circumstantial, was rejected.','The evidence which, is mostly circumstantial was rejected.','The evidence who is mostly circumstantial was rejected.','Non-defining clauses use which, never that, and need commas.'],
+['She insisted on being told the truth.','She insisted to be told the truth.','She insisted on be told the truth.','She insisted that being told the truth.','Insist on + -ing.'],
+['He is said to have left the country.','He is said to leave the country yesterday.','He says to have left the country.','It is said him to have left the country.','Passive reporting structure: is said to have + past participle.'],
+['Had I seen the email, I would have replied.','Had I saw the email, I would have replied.','If had I seen the email, I would have replied.','Have I seen the email, I would have replied.','Inverted third conditional: Had + subject + past participle.'],
+['The number of leaks has risen sharply.','The number of leaks have risen sharply.','A number of leaks has risen sharply.','The numbers of leak has risen sharply.','The number of + plural takes a singular verb. A number of takes a plural verb.']];
+/* ===== LOGIC LAB ===== */
+const PUZ1=[
+{t:'The access list',p:['Everybody who opened the file today has completed security training.','Sam has not completed security training.'],q:'What must be true?',o:['Sam did not open the file today.','Sam opened the file without permission.','Nobody else opened the file today.','Sam will complete the training soon.'],ex:'If opening the file always requires training, then a person without training cannot have opened it.'},
+{t:'Only three keys',p:['Only Ana, Ben and Cai can enter the archive.','Ana is abroad. Ben was on camera in the canteen all afternoon.','Someone entered the archive at 3 pm.'],q:'Who entered?',o:['Cai','Ana','Ben','Nobody can tell'],ex:'Ana and Ben are ruled out, so only Cai remains. (This assumes that no one else can enter.)'},
+{t:'One liar',p:['Exactly one of the three people below is lying.','Alex says: \u201cBen took it.\u201d','Ben says: \u201cI did not.\u201d','Chris says: \u201cAlex is lying.\u201d'],q:'Who is lying?',o:['Alex','Ben','Chris','It is impossible to decide'],ex:'If Alex told the truth, Ben would be lying and so would Chris, which is two liars. So Alex is the one liar. Ben and Chris are telling the truth.'},
+{t:'A safe conclusion',p:['Every leaker had access to the file.','Priya had access to the file.'],q:'Which conclusion is safe?',o:['We cannot conclude that Priya is the leaker.','Priya must be the leaker, then.','Priya is probably completely innocent.','Only Priya had access to the file.'],ex:'All leakers had access, but not everyone with access is a leaker. Do not reverse a one-way rule.'},
+{t:'The fast clock',p:['The door log clock runs five minutes fast.','The log says Marcus badged in at 13:55.','The photo of the screen was taken at 13:58 (phone time, correct).'],q:'Was Marcus in the building when the photo was taken?',o:['Yes: he entered at 13:50 real time.','No: he entered after 13:58, real time.','Impossible to say.','Only if the phone clock was also fast.'],ex:'Subtract five minutes: 13:50 real time. That is eight minutes before the photo.'},
+{t:'No camera',p:['There is no CCTV in the stairwell.','A suspect says she was in the stairwell at 14:00.'],q:'What does the missing footage show?',o:['Nothing either way: it neither confirms nor refutes her story.','That she is lying about where she was.','That she is telling the truth about it.','That the stairwell was empty at that time.'],ex:'Absence of evidence is not evidence of absence. We need another source.'}];
+const FLAW=[
+['\u201cOur intern made a spelling mistake, so nothing the intern team writes can be trusted.\u201d','Hasty generalisation',['Ad hominem','False dilemma','Slippery slope']],
+['\u201cYou either support this policy or you want the company to fail.\u201d','False dilemma',['Circular reasoning','Appeal to authority','Hasty generalisation']],
+['\u201cHe is a liar, so his report on the leak must be wrong.\u201d','Ad hominem',['Slippery slope','Circular reasoning','False dilemma']],
+['\u201cThe file is secure because the system says it is secure.\u201d','Circular reasoning',['Ad hominem','Hasty generalisation','Slippery slope']],
+['\u201cIf we accept one late report, soon nobody will meet any deadline.\u201d','Slippery slope',['False dilemma','Appeal to authority','Ad hominem']],
+['\u201cLeaks rose after the office went open-plan, so open-plan caused the leaks.\u201d','Confusing correlation with cause',['Circular reasoning','False dilemma','Ad hominem']],
+['\u201cA famous footballer says this phone is the safest, so it must be.\u201d','Appeal to the wrong authority',['Slippery slope','Hasty generalisation','Circular reasoning']]];
+const OOO=[
+{t:'Revealing secrets',it:['leak','disclose','divulge','conceal','reveal'],odd:3,r:['It means to hide something; the others mean to make it known','It is the only word of the five that is informal in tone','It is the only one that needs a direct object in a sentence','It is the only word that can also be used as a noun'],n:'Leak, disclose, divulge and reveal all mean to make secret information known. Conceal means to hide it.'},
+{t:'Evidence words',it:['testimony','exhibit','record','rumour','document'],odd:3,r:['It is unverified talk, not a source we can check','It is the only word with exactly three syllables in it','It is the only word that is uncountable in English','It is the only one that is used in a court of law'],n:'A rumour has no checkable source. The others can be presented as evidence.'},
+{t:'Rhymes with \u201cnow\u201d',it:['plough','bough','allow','though','vow'],odd:3,r:['It ends in /\u0259\u028a/; the others end in /a\u028a/ as in \u201cnow\u201d','It is the only word with a silent letter at the start of it','It is the only word of the five that has two syllables','It is the only one that is a verb as well as a noun'],n:'Though is /\u00f0\u0259\u028a/. Plough, bough, allow and vow all end in /a\u028a/.'},
+{t:'Linking words',it:['furthermore','moreover','in addition','besides','nevertheless'],odd:4,r:['It introduces a contrast; the others all add a point','It is the only one that cannot begin a sentence at all','It is the only one of the five that is a single word','It is the only one that is informal in tone'],n:'Furthermore, moreover, in addition and besides add information. Nevertheless contrasts.'},
+{t:'Careful with money',it:['thrifty','frugal','economical','stingy','prudent'],odd:3,r:['It has a negative meaning; the others are positive or neutral','It is the only one that describes things, not people','It is the only word that is a noun','It is the only word of the five that is formal'],n:'Stingy is a criticism (too unwilling to spend). The others praise careful spending.'},
+{t:'Verb patterns',it:['admit','deny','suggest','avoid','decide'],odd:4,r:['It is followed by to + infinitive; the others take -ing','It is the only one that cannot take a noun','It is the only one that is irregular','It is the only one with the stress on the first syllable'],n:'We admit doing, deny doing, suggest doing and avoid doing, but decide to do.'}];
+/* ===== SOUND LAB ===== */
+const STR=[
+['photograph (noun)',['pho','to','graph'],0,'/\u02c8f\u0259\u028at\u0259\u0261r\u0251\u02d0f/'],['photographer',['pho','tog','ra','pher'],1,'/f\u0259\u02c8t\u0252\u0261r\u0259f\u0259/'],['photographic',['pho','to','graph','ic'],2,'/\u02ccf\u0259\u028at\u0259\u02c8\u0261r\u00e6f\u026ak/'],
+['economy',['e','con','o','my'],1,'/\u026a\u02c8k\u0252n\u0259mi/'],['economic',['ec','o','nom','ic'],2,'/\u02cci\u02d0k\u0259\u02c8n\u0252m\u026ak/'],
+['discrepancy',['dis','crep','an','cy'],1,'/d\u026a\u02c8skrep\u0259nsi/'],['corroborate',['cor','rob','o','rate'],1,'/k\u0259\u02c8r\u0252b\u0259re\u026at/'],['plausible',['plau','si','ble'],0,'/\u02c8pl\u0254\u02d0z\u0259bl/'],
+['confidential',['con','fi','den','tial'],2,'/\u02cck\u0252nf\u026a\u02c8den\u0283l/'],['implication',['im','pli','ca','tion'],2,'/\u02cc\u026ampl\u026a\u02c8ke\u026a\u0283n/'],['ambiguous',['am','big','u','ous'],1,'/\u00e6m\u02c8b\u026a\u0261ju\u0259s/'],['scrutiny',['scru','ti','ny'],0,'/\u02c8skru\u02d0t\u0259ni/'],
+['inevitable',['in','ev','i','ta','ble'],1,'/\u026an\u02c8ev\u026at\u0259bl/'],['reluctant',['re','luc','tant'],1,'/r\u026a\u02c8l\u028ckt\u0259nt/'],['accountability',['ac','count','a','bil','i','ty'],3,'/\u0259\u02cck\u0251\u028ant\u0259\u02c8b\u026al\u0259ti/'],
+['record (noun)',['re','cord'],0,'/\u02c8rek\u0254\u02d0d/'],['record (verb)',['re','cord'],1,'/r\u026a\u02c8k\u0254\u02d0d/']];
+const SND=[
+[[['leak','/li\u02d0k/'],['break','/bre\u026ak/'],['speak','/spi\u02d0k/'],['key','/ki\u02d0/']],1,'Leak, speak and key have /i\u02d0/. Break has /e\u026a/.'],
+[[['said','/sed/'],['bread','/bred/'],['seed','/si\u02d0d/'],['head','/hed/']],2,'Said, bread and head have /e/. Seed has /i\u02d0/.'],
+[[['thought','/\u03b8\u0254\u02d0t/'],['bought','/b\u0254\u02d0t/'],['though','/\u00f0\u0259\u028a/'],['caught','/k\u0254\u02d0t/']],2,'Thought, bought and caught have /\u0254\u02d0/. Though has /\u0259\u028a/.'],
+[[['choir','/\u02c8kwa\u026a\u0259/'],['chaos','/\u02c8ke\u026a\u0252s/'],['chef','/\u0283ef/'],['chorus','/\u02c8k\u0254\u02d0r\u0259s/']],2,'Choir, chaos and chorus begin with /k/. Chef begins with /\u0283/.'],
+[[['hour','/\u02c8a\u028a\u0259/'],['honest','/\u02c8\u0252n\u026ast/'],['heir','/e\u0259/'],['hotel','/h\u0259\u028a\u02c8tel/']],3,'Hour, honest and heir begin with a silent h. In hotel we say /h/.'],
+[[['cough','/k\u0252f/'],['tough','/t\u028cf/'],['rough','/r\u028cf/'],['enough','/\u026a\u02c8n\u028cf/']],0,'Tough, rough and enough end in /\u028cf/. Cough ends in /\u0252f/.'],
+[[['bury','/\u02c8beri/'],['merry','/\u02c8meri/'],['jury','/\u02c8d\u0292\u028a\u0259ri/'],['berry','/\u02c8beri/']],2,'Bury, merry and berry have /e/ in the first syllable. Jury has /\u028a\u0259/.']];
+const DEC=[
+['/\u0283i\u02d0 r\u026a\u02c8fju\u02d0zd t\u0259 \u02c8k\u0252mpr\u0259ma\u026az/',['She refused to compromise.','She refused to compromised.','She refuses to compromise.','She reused to compromise.'],'/r\u026a\u02c8fju\u02d0zd/ is "refused" (not "reused", which is /ri\u02d0\u02c8ju\u02d0zd/). /\u02c8k\u0252mpr\u0259ma\u026az/ is "compromise".'],
+['/\u00f0i \u02c8ev\u026ad\u0259ns \u026az \u02ccs\u025c\u02d0k\u0259m\u02c8st\u00e6n\u0283l/',['The evidence is circumstantial.','The evidence is circumstance.','The evidences are circumstantial.','The evidence was circumstantial.'],'The stress in circumstantial falls on /st\u00e6n/. The verb is "is", /\u026az/.'],
+['/hi\u02d0 \u02c8w\u0252nt\u026ad t\u0259 bl\u0259\u028a \u00f0\u0259 \u02c8w\u026asl/',['He wanted to blow the whistle.','He wanted to blow the wrestle.','He wanted to blew the whistle.','He wanted to throw the whistle.'],'/bl\u0259\u028a/ is "blow", /\u02c8w\u026asl/ is "whistle" (the t is silent).'],
+['/\u02c8n\u0259\u028ab\u0259di k\u028ad k\u0259n\u02c8f\u025c\u02d0m \u00f0\u0259 \u02c8ru\u02d0m\u0259/',['Nobody could confirm the rumour.','Nobody could confirm the roomer.','Nobody would confirm the rumour.','Nobody could conform the rumour.'],'/k\u0259n\u02c8f\u025c\u02d0m/ is "confirm"; "conform" would be /k\u0259n\u02c8f\u0254\u02d0m/.'],
+['/\u026ats \u02c8pl\u0254\u02d0z\u0259bl b\u028cn n\u0252t pru\u02d0vd/',['It\u2019s plausible but not proved.','It\u2019s possible but not proved.','It\u2019s plausible but not provide.','It\u2019s plausible but not approved.'],'/\u02c8pl\u0254\u02d0z\u0259bl/ is "plausible". /pru\u02d0vd/ is "proved".']];
+/* extra Bamboozle facts about the case */
+const CASEQ=[
+['What time was the leaked photo taken?',['13:58','14:20','13:50','13:30'],0,'13:58, from the photo\u2019s metadata.'],
+['Whose account name appeared in the title bar of the photo?',['Dan\u2019s','Marcus\u2019s','Priya\u2019s','Tessa\u2019s'],0,'It read: Viewing as D. Kovac.'],
+['Who was on a supplier call from 13:45 to 14:10?',['Priya','Tessa','Dan','Marcus'],0,'Priya\u2019s phone log.'],
+['How many people attended Tessa\u2019s stand-up?',['Six','Four','Ten','Two'],0,'Six, from 13:55 to 14:20.'],
+['What did the draft email promise a rival firm?',['Knowledge of the Tern','A copy of the file','A meeting with Priya','A discount on parts'],0,'\u201cI know the Tern better than anyone.\u201d'],
+['Which suspect\u2019s statement was broken by the badge log?',['Marcus','Priya','Tessa','Dan'],0,'He said he was out until 14:15 but badged in at 13:50.']];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fmt=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,(m,w,g)=>'<span class="gl" tabindex="0" data-g="'+g+'">'+w+'</span>');
+let S={name:'',sc:{},notes:''};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('lk1')||'{}'))}catch(e){}
+S.lk=S.lk||{op:{},asked:{},done:{},ch:0,tab:'ch',pts:0,al:{}};S.seen=S.seen||{};
+const save=()=>{try{localStorage.setItem('lk1',JSON.stringify(S))}catch(e){}};
+/* sound */
+let AC,mute=false;
+function beep(f,d,t='triangle',v=.07,w=0){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);const s=AC.currentTime+w;o.start(s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.stop(s+d)}catch(e){}}
+const sfx={ok:()=>[659,784,1046].forEach((f,i)=>beep(f,.14,'triangle',.08,i*.08)),no:()=>{beep(250,.14);beep(200,.2,'triangle',.07,.12)},tap:()=>beep(520,.05,'square',.04),win:()=>[523,659,784,1046,1318].forEach((f,i)=>beep(f,.2,'triangle',.08,i*.1)),pow:()=>[400,600,900].forEach((f,i)=>beep(f,.1,'sawtooth',.05,i*.07)),bomb:()=>{beep(120,.3,'sawtooth',.09);beep(80,.4,'sawtooth',.09,.1)},clue:()=>{beep(880,.08,'sine',.07);beep(1180,.12,'sine',.07,.09)}};
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+$('#mute').onclick=()=>{mute=!mute;$('#mute').textContent=mute?'Sound off':'Sound on'};
+/* navigation */
+let CUR=null;const body=h=>{$('#sb').innerHTML=h};
+const AREAS=()=>({case:caseF,talk,arena,logic,sound,bam});
+function show(a){CUR=a;$$('#nav a[data-a]').forEach(x=>x.classList.toggle('on',x.dataset.a===a));$('#home').classList.add('hide');$('#stage').classList.add('on');window.scrollTo(0,0);AREAS()[a]()}
+function home(){CUR=null;$$('#nav a[data-a]').forEach(x=>x.classList.remove('on'));$('#stage').classList.remove('on');$('#home').classList.remove('hide');window.scrollTo(0,0);tClose();try{speechSynthesis.cancel()}catch(e){}}
+$('#bk').onclick=home;$('#brand').onclick=home;$$('#hub .tile,#nav a[data-a]').forEach(b=>b.onclick=()=>{sfx.tap();show(b.dataset.a)});
+function hello(){if(S.name){$('#hello').innerHTML='Hello, <b>'+esc(S.name)+'</b>. Choose any file to open, in any order.';$('#nm').value=S.name}}
+$('#nmb').onclick=()=>{const v=$('#nm').value.trim();if(!v)return;S.name=v;save();sfx.ok();hello()};
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('#nmb').click()});
+const rec=(k,c,t)=>{S.sc[k]={c,t};save()};
+/* generic quiz: items [{pre,prompt,opts:[{t,ok}],ex,cols}] */
+function quiz(o){let i=0,c=0,log=[];const n=o.items.length;
+ const draw=()=>{if(i>=n){rec(o.key,c,n);sfx.win();body(`<div class="panel"><h2>${esc(o.title)}: ${c} out of ${n}</h2>${o.after?'<p class="mut">'+o.after+'</p>':''}<div class="dots">${log.map(x=>'<i class="'+(x?'d':'x')+'"></i>').join('')}</div><div class="row"><button class="btn y" id="qa">Try again</button><button class="btn o" id="qb">Back</button></div></div>`);$('#qa').onclick=()=>o.again?o.again():quiz(o);$('#qb').onclick=o.back||home;return}
+  const it=o.items[i],O=it.keep?it.opts:shuf(it.opts);
+  body(`${it.pre||''}<div class="panel"><div class="dots">${o.items.map((_,k)=>'<i class="'+(k<i?(log[k]?'d':'x'):k===i?'on':'')+'"></i>').join('')}</div><div class="big"><span class="qn">${i+1}</span>${it.html?it.prompt:fmt(it.prompt)}</div><div class="opts ${it.cols?'two':''}" id="qo"></div><div id="qf"></div></div>`);
+  let lock=false;O.forEach(x=>{const b=document.createElement('button');b.className='opt';b.innerHTML=it.ipa?esc(x.t):fmt(x.t);b.onclick=()=>{if(lock)return;lock=true;const ok=!!x.ok;b.classList.add(ok?'ok':'no');if(!ok)[...$('#qo').children].forEach(k=>{if(O[[...$('#qo').children].indexOf(k)].ok)k.classList.add('ok')});[...$('#qo').children].forEach(k=>k.disabled=true);ok?(c++,sfx.ok()):sfx.no();log.push(ok);
+   $('#qf').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':'Not quite'}</b>${fmt(it.ex||'')}</div><div class="row"><button class="btn y" id="qn">${i+1>=n?'See result':'Next'}</button></div>`;$('#qn').onclick=()=>{i++;draw()};if(it.after)it.after(ok)};$('#qo').appendChild(b)})};
+ draw()}
+/* 1 Think Twice */
+function ooo(){const sets=shuf(OOO);let i=0,pts=0,tot=0,log=[];
+ const draw=()=>{if(i>=sets.length){rec('ooo',pts,tot);sfx.win();body(`<div class="panel"><h2>Think Twice: ${pts} out of ${tot}</h2><p class="mut">One point for the odd one out, one for the reason.</p><div class="row"><button class="btn y" id="a1">Play again</button><button class="btn o" id="a2">Back</button></div></div>`);$('#a1').onclick=ooo;$('#a2').onclick=logic;return}
+  const s=sets[i],items=shuf(s.it.map((t,k)=>({t,odd:k===s.odd})));
+  body(`<div class="panel"><div class="dots">${sets.map((_,k)=>'<i class="'+(k<i?'d':k===i?'on':'')+'"></i>').join('')}</div><span class="pill">${esc(s.t)}</span><div class="big" style="margin-top:10px">Which one is the odd one out?</div><div class="opts two" id="o1"></div><div id="o2"></div></div>`);
+  let lock=false;items.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=()=>{if(lock)return;lock=true;tot++;x.odd?(pts++,b.classList.add('ok'),sfx.ok()):(b.classList.add('no'),sfx.no());if(!x.odd)[...$('#o1').children].forEach((k,j)=>{if(items[j].odd)k.classList.add('sel')});
+   const R=shuf([{t:s.r[0],ok:1},...shuf(s.r.slice(1)).slice(0,2).map(t=>({t}))]);
+   $('#o2').innerHTML='<div class="big" style="margin-top:18px;font-size:20px">Now explain: what is the rule?</div><div class="opts" id="o3"></div><div id="o4"></div>';
+   let l2=false;R.forEach(r=>{const bb=document.createElement('button');bb.className='opt';bb.textContent=r.t;bb.onclick=()=>{if(l2)return;l2=true;tot++;r.ok?(pts++,bb.classList.add('ok'),sfx.ok()):(bb.classList.add('no'),sfx.no());[...$('#o3').children].forEach((k,j)=>{k.disabled=true;if(R[j].ok)k.classList.add('ok')});
+    $('#o4').innerHTML=`<div class="fb"><b>Why</b>${fmt(s.n)}</div><div class="row"><button class="btn y" id="nx">${i+1>=sets.length?'See result':'Next'}</button></div>`;$('#nx').onclick=()=>{i++;draw()}};$('#o3').appendChild(bb)})};$('#o1').appendChild(b)})};
+ draw()}
+function stressGame(){const W=shuf(STR).slice(0,10);let i=0,c=0;
+ const draw=()=>{if(i>=W.length){rec('sound.stress',c,W.length);sfx.win();body(`<div class="panel"><h2>Stress Hunt: ${c} out of ${W.length}</h2><div class="row"><button class="btn y" id="a1">Again</button><button class="btn o" id="a2">Sound Lab</button></div></div>`);$('#a1').onclick=stressGame;$('#a2').onclick=sound;return}
+  const w=W[i];body(`<div class="panel"><div class="dots">${W.map((_,k)=>'<i class="'+(k<i?'d':k===i?'on':'')+'"></i>').join('')}</div><div class="big" style="font-size:34px">${esc(w[0])}</div><div class="row"><button class="btn o sm" id="pl">Listen</button></div><p class="mut" style="margin-top:12px">Tap the stressed syllable.</p><div class="row" id="sy"></div><div id="sf"></div></div>`);
+  $('#pl').onclick=()=>say(w[0]);let lock=false;w[1].forEach((s,k)=>{const b=document.createElement('button');b.className='btn o';b.textContent=s;b.onclick=()=>{if(lock)return;lock=true;const ok=k===w[2];b.className='btn '+(ok?'g':'k');if(!ok)$('#sy').children[w[2]].className='btn g';ok?(c++,sfx.ok()):sfx.no();say(w[0]);$('#sf').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':'Not quite'}</b>${esc(w[0])} ${esc(w[3])}: the main stress is on <b style="display:inline;text-transform:none;letter-spacing:0;font-size:inherit">${esc(w[1][w[2]])}</b>.</div><div class="row"><button class="btn y" id="nx">Next</button></div>`;$('#nx').onclick=()=>{i++;draw()}};$('#sy').appendChild(b)})};draw()}
+function sortGame(){const W=shuf(SND);let i=0,c=0;
+ const draw=()=>{if(i>=W.length){rec('sound.sort',c,W.length);sfx.win();body(`<div class="panel"><h2>Sound Sort: ${c} out of ${W.length}</h2><div class="row"><button class="btn y" id="a1">Again</button><button class="btn o" id="a2">Sound Lab</button></div></div>`);$('#a1').onclick=sortGame;$('#a2').onclick=sound;return}
+  const s=W[i],items=shuf(s[0].map((w,k)=>({w,odd:k===s[1]})));body(`<div class="panel"><div class="dots">${W.map((_,k)=>'<i class="'+(k<i?'d':k===i?'on':'')+'"></i>').join('')}</div><div class="big">Which word has a different sound?</div><div class="opts two" id="so"></div><div id="sf"></div></div>`);
+  let lock=false;items.forEach(x=>{const row=document.createElement('div');row.style.cssText='display:flex;gap:6px';const b=document.createElement('button');b.className='opt';b.style.flex='1';b.textContent=x.w[0];const p=document.createElement('button');p.className='btn o sm';p.textContent='Listen';p.onclick=e=>{e.stopPropagation();say(x.w[0])};row.append(b,p);b.onclick=()=>{if(lock)return;lock=true;x.odd?(c++,b.classList.add('ok'),sfx.ok()):(b.classList.add('no'),sfx.no());items.forEach((y,j)=>{const bt=$('#so').children[j].firstChild;bt.innerHTML=esc(y.w[0])+' <span class="mut">'+esc(y.w[1])+'</span>';if(y.odd)bt.classList.add('ok')});$('#sf').innerHTML=`<div class="fb"><b>Why</b>${esc(s[2])}</div><div class="row"><button class="btn y" id="nx">Next</button></div>`;$('#nx').onclick=()=>{i++;draw()}};$('#so').appendChild(row)})};draw()}
+function decGame(){const run=()=>quiz({key:'sound.dec',title:'Decode the IPA',back:sound,again:run,after:'Read each sentence aloud, slowly, exactly as the symbols show.',items:shuf(DEC).map(d=>({html:1,prompt:'<span style="font-size:26px">'+esc(d[0])+'</span>',opts:d[1].map((t,k)=>({t,ok:k===0})),ex:d[2],cols:1}))});run()}
+const btn=(cls,txt,fn,host)=>{const b=document.createElement('button');b.className=cls;b.innerHTML=txt;b.onclick=fn;if(host)host.appendChild(b);return b};
+const menu=(title,intro,items)=>{body(`<div class="panel"><h2>${title}</h2><p class="mut">${intro}</p><div class="opts" id="mn"></div></div>`);items.forEach(x=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+x[0]+'</b><br><span class="mut" style="font-size:14px">'+x[1]+'</span>';b.onclick=()=>{sfx.tap();x[2]()};$('#mn').appendChild(b)})};
+function mcq(el,q,cb){const O=shuf(q.o.map((t,k)=>({t,ok:k===0})));
+ el.innerHTML=`<div class="big" style="font-size:19px;margin-top:8px">${fmt(q.p)}</div><div class="opts" data-o></div><div data-f></div>`;
+ const box=el.querySelector('[data-o]'),fb=el.querySelector('[data-f]');let lock=false;
+ O.forEach(x=>{const b=btn('opt',fmt(x.t),()=>{if(lock)return;lock=true;[...box.children].forEach((k,j)=>{k.disabled=true;if(O[j].ok)k.classList.add('ok')});if(!x.ok)b.classList.add('no');x.ok?sfx.ok():sfx.no();
+  fb.innerHTML=`<div class="fb ${x.ok?'ok':'no'}"><b>${x.ok?'Correct':'Not quite'}</b>${fmt(q.ex||'')}</div><div class="row" data-r></div>`;cb(!!x.ok,fb.querySelector('[data-r]'))},box)})}
+const quizOf=(key,title,back,items,after)=>{const run=()=>quiz({key,title,back,again:run,after,items:shuf(items)});run()};
+/* ================= 1 THE LEAK ================= */
+function caseF(){const y=S.lk,i=y.ch;
+ const tabs=CH1.map((c,k)=>`<button class="pill ${y.tab!=='acc'&&i===k?'on':''}" data-ch="${k}">${y.done[k]?'\u2713 ':''}${k+1}. ${esc(c.t)}</button>`).join('');
+ const tray=EVK.map(k=>{const f=y.op[k];return `<button class="chip2" data-cl="${k}" style="${f?'':'opacity:.4'}" ${f?'':'disabled'}>${ico(f?EVD[k].ic:'magnifier',20)} ${f?esc(k+' '+EVD[k].t):k}</button>`}).join('');
+ body(`<div class="panel"><h2>The Leak at Halden &amp; Moss</h2><div class="row" style="margin:8px 0 0;gap:6px;flex-wrap:wrap">${tabs}</div><div class="row" style="margin:12px 0 0;gap:6px;flex-wrap:wrap"><span class="chip2">${ico('star',18)} ${y.pts} points</span>${tray}</div><div id="cl"></div></div><div id="cw"></div>`);
+ $$('[data-ch]').forEach(b=>b.onclick=()=>{sfx.tap();y.ch=+b.dataset.ch;save();caseF()});
+ $$('[data-cl]').forEach(b=>b.onclick=()=>{sfx.tap();$('#cl').innerHTML=evCard(b.dataset.cl,false)});
+ cChap(CH1[i],i)}
+const evCard=(k,nw)=>{const e=EVD[k];return `<div class="exam" style="display:flex;gap:12px;align-items:flex-start"><div>${ico(e.ic,38)}</div><div><div class="cat">${nw?'New evidence \u00b7 ':''}${k} \u00b7 read aloud: ${e.rd}</div><h3>${esc(e.t)}</h3><p style="margin-top:4px">${esc(e.x)}</p></div></div>`};
+function cChap(c,i){const y=S.lk,w=$('#cw');
+ w.innerHTML=`<div class="panel"><div class="row" style="margin:0 0 10px;gap:8px;flex-wrap:wrap">${c.who.map(k=>face(SUSP[k].sp,56)).join('')}</div>${c.story.map(p=>'<p style="font-size:17px;margin:6px 0">'+esc(p)+'</p>').join('')}<div id="sp"></div><div id="qa"></div><div id="nx"></div></div>`;
+ const refreshTray=()=>{$$('[data-cl]').forEach(b=>{const k=b.dataset.cl;if(y.op[k]){b.disabled=false;b.style.opacity=1;b.innerHTML=ico(EVD[k].ic,20)+' '+esc(k+' '+EVD[k].t)}})};
+ const nxt=()=>{const r=$('#nx');r.innerHTML='<div class="row" id="nr"></div>';if(i<CH1.length-1)btn('btn y','Chapter '+(i+2)+': '+esc(CH1[i+1].t),()=>{y.ch=i+1;save();caseF()},$('#nr'))};
+ const finish=()=>{y.done[i]=1;save();sfx.win();$('#qa').innerHTML='';nxt();$$('[data-ch]').forEach(b=>{if(+b.dataset.ch===i&&!b.textContent.startsWith('\u2713'))b.textContent='\u2713 '+b.textContent})};
+ const ask=()=>{if(!c.q){return}if(y.done[i]){$('#qa').innerHTML='<p class="mut" style="margin-top:12px">Chapter complete.</p>';nxt();return}
+  mcq($('#qa'),c.q,(ok,r)=>{if(ok&&!c.q._t){y.pts+=10;save()}c.q._t=1;btn('btn y','Finish chapter',finish,r)})};
+ if(c.ev){c.ev.forEach(k=>{if(!y.op[k]){y.op[k]=1;save();sfx.clue()}$('#sp').insertAdjacentHTML('beforeend',evCard(k,true))});refreshTray();ask()}
+ else if(c.talk){let started=false;$('#sp').innerHTML='<div class="who2" id="wh"></div><div id="say"></div>';
+  const go=()=>{if(started)return;started=1;ask()};
+  SK.forEach(k=>{const s=SUSP[k];btn(y.asked[k]?'on':'',`${face(s.sp,46)}<div><b>${esc(s.n)}</b><span>${esc(s.r)}</span></div>`,function(){sfx.tap();y.asked[k]=1;save();this.className='on';$('#say').innerHTML=`<div class="exam" style="background:#f4f7fc;border-color:var(--line)"><div class="talk" style="grid-template-columns:70px 1fr">${face(s.sp,60)}<div><h3>${esc(s.n)}</h3>${SAYS[k].map(t=>'<p style="margin:4px 0;font-size:16.5px">&ldquo;'+esc(t)+'&rdquo;</p>').join('')}</div></div></div>`;if(SK.every(z=>y.asked[z]))go()},$('#wh'))});
+  if(SK.every(z=>y.asked[z]))go();else $('#qa').innerHTML='<p class="mut" style="margin-top:12px">Listen to all four to unlock the question.</p>'}
+ else if(c.locker){$('#sp').innerHTML='<div class="who2" id="lk" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div><div id="ec"></div>';let started=false;
+  const chk=()=>{if(EVK.every(k=>y.op[k])&&!started){started=1;ask()}};
+  EVK.forEach(k=>btn(y.op[k]?'on':'',`${ico(EVD[k].ic,30)}<div><b>${k} ${esc(EVD[k].t)}</b><span>${y.op[k]?'Opened':EVD[k].rd+' reads'}</span></div>`,function(){sfx.clue();if(!y.op[k]){y.op[k]=1;save()}this.className='on';this.querySelector('span').textContent='Opened';$('#ec').innerHTML=evCard(k,false);refreshTray();chk()},$('#lk')));
+  if(EVK.every(k=>y.op[k])){started=true;ask()}else $('#qa').innerHTML='<p class="mut" style="margin-top:12px">Open all eight items to unlock the question.</p>'}
+ else if(c.board){const A=y.al;$('#sp').innerHTML='<div id="bd"></div><div class="row"><button class="btn y" id="ck">Check my board</button></div><div id="bf"></div>';
+  const draw=()=>{$('#bd').innerHTML='';SK.forEach(k=>{const s=SUSP[k],row=document.createElement('div');row.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:14px;background:#fff';row.innerHTML=face(s.sp,46)+`<b style="min-width:110px">${esc(s.n)}</b>`;BSTAT.forEach((t,j)=>{const b=btn('pill'+(A[k]===j?' on':''),esc(t),()=>{sfx.tap();A[k]=j;save();draw()},row)});$('#bd').appendChild(row)})};draw();
+  $('#ck').onclick=()=>{const bad=SK.filter(k=>A[k]!==BKEY[k]);if(SK.some(k=>A[k]===undefined)){$('#bf').innerHTML='<div class="fb no"><b>Not finished</b>Choose a status for all four people.</div>';return}
+   if(bad.length){sfx.no();$('#bf').innerHTML=`<div class="fb no"><b>${bad.length} wrong</b>Check these again: ${bad.map(k=>esc(SUSP[k].n)).join(', ')}. Compare each person\u2019s statement with the evidence.</div>`;return}
+   sfx.ok();y.pts+=20;$('#bf').innerHTML=`<div class="fb ok"><b>Board correct</b>${SK.map(k=>'<b style="display:inline">'+esc(SUSP[k].n)+':</b> '+esc(BWHY[k])).join('<br>')}</div>`;$('#ck').disabled=true;finish()}}
+ else if(c.acc)cAcc(c,i,nxt);
+}
+function cAcc(c,i,nxt){const y=S.lk,w=$('#sp');
+ if(!CH1.slice(0,4).every((_,k)=>y.done[k])){$('#qa').innerHTML=`<p style="margin-top:12px"><b>Not yet.</b> Finish chapters ${CH1.slice(0,4).map((_,k)=>y.done[k]?'':(k+1)).filter(Boolean).join(', ')} first.</p>`;return}
+ const A=window._ac||(window._ac={sus:'',proof:[],mot:-1,M:shuf(MOT1),tries:0});
+ const draw=()=>{w.innerHTML=`<div class="cath">1. The leaker<i></i></div><div class="who2" id="as"></div><div class="cath">2. Two pieces of evidence<i></i></div><div class="row" id="ap" style="gap:6px;flex-wrap:wrap;margin:8px 0 0"></div><div class="cath">3. The motive<i></i></div><div class="opts" id="am"></div><div class="row"><button class="btn y" id="go" ${A.sus&&A.proof.length===2&&A.mot>=0?'':'disabled'}>Accuse</button></div><div id="ar"></div>`;
+  SK.forEach(k=>btn(A.sus===k?'on':'',`${face(SUSP[k].sp,46)}<div><b>${esc(SUSP[k].n)}</b></div>`,()=>{sfx.tap();A.sus=k;draw()},$('#as')));
+  EVK.forEach(k=>{const b=btn('chip2',ico(EVD[k].ic,20)+' '+k+' '+esc(EVD[k].t),()=>{sfx.tap();const p=A.proof;if(p.includes(k))p.splice(p.indexOf(k),1);else{p.push(k);if(p.length>2)p.shift()}draw()},$('#ap'));if(A.proof.includes(k)){b.style.background='var(--ink)';b.style.color='#fff'}});
+  A.M.forEach((m,j)=>btn('opt'+(A.mot===j?' sel':''),esc(m.t),()=>{sfx.tap();A.mot=j;draw()},$('#am')));
+  $('#go').onclick=()=>{A.tries++;const R=$('#ar'),pr=A.proof,strong=pr.includes('E5')&&pr.some(k=>['E1','E2','E7','E8'].includes(k)),okM=!!A.M[A.mot].ok;
+   if(A.sus!=='marcus'){sfx.no();R.innerHTML=`<div class="fb no"><b>Not the leaker</b>${esc(WHY1[A.sus])}</div>`;return}
+   if(!strong){sfx.no();R.innerHTML='<div class="fb no"><b>Right person, weak proof</b>Choose the item that breaks his own statement, and one that shows how or why he did it.</div>';return}
+   if(!okM){sfx.no();R.innerHTML='<div class="fb no"><b>Right person, wrong motive</b>Think about the draft email on the tablet.</div>';return}
+   const st=A.tries===1?3:A.tries===2?2:1;rec('case',st,3);y.pts+=st*20;y.done[i]=1;save();sfx.win();
+   $('#sp').innerHTML=`<h2>Case closed</h2><div class="stars">${[1,2,3].map(n=>ico(n<=st?'star':'starx',40)).join('')}</div><p style="font-size:17px">${esc(SOLVED1)}</p><div class="exam"><div class="cat">Epilogue</div><p>${esc(EPI1)}</p></div><div class="row"><button class="btn y" id="lq">Language quiz</button><button class="btn o" id="ag">Accuse again</button></div>`;$('#qa').innerHTML='';
+   $('#lq').onclick=()=>quizOf('case.lang','Language from the case',caseF,LANGQ1.map(q=>({prompt:q[0],opts:q[1].map((t,k)=>({t,ok:k===0})),ex:q[2],cols:q[1].every(t=>t.length<14)})),'Use two of these words in a sentence about a real situation.');$('#ag').onclick=()=>{window._ac=null;caseF()}}};draw()}
+/* ================= 2 DEBATE DECK ================= */
+let DK=null;
+function talk(){const cats=['All',...new Set(DECK.map(c=>c[0]))];if(!DK)DK={used:[],cur:null,n:0,cat:'All',tm:null};
+ const D=DK;body(`<div class="panel"><h2>Debate Deck</h2><p class="mut">Draw a card. The first speaker answers for up to a minute, the partner responds, and Alexis adds a follow-up. Use the phrase in the yellow box to lift your answer. Space bar draws the next card.</p><div class="row" style="margin:8px 0;gap:6px;flex-wrap:wrap">${cats.map(c=>`<button class="pill ${D.cat===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="row"><button class="btn y" id="dr">Draw a card</button><span class="mut" id="dn"></span></div></div><div id="dc"></div>`);
+ $$('[data-c]').forEach(b=>b.onclick=()=>{D.cat=b.dataset.c;D.used=[];D.cur=null;sfx.tap();talk()});
+ const pool=()=>DECK.map((c,i)=>i).filter(i=>(D.cat==='All'||DECK[i][0]===D.cat));
+ const draw=()=>{clearInterval(D.tm);let p=pool().filter(i=>!D.used.includes(i));if(!p.length){D.used=[];p=pool()}const i=pick(p);D.used.push(i);D.cur=i;D.n++;sfx.tap();show_()};
+ const show_=()=>{const c=DECK[D.cur],u=UPG[(D.n*5+D.cur)%UPG.length],f=FOLLOW[(D.n*3+D.cur)%FOLLOW.length],first=D.n%2?'Irene':'Isaac',sec=D.n%2?'Isaac':'Irene';
+  $('#dn').textContent='Card '+D.n+' \u00b7 '+(pool().length-D.used.length)+' left in this pile';
+  $('#dc').innerHTML=`<div class="panel"><span class="pill on">${esc(c[0])}</span><div class="big" style="font-size:25px;margin:12px 0;line-height:1.35">${esc(c[1])}</div><div class="row" style="gap:8px;flex-wrap:wrap"><span class="chip2">${ico('mic',18)} ${first} speaks first</span><span class="chip2">${sec} responds</span></div><div class="exam"><div class="cat">Upgrade your answer</div><h3>${esc(u[0])}</h3><p style="margin-top:2px;font-style:italic">${esc(u[1])}</p></div><div class="joke">${esc(f.replace('Isaac,',sec+',').replace('Irene,',sec+','))}</div><div class="row"><button class="btn o sm" id="t1">30 seconds</button><button class="btn o sm" id="t2">60 seconds</button><span id="tt" style="font-weight:800;font-size:22px"></span></div></div>`;
+  const tm=s=>{clearInterval(D.tm);let t=s;$('#tt').textContent=t;D.tm=setInterval(()=>{t--;const e=$('#tt');if(!e){clearInterval(D.tm);return}e.textContent=t>0?t:'Time!';if(t<=0){clearInterval(D.tm);sfx.pow()}},1000)};$('#t1').onclick=()=>tm(30);$('#t2').onclick=()=>tm(60)};
+ $('#dr').onclick=draw;if(D.cur!==null)show_()}
+document.addEventListener('keydown',e=>{if(CUR==='talk'&&e.code==='Space'&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)){e.preventDefault();const b=$('#dr');b&&b.click()}});
+/* ================= 3 LANGUAGE ARENA ================= */
+const AQ={
+ forge:()=>FORGE.map(q=>({prompt:q[0],opts:q[1].map((t,k)=>({t,ok:k===0})),ex:q[2],cols:q[1].every(t=>t.length<14)})),
+ coll:()=>COLL.map(q=>({prompt:q[0].replace('___','<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>'),html:1,opts:q[1].map((t,k)=>({t,ok:k===0})),ex:q[2],cols:1})),
+ para:()=>PARA.map(q=>({html:1,prompt:'Which is closest in meaning to: <i>\u201c'+esc(q[0])+'\u201d</i>?',opts:q[1].map((t,k)=>({t,ok:k===0})),ex:'The closest meaning: '+esc(q[1][0])})),
+ reg:()=>REG.map(q=>({html:1,prompt:'Which version is the most formal? <i>\u201c'+esc(q[0])+'\u201d</i>',opts:q[1].map((t,k)=>({t,ok:k===0})),ex:'Formal: '+esc(q[1][0])+' Informal choices: phrasal verbs, idioms and slang.'})),
+ fix:()=>FIXS.map(q=>({prompt:'Which sentence is correct?',opts:[q[0],q[1],q[2],q[3]].map((t,k)=>({t,ok:k===0})),ex:q[4]}))};
+function arena(){menu('Language Arena','Take turns, or race each other. Explain every answer in your own words.',[
+ ['Word Forge','Sixteen C1 vocabulary gaps.',()=>quizOf('arena.forge','Word Forge',arena,AQ.forge(),'Which three words will you use this week? Say a sentence with each.')],
+ ['Collocation Clash','Ten phrases. Which word really goes there?',()=>quizOf('arena.coll','Collocation Clash',arena,AQ.coll(),'Write down the three phrases you did not know.')],
+ ['Paraphrase Duel','Ten idioms and structures. Choose the closest meaning.',()=>quizOf('arena.para','Paraphrase Duel',arena,AQ.para(),'Rewrite two of these sentences in a different way.')],
+ ['Register Swap','Eight sentences. Find the formal version.',()=>quizOf('arena.reg','Register Swap',arena,AQ.reg(),'Say each informal sentence again in a formal way.')],
+ ['Fix the Sentence','Eight grammar traps: inversion, conditionals, reporting.',()=>quizOf('arena.fix','Fix the Sentence',arena,AQ.fix(),'Which structure was hardest? Make a new example.')],
+ ['Blitz','Twelve mixed questions from everything above.',()=>quizOf('arena.blitz','Blitz',arena,shuf([...AQ.forge(),...AQ.coll(),...AQ.para(),...AQ.reg(),...AQ.fix()]).slice(0,12),'Which question took you longest?')]])}
+/* ================= 4 LOGIC LAB ================= */
+function logic(){menu('Logic Lab','Read every line. Check what is certain and what is only likely.',[
+ ['Deduction puzzles','Six short puzzles: access, liars, clocks, safe conclusions.',()=>quizOf('logic.puz','Deduction puzzles',logic,PUZ1.map(p=>({pre:'<div class="panel"><span class="pill">'+esc(p.t)+'</span><div style="margin-top:10px">'+p.p.map(x=>'<p style="font-size:17px;margin:6px 0">'+esc(x)+'</p>').join('')+'</div></div>',prompt:p.q,opts:p.o.map((t,k)=>({t,ok:k===0})),ex:p.ex})),'Explain one puzzle aloud: \u201cIf ..., then ...\u201d.')],
+ ['Spot the Flaw','Seven short arguments. Name the flaw.',()=>quizOf('logic.flaw','Spot the Flaw',logic,FLAW.map(f=>({html:1,prompt:esc(f[0]),opts:[f[1],...f[2]].map((t,k)=>({t,ok:k===0})),ex:'The flaw is: '+esc(f[1])+'. Say how you would repair the argument.',cols:1})),'Invent your own flawed argument for your partner to name.')],
+ ['Think Twice','Odd one out, then explain the rule.',ooo]])}
+/* ================= 5 SOUND LAB ================= */
+function sound(){menu('Sound Lab','Tap Listen to hear a British voice (if your device has one). Say every word aloud.',[
+ ['Stress Hunt','Which syllable carries the main stress?',stressGame],['Sound Sort','Which word has a different sound?',sortGame],['Decode the IPA','Read the symbols and find the sentence.',decGame]])}
+/* ================= 6 BAMBOOZLE (3 players) ================= */
+function bamQ(){const Q=(h,o,e)=>({h,o:o.map((t,k)=>({t,ok:k===0})),e});const I=(h,o,i,e)=>({h,o:o.map((t,k)=>({t,ok:k===i})),e});const s=(a,n)=>shuf(a).slice(0,n);
+ const A=[...s(FORGE,4).map(q=>Q(fmt(q[0]),q[1],q[2])),...s(COLL,2).map(q=>Q(esc(q[0]),q[1],q[2])),...s(PARA,3).map(q=>Q('Closest meaning: <i>\u201c'+esc(q[0])+'\u201d</i>',q[1],'Closest: '+esc(q[1][0]))),
+  ...s(REG,2).map(q=>Q('Which is most formal? <i>\u201c'+esc(q[0])+'\u201d</i>',q[1],esc(q[1][0]))),...s(FIXS,2).map(q=>Q('Which sentence is correct?',[q[0],q[1],q[2],q[3]],q[4])),
+  ...s(FLAW,2).map(f=>Q('Name the flaw: '+esc(f[0]),[f[1],...f[2]],esc(f[1]))),...s(OOO,2).map(o=>I('Odd one out ('+esc(o.t)+')',o.it,o.odd,o.n)),
+  ...s(STR,2).map(w=>I('Which syllable carries the main stress in <b>'+esc(w[0])+'</b>?',w[1],w[2],esc(w[0])+' '+esc(w[3])+': stress on "'+w[1][w[2]]+'".')),
+  ...s(SND,1).map(x=>I('Which word has a different sound?',x[0].map(w=>w[0]),x[1],x[2])),...s(CASEQ,2).map(q=>I(esc(q[0]),q[1],q[2],q[3]))];
+ return shuf(A).slice(0,20)}
+const PRZ=[['+100',100],['+100',100],['+100',100],['+100',100],['+150',150],['+150',150],['+200',200],['+200',200],['+200',200],['+300',300],['+300',300],['+500',500],['DOUBLE next',0,'dbl'],['STEAL 200',0,'stl'],['SWAP SCORES',0,'swp'],['BOMB -200',0,'bmb'],['BOMB -200',0,'bmb'],['GO AGAIN +100',100,'ag'],['+100',100],['+200',200]];
+let BG=null;
+function bam(){if(!BG||BG.over){body(`<div class="panel"><h2>Bamboozle</h2><p class="mut">Twenty tiles. Each hides a question. Answer correctly to open the prize: points, a double, a steal, a swap or a bomb. Leave a name empty to remove that player.</p><div class="row"><input class="fld" id="n1" value="${esc(S.name||'Irene')}" maxlength="14"><input class="fld" id="n2" value="Isaac" maxlength="14"><input class="fld" id="n3" value="Alexis" maxlength="14"></div><div class="row"><button class="btn y" id="go">Start</button></div></div>`);
+  $('#go').onclick=()=>{const N=[$('#n1').value,$('#n2').value,$('#n3').value].map(x=>x.trim()).filter(Boolean);if(!N.length)return;BG={names:N,sc:N.map(()=>0),dbl:N.map(()=>0),t:0,q:bamQ(),pr:shuf(PRZ),done:{},over:0,open:null};bam()};return}
+ const G=BG,n=G.names.length,left=20-Object.keys(G.done).length;
+ const score=`<div class="sc2">${G.names.map((nm,i)=>`<div class="${G.t===i?'turn':''}"><b>${esc(nm)}${G.dbl[i]?' (double)':''}</b><span>${G.sc[i]}</span></div>`).join('')}</div>`;
+ if(left===0){G.over=1;const mx=Math.max(...G.sc),W=G.names.filter((_,i)=>G.sc[i]===mx);sfx.win();body(`<div class="panel"><h2>${n===1?'Final score: '+G.sc[0]:W.length>1?'A draw: '+W.map(esc).join(' and '):esc(W[0])+' wins'}</h2>${score}<div class="row"><button class="btn y" id="ag">Play again</button><button class="btn o" id="bb">Back</button></div></div>`);$('#ag').onclick=()=>{BG=null;bam()};$('#bb').onclick=home;return}
+ if(G.open!==null){const q=G.q[G.open],O=shuf(q.o);body(`<div class="panel">${score}<div class="big" style="margin-top:14px">${q.h}</div><div class="opts ${O.every(x=>x.t.length<22)?'two':''}" id="bo"></div><div id="bf"></div></div>`);let lock=false;
+  O.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=()=>{if(lock)return;lock=true;[...$('#bo').children].forEach((k,j)=>{k.disabled=true;if(O[j].ok)k.classList.add('ok')});if(!x.ok)b.classList.add('no');
+   const idx=G.open,i=G.t;const others=G.names.map((_,k)=>k).filter(k=>k!==i);const lead=others.sort((a,b)=>G.sc[b]-G.sc[a])[0];let msg,lab,again=false;
+   if(x.ok){const p=G.pr[idx];sfx.ok();if(p[2]==='bmb'){G.sc[i]=Math.max(0,G.sc[i]-200);msg='Correct, but it hides a BOMB: -200.';lab='Bomb';sfx.bomb()}else if(p[2]==='dbl'){G.dbl[i]=1;msg='Correct. Your next prize will be doubled.';lab='Double';sfx.pow()}
+    else if(p[2]==='stl'){if(lead===undefined){G.sc[i]+=200;msg='Correct: +200.';lab='+200'}else{const t=Math.min(200,G.sc[lead]);G.sc[lead]-=t;G.sc[i]+=t;msg='Correct. STEAL: you take '+t+' points from '+G.names[lead]+'.';lab='Steal';sfx.pow()}}
+    else if(p[2]==='swp'){if(lead===undefined){G.sc[i]+=300;msg='Correct: +300.';lab='+300'}else{[G.sc[i],G.sc[lead]]=[G.sc[lead],G.sc[i]];msg='Correct. SWAP: you and '+G.names[lead]+' exchange scores.';lab='Swap';sfx.pow()}}
+    else{let v=p[1];if(G.dbl[i]){v*=2;G.dbl[i]=0}G.sc[i]+=v;msg='Correct: +'+v+'.';lab='+'+v;if(p[2]==='ag')again=true}}
+   else{sfx.no();msg='Not this time. The tile is gone.';lab='X'}
+   G.done[idx]=lab;$('#bf').innerHTML=`<div class="fb ${x.ok?'ok':'no'}"><b>${x.ok?'Correct':'Not quite'}</b>${msg}<br><span class="mut">${q.e||''}</span></div><div class="row"><button class="btn y" id="nx">Continue</button></div>`;
+   $('#nx').onclick=()=>{G.open=null;if(n>1&&!again)G.t=(G.t+1)%n;bam()}};$('#bo').appendChild(b)});return}
+ body(`<div class="panel">${score}<p class="mut" style="margin-top:10px">${esc(G.names[G.t])}, choose a tile. ${left} left.</p><div class="board" id="bd"></div></div>`);
+ for(let k=0;k<20;k++){const b=document.createElement('button');b.className='bt'+(G.done[k]?' done':'');b.textContent=G.done[k]||(k+1);b.onclick=()=>{sfx.tap();G.open=k;bam()};$('#bd').appendChild(b)}}
+
+/* ================= teacher panel ================= */
+function tClose(){$('#tp').classList.remove('on');document.body.classList.remove('tm')}
+function tToggle(){const on=!$('#tp').classList.contains('on');$('#tp').classList.toggle('on',on);document.body.classList.toggle('tm',on);if(on)tRender()}
+const LBL={case:'Mystery (stars)','case.lang':'Language from the case','arena.forge':'Word Forge','arena.coll':'Collocation Clash','arena.para':'Paraphrase Duel','arena.reg':'Register Swap','arena.fix':'Fix the Sentence','arena.blitz':'Blitz','logic.puz':'Deduction puzzles','logic.flaw':'Spot the Flaw',ooo:'Think Twice','sound.stress':'Stress Hunt','sound.sort':'Sound Sort','sound.dec':'Decode the IPA'};
+function tRender(){if(!$('#tp').classList.contains('on'))return;
+ const rows=Object.keys(S.sc).map(k=>`<tr><td>${esc(LBL[k]||k)}</td><td>${S.sc[k].c} / ${S.sc[k].t}</td></tr>`).join('')||'<tr><td colspan="2">Nothing played yet</td></tr>';
+ $('#tp').innerHTML=`<button class="btn sm" style="float:right" onclick="tClose()">Close</button><h2>Teacher panel</h2><p>Press T to open or close.</p>
+ <h3>Suggested route</h3><p>The Leak, chapters 1 to 5, reading the evidence aloud in turns &middot; Debate Deck, six to eight cards, with Alexis giving the follow-up &middot; Language Arena (Word Forge, Paraphrase Duel) &middot; Logic Lab &middot; Bamboozle as the finale with all three players. Sound Lab can be a warm-up or homework.</p>
+ <h3>Scores</h3><table>${rows}</table>
+ <h3>Case progress</h3><p>Evidence opened: ${Object.keys(S.lk.op).length} / ${EVK.length}. Chapters done: ${Object.keys(S.lk.done).length} / ${CH1.length}. Points: ${S.lk.pts}.</p>
+ <h3>Solution (spoiler)</h3><p id="sp1" style="cursor:pointer;filter:blur(6px)">${esc(SOLVED1)} Red herrings: the printer log (the photo is of a screen), Priya (first to open the file, but on a call), Dan (his account, but on camera), the caf\u00e9 receipt (proves only 13:12). Tap to reveal.</p>
+ <h3>Language focus</h3><p>C1 vocabulary around evidence and argument, reporting verbs and backshift, inversion and conditionals, formal and informal register, collocations, logical fallacies, word stress in word families.</p>
+ <h3>Notes</h3><textarea id="tn" placeholder="Strengths, mistakes, words to review">${esc(S.notes||'')}</textarea><div style="margin-top:8px"><button class="btn sm" id="tcp">Copy summary</button><button class="btn sm" id="trs">Reset saved data</button></div>`;
+ $('#sp1').onclick=e=>e.target.style.filter='none';$('#tn').oninput=e=>{S.notes=e.target.value;save()};
+ $('#tcp').onclick=()=>{const t='Lesson summary\n'+Object.keys(S.sc).map(k=>(LBL[k]||k)+': '+S.sc[k].c+'/'+S.sc[k].t).join('\n')+'\nEvidence opened: '+Object.keys(S.lk.op).length+'/'+EVK.length+'\nNotes: '+S.notes;try{navigator.clipboard.writeText(t)}catch(e){}$('#tcp').textContent='Copied'};
+ $('#trs').onclick=()=>{if(confirm('Clear all saved results and the case progress?')){const nm=S.name;S={name:nm,sc:{},notes:'',lk:{op:{},asked:{},done:{},ch:0,tab:'ch',pts:0,al:{}},seen:{}};save();window._ac=null;BG=null;DK=null;hello();tRender()}}}
+$('#td').onclick=tToggle;
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='t'||e.key==='T')tToggle();if(e.key==='Escape'){if($('#tp').classList.contains('on'))tClose();else if(CUR)home()}});
+window.onerror=function(){if($('#errb'))return;const d=document.createElement('div');d.id='errb';d.style.cssText='position:fixed;top:0;left:0;right:0;background:#e11d74;color:#fff;padding:8px;font:14px sans-serif;z-index:99;text-align:center';d.textContent='Something went wrong. Please reload the page.';document.body.appendChild(d)};
+hello();
+
+</script></body></html>
