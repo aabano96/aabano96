@@ -71,7 +71,7 @@ body.exam #dock .t,body.exam #dock [data-t],body.exam #dock #go,body.exam #dock 
 @media(max-width:820px){#nav{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;padding:8px 10px;gap:4px;overflow-x:auto;overflow-y:hidden}#nav .brand{margin:0 12px 0 4px;white-space:nowrap;align-self:center}#nav .brand span{display:none}#nav a{white-space:nowrap;padding:8px 12px}main{margin-left:0;padding:22px 16px 190px}#dock{left:0;padding:8px 14px}#dock .sp{margin-left:0}.two{grid-template-columns:1fr}.card{padding:20px 18px}}
 </style></head><body>
 <noscript><div class="nb">Please enable JavaScript to use Speaking Studio.</div></noscript>
-<div id="nav"><div class="brand" data-go="home">Speaking<span>Studio</span></div><a data-go="home" class="on">Home</a><a data-go="warm">Introductions</a><a data-go="topics">Topic Cards</a><a data-go="pair">Pair Work</a><a data-go="line">The Line</a><a data-go="quick">Sixty Seconds</a><a data-go="pitch">The Pitch</a><a data-go="read">Read &amp; Respond</a><a data-go="exam">Exam Simulation</a><a data-go="debate">Debate Cards</a><a data-go="tier">Tier List Talk</a><a data-go="video">Video Club</a><a data-go="phr">Phrase Bank</a></div>
+<div id="nav"><div class="brand" data-go="home">Speaking<span>Studio</span></div><a data-go="home" class="on">Home</a><a data-go="warm">Introductions</a><a data-go="topics">Topic Cards</a><a data-go="pair">Pair Work</a><a data-go="line">The Line</a><a data-go="quick">Sixty Seconds</a><a data-go="pitch">The Pitch</a><a data-go="read">Read &amp; Respond</a><a data-go="exam">Exam Simulation</a><a data-go="debate">Debate Cards</a><a data-go="tier">Tier List Talk</a><a data-go="video">Video Club</a><a data-go="fallacy">Spot the Fallacy</a><a data-go="phr">Phrase Bank</a></div>
 <main>
 <section class="sec on" id="s-home"><div class="eyebrow">Conversation Practice</div><h1 class="big">Ideas worth talking about.</h1>
 <div class="tiles">
@@ -84,8 +84,8 @@ body.exam #dock .t,body.exam #dock [data-t],body.exam #dock #go,body.exam #dock 
 <div class="tile" data-go="read"><div class="n">07</div><h3>Read &amp; Respond</h3><p>Read a passage aloud, then answer questions about it.</p><span class="tg">Read aloud · Q&amp;A</span></div>
 <div class="tile" data-go="exam"><div class="n">08</div><h3>Exam Simulation</h3><p>All five parts of the speaking test, in order, with timers for each part.</p><span class="tg">Full format</span></div>
 <div class="tile" data-go="phr"><div class="n">09</div><h3>Phrase Bank</h3><p>Useful language for every kind of conversation.</p><span class="tg">Language</span></div>
-<div class="tile" data-go="debate"><div class="n">10</div><h3>Debate Cards</h3><p>Twenty-five big questions in five areas. Take a side, then switch.</p><span class="tg">Discussion</span></div><div class="tile" data-go="tier"><div class="n">11</div><h3>Tier List Talk</h3><p>Rank familiar things, then defend your choices.</p><span class="tg">Opinion</span></div><div class="tile" data-go="video"><div class="n">12</div><h3>Video Club</h3><p>Three short science videos with questions before, during and after.</p><span class="tg">Listening</span></div></div></section>
-<section class="sec" id="s-warm"></section><section class="sec" id="s-debate"></section><section class="sec" id="s-tier"></section><section class="sec" id="s-video"></section><section class="sec" id="s-topics"></section><section class="sec" id="s-pair"></section><section class="sec" id="s-line"></section><section class="sec" id="s-quick"></section><section class="sec" id="s-pitch"></section><section class="sec" id="s-read"></section><section class="sec" id="s-exam"></section><section class="sec" id="s-phr"></section>
+<div class="tile" data-go="debate"><div class="n">10</div><h3>Debate Cards</h3><p>Twenty-five big questions in five areas. Take a side, then switch.</p><span class="tg">Discussion</span></div><div class="tile" data-go="tier"><div class="n">11</div><h3>Tier List Talk</h3><p>Rank familiar things, then defend your choices.</p><span class="tg">Opinion</span></div><div class="tile" data-go="video"><div class="n">12</div><h3>Video Club</h3><p>Three short science videos with questions before, during and after.</p><span class="tg">Listening</span></div><div class="tile" data-go="fallacy"><div class="n">13</div><h3>Spot the Fallacy</h3><p>A quick lesson on ten common reasoning mistakes, then a game.</p><span class="tg">Critical thinking</span></div></div></section>
+<section class="sec" id="s-warm"></section><section class="sec" id="s-debate"></section><section class="sec" id="s-tier"></section><section class="sec" id="s-video"></section><section class="sec" id="s-fallacy"></section><section class="sec" id="s-topics"></section><section class="sec" id="s-pair"></section><section class="sec" id="s-line"></section><section class="sec" id="s-quick"></section><section class="sec" id="s-pitch"></section><section class="sec" id="s-read"></section><section class="sec" id="s-exam"></section><section class="sec" id="s-phr"></section>
 </main>
 <div id="dock"><div class="t" id="tm">01:00</div><button data-t="30">0:30</button><button data-t="60" class="on">1:00</button><button data-t="120">2:00</button><button data-t="180">3:00</button><button id="go">Start</button><button id="rs">Reset</button><div class="sp"><button id="rec">● Record</button><audio id="pl" controls style="display:none"></audio></div></div>
 <script>
@@ -228,12 +228,41 @@ const TLS=[['drinks','Chinese Drinks'],['food','Food'],['snacks','Snacks and Noo
 const TQ=['Defend your top tier. Start with: \u201cWhat sets ... apart is ...\u201d','Which item is the most overrated? Make your case.','How would a visitor from abroad rank these? Why might their view differ?','Which item has changed most in popularity in ten years? Why?','Move one item up or down two tiers and persuade your partner.','Your partner plays devil\u2019s advocate against your top tier. Respond.','Is a ranking ever objective? What would the criteria have to be?','Rank again by \u201cvalue to society\u201d instead of taste. What changes?'];
 PHR.push(['Big-idea language',BIGPH]);
 
+const FAL=[
+['Ad hominem','Attacking the person instead of answering the argument.','\u201cDon\u2019t listen to her view on diets. She is overweight herself.\u201d','Answer the claim, not the speaker.'],
+['Straw man','Twisting someone\u2019s view into a weaker one, then attacking that.','A: \u201cWe should spend more on public transport.\u201d B: \u201cSo you want to ban all cars?\u201d','Ask: is that really what they said?'],
+['False dilemma','Pretending there are only two options when there are more.','\u201cEither we build the factory, or this town dies.\u201d','Look for a third or fourth option.'],
+['Slippery slope','Claiming one small step will inevitably lead to a disaster.','\u201cIf we let students use phones at lunch, soon nobody will pay attention in class.\u201d','Ask for evidence for each step.'],
+['Appeal to authority','Treating a claim as true only because someone famous or important said it.','\u201cA famous footballer drinks this tea, so it must be healthy.\u201d','Is the person an expert in this exact field?'],
+['Bandwagon','Saying something is true or good because many people believe or do it.','\u201cEveryone is buying this phone, so it must be the best.\u201d','Popular is not the same as correct.'],
+['Hasty generalisation','Drawing a broad conclusion from too few examples.','\u201cMy two cousins failed in Shanghai, so moving to big cities never works.\u201d','How big and how fair is the sample?'],
+['Circular reasoning','The conclusion is hidden inside the reason.','\u201cThis newspaper is reliable because it never prints false stories.\u201d','Does the reason say anything new?'],
+['Post hoc','Assuming that because B followed A, A caused B.','\u201cI wore my red socks and we won. The socks bring luck.\u201d','Look for other causes. Is it only coincidence?'],
+['Red herring','Changing the subject to distract from the real issue.','\u201cYes, the exam was too hard, but think how many students are on holiday now!\u201d','Bring the discussion back to the question.']];
+const FQ=[
+['\u201cYou can\u2019t trust his research on sleep. He wears a ridiculous hat.\u201d',0,'Attacks the man\u2019s appearance, not his research.'],
+['\u201cEveryone in my class uses that app, so it must be good for learning.\u201d',5,'Because many people use it does not show that it is good.'],
+['\u201cEither you are with us, or you are against us.\u201d',2,'There are other positions: neutral, partly agree, and so on.'],
+['\u201cI met two rude waiters in Paris. French people are rude.\u201d',6,'Two cases are too few for a claim about a whole nation.'],
+['A: \u201cWe should add more bike lanes.\u201d B: \u201cSo you want to take away everyone\u2019s freedom to drive?\u201d',1,'B changes the claim into a much more extreme one.'],
+['\u201cThe film is great because it is the best film I have seen.\u201d',7,'The reason just repeats the conclusion in other words.'],
+['\u201cA top singer says this cream cures acne, so it works.\u201d',4,'A singer is not an authority on skin medicine.'],
+['\u201cThe rooster crows, then the sun rises. The rooster makes the sun come up.\u201d',8,'One event before another does not prove it causes it.'],
+['\u201cIf we give one extra day of holiday, next they will ask for a month, and then nobody will work.\u201d',3,'Big, unproven chain of steps from a small change.'],
+['\u201cWhy worry about pollution in this city when there are famine and war in other places?\u201d',9,'Moves attention away from the question about local pollution.'],
+['\u201cAll metals expand when heated. Iron is a metal. So iron expands when heated.\u201d',-1,'This is a valid argument. No fallacy here.'],
+['\u201cYou only say that because you are young and know nothing about money.\u201d',0,'Dismisses the speaker, not what was said.'],
+['\u201cI took vitamin C yesterday and my cold went away today. Vitamin C cures colds.\u201d',8,'Colds also go away alone. Timing is not proof of cause.'],
+['\u201cOur teacher is always right because she says she is never wrong.\u201d',7,'Circular: the claim supports itself.'],
+['\u201cThe doctor says the new rule reduces accidents, and the data from ten cities confirm it.\u201d',-1,'An expert plus evidence is a sound basis. No fallacy.'],
+['\u201cWe must either ban all homework or accept that students will be exhausted.\u201d',2,'Ignores options such as less or better homework.']];
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* routing */
-const SECS=['home','warm','topics','pair','line','quick','pitch','read','exam','phr','debate','tier','video'];
+const SECS=['home','warm','topics','pair','line','quick','pitch','read','exam','phr','debate','tier','video','fallacy'];
 function go(id){if(!SECS.includes(id))id='home';$$('.sec').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.go===id));try{history.replaceState(null,'','#'+id)}catch(e){}window.scrollTo(0,0);CUR=id;document.body.classList.toggle('exam',id==='exam');if(id!=='exam'&&XT){clearInterval(XT);XT=null}}
 let CUR='home',XT=null;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
@@ -376,4 +405,20 @@ function videos(i,tab){const el=$('#s-video');if(i===undefined){el.innerHTML=`<d
  el.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn o" id="vb">All videos</button></div><h2 class="sh">${esc(v.t)}</h2><p class="k">${esc(v.ch)} \u00b7 ${esc(v.len)}</p><div class="row" style="margin:10px 0"><a class="btn a" href="${v.url}" target="_blank" rel="noopener">Find it on YouTube</a></div><p class="k">Turn on English captions to help. YouTube may need a VPN in some regions.</p><div class="pills" style="margin:14px 0">${T.map(t=>`<button class="pill${tab===t[0]?' on':''}" data-vt="${t[0]}">${t[1]}</button>`).join('')}</div>${C[tab]()}`;
  $('#vb').onclick=()=>videos();$$('[data-vt]').forEach(b=>b.onclick=()=>{beep(520,.08);videos(i,b.dataset.vt)})}
 videos();
+
+/* 13 fallacies */
+let FI=0;
+function fallacy(mode){const el=$('#s-fallacy');
+ if(!mode){el.innerHTML=`<div class="eyebrow">Critical thinking</div><h2 class="sh">Spot the Fallacy</h2><p class="hook">A fallacy is a mistake in reasoning that makes an argument sound better than it is. Learn ten common ones, then play.</p><div class="row" style="margin:12px 0"><button class="btn a" id="fl">Quick lesson</button><button class="btn o" id="fg1">Play: Spot the Fallacy</button></div><div class="card"><div class="cat">Talk first</div><p style="font-size:18px">Which bad argument have you heard in an advert, a debate or from a friend? Why did it sound convincing?</p></div>`;$('#fl').onclick=()=>{FI=0;beep(520,.08);fallacy('learn')};$('#fg1').onclick=()=>{beep(520,.08);fallacy('play')};return}
+ if(mode==='learn'){const f=FAL[FI];el.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn o" id="fb">Back</button></div><div class="steps">${FAL.map((x,k)=>`<div class="${k<FI?'dn':k===FI?'on':''}" style="min-width:0;flex:1;padding:6px"></div>`).join('')}</div><div class="card"><div class="cat">${FI+1} of ${FAL.length}</div><h3 style="font-size:clamp(26px,4vw,38px);margin:4px 0 8px">${esc(f[0])}</h3><p style="font-size:19px">${esc(f[1])}</p><div class="stretch" style="margin-top:14px"><b>Example</b> ${esc(f[2])}</div><p style="margin-top:12px"><b>Check:</b> ${esc(f[3])}</p></div><div class="card" style="margin-top:12px"><div class="cat">Your turn</div><p style="font-size:18px">Make up your own example of <b>${esc(f[0].toLowerCase())}</b> about school, food or technology. Your partner names the mistake and fixes it.</p></div><div class="row" style="margin-top:14px"><button class="btn o" id="fp">Previous</button><button class="btn a" id="fn">${FI+1>=FAL.length?'Play the game':'Next'}</button></div>`;
+  $('#fb').onclick=()=>fallacy();$('#fp').onclick=()=>{if(FI>0){FI--;fallacy('learn')}};$('#fn').onclick=()=>{beep(520,.08);if(FI+1>=FAL.length)fallacy('play');else{FI++;fallacy('learn')}};return}
+ const Q=shuf(FQ).slice(0,12);let i=0,c=0;
+ const draw=()=>{if(i>=Q.length){beep(880,.3);el.innerHTML=`<div class="card" style="text-align:center"><div class="cat">Result</div><h3 style="font-size:36px">${c} out of ${Q.length}</h3><p class="hook">${c>=10?'Sharp eyes!':c>=7?'Good. Review the ones you missed.':'Try the lesson once more, then play again.'}</p><p style="margin-top:12px">Discuss: which was the hardest to spot? Write one more example together.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn a" id="a1">Play again</button><button class="btn o" id="a2">Back</button></div></div>`;$('#a1').onclick=()=>fallacy('play');$('#a2').onclick=()=>fallacy();return}
+  const q=Q[i],cor=q[1],names=FAL.map(f=>f[0]);let D=shuf(FAL.map((_,k)=>k).filter(k=>k!==cor)).slice(0,3);if(cor!==-1&&i%3===0)D[0]=-1;const O=shuf([cor,...D]);
+  el.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn o" id="fb">Quit</button><span class="cnt">${i+1} of ${Q.length} \u00b7 score ${c}</span></div><div class="card"><div class="cat">Which fallacy is this?</div><h3 style="font-size:clamp(20px,3.2vw,28px);line-height:1.35;margin:8px 0">${esc(q[0])}</h3><div id="fo" style="display:grid;gap:10px;margin-top:14px"></div><div id="ff"></div></div>`;
+  $('#fb').onclick=()=>fallacy();let lock=false;
+  O.forEach(k=>{const b=document.createElement('button');b.className='btn o';b.style.cssText='text-align:left;padding:14px 16px;font-size:17px';b.textContent=k===-1?'No fallacy: valid argument':names[k];b.onclick=()=>{if(lock)return;lock=true;const ok=k===cor;if(ok)c++;beep(ok?780:220,.2);b.style.background=ok?'#bbf7d0':'#fecaca';[...$('#fo').children].forEach((x,j)=>{if(O[j]===cor)x.style.background='#bbf7d0';x.disabled=true});
+   $('#ff').innerHTML=`<div class="stretch" style="margin-top:14px"><b>${ok?'Correct.':'Not quite.'}</b> ${esc(cor===-1?q[2]:names[cor]+': '+q[2])}</div><div class="row" style="margin-top:12px"><button class="btn a" id="fx">${i+1>=Q.length?'See result':'Next'}</button></div>`;$('#fx').onclick=()=>{i++;draw()}};$('#fo').appendChild(b)})};
+ draw()}
+fallacy();
 </script></body></html>
