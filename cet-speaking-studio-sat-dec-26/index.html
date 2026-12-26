@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speaking Studio</title>
+<style>
+:root{--ink:#0f172a;--bg:#eef2f8;--card:#fff;--line:#d9e0ec;--acc:#2563eb;--acc2:#0d9488;--mut:#5b667a;--gold:#f59e0b;--side:#0b1220;--pink:#e11d48}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.big,.clock{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-.02em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+#nav{position:fixed;left:0;top:0;bottom:0;width:230px;z-index:20;background:var(--side);display:flex;flex-direction:column;gap:2px;padding:22px 14px;overflow-y:auto}
+#nav .brand{font-weight:800;font-size:20px;letter-spacing:.02em;color:#fff;margin:0 8px 22px;cursor:pointer;line-height:1.1}
+#nav .brand span{display:block;color:#38bdf8;font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin-top:4px}
+#nav a{display:block;text-decoration:none;font-size:14.5px;font-weight:600;color:#9aa6bb;padding:10px 14px;border-radius:10px;cursor:pointer;transition:.15s}
+#nav a:hover{color:#fff;background:rgba(255,255,255,.07)}#nav a.on{background:var(--acc);color:#fff}
+main{margin-left:230px;max-width:1010px;padding:38px 36px 150px}
+.sec{display:none}.sec.on{display:block}
+.eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);background:#dbe7ff;border-radius:6px;padding:4px 10px;margin-bottom:14px}
+h1.big{font-size:clamp(38px,6vw,64px);line-height:1;max-width:760px;margin-bottom:34px;font-weight:900}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.tile{display:grid;grid-template-columns:48px 1fr;gap:4px 14px;align-items:start;text-align:left;background:var(--card);border-radius:16px;padding:18px 18px;transition:.16s;cursor:pointer;border:1px solid var(--line)}
+.tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.12);border-color:var(--acc)}
+.tile .n{grid-row:1/4;width:48px;height:48px;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.tile:nth-child(3n+2) .n{background:var(--acc2)}.tile:nth-child(3n) .n{background:var(--pink)}.tile:nth-child(4n) .n{background:var(--gold);color:var(--ink)}
+.tile h3{font-size:19px;line-height:1.2}.tile p{font-size:14px;color:var(--mut);line-height:1.4}
+.tile .tg{justify-self:start;margin-top:6px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:#eef2f8;border-radius:5px;padding:3px 8px}
+h2.sh{font-size:clamp(30px,4vw,44px);margin-bottom:22px;font-weight:900}
+.card{background:var(--card);border-radius:18px;padding:28px 30px;box-shadow:0 2px 0 rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.07)}
+.cat{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2)}
+.card h3{font-size:clamp(26px,4vw,38px);margin:6px 0 8px;line-height:1.12}
+.hook{font-size:19px;color:var(--mut);margin-bottom:16px}
+.card ol{padding-left:24px;font-size:18px}.card li{margin:8px 0}
+.stretch{margin-top:18px;padding:14px 18px;background:#fff7e0;border-radius:12px;font-size:17px}
+.stretch b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b45309;display:block}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pill{padding:7px 15px;background:#fff;border-radius:10px;font-size:14px;font-weight:700;color:var(--mut);border:1px solid var(--line)}
+.pill:hover{border-color:var(--acc)}.pill.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;background:var(--ink);color:#fff;transition:.15s}
+.btn:hover{background:#26324d}.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.o:hover{border-color:var(--ink)}.btn.a{background:var(--acc)}.btn.a:hover{background:#1d4ed8}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.cnt{font-size:13px;color:var(--mut);margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.role{border-radius:16px;padding:20px 22px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.07)}
+.role h4{font-size:18px;margin-bottom:6px}.role.a h4{color:var(--acc)}.role.b h4{color:var(--acc2)}
+.goal{margin-top:16px;padding:16px 20px;background:var(--ink);color:#fff;border-radius:14px}.goal b{color:#fbbf24;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;display:block}
+.hide{filter:blur(7px);user-select:none;cursor:pointer}
+.scale{display:flex;justify-content:space-between;gap:8px;margin:22px 0 6px}
+.scale button{flex:1;padding:16px 4px;border-radius:12px;background:#eef2f8;font-weight:800;font-size:16px}
+.scale button:hover{background:#dbe7ff}.scale button.on{background:var(--acc);color:#fff}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);font-weight:700}
+.big{font-size:clamp(26px,4.5vw,42px);line-height:1.2}
+.pg{font-size:20px;line-height:1.9}
+.pg span{cursor:pointer;border-radius:4px;padding:1px 0}.pg span:hover{background:#fde68a}.pg span.br::after{content:" ‖ ";color:var(--pink);font-weight:800}.pg span.br1::after{content:" | ";color:var(--acc2);font-weight:800}
+.qa div.q{font-weight:700;margin-top:12px;font-size:17px}.ans{margin-top:4px;padding:10px 14px;background:#e6f7f5;border-radius:10px;font-size:16px}
+.phg{margin-bottom:18px}.phg h4{font-size:18px;margin-bottom:8px}.ph{display:flex;flex-wrap:wrap;gap:8px}.ph span{padding:8px 14px;background:#fff;border-radius:10px;font-size:15.5px;box-shadow:0 2px 6px rgba(15,23,42,.06)}
+.hk{background:#fff;border-radius:16px;padding:18px 22px;margin-bottom:12px;box-shadow:0 6px 20px rgba(15,23,42,.06)}.hk h4{font-size:19px;margin-bottom:6px}.hk li{margin:6px 0 6px 20px;font-size:17px}
+#dock{position:fixed;left:230px;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 28px;flex-wrap:wrap;box-shadow:0 -6px 24px rgba(15,23,42,.08)}
+#dock .t{font-size:32px;font-weight:800;min-width:96px;font-variant-numeric:tabular-nums}
+#dock .t.low{color:var(--gold)}#dock .t.zero{color:var(--pink)}
+#dock button{padding:7px 14px;border-radius:10px;background:#eef2f8;font-size:13px;font-weight:700}
+#dock button:hover{background:#dbe7ff}#dock button.on{background:var(--acc);color:#fff}
+#dock .sp{margin-left:auto;display:flex;gap:8px;align-items:center}#dock audio{height:32px;max-width:240px}
+.k{font-size:12px;color:var(--mut)}
+noscript .nb{background:#ffe4e6;padding:14px;text-align:center}
+.steps{display:flex;gap:6px;margin:0 0 18px;flex-wrap:wrap}.steps div{flex:1;min-width:110px;padding:9px 12px;border-radius:10px;background:#dfe5f0;font-size:13px;font-weight:700;color:var(--mut)}.steps div.on{background:var(--acc);color:#fff}.steps div.dn{background:#c8f0ea;color:#0b6b62}
+.clock{font-size:clamp(72px,14vw,132px);line-height:1;font-variant-numeric:tabular-nums;font-weight:900}.clock.prep{color:var(--gold)}.clock.speak{color:var(--acc)}
+.bar{height:10px;background:#e3e8f2;border-radius:8px;overflow:hidden;margin:12px 0 18px}.bar i{display:block;height:100%;background:var(--acc2);transition:width 1s linear;border-radius:8px}
+.badge{display:inline-block;padding:5px 14px;border-radius:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff}.badge.prep{background:var(--gold);color:var(--ink)}.badge.speak{background:var(--pink)}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:12px}.chk input{width:18px;height:18px;accent-color:var(--acc)}
+body.exam #dock .t,body.exam #dock [data-t],body.exam #dock #go,body.exam #dock #rs{display:none}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:4px}.tbl th,.tbl td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line)}.tbl th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:820px){#nav{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;padding:8px 10px;gap:4px;overflow-x:auto;overflow-y:hidden}#nav .brand{margin:0 12px 0 4px;white-space:nowrap;align-self:center}#nav .brand span{display:none}#nav a{white-space:nowrap;padding:8px 12px}main{margin-left:0;padding:22px 16px 190px}#dock{left:0;padding:8px 14px}#dock .sp{margin-left:0}.two{grid-template-columns:1fr}.card{padding:20px 18px}}
+</style></head><body>
+<noscript><div class="nb">Please enable JavaScript to use Speaking Studio.</div></noscript>
+<div id="nav"><div class="brand" data-go="home">Speaking<span>Studio</span></div><a data-go="home" class="on">Home</a><a data-go="warm">Introductions</a><a data-go="topics">Topic Cards</a><a data-go="pair">Pair Work</a><a data-go="line">The Line</a><a data-go="quick">Sixty Seconds</a><a data-go="pitch">The Pitch</a><a data-go="read">Read &amp; Respond</a><a data-go="exam">Exam Simulation</a><a data-go="debate">Debate Cards</a><a data-go="tier">Tier List Talk</a><a data-go="video">Video Club</a><a data-go="phr">Phrase Bank</a></div>
+<main>
+<section class="sec on" id="s-home"><div class="eyebrow">Conversation Practice</div><h1 class="big">Ideas worth talking about.</h1>
+<div class="tiles">
+<div class="tile" data-go="warm"><div class="n">01</div><h3>Introductions</h3><p>Personal questions that go beyond “my name is”.</p><span class="tg">Self-introduction</span></div>
+<div class="tile" data-go="topics"><div class="n">02</div><h3>Topic Cards</h3><p>Thirty-seven themes across six areas. Draw one, prepare, and speak.</p><span class="tg">Personal presentation</span></div>
+<div class="tile" data-go="pair"><div class="n">03</div><h3>Pair Work</h3><p>Two roles, two priorities, one decision to reach together.</p><span class="tg">Interaction</span></div>
+<div class="tile" data-go="line"><div class="n">04</div><h3>The Line</h3><p>Take a position on a bold statement, then argue the other side.</p><span class="tg">Opinion</span></div>
+<div class="tile" data-go="quick"><div class="n">05</div><h3>Sixty Seconds</h3><p>A random spark, a random challenge, one minute.</p><span class="tg">Fluency</span></div>
+<div class="tile" data-go="pitch"><div class="n">06</div><h3>The Pitch</h3><p>Sell an absurd product to a sceptical audience, then survive the questions.</p><span class="tg">Persuasion</span></div>
+<div class="tile" data-go="read"><div class="n">07</div><h3>Read &amp; Respond</h3><p>Read a passage aloud, then answer questions about it.</p><span class="tg">Read aloud · Q&amp;A</span></div>
+<div class="tile" data-go="exam"><div class="n">08</div><h3>Exam Simulation</h3><p>All five parts of the speaking test, in order, with timers for each part.</p><span class="tg">Full format</span></div>
+<div class="tile" data-go="phr"><div class="n">09</div><h3>Phrase Bank</h3><p>Useful language for every kind of conversation.</p><span class="tg">Language</span></div>
+<div class="tile" data-go="debate"><div class="n">10</div><h3>Debate Cards</h3><p>Twenty-five big questions in five areas. Take a side, then switch.</p><span class="tg">Discussion</span></div><div class="tile" data-go="tier"><div class="n">11</div><h3>Tier List Talk</h3><p>Rank familiar things, then defend your choices.</p><span class="tg">Opinion</span></div><div class="tile" data-go="video"><div class="n">12</div><h3>Video Club</h3><p>Three short science videos with questions before, during and after.</p><span class="tg">Listening</span></div></div></section>
+<section class="sec" id="s-warm"></section><section class="sec" id="s-debate"></section><section class="sec" id="s-tier"></section><section class="sec" id="s-video"></section><section class="sec" id="s-topics"></section><section class="sec" id="s-pair"></section><section class="sec" id="s-line"></section><section class="sec" id="s-quick"></section><section class="sec" id="s-pitch"></section><section class="sec" id="s-read"></section><section class="sec" id="s-exam"></section><section class="sec" id="s-phr"></section>
+</main>
+<div id="dock"><div class="t" id="tm">01:00</div><button data-t="30">0:30</button><button data-t="60" class="on">1:00</button><button data-t="120">2:00</button><button data-t="180">3:00</button><button id="go">Start</button><button id="rs">Reset</button><div class="sp"><button id="rec">● Record</button><audio id="pl" controls style="display:none"></audio></div></div>
+<script>
+const TOPICS=[
+{c:'Campus Life',t:'The Perfect Timetable',h:'You can design your own weekly timetable with no restrictions.',q:['What would a perfect Monday look like?','Which classes would you add or remove?','How would your schedule change how you study?'],s:'Would total freedom actually make students more productive?'},
+{c:'Campus Life',t:'Alone or Together?',h:'Group projects: a great way to learn, or a great way to lose marks?',q:['Describe a group project you remember well.','What role do you usually take in a team?','What makes a teammate easy or difficult to work with?'],s:'Should every course include a group project?'},
+{c:'Campus Life',t:'The Teacher Who Stayed With You',h:'Think of one teacher whose words you still remember.',q:['What did they say or do?','How did it change the way you think or study?','What did they do differently from other teachers?'],s:'Can a great teacher matter more than a great curriculum?'},
+{c:'Campus Life',t:'Roll Call',h:'Some universities make attendance compulsory. Others do not.',q:['Which system would you prefer, and why?','What would you do with the extra time if classes were optional?','What would students lose if nobody had to attend?'],s:'Is attending class the same as learning?'},
+{c:'Campus Life',t:'Dorm or Flat',h:'Living on campus or renting off campus: which is better?',q:['What are the main advantages of each?','What would be the hardest part of sharing a room?','What would your ideal living situation look like?'],s:'How much does where you live shape who you become?'},
+{c:'Campus Life',t:'Your Thinking Spot',h:'Every campus has one place where it is easy to think.',q:['Where is yours, and what is it like?','What do you usually think about there?','What would you change about the campus to help students concentrate?'],s:'Should universities spend more on quiet spaces or on sports facilities?'},
+
+{c:'Technology',t:'Twenty-Four Hours Offline',h:'Your phone is switched off for one full day.',q:['What would you miss first?','What might you notice that you usually ignore?','Could you do it? What would be the hardest hour?'],s:'Is being always available a benefit or a burden?'},
+{c:'Technology',t:'Help or Shortcut?',h:'AI tools can answer questions, summarise articles and write essays.',q:['How could they help a student in a good way?','Where is the line between using help and cheating?','How should universities respond?'],s:'Will the skills we study today still matter in twenty years?'},
+{c:'Technology',t:'Sixty Seconds at a Time',h:'Short videos are easy to start and hard to stop.',q:['Why do you think they are so attractive?','Have they changed how long you can focus?','What small rule could help people watch less?'],s:'Should apps be designed to be less addictive by law?'},
+{c:'Technology',t:'Online and In Person',h:'Many people have close friends they have never met.',q:['Can an online friendship be as real as a face-to-face one?','What do we lose when we only talk through a screen?','Have you ever made a friend online?'],s:'Will future generations prefer digital relationships?'},
+{c:'Technology',t:'The App You Could Not Delete',h:'Choose the one app you would keep if you could only have three.',q:['What are your three, and why?','Which app do you use more than you would like?','What app do you wish existed?'],s:'How do apps shape our habits without us noticing?'},
+{c:'Technology',t:'Smart and Watching',h:'Smart speakers, cameras and watches collect data about our lives.',q:['What are the benefits of this convenience?','What information would you never want to share?','Who should control personal data?'],s:'Is privacy still realistic in a digital world?'},
+
+{c:'Society & Ideas',t:'The Four-Day Week',h:'Some companies have tried working four days instead of five.',q:['What are the possible advantages?','Which jobs would find this difficult?','How would you spend a fourth day off?'],s:'Is working fewer hours a sign of progress?'},
+{c:'Society & Ideas',t:'Paying More for a Better Planet',h:'Sustainable products usually cost more.',q:['Would you pay more? How much more?','Whose responsibility is it, shoppers or companies?','What small habits make a real difference?'],s:'Can individual choices really change anything?'},
+{c:'Society & Ideas',t:'Skills School Forgot',h:'Many graduates cannot manage a budget or cook a simple meal.',q:['Which practical skill should be taught in school?','Who taught you the most useful life skill?','What would you remove from the curriculum to make room?'],s:'Should school prepare you for exams or for life?'},
+{c:'Society & Ideas',t:'Role Models Online',h:'Influencers now have more reach than many teachers or athletes.',q:['What makes someone a good role model?','Are online personalities honest about their lives?','Who do you personally admire?'],s:'Should influencers have a responsibility to their followers?'},
+{c:'Society & Ideas',t:'Why Volunteer?',h:'Many students volunteer partly to improve their CV.',q:['Does the reason matter if the work is useful?','What kind of volunteering would you choose?','What can we gain that is not money?'],s:'Should community service be required to graduate?'},
+{c:'Society & Ideas',t:'Cheap Clothes, Real Cost',h:'Fast fashion makes new clothes affordable and disposable.',q:['How often do you buy clothes, and why?','What happens to clothes we stop wearing?','What would encourage people to buy less?'],s:'Is there a fair way to make clothing both cheap and ethical?'},
+
+{c:'Culture & Travel',t:'Keep or Retire',h:'Some traditions are worth saving. Others have had their time.',q:['Which tradition from your culture would you keep?','Is there one you think should change?','How do young people keep traditions alive?'],s:'Does globalisation make cultures richer or more alike?'},
+{c:'Culture & Travel',t:'Solo or With Friends',h:'Would you rather travel alone or in a group?',q:['What are the benefits of each?','Describe the best trip you have taken.','What do you always pack, and what do you always forget?'],s:'Do we learn more about ourselves when we travel alone?'},
+{c:'Culture & Travel',t:'A Place Through Its Food',h:'You can understand a lot about a city by eating where locals eat.',q:['What dish says the most about your hometown?','What is the strangest food you have tried?','How has food connected you with other people?'],s:'Will local cuisines survive in a world of chain restaurants?'},
+{c:'Culture & Travel',t:'Classroom or Immersion',h:'Is it better to learn a language in class or by living abroad?',q:['What can only be learned in real situations?','What can a classroom do better?','What is your best method for learning English outside class?'],s:'Is it possible to be truly fluent without living in the culture?'},
+{c:'Culture & Travel',t:'The Place That Surprised You',h:'Sometimes a place is not what we expected.',q:['Where was it, and what did you expect?','What surprised you most?','Would you go back?'],s:'Do photos and videos spoil places before we visit?'},
+{c:'Culture & Travel',t:'Festivals for Sale',h:'Holidays have become big shopping events.',q:['Which festival feels most commercial to you?','What does a meaningful celebration look like?','How do you celebrate in your own way?'],s:'Should we celebrate more or less than we do now?'},
+
+{c:'Future & Careers',t:'A Job That May Disappear',h:'Technology is already changing which jobs exist.',q:['Which job might be gone in twenty years?','Which job will always need humans?','How can a student prepare for change?'],s:'Should governments protect jobs from automation?'},
+{c:'Future & Careers',t:'The Gap Year',h:'Some students take a year out before or after university.',q:['What could someone do with that time?','What are the risks of waiting?','Would you take one?'],s:'Is it better to start working early or to explore first?'},
+{c:'Future & Careers',t:'Passion or Pay',h:'Would you choose a job you love or one that pays well?',q:['What would you sacrifice for each?','Can a person have both?','Whose advice influences your career choice most?'],s:'Is it fair to expect young people to follow their passion?'},
+{c:'Future & Careers',t:'Work From Anywhere',h:'Remote work lets people live far from their employer.',q:['Where in the world would you work from?','What would you miss about an office?','What kind of person works well alone?'],s:'Will cities become emptier as more people work remotely?'},
+{c:'Future & Careers',t:'Starting Earlier',h:'Think of a skill you wish you had begun years ago.',q:['What is it, and why that one?','What stopped you from starting?','What is the first step you could take this week?'],s:'Is it ever too late to become good at something?'},
+{c:'Future & Careers',t:'Ten Years From Now',h:'Imagine you are writing a postcard from your life ten years from today.',q:['Where are you and what are you doing?','Who is with you?','What did you decide that changed everything?'],s:'How much of the future can we really plan?'},
+
+{c:'Imagination',t:'Three Guests at Dinner',h:'You can invite three people from any time in history to dinner.',q:['Who would you invite, and why these three?','What would you cook, and where would you sit them?','What is the first question you would ask?'],s:'Who should never sit together?'},
+{c:'Imagination',t:'Design a Holiday',h:'You are asked to create a brand new public holiday.',q:['What is it called and what does it celebrate?','What traditions do people follow?','What is one thing that is forbidden on that day?'],s:'Would a new holiday be popular after ten years?'},
+{c:'Imagination',t:'One-Way Time Machine',h:'You can travel to any period, but you cannot come back.',q:['Where and when do you go?','What do you take with you?','What would you miss most?'],s:'Is the past really better than the present, or does it only seem that way?'},
+{c:'Imagination',t:'Mayor for a Day',h:'You are in charge of your city for twenty-four hours.',q:['What are the first three things you change?','What would you do about traffic or housing?','What would the opposition say about your plan?'],s:'Is it harder to make a city beautiful or to make it fair?'},
+{c:'Imagination',t:'The Invention We Need',h:'There is a problem in daily life that no product solves yet.',q:['What problem would you solve?','How would your invention work?','Who would buy it and how much would it cost?'],s:'What could go wrong if your invention became popular?'},
+{c:'Imagination',t:'Afternoon Guide',h:'A visitor will spend one afternoon in your hometown.',q:['Where would you take them?','What would you tell them to avoid?','What would you want them to remember?'],s:'Does a place feel different when you show it to a stranger?'}
+];
+const PAIR=[
+{t:'The Holiday Plan',s:'You and a classmate have ten free days over the holiday. You want to plan something meaningful together, and you both have limited money.',a:'You prefer an active trip outdoors, such as hiking or cycling. You do not want to spend much on hotels.',b:'You want a trip that combines culture and rest, such as a historic town with good food. You get tired easily.',g:'Agree on one plan, a budget and two activities.'},
+{t:'The Closing Cafe',s:'The campus cafe where students study late is going to close. The university offers to use the space for something new.',a:'You think it should become a quiet 24-hour study room.',b:'You think it should become a student-run market and social space.',g:'Decide what to recommend to the university and give two reasons.'},
+{t:'Class Trip Destination',s:'Your class can take one day trip at the end of the semester. The department will pay for the transport only.',a:'You want a trip to a science museum and a technology park.',b:'You want a trip to a coastal town with a beach and local seafood.',g:'Choose the destination and explain how the trip will help the class.'},
+{t:'Project Roles',s:'You and a partner have three weeks to prepare a presentation on food waste. You have different strengths and different free time.',a:'You are good at research and writing, but you are only free on weekends.',b:'You are good at design and speaking, but you have exams in week two.',g:'Divide the work, set two deadlines and agree on how to check progress.'},
+{t:'Dorm Rules',s:'You live in the same dormitory. Some students are noisy at night, and some leave the shared kitchen dirty. The manager asks for your suggestions.',a:'You prefer strict rules with fines for breaking them.',b:'You prefer friendly agreements and a weekly shared cleaning schedule.',g:'Agree on three rules and how to make people follow them.'},
+{t:'A Birthday Surprise',s:'Your friend has a birthday next week and you want to surprise her. You each have different ideas about what she would enjoy.',a:'You want a small dinner with close friends at home.',b:'You want a bigger activity, such as a games night or a karaoke room.',g:'Decide the plan, the budget and who does what.'},
+{t:'Part-Time Job Offers',s:'You and your friend both need a part-time job. Two offers came in, but each one has problems.',a:'You like the cafe job: lower pay, flexible hours and good people.',b:'You like the tutoring job: better pay, but strict hours and more preparation.',g:'Decide who should take which job, or if there is a better solution.'},
+{t:'The Study Group',s:'You are forming a study group for a difficult course. You each have your own opinion about how it should work.',a:'You want to meet in person twice a week at the library.',b:'You want to meet online so you can save travel time and record the sessions.',g:'Agree on a format, a schedule and two rules for the group.'},
+{t:'Moving the Graduation Party',s:'The graduation party will have to move to a new venue because of the weather. You are on the student committee.',a:'You want a large indoor hall, even if it costs more.',b:'You want a smaller outdoor space with a backup tent to keep costs low.',g:'Choose the venue and explain how you will tell the other students.'}
+];
+const LINE=[
+'Students should be allowed to choose all of their own classes.',
+'It is better to be an expert in one thing than to be good at many things.',
+'Reading a book is more valuable than watching a documentary on the same subject.',
+'University should be free for everyone.',
+'Social media makes people lonelier, not more connected.',
+'First impressions are usually correct.',
+'Money can buy happiness if it is spent in the right way.',
+'Cities are better places to live than small towns.',
+'It is more important to be kind than to be honest.',
+'Handwriting should still be taught to every child.',
+'Travelling is the best form of education.',
+'Everyone should spend a few months doing volunteer work after school.',
+'Competition makes people better, not worse.',
+'Tourists do more harm than good to popular places.',
+'People should be allowed to work from anywhere, at any time they choose.',
+'Success depends more on hard work than on talent.',
+'Online exams are as fair as exams in a classroom.',
+'Studying abroad is worth the cost for every student.'
+];
+const RULES=[
+'Use “although” or “however” at least twice.','Include one short story from your own life.','Open with a surprising fact or a question.','Make one comparison.','Disagree with yourself once, then explain.','Finish with a clear recommendation.','Do not use “very”, “good” or “bad”.','Give exactly three reasons, in order.','Include a number or a date.','Speak as if you are talking to a younger student.'
+];
+const SPARK=['A quiet street at night','Your first day at university','An unexpected message','A city you have never visited','The best meal of your year','A decision you almost did not make','Something you keep but never use','A crowded train','A place that smells like childhood','A skill that surprised you','A sudden change in the weather','The last thing you read'];
+const PHR=[
+['Giving an opinion',['In my opinion, …','From my point of view, …','As far as I am concerned, …','I would argue that …','What I find most convincing is …']],
+['Agreeing',['That is a fair point.','I could not agree more.','I am with you on that.','You have convinced me that …','That is exactly what I was thinking.']],
+['Disagreeing politely',['I see what you mean, but …','I am not sure I fully agree, because …','That is true to some extent; however, …','I would look at it differently.','Have you thought about …?']],
+['Buying time',['That is an interesting question.','Let me think for a moment.','What I mean is …','To put it another way, …','Let me give you an example.']],
+['Asking and inviting',['What do you think about …?','How would you feel about …?','Would you like to add anything?','Could you explain what you mean by …?','What is your experience with …?']],
+['Adding and linking',['Not only that, but …','On top of that, …','For instance, …','As a result, …','All things considered, …']],
+['Reaching agreement',['Shall we go for …?','So, to sum up, we have decided …','Why don’t we combine both ideas?','Let’s compromise: …','Are we both happy with that?']]
+];
+const HOOKS=[
+['Tell me about yourself','Where are you from, and what is one thing about your hometown that visitors miss?','What are you studying, and what made you choose it?','What does a normal week look like for you?'],
+['Hobbies, with a twist','What hobby do you do that most people would not guess?','When did you start it, and who or what inspired you?','What has it taught you that you could not learn in class?','If you could turn it into a job, would you? Why or why not?'],
+['Warm-up questions','What is the best thing that happened to you this month?','What is something you are learning outside of class?','What kind of speaker do you want to become in English?']
+];
+
+const PROD=['a backpack that does your laundry while you walk','an alarm clock that refuses to stop until you smile','an umbrella that follows you like a pet','a pair of glasses that translates every language into your accent','a lamp that only works when you tell the truth','a coffee cup that tells you when you have talked too much','a bicycle that cannot go uphill but is extremely comfortable','a pillow that records your dreams and sends them to your friends','a phone case that charges from your bad mood','a notebook that corrects your opinions','a lunchbox that never lets you eat alone','a mirror that gives honest compliments','a suitcase that always weighs 20 kilograms exactly','a jacket that changes colour to match your plans','a desk that stands up when you stop working','a karaoke machine for libraries'];
+const AUD=['a group of sceptical investors','the university student council','a grandmother who dislikes technology','a team of busy hospital doctors','a tourist information office','a room full of first-year students'];
+const TW=['You must mention the price.','Include one real-life situation where it saves the day.','Use a slogan of no more than five words.','Compare it with a product people already know.','Admit one weakness, then fix it.','You may not use the word “amazing”.','Give it a name and explain the name.','Add a free gift to your offer.'];
+const INQ=['Who exactly will buy this, and why now?','What happens if it breaks?','Why should I trust you?','Is it safe?','Your competitor sells something similar. What makes yours different?','How much will it cost, and is it worth it?','What is the biggest risk?','Can you give me a real example of someone using it?','Why have I never seen this before?','If I invest today, what do I get tomorrow?'];
+
+TOPICS.push({c:'Society & Ideas',t:'The Importance of Protecting the Environment',h:'Talk about why the environment matters and what we can do for it.',q:['How does the environment affect human life?','What problems is the environment facing today?','What measures should we take?'],s:'Who should take more responsibility: individuals, companies or governments?'});
+const PASS=[
+{t:'The Digital Age',p:'The digital age has brought about a profound transformation in the way we live and work. With the rapid development of technology, smartphones, tablets, and laptops have become essential tools in our daily lives. We can now access information, communicate with others, and conduct business from anywhere in the world with just a few clicks of a button. This digital revolution has also had a significant impact on education. Online learning platforms have emerged, providing students with the opportunity to learn at their own pace and from the comfort of their homes. However, the digital age also brings some challenges. Privacy concerns have become a major issue, and there is a growing digital divide, with some people having limited access to technology.',
+ q:['What benefits of the digital age are mentioned in the passage?','What challenges does the digital age bring?'],
+ a:['Devices are essential tools for getting information, communicating and doing business; online platforms let students learn at their own pace.','Privacy concerns, and a digital divide because some people have limited access to technology.']},
+{t:'The Return of Handwriting',p:'In an age of keyboards and touchscreens, some universities are asking students to write by hand again. Researchers say that writing notes on paper forces us to listen carefully and choose what really matters. Typing, on the other hand, makes it tempting to record every word without thinking. Not everyone is convinced. Many students point out that typed notes are easier to search and share, and that their handwriting is slow and difficult to read. Still, a growing number of teachers recommend a balance: write by hand when learning something new, and use a keyboard when organising what you already know.',
+ q:['According to the passage, why might handwritten notes help learning?','Why are some students not convinced by handwriting?'],
+ a:['It makes students listen carefully and decide what is important.','They find typed notes easier to search and share, and their handwriting is slow.']},
+{t:'Cities After Dark',p:'For most of history, cities went quiet when the sun set. Today, many of them never sleep. Night markets, twenty-four-hour shops and late-night transport give people more freedom to live on their own schedule. However, this lively night economy has a price. Residents who live near busy streets often complain about noise, and workers on night shifts report health problems and a lack of family time. Some cities are now appointing a night mayor, a person whose job is to protect both the benefits of nightlife and the rest of those who need to sleep.',
+ q:['What are the benefits of a city that stays awake at night?','What is the role of a night mayor?'],
+ a:['People have more freedom to live on their own schedule, for example through night markets and late transport.','To protect the benefits of nightlife while looking after residents who need to sleep.']}
+];
+
+const DBT=[
+['Society','Should cities ban private cars from their centres?'],['Society','Is it fair that some jobs pay much more than others?'],['Society','Should everyone do a year of national or community service?'],['Society','Are big cities better places to grow up than small towns?'],['Society','Is a shorter working week a realistic goal?'],
+['Technology','Should schools allow students to use AI for homework?'],['Technology','Will robots do most jobs within thirty years? Is that good news?'],['Technology','Is it a problem that we remember less because phones remember for us?'],['Technology','Should children under sixteen be banned from social media?'],['Technology','Is online shopping destroying real shops, and does it matter?'],
+['Education','Should exams be replaced by projects?'],['Education','Is it better to study abroad or at home?'],['Education','Should students choose their subjects at fourteen?'],['Education','Do university degrees still guarantee a good job?'],['Education','Should schools teach money management and mental health?'],
+['Culture','Is traditional culture at risk in a globalised world?'],['Culture','Should famous historic sites limit the number of tourists?'],['Culture','Do translated books lose too much to be worth reading?'],['Culture','Is it important to learn about other countries\u2019 festivals?'],['Culture','Should everyone learn to cook a few traditional dishes?'],
+['Ethics','Is it ever acceptable to lie to protect someone\u2019s feelings?'],['Ethics','Should rich countries pay more to fight climate change?'],['Ethics','Is it right to test medicines on animals?'],['Ethics','Should companies be allowed to track what employees do online?'],['Ethics','If you find a wallet with money, should you keep the cash?']];
+const DSTART=['I would argue that ...','The main reason is ...','Admittedly, ... but ...','A counter-example is ...','What worries me is ...','To a certain extent, I agree because ...'];
+const VIDS=[
+{t:'Who Invented the Internet? And Why?',ch:'Kurzgesagt \u2013 In a Nutshell',len:'about 7 minutes',url:'https://www.youtube.com/results?search_query=Kurzgesagt+Who+Invented+the+Internet+And+Why',
+ pre:['How would your day change without the internet?','Which is more important: a good idea, or the people who make it work?'],
+ watch:['Why was the network first built?','Which problem did the early inventors need to solve?','Write down one number or date you hear.'],
+ words:[['network','a group of connected computers or people'],['to invent','to create something new for the first time'],['to connect','to link one thing to another'],['to spread','to reach more and more people']],
+ after:[['Understand','Why was the internet invented, and who paid for it?'],['Analyse','Did the inventors expect it to change daily life this much?'],['Analyse','Which part of life has changed most because of the internet?'],['Debate','Has the internet made us more connected or more alone?'],['Debate','Should the internet be free from all government control?'],['Debate','What would you add to the internet if you could invent one new feature?']]},
+{t:'Genetic Engineering Will Change Everything Forever \u2013 CRISPR',ch:'Kurzgesagt \u2013 In a Nutshell',len:'about 7 minutes',url:'https://www.youtube.com/results?search_query=Kurzgesagt+Genetic+Engineering+Will+Change+Everything+Forever+CRISPR',
+ pre:['Would you change your genes if it prevented serious illness?','Where should the limit be: illness, height, intelligence?'],
+ watch:['What can the technology do that was impossible before?','Note one benefit and one danger mentioned.','What happens if only rich people can use it?'],
+ words:[['gene','a unit of information in your body that decides your features'],['to edit','to change something carefully'],['disease','a serious illness'],['ethical','connected with what is right and wrong']],
+ after:[['Understand','Explain in simple words how gene editing works.'],['Analyse','Who gains most from this technology? Who might lose?'],['Analyse','What is the difference between curing an illness and designing a baby?'],['Debate','Should parents be allowed to choose their baby\u2019s features?'],['Debate','Should governments or scientists decide the rules?'],['Debate','Is it ever wrong to say no to a medical breakthrough?']]},
+{t:'How Bacteria Rule Over Your Body \u2013 The Microbiome',ch:'Kurzgesagt \u2013 In a Nutshell',len:'about 8 minutes',url:'https://www.youtube.com/results?search_query=Kurzgesagt+How+Bacteria+Rule+Over+Your+Body+The+Microbiome',
+ pre:['Most cells in your body are not yours. Does that surprise you?','Do you think what you eat can change how you feel? How?'],
+ watch:['What do the bacteria in your gut do for you?','Find one way they might affect your mood.','What advice does the video give?'],
+ words:[['bacteria','tiny living things, some harmful and some helpful'],['digestion','the way the body breaks down food'],['balance','a steady, healthy state'],['to influence','to have an effect on something']],
+ after:[['Understand','Why are some bacteria good for us?'],['Analyse','How could food affect mood, according to the video?'],['Analyse','Which traditional foods or drinks in China help the stomach? Why?'],['Debate','Are we too clean? Should children play in the dirt?'],['Debate','Should schools control what students eat?'],['Debate','Do you believe modern medicine or traditional food ideas more? Why?']]}];
+const BIGPH=['weigh up the pros and cons','play devil\u2019s advocate','set a precedent','a mixed blessing','at the expense of','come to terms with','in the long run','raise the question of','hold water','the bottom line','a grey area','draw the line at'];
+const TLS=[['drinks','Chinese Drinks'],['food','Food'],['snacks','Snacks and Noodles'],['chains','Restaurants and Shops'],['hobbies','Hobbies'],['travel','Travel']];
+const TQ=['Defend your top tier. Start with: \u201cWhat sets ... apart is ...\u201d','Which item is the most overrated? Make your case.','How would a visitor from abroad rank these? Why might their view differ?','Which item has changed most in popularity in ten years? Why?','Move one item up or down two tiers and persuade your partner.','Your partner plays devil\u2019s advocate against your top tier. Respond.','Is a ranking ever objective? What would the criteria have to be?','Rank again by \u201cvalue to society\u201d instead of taste. What changes?'];
+PHR.push(['Big-idea language',BIGPH]);
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* routing */
+const SECS=['home','warm','topics','pair','line','quick','pitch','read','exam','phr','debate','tier','video'];
+function go(id){if(!SECS.includes(id))id='home';$$('.sec').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.go===id));try{history.replaceState(null,'','#'+id)}catch(e){}window.scrollTo(0,0);CUR=id;document.body.classList.toggle('exam',id==='exam');if(id!=='exam'&&XT){clearInterval(XT);XT=null}}
+let CUR='home',XT=null;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
+/* audio */
+let AC;function beep(f,d,v=.12){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+/* timer */
+let TT=60,left=60,tid=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function draw(){const t=$('#tm');t.textContent=fmt(left);t.className='t'+(left===0?' zero':left<=10?' low':'')}
+function setT(s){clearInterval(tid);tid=null;TT=left=s;draw();$('#go').textContent='Start';$$('#dock [data-t]').forEach(b=>b.classList.toggle('on',+b.dataset.t===s))}
+$$('#dock [data-t]').forEach(b=>b.onclick=()=>setT(+b.dataset.t));
+function tgl(){if(tid){clearInterval(tid);tid=null;$('#go').textContent='Resume';return}if(left===0)left=TT;$('#go').textContent='Pause';beep(660,.15);tid=setInterval(()=>{left--;draw();if(left===10)beep(520,.12);if(left<=0){clearInterval(tid);tid=null;$('#go').textContent='Start';beep(440,.5,.15);left=0;draw()}},1000)}
+$('#go').onclick=tgl;$('#rs').onclick=()=>setT(TT);
+/* recorder */
+let MR=null,chunks=[];
+$('#rec').onclick=async()=>{const b=$('#rec');try{if(MR&&MR.state==='recording'){MR.stop();return}const st=await navigator.mediaDevices.getUserMedia({audio:true});MR=new MediaRecorder(st);chunks=[];MR.ondataavailable=e=>chunks.push(e.data);MR.onstop=()=>{st.getTracks().forEach(t=>t.stop());const p=$('#pl');p.src=URL.createObjectURL(new Blob(chunks,{type:MR.mimeType||'audio/webm'}));p.style.display='block';b.textContent='● Record';b.classList.remove('on')};MR.start();b.textContent='■ Stop';b.classList.add('on')}catch(e){b.textContent='Mic unavailable'}};
+/* 01 warm-up */
+(()=>{let h='<div class="eyebrow">Self-introduction</div><h2 class="sh">Introductions</h2>';
+HOOKS.forEach(g=>{h+=`<div class="hk"><h4>${esc(g[0])}</h4><ul>${g.slice(1).map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`});
+h+=`<div class="card" style="margin-top:18px"><div class="cat">Structure for a one-minute introduction</div><ol><li>Who you are and where you are from.</li><li>What you study and why.</li><li>One interest, with a detail that makes it personal.</li><li>One goal for the next year.</li></ol></div>`;$('#s-warm').innerHTML=h})();
+/* 02 topics */
+let TC='All',TI=0,TD=[];
+function topics(){const cats=['All',...new Set(TOPICS.map(t=>t.c))];$('#s-topics').innerHTML=`<div class="eyebrow">Personal presentation</div><h2 class="sh">Topic Cards</h2><div class="pills" id="cp">${cats.map(c=>`<button class="pill ${c===TC?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="card" id="tcard"></div><div class="row"><button class="btn" id="tn">Draw next card</button><button class="btn o" id="tp">Back</button><button class="btn o" id="tprep">Start 1-minute planning</button><span class="cnt" id="tcnt"></span></div><p class="k" style="margin-top:10px">Shortcuts: Space or → next card · ← previous</p>`;
+ $$('#cp .pill').forEach(b=>b.onclick=()=>{TC=b.dataset.c;TD=[];HIST=[];TI=0;topics();next()});$('#tn').onclick=next;$('#tp').onclick=prev;$('#tprep').onclick=()=>{setT(60);tgl()}}
+let HIST=[];
+function pool(){return TOPICS.filter(t=>TC==='All'||t.c===TC)}
+function showT(t){$('#tcard').innerHTML=`<div class="cat">${esc(t.c)}</div><h3>${esc(t.t)}</h3><p class="hook">${esc(t.h)}</p><ol>${t.q.map(q=>`<li>${esc(q)}</li>`).join('')}</ol><div class="stretch"><b>Go further</b>${esc(t.s)}</div>`;$('#tcnt').textContent=`${HIST.length?'Card '+(TI+1)+' · ':''}${pool().length} in this set`}
+function next(){if(TI<HIST.length-1){TI++;return showT(HIST[TI])}if(!TD.length)TD=shuf(pool());const t=TD.pop();HIST.push(t);TI=HIST.length-1;showT(t)}
+function prev(){if(TI>0){TI--;showT(HIST[TI])}}
+topics();next();
+/* 03 pair */
+let PI=0,PO=shuf(PAIR),swap=false,revealed=false;
+function pair(){const p=PO[PI%PO.length];const A=swap?p.b:p.a,B=swap?p.a:p.b;
+ $('#s-pair').innerHTML=`<div class="eyebrow">Interaction</div><h2 class="sh">Pair Work</h2>
+ <div class="card"><div class="cat">Situation ${PI%PO.length+1} of ${PO.length}</div><h3>${esc(p.t)}</h3><p class="hook" style="margin-bottom:0">${esc(p.s)}</p></div>
+ <div class="two"><div class="role a"><h4>Speaker A</h4><p class="${revealed?'':'hide'}" id="ra">${esc(A)}</p></div><div class="role b"><h4>Speaker B</h4><p class="${revealed?'':'hide'}" id="rb">${esc(B)}</p></div></div>
+ <div class="goal"><b>Together, you must</b>${esc(p.g)}</div>
+ <div class="row"><button class="btn a" id="rv">${revealed?'Hide roles':'Reveal roles'}</button><button class="btn o" id="sw">Swap roles</button><button class="btn" id="pn">New situation</button><button class="btn o" id="pt">Start 6-minute timer</button></div>`;
+ $('#rv').onclick=()=>{revealed=!revealed;pair()};$('#sw').onclick=()=>{swap=!swap;pair()};$('#pn').onclick=()=>{PI++;swap=false;revealed=false;pair()};$('#pt').onclick=()=>{setT(360);tgl()}}
+pair();
+/* 04 the line */
+let LI=0,LO=shuf(LINE),pos=-1,flip=false;
+const SC=['Strongly disagree','Disagree','Not sure','Agree','Strongly agree'];
+function line(){const s=LO[LI%LO.length];
+ $('#s-line').innerHTML=`<div class="eyebrow">Opinion</div><h2 class="sh">The Line</h2>
+ <div class="card"><div class="cat">Statement ${LI%LO.length+1} of ${LO.length}</div><div class="big" style="margin:10px 0 0">${esc(s)}</div>
+ <div class="scale" id="sc">${SC.map((x,i)=>`<button data-i="${i}" class="${pos===i?'on':''}">${i+1}</button>`).join('')}</div><div class="axis"><span>Strongly disagree</span><span>Strongly agree</span></div>
+ <div id="lres"></div></div>
+ <div class="row"><button class="btn" id="ln">Next statement</button><button class="btn o" id="lf">Argue the other side</button></div>`;
+ $$('#sc button').forEach(b=>b.onclick=()=>{pos=+b.dataset.i;flip=false;line()});$('#ln').onclick=()=>{LI++;pos=-1;flip=false;line()};$('#lf').onclick=()=>{if(pos<0)pos=2;flip=true;line()};
+ const r=$('#lres');if(pos>=0&&!flip)r.innerHTML=`<div class="stretch" style="margin-top:20px"><b>Your position: ${SC[pos]}</b>Give one reason, one example, and one situation where you might change your mind.</div>`;
+ if(flip){const o=pos<2?'in favour of':pos>2?'against':'on the opposite side of';r.innerHTML=`<div class="stretch" style="margin-top:20px;background:#ffe4ea"><b>Switch sides</b>Now speak ${pos===2?'strongly on one side':o} the statement. Make the best case you can in one minute.</div>`}}
+line();
+/* 05 quick */
+let QS=null,QR=null;
+function quick(){$('#s-quick').innerHTML=`<div class="eyebrow">Fluency</div><h2 class="sh">Sixty Seconds</h2>
+ <div class="card"><div class="cat">Your spark</div><div class="big" style="margin:8px 0 22px" id="qs">${QS?esc(QS):'Press “Spin” to begin'}</div><div class="cat">Your challenge</div><div class="big" style="font-size:clamp(22px,3.5vw,32px);margin-top:8px" id="qr">${QR?esc(QR):'…'}</div></div>
+ <div class="row"><button class="btn a" id="qb">Spin</button><button class="btn o" id="q1">Start 1-minute timer</button></div>`;
+ $('#qb').onclick=()=>{QS=pick(SPARK);QR=pick(RULES);quick()};$('#q1').onclick=()=>{setT(60);tgl()}}
+quick();
+/* 06 pitch */
+let PT={p:null,a:null,w:null,q:[]},PQ=false;
+function pitchAll(){PT={p:pick(PROD),a:pick(AUD),w:pick(TW),q:shuf(INQ).slice(0,3)};PQ=false}
+function pitch(){if(!PT.p)pitchAll();
+ $('#s-pitch').innerHTML=`<div class="eyebrow">Persuasion</div><h2 class="sh">The Pitch</h2>
+ <div class="card"><div class="cat">The product</div><div class="big" style="margin:6px 0 4px">Introducing ${esc(PT.p)}.</div>
+ <div class="two" style="margin-top:18px"><div class="role a"><h4>Your audience</h4><p>${esc(PT.a)}</p></div><div class="role b"><h4>Your challenge</h4><p>${esc(PT.w)}</p></div></div></div>
+ <div class="row"><button class="btn a" id="pa">New pitch</button><button class="btn o" id="pp">New product only</button><button class="btn o" id="pt">Start 1-minute timer</button><button class="btn" id="pq">${PQ?'Hide questions':'Questions from the audience'}</button></div>
+ ${PQ?`<div class="card" style="margin-top:16px"><div class="cat">Speaker B asks</div><ol>${PT.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}`;
+ $('#pa').onclick=()=>{pitchAll();pitch()};$('#pp').onclick=()=>{PT.p=pick(PROD);pitch()};$('#pt').onclick=()=>{setT(60);tgl()};$('#pq').onclick=()=>{PQ=!PQ;pitch()}}
+pitch();
+/* 07 read */
+let RI=0,MARK={};
+function read(){const p=PASS[RI%PASS.length];const w=p.p.split(' ');
+ $('#s-read').innerHTML=`<div class="eyebrow">Read aloud · Questions and answers</div><h2 class="sh">Read &amp; Respond</h2>
+ <div class="card"><div class="cat">${esc(p.t)}</div><div class="pg" id="pg" style="margin-top:10px">${w.map((x,i)=>`<span data-i="${i}" class="${(MARK[RI]||{})[i]===2?'br':(MARK[RI]||{})[i]===1?'br1':''}">${esc(x)}</span>`).join(' ')}</div>
+ <div class="row"><button class="btn" id="rl">Listen to a model reading</button><button class="btn o" id="rc">Clear marks</button><button class="btn o" id="rn">Next passage</button></div><p class="k" style="margin-top:10px">Click between words to mark a short pause (|), click again for a long pause (‖).</p></div>
+ <div class="card qa" style="margin-top:16px"><div class="cat">Questions</div>${p.q.map((q,i)=>`<div class="q">${i+1}. ${esc(q)}</div><div class="ans hide">${esc(p.a[i])}</div>`).join('')}<p class="k" style="margin-top:10px">Answer first, then click a blurred line to check.</p></div>`;
+ $$('#pg span').forEach(s=>s.onclick=()=>{const i=+s.dataset.i;MARK[RI]=MARK[RI]||{};MARK[RI][i]=((MARK[RI][i]||0)+1)%3;read()});
+ $$('.ans').forEach(a=>a.onclick=()=>a.classList.remove('hide'));
+ $('#rc').onclick=()=>{MARK[RI]={};read()};$('#rn').onclick=()=>{RI++;read()};
+ $('#rl').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(p.p);u.lang='en-GB';u.rate=.92;speechSynthesis.speak(u)}catch(e){}}}
+read();
+/* 08 exam simulation */
+let XS={skip:false,auto:true,i:-1,left:0,tot:0,paused:false,ph:[]};
+function xBuild(){const tp=pick(TOPICS),pr=pick(PAIR),ps=pick(PASS);const P=[];
+ const pass=`<div class="pg" style="font-size:19px;line-height:1.75">${esc(ps.p)}</div>`;
+ P.push({p:1,n:'Self-introduction',k:'speak',s:60,i:'Introduce yourself. You may mention your name, your university, your major, your interests and why you are taking the test.',b:''});
+ if(!XS.skip){P.push({p:2,n:'Read aloud',k:'speak',s:120,i:'Read the passage aloud clearly, at a natural speed.',b:`<div class="cat">${esc(ps.t)}</div>${pass}`});
+ P.push({p:3,n:'Short answer',k:'speak',s:120,i:'Answer the two questions about the passage.',b:`<ol>${ps.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><details style="margin-top:10px"><summary class="k" style="cursor:pointer">Show the passage again</summary><div style="margin-top:8px">${pass}</div></details>`})}
+ P.push({p:4,n:'Personal presentation',k:'speak',s:180,i:'Give a presentation on the topic. Organise your ideas and support them with reasons and examples.',b:`<h3>${esc(tp.t)}</h3><p class="hook">${esc(tp.h)}</p><ol>${tp.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`});
+ P.push({p:5,n:'Pair interaction',k:'speak',s:480,i:'Discuss the situation with your partner and decide together.',b:`<h3>${esc(pr.t)}</h3><p class="hook">${esc(pr.s)}</p><div class="goal"><b>Your task</b>${esc(pr.g)}</div><ol style="margin-top:14px"><li>Speaker A opens with ideas or suggestions.</li><li>Speaker B listens, agrees or disagrees with reasons, and adds an idea.</li><li>Continue the discussion and try to reach agreement.</li><li>Speak clearly, use suitable vocabulary and respond to each other.</li></ol>`});
+ XS.ph=P;XS.i=-1}
+function xParts(){const nm=[[1,'Intro'],[2,'Read aloud'],[3,'Short answer'],[4,'Presentation'],[5,'Pair work']].filter(x=>!(XS.skip&&(x[0]===2||x[0]===3)));const cur=XS.i>=0&&XS.ph[XS.i]?XS.ph[XS.i].p:XS.i>=XS.ph.length?99:0;
+ return `<div class="steps">${nm.map(x=>`<div class="${x[0]===cur?'on':x[0]<cur?'dn':''}">Part ${x[0]}<br>${x[1]}</div>`).join('')}</div>`}
+function xHome(){clearInterval(XT);XT=null;XS.i=-1;
+ $('#s-exam').innerHTML=`<div class="eyebrow">Full format</div><h2 class="sh">Exam Simulation</h2>
+ <div class="card"><table class="tbl"><tr><th>Part</th><th>Task</th><th>Time</th></tr><tr><td>1</td><td>Self-introduction</td><td>1 min</td></tr><tr><td>2</td><td>Read aloud</td><td>2 min</td></tr><tr><td>3</td><td>Short answer (questions about the passage)</td><td>2 min</td></tr><tr><td>4</td><td>Personal presentation</td><td>3 min</td></tr><tr><td>5</td><td>Pair interaction</td><td>8 min</td></tr></table>
+ <label class="chk"><input type="checkbox" id="xs" ${XS.skip?'checked':''}> Skip Parts 2 and 3 (read aloud and short answer)</label>
+ <label class="chk"><input type="checkbox" id="xa" ${XS.auto?'checked':''}> Move to the next part automatically</label></div>
+ <div class="row"><button class="btn a" id="xgo">Begin simulation</button></div>`;
+ $('#xs').onchange=e=>{XS.skip=e.target.checked};$('#xa').onchange=e=>{XS.auto=e.target.checked};$('#xgo').onclick=()=>{xBuild();xNext()}}
+function xNext(){clearInterval(XT);XT=null;XS.i++;if(XS.i>=XS.ph.length)return xEnd();const p=XS.ph[XS.i];XS.left=XS.tot=p.s;XS.paused=true;xShow()}
+function xShow(){const p=XS.ph[XS.i];
+ $('#s-exam').innerHTML=xParts()+`<div class="card" style="text-align:center"><span class="badge ${p.k}">${p.k==='prep'?'Preparation':'Speak now'}</span><div class="cat" style="margin-top:12px">Part ${p.p} · ${esc(p.n)}</div><div class="clock ${p.k}" id="xc">${fmt(XS.left)}</div><div class="bar"><i id="xb" style="width:${XS.left/XS.tot*100}%"></i></div><p style="font-size:19px;max-width:620px;margin:0 auto">${esc(p.i)}</p></div>
+ ${p.b?`<div class="card" style="margin-top:14px">${p.b}</div>`:''}
+ <div class="row"><button class="btn a" id="xp">${XT?'Pause':XS.left<XS.tot?'Resume':'Start'}</button><button class="btn o" id="xk">Skip ➜</button><button class="btn o" id="xq">Quit</button><span class="cnt">Step ${XS.i+1} of ${XS.ph.length}</span></div>`;
+ $('#xp').onclick=xToggle;$('#xk').onclick=xNext;$('#xq').onclick=xHome}
+function xToggle(){if(XT){clearInterval(XT);XT=null;xShow();return}const p=XS.ph[XS.i];if(XS.left===XS.tot)beep(p.k==='speak'?880:620,.25);XT=setInterval(()=>{XS.left--;const c=$('#xc'),b=$('#xb');if(c)c.textContent=fmt(XS.left);if(b)b.style.width=(XS.left/XS.tot*100)+'%';if(XS.left>0&&XS.left<=3)beep(520,.1);if(XS.left<=0){clearInterval(XT);XT=null;beep(440,.6,.16);if(XS.auto)setTimeout(xNext,900);else{const k=$('#xk');if(k)k.textContent='Next part ➜'}}},1000);const b=$('#xp');if(b)b.textContent='Pause'}
+function xEnd(){$('#s-exam').innerHTML=xParts().replace(/class="on"/g,'')+`<div class="card" style="text-align:center"><div class="cat">Simulation complete</div><h3>That is the full sequence.</h3><p class="hook">Talk through it together: what felt natural, and which part needs more practice?</p></div><div class="row"><button class="btn a" id="xr">Run again with new prompts</button><button class="btn o" id="xh">Back to settings</button></div>`;$('#xr').onclick=()=>{xBuild();xNext()};$('#xh').onclick=xHome}
+xHome();
+/* 08 phrases */
+(()=>{let h='<div class="eyebrow">Language</div><h2 class="sh">Phrase Bank</h2>';
+PHR.forEach(g=>{h+=`<div class="phg"><h4>${esc(g[0])}</h4><div class="ph">${g[1].map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`});$('#s-phr').innerHTML=h})();
+/* keys */
+addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.ctrlKey||e.metaKey)return;if(CUR==='topics'){if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();next()}if(e.key==='ArrowLeft')prev()}
+ if(CUR==='pair'&&e.key==='ArrowRight'){PI++;swap=false;revealed=false;pair()}if(CUR==='line'&&e.key==='ArrowRight'){LI++;pos=-1;flip=false;line()}if(CUR==='pitch'&&e.key==='ArrowRight'){pitchAll();pitch()}if(CUR==='quick'&&(e.key===' '||e.key==='ArrowRight')){e.preventDefault();QS=pick(SPARK);QR=pick(RULES);quick()}
+ const n={1:'home',2:'warm',3:'topics',4:'pair',5:'line',6:'quick',7:'pitch',8:'read',9:'exam'}[e.key];if(n&&e.altKey)go(n)});
+window.onerror=function(m){const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;background:#c8553d;color:#fff;padding:8px;font:14px sans-serif;z-index:99';d.textContent='Something went wrong. Please reload the page.';document.body.appendChild(d)};
+go((location.hash||'#home').slice(1));
+
+/* 10 debate cards */
+let DI=0,DC='All',DO=shuf(DBT);
+function debate(){const cats=['All',...new Set(DBT.map(d=>d[0]))];const pool=DO.filter(d=>DC==='All'||d[0]===DC);const d=pool[DI%pool.length];
+ $('#s-debate').innerHTML=`<div class="eyebrow">Discussion</div><h2 class="sh">Debate Cards</h2><div class="pills" id="dp">${cats.map(c=>`<button class="pill${c===DC?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+<div class="card" style="margin-top:14px"><div class="cat">${esc(d[0])}</div><h3 style="font-size:clamp(22px,3.4vw,32px);line-height:1.3;margin:6px 0 14px">${esc(d[1])}</h3><div class="stretch"><b>Start with</b> ${esc(pick(DSTART))}</div><p class="k" style="margin-top:12px">Take a side, give two reasons, then your partner disagrees. Swap and argue the opposite.</p></div>
+<div class="row" style="margin-top:14px"><button class="btn a" id="dn">Next card</button><button class="btn o" id="dt">Prepare 60s, then speak</button><span class="cnt">${DI%pool.length+1} of ${pool.length}</span></div>`;
+ $$('#dp .pill').forEach(b=>b.onclick=()=>{DC=b.dataset.c;DI=0;beep(520,.08);debate()});$('#dn').onclick=()=>{DI++;beep(520,.08);debate()};$('#dt').onclick=()=>{setT(60);tgl()}}
+debate();
+/* 11 tier list talk */
+let TKI=0;
+function tierTalk(t){const el=$('#s-tier');if(!t){el.innerHTML=`<div class="eyebrow">Opinion</div><h2 class="sh">Tier List Talk</h2><p class="hook">Rank the items from S (best) to D, then defend your choices.</p><div class="tiles" id="tt"></div>`;TLS.forEach(x=>{const d=document.createElement('div');d.className='tile';d.innerHTML=`<h3>${esc(x[1])}</h3><span class="tg">Rank and discuss</span>`;d.onclick=()=>{beep(520,.08);tierTalk(x)};$('#tt').appendChild(d)});return}
+ el.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn o" id="tb">All topics</button><a class="btn o" href="/tier-lists/${t[0]}/" target="_blank" rel="noopener">Open in a new tab</a></div><h2 class="sh">${esc(t[1])}</h2><iframe src="/tier-lists/${t[0]}/" title="${esc(t[1])} tier list" style="width:100%;height:min(78vh,760px);border:1px solid var(--line);border-radius:14px;background:#fff"></iframe><div class="card" style="margin-top:14px"><div class="cat">Discussion</div><h3 id="tq" style="font-size:22px">${esc(TQ[TKI])}</h3><div class="row" style="margin-top:10px"><button class="btn a" id="tn2">Next question</button></div></div>`;
+ $('#tb').onclick=()=>tierTalk();$('#tn2').onclick=()=>{TKI=(TKI+1)%TQ.length;$('#tq').textContent=TQ[TKI];beep(520,.08)}}
+tierTalk();
+/* 12 video club */
+function videos(i,tab){const el=$('#s-video');if(i===undefined){el.innerHTML=`<div class="eyebrow">Listening and discussion</div><h2 class="sh">Video Club</h2><p class="hook">Three short science videos with discussion questions. Watch, pause to talk, then use the questions.</p><div class="tiles" id="vt"></div>`;VIDS.forEach((v,k)=>{const d=document.createElement('div');d.className='tile';d.innerHTML=`<div class="n">0${k+1}</div><h3>${esc(v.t)}</h3><p>${esc(v.ch)} \u00b7 ${esc(v.len)}</p><span class="tg">Watch and discuss</span>`;d.onclick=()=>{beep(520,.08);videos(k,'pre')};$('#vt').appendChild(d)});return}
+ const v=VIDS[i],T=[['pre','Before'],['watch','While watching'],['words','Words'],['after','After']];
+ const C={pre:()=>v.pre.map(q=>`<div class="card" style="margin-bottom:10px"><p style="font-size:18px">${esc(q)}</p></div>`).join(''),watch:()=>'<p class="k" style="margin-bottom:8px">Take notes. Pause whenever you like.</p>'+v.watch.map((q,k)=>`<div class="card" style="margin-bottom:10px"><b>${k+1}.</b> ${esc(q)}</div>`).join(''),words:()=>v.words.map(w=>`<div class="card" style="margin-bottom:10px"><h4>${esc(w[0])}</h4><p>${esc(w[1])}</p></div>`).join('')+'<p class="k">Use two of these words in your discussion.</p>',after:()=>['Understand','Analyse','Debate'].map(L=>`<div class="cat" style="margin:14px 0 6px">${L}</div>`+v.after.filter(a=>a[0]===L).map(a=>`<div class="card" style="margin-bottom:10px"><p style="font-size:18px">${esc(a[1])}</p></div>`).join('')).join('')};
+ el.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn o" id="vb">All videos</button></div><h2 class="sh">${esc(v.t)}</h2><p class="k">${esc(v.ch)} \u00b7 ${esc(v.len)}</p><div class="row" style="margin:10px 0"><a class="btn a" href="${v.url}" target="_blank" rel="noopener">Find it on YouTube</a></div><p class="k">Turn on English captions to help. YouTube may need a VPN in some regions.</p><div class="pills" style="margin:14px 0">${T.map(t=>`<button class="pill${tab===t[0]?' on':''}" data-vt="${t[0]}">${t[1]}</button>`).join('')}</div>${C[tab]()}`;
+ $('#vb').onclick=()=>videos();$$('[data-vt]').forEach(b=>b.onclick=()=>{beep(520,.08);videos(i,b.dataset.vt)})}
+videos();
+</script></body></html>
