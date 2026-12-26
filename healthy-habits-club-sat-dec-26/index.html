@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Healthy Habits Club</title>
+<style>
+:root{--pk:#ff6fae;--pu:#8b5cf6;--mi:#22c997;--sk:#38bdf8;--su:#fbbf24;--co:#fb7185;--or:#fb923c;--ink:#3b2a5a;--mut:#7d6b9c;--bg1:#ffe6f3;--bg2:#e3f4ff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:"Baloo 2","Nunito","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden;font-size:18px;line-height:1.35;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.deco i{position:absolute;font-style:normal;font-size:34px;opacity:.35;animation:fl 14s linear infinite}
+@keyframes fl{0%{transform:translateY(105vh) rotate(0)}100%{transform:translateY(-12vh) rotate(360deg)}}
+#top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);box-shadow:0 4px 0 rgba(139,92,246,.12);flex-wrap:wrap}
+#top .logo{font-weight:800;font-size:22px;color:var(--pu);display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+#chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.chip{display:flex;align-items:center;gap:4px;background:#fff;border:3px solid #eadcff;border-radius:999px;padding:2px 10px 2px 3px;font-weight:800;font-size:16px;transition:.25s}.chip.on{border-color:var(--pk);background:#fff0f7;transform:scale(1.08)}.chip svg{width:34px;height:34px;border-radius:50%}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.05;color:var(--pu)}h2{font-size:clamp(24px,4.5vw,36px);color:var(--pu)}h3{font-size:22px}
+.card{background:#fff;border-radius:28px;padding:18px 20px;box-shadow:0 6px 0 #e6d8ff,0 14px 30px rgba(139,92,246,.12);margin-bottom:14px;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:800;font-size:20px;color:#fff;background:var(--pk);box-shadow:0 5px 0 #d6407f;transition:transform .08s,box-shadow .08s;min-height:52px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d6407f}.btn.pu{background:var(--pu);box-shadow:0 5px 0 #6234d4}.btn.mi{background:var(--mi);box-shadow:0 5px 0 #0e9971}.btn.su{background:var(--su);color:#5a3b00;box-shadow:0 5px 0 #d59a0a}.btn.sk{background:var(--sk);box-shadow:0 5px 0 #1b8ec4}.btn.gh{background:#fff;color:var(--pu);box-shadow:0 5px 0 #e0d2fb;border:3px solid #eadcff}.btn.sm{padding:6px 16px;font-size:16px;min-height:40px}.btn[disabled]{opacity:.5;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ctr{justify-content:center;text-align:center}.mut{color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:14px}
+.tile{border-radius:30px;padding:16px 16px 14px;color:#fff;text-align:left;box-shadow:0 7px 0 rgba(0,0,0,.16);transition:transform .12s;position:relative;overflow:hidden;min-height:150px;animation:pop .5s both}
+.tile:active{transform:scale(.96)}.tile .em{font-size:52px;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15));animation:bob 3s ease-in-out infinite}.tile b{font-size:24px;display:block;margin-top:2px;line-height:1.1}.tile span.s{font-size:15px;opacity:.95}.tile .n{position:absolute;right:12px;top:8px;background:rgba(255,255,255,.35);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}@keyframes bob{50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}@keyframes tada{0%{transform:scale(1)}30%{transform:scale(1.15) rotate(-3deg)}60%{transform:scale(1.15) rotate(3deg)}100%{transform:scale(1)}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.opt{background:#fff;border:4px solid #eadcff;border-radius:22px;padding:14px 16px;font-weight:800;font-size:22px;box-shadow:0 5px 0 #e0d2fb;transition:.12s;text-align:center;min-height:68px;display:flex;align-items:center;justify-content:center;gap:8px}
+.opt:active{transform:translateY(3px)}.opt.ok{background:#d1fae5;border-color:var(--mi);animation:tada .5s}.opt.no{background:#ffe4e6;border-color:var(--co);animation:shake .4s}.opt[disabled]{pointer-events:none}
+.big{font-size:clamp(24px,4.6vw,38px);font-weight:800;line-height:1.2}.emo{font-size:clamp(60px,14vw,120px);line-height:1;display:block;margin:6px 0}
+.dots{display:flex;gap:6px;margin-bottom:10px;justify-content:center}.dots i{width:14px;height:14px;border-radius:50%;background:#eadcff}.dots i.d{background:var(--mi)}.dots i.on{background:var(--pk);transform:scale(1.3)}
+.pill{display:inline-block;background:#f3e8ff;color:var(--pu);border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
+.who{display:inline-flex;align-items:center;gap:8px;background:#fff0f7;border:3px solid var(--pk);border-radius:999px;padding:3px 16px 3px 4px;font-weight:800;margin-bottom:10px;animation:pop .35s}.who svg{width:44px;height:44px;border-radius:50%}
+.stars{font-size:32px;letter-spacing:4px}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:90;background:#fff;border:4px solid var(--su);border-radius:999px;padding:8px 22px;font-weight:800;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.1);animation:pop .35s}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:120}
+noscript .nb{background:#ffe4e6;padding:14px;text-align:center}
+/* avatar editor */
+.ed{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:18px;align-items:start}.ed .pv svg{width:100%;height:auto;border-radius:50%;box-shadow:0 6px 0 #e6d8ff}.ed h4{margin:10px 0 4px;color:var(--mut);font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:46px;height:46px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #e6d8ff;font-size:24px;display:flex;align-items:center;justify-content:center;background:#fff}.sw button.on{box-shadow:0 0 0 4px var(--pk);transform:scale(1.12)}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+.pl{border-radius:24px;border:4px solid #eadcff;background:#fff;padding:10px;text-align:center}.pl svg{width:92px;height:92px;border-radius:50%;cursor:pointer;box-shadow:0 4px 0 #e6d8ff}.pl input{width:100%;font:inherit;font-weight:800;text-align:center;border:3px solid #eadcff;border-radius:14px;padding:6px;margin-top:6px;color:var(--ink);user-select:text;-webkit-user-select:text}
+/* sorting */
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.bkt{border-radius:28px;padding:16px 8px;text-align:center;font-weight:800;font-size:24px;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.15);min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:.15s}.bkt.hv{transform:scale(1.07)}.bkt em{font-style:normal;font-size:56px}
+.fc{width:min(300px,80%);margin:0 auto;border-radius:30px;background:#fff;border:5px solid var(--su);box-shadow:0 8px 0 #f0c34d;padding:14px;text-align:center;touch-action:none;cursor:grab;animation:pop .4s}.fc .emo{font-size:clamp(70px,16vw,110px)}.fc b{font-size:26px}
+/* word search */
+#ws{display:grid;gap:4px;touch-action:none;margin:0 auto;max-width:560px;user-select:none}.wc{aspect-ratio:1;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(18px,3.8vw,30px);border:3px solid #eadcff;transition:background .12s,transform .12s;text-transform:uppercase}.wc.sel{background:#fde68a;border-color:var(--su);transform:scale(1.08)}.wc.fd{color:#fff;border-color:transparent}
+.wl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.wl span{background:#fff;border:3px solid #eadcff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:18px}.wl span.fd{background:var(--mi);color:#fff;border-color:var(--mi);text-decoration:line-through;animation:tada .5s}
+/* story */
+.sc{border-radius:32px;background:linear-gradient(180deg,#bfe9ff,#e9ffd9);padding:20px;text-align:center;min-height:200px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border:5px solid #fff;box-shadow:0 6px 0 #cfe7f5}.sc i{font-style:normal;font-size:clamp(56px,13vw,110px);animation:bob 3s ease-in-out infinite;display:inline-block}.sc i:nth-child(2){animation-delay:.5s}.sc i:nth-child(3){animation-delay:1s}
+.tx{font-size:clamp(22px,4vw,32px);font-weight:700;line-height:1.5;margin:14px 0}.tx span{cursor:pointer;border-radius:10px;padding:0 2px}.tx span:active,.tx span.hl{background:#fde68a}
+/* showdown */
+.jb{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.jh{border-radius:18px;padding:8px 4px;text-align:center;font-weight:800;color:#fff;font-size:clamp(13px,2.4vw,20px);line-height:1.1;box-shadow:0 4px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:76px}.jh em{font-style:normal;font-size:clamp(24px,5vw,38px)}
+.jt{border-radius:18px;background:linear-gradient(180deg,#ffd86b,#ffb703);color:#7a3e00;font-weight:800;font-size:clamp(20px,4.4vw,34px);padding:clamp(12px,3vw,22px) 0;box-shadow:0 5px 0 #d98e00;animation:pop .5s both}.jt:active{transform:translateY(3px)}.jt[disabled]{background:#ecdff8;color:transparent;box-shadow:none;pointer-events:none}
+#jo{position:fixed;inset:0;z-index:100;background:rgba(80,40,140,.88);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}#jo .jc{background:#fff;border-radius:34px;padding:20px;max-width:760px;width:100%;text-align:center;box-shadow:0 10px 0 #d9c6ff;max-height:96vh;overflow:auto;animation:pop .4s}
+#jo .jv{font-size:clamp(34px,8vw,56px);color:var(--or);font-weight:800}#jo .jq{font-size:clamp(24px,5vw,38px);font-weight:800;margin:8px 0 14px}
+.bomb{font-size:min(36vw,200px);animation:tada .6s infinite}
+.jp{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}.jp>div{background:#fff;border:4px solid #eadcff;border-radius:22px;padding:4px 14px 4px 4px;display:flex;align-items:center;gap:6px;font-weight:800;transition:.3s}.jp>div.on{border-color:var(--pk);background:#fff0f7;transform:scale(1.07)}.jp svg{width:44px;height:44px;border-radius:50%}.jp b{display:block;font-size:14px;line-height:1}.jp span{font-size:22px;color:var(--pu)}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:14px 0;min-height:230px}.pod>div{width:clamp(70px,16vw,120px);border-radius:16px 16px 0 0;background:linear-gradient(180deg,var(--su),#f59e0b);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding-top:6px;font-weight:800;height:0;animation:grow .9s forwards}.pod svg{width:60px;height:60px;border-radius:50%;background:#fff}@keyframes grow{to{height:var(--h)}}
+@media(max-width:640px){.ed{grid-template-columns:1fr}.jb{gap:5px}.bk{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style></head><body>
+<noscript><div class="nb">Please turn on JavaScript to play Healthy Habits Club.</div></noscript>
+<div class="deco" id="deco"></div>
+<div id="top"><div class="logo" id="logo">🍎 Healthy Habits Club</div><div id="chips"></div></div>
+<main id="m"><div class="card"><h2>Loading the fun...</h2><p class="mut">If this stays here, please open the page in Chrome or Safari.</p></div></main>
+<script>
+window.onerror=function(m,s,l){var d=document.getElementById('m');if(d)d.insertAdjacentHTML('afterbegin','<div class="card" style="background:#ffe4e6"><b>Oops, something went wrong.</b> Please refresh the page. ('+m+')</div>')};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+/* ---- sound ---- */
+let AC=null;const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+function beep(f,d,t,v,at){const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain();o.type=t||'sine';o.frequency.value=f;const t0=a.currentTime+(at||0);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(v||.12,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+d+.02)}catch(e){}}
+function noise(d,v){const a=ac();if(!a)return;try{const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource();s.buffer=b;const g=a.createGain();g.gain.value=v||.3;s.connect(g);g.connect(a.destination);s.start()}catch(e){}}
+const sfx={tap:()=>beep(620,.07,'sine',.1),pop:()=>{beep(520,.06,'triangle',.12);beep(780,.08,'triangle',.1,.05)},ok:()=>[523,659,784,1046].forEach((f,i)=>beep(f,.16,'triangle',.13,i*.07)),no:()=>{beep(300,.18,'sine',.12);beep(220,.28,'sine',.12,.12)},star:()=>{beep(1318,.1,'triangle',.1);beep(1760,.2,'triangle',.1,.08)},win:()=>[523,659,784,1046,784,1046,1318].forEach((f,i)=>beep(f,.22,'triangle',.13,i*.1)),whoosh:()=>{beep(260,.14,'sawtooth',.04);beep(700,.16,'sawtooth',.04,.07)},boom:()=>{noise(.7,.5);beep(70,.5,'sine',.3)},fizz:()=>{noise(.4,.12);beep(900,.15,'triangle',.06)},magic:()=>[784,988,1175,1568,1976].forEach((f,i)=>beep(f,.14,'sine',.09,i*.06)),lucky:()=>[659,784,988,1318].forEach((f,i)=>beep(f,.12,'square',.05,i*.07))};
+function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/___/g,'blank'));u.lang='en-GB';u.rate=.82;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+function confetti(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const o=$('#cf');if(o)o.remove();const c=document.createElement('canvas');c.id='cf';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d'),col=['#ff6fae','#8b5cf6','#22c997','#38bdf8','#fbbf24','#fb7185'],P=[...Array(n||120)].map(()=>({x:c.width/2,y:c.height*.4,vx:(Math.random()-.5)*16,vy:-Math.random()*14-3,r:Math.random()*6+4,c:col[Math.random()*6|0],a:Math.random()*6}));let f=0;(function t(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++f<170)requestAnimationFrame(t);else c.remove()})()}
+function toast(t,ms){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),ms||1600)}
+/* ---- avatars ---- */
+const SKIN=['#ffe0c7','#f7cba5','#e8a87c','#c68642','#8d5524'],HAIR=['#2b1b17','#5a3825','#b5651d','#e5b25d','#ff6fae','#8b5cf6'],SHIRT=['#ff6fae','#8b5cf6','#22c997','#38bdf8','#fbbf24','#fb7185','#fb923c','#14b8a6'],ACC=['none','bow','glasses','crown','flower','phones'],ACCE=['🚫','🎀','👓','👑','🌸','🎧'],PETS=['🐱','🐰','🐶','🦊','🐼','🦄','🐻','🐥'],HSN=['Bob','Pigtails','Long','Bun'];
+function avatar(a,s){const sk=SKIN[a.skin],hc=HAIR[a.hc],sh=SHIRT[a.sh];let back='',front='',acc='';
+ if(a.hs===0)back=`<path d="M24 52Q20 20 50 19Q80 20 76 52L77 68Q71 72 67 62L33 62Q29 72 23 68Z" fill="${hc}"/>`;
+ if(a.hs===1)back=`<circle cx="20" cy="54" r="11" fill="${hc}"/><circle cx="80" cy="54" r="11" fill="${hc}"/><path d="M26 48Q26 20 50 20Q74 20 74 48Z" fill="${hc}"/>`;
+ if(a.hs===2)back=`<path d="M22 52Q19 18 50 17Q81 18 78 52L81 88Q70 92 66 72L34 72Q30 92 19 88Z" fill="${hc}"/>`;
+ if(a.hs===3)back=`<circle cx="50" cy="13" r="11" fill="${hc}"/><path d="M26 48Q26 20 50 20Q74 20 74 48Z" fill="${hc}"/>`;
+ front=`<path d="M26 46Q27 22 50 22Q73 22 74 46Q62 31 50 34Q38 31 26 46Z" fill="${hc}"/>`;
+ const A=ACC[a.ac];
+ if(A==='bow')acc=`<path d="M66 24L80 16L80 34Z M66 24L52 16L52 34Z" fill="#ff3d8b" transform="translate(6 2)"/><circle cx="72" cy="25" r="4" fill="#ff80b5"/>`;
+ if(A==='glasses')acc=`<circle cx="40" cy="49" r="9" fill="rgba(255,255,255,.35)" stroke="#5b3b8a" stroke-width="2.6"/><circle cx="60" cy="49" r="9" fill="rgba(255,255,255,.35)" stroke="#5b3b8a" stroke-width="2.6"/><path d="M49 49H51" stroke="#5b3b8a" stroke-width="2.6"/>`;
+ if(A==='crown')acc=`<path d="M34 26L38 12L44 22L50 8L56 22L62 12L66 26Z" fill="#fbbf24" stroke="#d99a06" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="19" r="2.4" fill="#ff6fae"/>`;
+ if(A==='flower')acc=`<g transform="translate(31 27)"><circle cx="0" cy="-6" r="5" fill="#ff9bc8"/><circle cx="6" cy="-2" r="5" fill="#ff9bc8"/><circle cx="4" cy="6" r="5" fill="#ff9bc8"/><circle cx="-4" cy="6" r="5" fill="#ff9bc8"/><circle cx="-6" cy="-2" r="5" fill="#ff9bc8"/><circle r="4" fill="#fde047"/></g>`;
+ if(A==='phones')acc=`<path d="M25 50Q25 18 50 18Q75 18 75 50" fill="none" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round"/><rect x="19" y="44" width="10" height="16" rx="5" fill="#ff6fae"/><rect x="71" y="44" width="10" height="16" rx="5" fill="#ff6fae"/>`;
+ return `<svg viewBox="0 0 100 100" width="${s||64}" height="${s||64}" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="50" fill="#fff4fb"/><g clip-path="circle(50px at 50px 50px)">${back}<path d="M16 104Q18 74 50 72Q82 74 84 104Z" fill="${sh}"/><rect x="44" y="62" width="12" height="14" rx="4" fill="${sk}"/><circle cx="50" cy="46" r="24" fill="${sk}"/>${front}<circle cx="41" cy="49" r="3.4" fill="#2b2140"/><circle cx="59" cy="49" r="3.4" fill="#2b2140"/><circle cx="42.2" cy="47.8" r="1.2" fill="#fff"/><circle cx="60.2" cy="47.8" r="1.2" fill="#fff"/><circle cx="34" cy="57" r="4.2" fill="#ff8fb3" opacity=".55"/><circle cx="66" cy="57" r="4.2" fill="#ff8fb3" opacity=".55"/><path d="M43 58Q50 65 57 58" stroke="#c2410c" stroke-width="2.4" fill="none" stroke-linecap="round"/>${acc}</g></svg>`}
+/* ---- state ---- */
+const DEF=[['Selina',{skin:0,hs:1,hc:1,ac:1,sh:0,pet:0}],['Maria',{skin:0,hs:2,hc:0,ac:4,sh:2,pet:1}],['Fish',{skin:0,hs:0,hc:0,ac:2,sh:3,pet:4}],['',{skin:1,hs:3,hc:2,ac:3,sh:4,pet:5}],['Alexis',{skin:1,hs:0,hc:1,ac:0,sh:1,pet:2}]];
+let S;try{S=JSON.parse(localStorage.getItem('hh1')||'null')}catch(e){S=null}
+if(!S||!S.pl||S.pl.length!==5)S={pl:DEF.map((d,i)=>({n:d[0],a:d[1],t:i===4})),st:[0,0,0,0,0],go:false};
+const save=()=>{try{localStorage.setItem('hh1',JSON.stringify(S))}catch(e){}};
+const kids=()=>S.pl.map((p,i)=>i).filter(i=>S.pl[i].n.trim()&&!S.pl[i].t);
+const allp=()=>S.pl.map((p,i)=>i).filter(i=>S.pl[i].n.trim());
+const nm=i=>S.pl[i].n.trim()||'Friend';
+let TURN=0,CUR=null;
+function chips(){$('#chips').innerHTML=allp().map(i=>`<div class="chip ${i===CUR?'on':''}" data-i="${i}">${avatar(S.pl[i].a,34)}<span>${esc(nm(i))} ⭐${S.st[i]}</span></div>`).join('')}
+function nextKid(){const k=kids();if(!k.length)return 0;CUR=k[TURN++%k.length];chips();return CUR}
+function whoHtml(i){return `<div class="who">${avatar(S.pl[i].a,44)}<span>${esc(nm(i))}${S.pl[i].pet===undefined?'':''}, your turn! ${PETS[S.pl[i].a.pet]}</span></div>`}
+function star(i,n){S.st[i]+=n||1;save();chips();sfx.star()}
+const M=()=>$('#m');
+function body(h){M().innerHTML=h;window.scrollTo(0,0)}
+function home(){CUR=null;chips();clearInterval(window._wt);const j=$('#jo');if(j)j.remove();speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();
+ const T=[['story','📖','Story Time','Read and play','#ff6fae'],['hn','🍎','Healthy or Not?','Sort the baskets','#22c997'],['ws','🔍','Word Search','Find the words','#38bdf8'],['un','🪄','Un- Magic','Make opposites','#8b5cf6'],['lk','👀','Look Words','look at, for, after','#fb923c'],['cake','🍰','Cake Shop','Would you like...?','#fb7185'],['snd','🔊','Sound Lab','th, sh, ch','#14b8a6'],['jep','🏆','Fruit Cup Showdown','The big game!','#f59e0b']];
+ body(`<div class="card ctr"><h1>Healthy Habits Club</h1><p class="mut" style="font-size:20px">Pick a game! Take turns. Collect stars. ⭐</p><div class="row ctr" style="margin-top:8px"><button class="btn gh sm" id="eP">🎨 My avatars</button></div></div><div class="tiles">${T.map((t,i)=>`<button class="tile" data-a="${t[0]}" style="background:${t[4]};animation-delay:${i*.06}s"><div class="n">${i+1}</div><span class="em">${t[1]}</span><b>${t[2]}</b><span class="s">${t[3]}</span></button>`).join('')}</div><p class="mut ctr" style="margin-top:20px;font-size:14px"><button id="rs" style="text-decoration:underline;color:var(--mut)">reset stars</button></p>`);
+ $$('.tile').forEach(b=>b.onclick=()=>{sfx.pop();({story,hn,ws,un,lk,cake,snd,jep})[b.dataset.a]()});$('#eP').onclick=()=>{sfx.tap();setup()};$('#rs').onclick=()=>{S.st=[0,0,0,0,0];save();chips();toast('Stars reset')}}
+function setup(){body(`<div class="card"><h2>Who is playing?</h2><p class="mut">Tap an avatar to dress it up. Leave a name empty if that seat is not needed.</p><div class="plist" id="pl">${S.pl.map((p,i)=>`<div class="pl" data-i="${i}"><div data-av="${i}">${avatar(p.a,92)}</div><input data-nm="${i}" value="${esc(p.n)}" maxlength="12" placeholder="${p.t?'Teacher':'Extra friend'}"><div class="mut" style="font-size:14px;margin-top:2px">${p.t?'The teacher plays too!':(i===3?'Extra seat':'Student')} ${PETS[p.a.pet]}</div></div>`).join('')}</div><div class="row ctr"><button class="btn mi" id="go">Let's play!</button></div></div><div id="ed"></div>`);
+ $$('[data-nm]').forEach(e=>e.oninput=()=>{S.pl[+e.dataset.nm].n=e.value;save();chips()});
+ $$('[data-av]').forEach(e=>e.onclick=()=>{sfx.pop();editor(+e.dataset.av)});$('#go').onclick=()=>{if(!allp().length)return;sfx.win();S.go=true;save();home()};chips()}
+function editor(i){const p=S.pl[i],a=p.a;const draw=()=>{$('#ed').innerHTML=`<div class="card"><h3>Dress up ${esc(nm(i))}</h3><div class="ed"><div class="pv">${avatar(a,230)}<div class="row ctr" style="margin-top:10px"><button class="btn su sm" id="rd">🎲 Surprise me</button></div></div><div>
+ <h4>Skin</h4><div class="sw">${SKIN.map((c,k)=>`<button data-k="skin${k}" class="${a.skin===k?'on':''}" style="background:${c}"></button>`).join('')}</div>
+ <h4>Hair style</h4><div class="sw">${HSN.map((c,k)=>`<button data-k="hs${k}" class="${a.hs===k?'on':''}" style="font-size:12px;font-weight:800;width:auto;border-radius:20px;padding:0 12px">${c}</button>`).join('')}</div>
+ <h4>Hair colour</h4><div class="sw">${HAIR.map((c,k)=>`<button data-k="hc${k}" class="${a.hc===k?'on':''}" style="background:${c}"></button>`).join('')}</div>
+ <h4>Extra</h4><div class="sw">${ACCE.map((c,k)=>`<button data-k="ac${k}" class="${a.ac===k?'on':''}">${c}</button>`).join('')}</div>
+ <h4>Top</h4><div class="sw">${SHIRT.map((c,k)=>`<button data-k="sh${k}" class="${a.sh===k?'on':''}" style="background:${c}"></button>`).join('')}</div>
+ <h4>Pet buddy</h4><div class="sw">${PETS.map((c,k)=>`<button data-k="pet${k}" class="${a.pet===k?'on':''}">${c}</button>`).join('')}</div></div></div><div class="row ctr" style="margin-top:12px"><button class="btn mi" id="dn">Done ✓</button></div></div>`;
+ $$('#ed [data-k]').forEach(b=>b.onclick=()=>{const m=b.dataset.k.match(/^([a-z]+)(\d+)$/);a[m[1]]=+m[2];sfx.pop();save();draw();setup2(i)});
+ $('#rd').onclick=()=>{a.skin=Math.random()*5|0;a.hs=Math.random()*4|0;a.hc=Math.random()*6|0;a.ac=Math.random()*6|0;a.sh=Math.random()*8|0;a.pet=Math.random()*8|0;sfx.magic();save();draw();setup2(i)};$('#dn').onclick=()=>{sfx.ok();setup2(i);$('#ed').innerHTML='';window.scrollTo(0,0)};$('#ed').scrollIntoView({behavior:'smooth',block:'nearest'})};draw()}
+function setup2(i){const d=$('[data-av="'+i+'"]');if(d)d.innerHTML=avatar(S.pl[i].a,92);chips()}
+/* generic quiz: items [{p:prompt html, e:emoji, o:[correct,...], x:explanation}] */
+function quiz(title,items,done,opt){opt=opt||{};const Q=opt.shuffle===false?items.slice():shuf(items);let i=0,c=0;
+ const draw=()=>{if(i>=Q.length&&opt.chain)return done();if(i>=Q.length){const stars=c>=Q.length*.8?3:c>=Q.length*.5?2:1;sfx.win();confetti(80);return body(`<div class="card ctr"><h2>${esc(title)} done!</h2><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p class="big">${c} out of ${Q.length}</p><div class="row ctr" style="margin-top:12px"><button class="btn mi" id="a1">Play again</button><button class="btn gh" id="a2">Back to games</button></div></div>`),$('#a1').onclick=()=>quiz(title,items,done,opt),$('#a2').onclick=()=>{done?done():home()}}
+  const q=Q[i],who=nextKid();let O=shuf(q.o.map((t,k)=>({t,ok:k===0})));
+  body(`<div class="card ctr"><div class="dots">${Q.map((_,k)=>`<i class="${k<i?'d':k===i?'on':''}"></i>`).join('')}</div>${who!==undefined?whoHtml(who):''}${q.e?`<span class="emo">${q.e}</span>`:''}<div class="big">${q.p}</div><div class="row ctr" style="margin-top:6px"><button class="btn gh sm" id="sy">🔊 Listen</button></div><div class="opts" id="op"></div><div id="fb"></div></div>`);
+  $('#sy').onclick=()=>say(q.s||q.p.replace(/<[^>]+>/g,''));
+  let lock=false;O.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o.t;b.onclick=()=>{if(lock)return;lock=true;sfx.tap();const ok=o.ok;b.classList.add(ok?'ok':'no');if(ok){c++;sfx.ok();star(who)}else{sfx.no();[...$('#op').children].forEach((x,j)=>{if(O[j].ok)x.classList.add('ok')})}
+   $$('#op .opt').forEach(x=>x.disabled=true);$('#fb').innerHTML=`<p class="big" style="margin-top:14px;color:${ok?'#0e9971':'#d6407f'}">${ok?pick(['Great job!','Super!','Yes! Amazing!','You got it!']):pick(['Nice try!','Almost! Try the next one!','Good try!'])}</p>${q.x?`<p class="mut" style="font-size:20px">${q.x}</p>`:''}<div class="row ctr" style="margin-top:10px"><button class="btn pu" id="nx">${i+1>=Q.length?'Finish':'Next ➜'}</button></div>`;$('#nx').onclick=()=>{i++;draw()}};$('#op').appendChild(b)})};draw()}
+
+/* ===== STORY TIME ===== */
+const STORY=[
+{e:['🐰','🌅','🛏️'],t:['Bella Bunny wakes up at seven.','She is happy and ready to play.']},
+{e:['🐰','🍰','👩'],t:['"I want cake for breakfast!" says Bella.','"Cake is not healthy for breakfast," says Mama. "Let\u2019s eat fruit."']},
+{e:['🍎','🍌','💧'],t:['Bella eats an apple and a banana.','She drinks lots of water, too.']},
+{e:['🐰','🏀','🐢'],t:['Then Bella plays basketball with Tom Turtle.','Tom is slow, but he tries and tries.']},
+{e:['🪥','🌙','😴'],t:['At night, Bella brushes her teeth.','She sleeps for ten hours. Healthy Bella is a happy Bella!']}];
+function story(){let p=0;const page=()=>{const s=STORY[p],K=kids(),who=K.length?K[p%K.length]:null;
+ body(`<div class="card"><div class="dots">${STORY.map((_,k)=>`<i class="${k<p?'d':k===p?'on':''}"></i>`).join('')}</div><h2 class="ctr">Bella Bunny's Healthy Day</h2><div class="sc">${s.e.map(x=>`<i>${x}</i>`).join('')}</div><div class="tx">${s.t.map((x,k)=>`<span data-k="${k}">${esc(x)}</span>`).join(' ')}</div>${who!==null?`<div class="who">${avatar(S.pl[who].a,44)}<span>${esc(nm(who))} reads this page!</span></div>`:''}<div class="row ctr" style="margin-top:8px"><button class="btn gh" id="rm">🔊 Read to me</button>${p>0?'<button class="btn gh" id="pv">⬅ Back</button>':''}<button class="btn pu" id="nx">${p+1>=STORY.length?'Questions! ➜':'Next page ➜'}</button></div><p class="mut ctr" style="font-size:15px;margin-top:8px">Tap a sentence to hear it.</p></div>`);
+ $$('.tx span').forEach(e=>e.onclick=()=>{sfx.tap();$$('.tx span').forEach(x=>x.classList.remove('hl'));e.classList.add('hl');say(e.textContent)});$('#rm').onclick=()=>say(s.t.join(' '));if($('#pv'))$('#pv').onclick=()=>{p--;page()};$('#nx').onclick=()=>{sfx.whoosh();p++;if(p>=STORY.length)storyQ();else page()}};page()}
+function storyQ(){const steps=[sPick,sYN,sOrder,sGap];let k=0;const next=()=>{if(k>=steps.length){sfx.win();confetti(120);body(`<div class="card ctr"><span class="emo">🎉</span><h2>You finished the story!</h2><p class="big">Healthy Bella is a happy Bella.</p><div class="row ctr" style="margin-top:12px"><button class="btn mi" id="a1">Read it again</button><button class="btn gh" id="a2">Back to games</button></div></div>`);$('#a1').onclick=story;$('#a2').onclick=home;return}steps[k++](next)};next()}
+function sPick(done){quiz('Picture Pick',[
+ {e:'🍳',p:'What does Bella eat for breakfast?',o:['🍎🍌 Fruit','🍰 Cake','🍟 Fries','🍫 Chocolate'],x:'Mama says fruit is better than cake.'},
+ {e:'🏀',p:'Who does Bella play with?',o:['🐢 Tom Turtle','🐻 Ben Bear','🦊 Fox','🐱 Cat'],x:'Tom Turtle is slow, but he tries.'},
+ {e:'😴',p:'How long does Bella sleep?',o:['10 hours','2 hours','5 hours','3 hours'],x:'Children need about ten hours.'}],done,{shuffle:false,chain:true})}
+function sYN(done){const Q=[['Bella wants cake for breakfast.',1,'She wants cake, but Mama says fruit.'],['Mama says cake is healthy.',0,'Mama says cake is not healthy for breakfast.'],['Bella drinks lots of water.',1,'Yes, she drinks lots of water.'],['Tom Turtle is fast.',0,'Tom is slow.'],['Bella brushes her teeth at night.',1,'Yes, she does.'],['Bella stays up all night.',0,'No. She sleeps for ten hours.']];let i=0,c=0;
+ const d=()=>{if(i>=Q.length){return done()}const q=Q[i],who=nextKid();body(`<div class="card ctr"><div class="dots">${Q.map((_,k)=>`<i class="${k<i?'d':k===i?'on':''}"></i>`).join('')}</div><h3>Yes or No?</h3>${whoHtml(who)}<div class="big" style="margin:12px 0">${esc(q[0])}</div><div class="row ctr"><button class="btn mi" id="y" style="font-size:30px;padding:18px 40px">✅ Yes</button><button class="btn" id="n" style="font-size:30px;padding:18px 40px;background:var(--co);box-shadow:0 5px 0 #d1344f">❌ No</button></div><div id="fb"></div></div>`);let lock=false;const ans=v=>{if(lock)return;lock=true;const ok=v===q[1];if(ok){c++;sfx.ok();star(who)}else sfx.no();$('#fb').innerHTML=`<div class="big" style="margin-top:14px;font-size:44px;animation:tada .5s">${ok?'🎉 Right!':'🙈 Not quite'}</div><p class="mut" style="font-size:20px">${q[2]}</p><button class="btn pu" id="nx">Next ➜</button>`;$('#nx').onclick=()=>{i++;d()}};$('#y').onclick=()=>ans(1);$('#n').onclick=()=>ans(0)};d()}
+function sOrder(done){const E=[['🌅','Bella wakes up.'],['🍎','Bella eats fruit.'],['🏀','Bella plays basketball.'],['😴','Bella goes to sleep.']];let nx=0;const order=shuf(E.map((_,i)=>i));
+ body(`<div class="card ctr"><h3>Put the story in order!</h3><p class="mut">Tap what happens first, then next...</p><div class="opts" id="op">${order.map(i=>`<button class="opt" data-i="${i}" style="flex-direction:column"><span style="font-size:60px">${E[i][0]}</span>${E[i][1]}</button>`).join('')}</div><div class="stars" id="st" style="margin-top:12px"></div></div>`);
+ $$('#op .opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===nx){b.classList.add('ok');b.disabled=true;nx++;sfx.pop();$('#st').textContent='⭐'.repeat(nx);say(E[i][1]);if(nx>=E.length){sfx.ok();star(nextKid()||0,2);setTimeout(done,1300)}}else{b.classList.add('no');sfx.no();setTimeout(()=>b.classList.remove('no'),500)}})}
+function sGap(done){quiz('Missing Word',[
+ {e:'🍎',p:'Bella eats an ___ and a banana.',s:'Bella eats an blank and a banana.',o:['apple','cake','pizza','candy'],x:'An apple and a banana. Yum!'},
+ {e:'🦷',p:'Cake is bad for our ___.',s:'Cake is bad for our blank.',o:['teeth','hair','shoes','ears'],x:'Sweets are bad for our teeth.'},
+ {e:'😊',p:'Healthy Bella is a ___ Bella.',s:'Healthy Bella is a blank Bella.',o:['happy','sad','angry','sleepy'],x:'Healthy and happy!'}],done,{shuffle:false,chain:true})}
+/* ===== HEALTHY OR NOT ===== */
+const HN=[['🍎','an apple',1],['🥦','broccoli',1],['🍟','lots of fries',0],['🍬','candy all day',0],['💧','water',1],['🥤','sweet cola',0],['🏃','running',1],['🏊','swimming',1],['🛌','sleeping ten hours',1],['📺','TV all night',0],['🪥','brushing teeth',1],['🍰','cake every day',0],['🥛','milk',1],['🍫','lots of chocolate',0],['🎮','games at 2 a.m.',0],['🥕','carrots',1],['⚽','playing football',1],['🧼','washing hands',1],['🍩','donuts for breakfast',0],['🚴','riding a bike',1]];
+function hn(){const Q=shuf(HN).slice(0,14);let i=0,c=0,lock=false;
+ const d=()=>{if(i>=Q.length){const stars=c>=12?3:c>=8?2:1;sfx.win();confetti(100);body(`<div class="card ctr"><h2>All sorted!</h2><div class="stars">${'⭐'.repeat(stars)}</div><p class="big">${c} out of ${Q.length}</p><div class="row ctr" style="margin-top:12px"><button class="btn mi" id="a1">Again</button><button class="btn gh" id="a2">Back to games</button></div></div>`);$('#a1').onclick=hn;$('#a2').onclick=home;return}
+  const q=Q[i],who=nextKid();lock=false;
+  body(`<div class="card ctr"><div class="dots">${Q.map((_,k)=>`<i class="${k<i?'d':k===i?'on':''}"></i>`).join('')}</div>${whoHtml(who)}<p class="mut">Drag the card to a basket, or tap a basket.</p><div class="fc" id="fc"><span class="emo">${q[0]}</span><b>${q[1]}</b></div><div class="bk"><button class="bkt" id="bh" style="background:linear-gradient(180deg,#34d399,#10b981)"><em>🧺</em>Healthy ❤️</button><button class="bkt" id="bu" style="background:linear-gradient(180deg,#fb7185,#e11d48)"><em>🗑️</em>Unhealthy 🤢</button></div><div id="fb" class="big" style="min-height:54px;margin-top:10px"></div></div>`);
+  const ans=v=>{if(lock)return;lock=true;const ok=v===q[2];if(ok){c++;sfx.ok();star(who)}else sfx.no();const fc=$('#fc');fc.style.transition='transform .4s,opacity .4s';fc.style.transform=`translate(${v?-120:120}px,160px) scale(.3) rotate(${v?-30:30}deg)`;fc.style.opacity=0;$('#fb').innerHTML=ok?'✅ '+pick(['Yes!','Super!','Great!']):`❌ ${q[1]} is ${q[2]?'healthy':'unhealthy'}!`;say(q[1]+(ok?'':' is '+(q[2]?'healthy':'unhealthy')));setTimeout(()=>{i++;d()},ok?900:1700)};
+  $('#bh').onclick=()=>ans(1);$('#bu').onclick=()=>ans(0);
+  const fc=$('#fc');let sx,sy,dr=false;fc.onpointerdown=e=>{dr=true;sx=e.clientX;sy=e.clientY;fc.setPointerCapture(e.pointerId);fc.style.transition='none'};fc.onpointermove=e=>{if(!dr)return;fc.style.transform=`translate(${e.clientX-sx}px,${e.clientY-sy}px) rotate(${(e.clientX-sx)/20}deg)`;const el=document.elementFromPoint(e.clientX,e.clientY);$('#bh').classList.toggle('hv',!!el&&!!el.closest('#bh'));$('#bu').classList.toggle('hv',!!el&&!!el.closest('#bu'))};fc.onpointerup=e=>{if(!dr)return;dr=false;const el=document.elementFromPoint(e.clientX,e.clientY);$('#bh').classList.remove('hv');$('#bu').classList.remove('hv');if(el&&el.closest('#bh'))ans(1);else if(el&&el.closest('#bu'))ans(0);else{fc.style.transition='transform .25s';fc.style.transform='none'}}};d()}
+/* ===== WORD SEARCH ===== */
+const WSW=[['SLEEP','😴'],['SWIM','🏊'],['RUN','🏃'],['RIDE','🚴'],['EAT','🍎'],['DRINK','💧'],['WALK','🚶'],['PLAY','⚽']];
+function wsGen(N){const D=[[0,1],[1,0],[1,1]],g=Array.from({length:N},()=>Array(N).fill(''));const P=[];
+ for(const [w] of WSW.slice().sort((a,b)=>b[0].length-a[0].length)){let ok=false;for(let t=0;t<300&&!ok;t++){const d=pick(D),r=Math.random()*N|0,c=Math.random()*N|0,er=r+d[0]*(w.length-1),ec=c+d[1]*(w.length-1);if(er>=N||ec>=N)continue;let f=true;for(let k=0;k<w.length;k++){const ch=g[r+d[0]*k][c+d[1]*k];if(ch&&ch!==w[k]){f=false;break}}if(!f)continue;for(let k=0;k<w.length;k++)g[r+d[0]*k][c+d[1]*k]=w[k];P.push({w,r,c,d});ok=true}if(!ok)return null}
+ const A='ABCDEFGHIJKLMNOPRSTUW';for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!g[r][c])g[r][c]=A[Math.random()*A.length|0];return{g,P}}
+function ws(){const N=9;let G=null;while(!G)G=wsGen(N);const COL=['#ff6fae','#8b5cf6','#22c997','#38bdf8','#fb923c','#fb7185','#14b8a6','#f59e0b'];const found={};
+ body(`<div class="card ctr"><h2>Word Search 🔍</h2><p class="mut">Drag your finger across the letters. Words go → ↓ or ↘</p><div class="wl" id="wl">${WSW.map(w=>`<span data-w="${w[0]}">${w[1]} ${w[0].toLowerCase()}</span>`).join('')}</div><div id="ws" style="grid-template-columns:repeat(${N},1fr)">${G.g.map((row,r)=>row.map((ch,c)=>`<div class="wc" data-r="${r}" data-c="${c}">${ch}</div>`).join('')).join('')}</div><div class="row ctr" style="margin-top:14px"><button class="btn su sm" id="hint">💡 Hint</button><button class="btn gh sm" id="nw">New puzzle</button><button class="btn gh sm" id="bk">Back</button></div></div>`);
+ const cells=$$('.wc'),cell=(r,c)=>cells[r*N+c];let st=null,cur=[];
+ const line=(a,b)=>{const dr=b[0]-a[0],dc=b[1]-a[1],n=Math.max(Math.abs(dr),Math.abs(dc));if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return[a];const sr=Math.sign(dr),sc=Math.sign(dc),o=[];for(let k=0;k<=n;k++)o.push([a[0]+sr*k,a[1]+sc*k]);return o};
+ const at=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest('.wc');return c?[+c.dataset.r,+c.dataset.c]:null};
+ const clear=()=>cells.forEach(x=>x.classList.remove('sel'));
+ const ws0=$('#ws');ws0.onpointerdown=e=>{const p=at(e);if(!p)return;st=p;cur=[p];clear();cell(p[0],p[1]).classList.add('sel');sfx.tap();ws0.setPointerCapture(e.pointerId)};
+ ws0.onpointermove=e=>{if(!st)return;const p=at(e);if(!p)return;cur=line(st,p);clear();cur.forEach(q=>cell(q[0],q[1]).classList.add('sel'))};
+ ws0.onpointerup=()=>{if(!st)return;st=null;const s=cur.map(q=>G.g[q[0]][q[1]]).join(''),rs=s.split('').reverse().join('');const hit=WSW.find(w=>!found[w[0]]&&(w[0]===s||w[0]===rs));clear();
+  if(hit){found[hit[0]]=1;const col=COL[Object.keys(found).length-1];cur.forEach(q=>{const e=cell(q[0],q[1]);e.classList.add('fd');e.style.background=col});$('[data-w="'+hit[0]+'"]').classList.add('fd');sfx.ok();say(hit[0].toLowerCase());star(nextKid()||0);if(Object.keys(found).length===WSW.length){sfx.win();confetti(140);setTimeout(()=>toast('You found them all! 🎉',2500),300)}}else if(cur.length>1)sfx.no()};
+ $('#hint').onclick=()=>{const l=G.P.find(p=>!found[p.w]);if(!l)return;const e=cell(l.r,l.c);e.style.background='#fde68a';e.style.transform='scale(1.2)';sfx.pop();setTimeout(()=>{if(!e.classList.contains('fd')){e.style.background='';e.style.transform=''}},1500)};$('#nw').onclick=ws;$('#bk').onclick=home}
+
+/* ===== UN- MAGIC ===== */
+const UNW=[['happy','😊','😢'],['healthy','🍎','🍟'],['lucky','🍀','🌧️'],['kind','🤗','😠'],['tidy','🧸','🌪️'],['safe','🛡️','⚠️'],['lock','🔒','🔓'],['pack','🎒','📦']];
+function un(){let i=0;const d=()=>{if(i>=UNW.length)return unQ();const w=UNW[i],who=nextKid();
+ body(`<div class="card ctr"><div class="dots">${UNW.map((_,k)=>`<i class="${k<i?'d':k===i?'on':''}"></i>`).join('')}</div>${whoHtml(who)}<h3>Add the magic <b style="color:var(--pu)">un-</b> to make the opposite!</h3><div id="mg" style="margin:10px 0;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="emo" id="me">${w[1]}</span><div class="big" style="font-size:clamp(40px,10vw,76px)"><span id="mu" style="display:inline-block;color:var(--pk);width:0;overflow:hidden;transition:width .5s">un</span><span id="mw">${w[0]}</span></div></div><div class="row ctr"><button class="btn pu" id="wd" style="font-size:26px">🪄 Magic!</button><button class="btn gh" id="nx" disabled>Next ➜</button></div></div>`);
+ say(w[0]);$('#wd').onclick=()=>{$('#wd').disabled=true;sfx.magic();$('#mu').style.width='1.3em';$('#me').style.transition='.4s';$('#me').style.transform='scale(0)';setTimeout(()=>{$('#me').textContent=w[2];$('#me').style.transform='scale(1.1)';$('#mw').textContent=w[0];say('un'+w[0]);star(who);confetti(30)},500);$('#nx').disabled=false};$('#nx').onclick=()=>{i++;d()}};d()}
+function unQ(){quiz('Un- Quiz',[
+ {e:'🌪️',p:'The messy room is ___.',s:'The messy room is blank.',o:['untidy','tidy','untidied','notidy'],x:'tidy + un = untidy'},
+ {e:'🌧️',p:'She lost her key. She is ___.',s:'She lost her key. She is blank.',o:['unlucky','lucky','unluck','nolucky'],x:'lucky + un = unlucky'},
+ {e:'🍟',p:'Chips every day are ___.',s:'Chips every day are blank.',o:['unhealthy','healthy','unhealthier','nohealthy'],x:'healthy + un = unhealthy'},
+ {e:'😠',p:'Do not be ___ to your friend!',s:'Do not be blank to your friend!',o:['unkind','kind','unkinded','nokind'],x:'kind + un = unkind'},
+ {e:'🔓',p:'Use the key to ___ the door.',s:'Use the key to blank the door.',o:['unlock','lock','unlocking','nolock'],x:'lock + un = unlock'},
+ {e:'📦',p:'We get home. Please ___ your bag.',s:'We get home. Please blank your bag.',o:['unpack','pack','unpacks','nopack'],x:'pack + un = unpack'}],home)}
+/* ===== LOOK WORDS ===== */
+function lk(){body(`<div class="card ctr"><h2>Look words 👀</h2><div class="opts"><div class="opt" style="flex-direction:column;cursor:default"><span style="font-size:56px">👀</span>look at<small class="mut">看一看</small></div><div class="opt" style="flex-direction:column;cursor:default"><span style="font-size:56px">🔎</span>look for<small class="mut">寻找</small></div><div class="opt" style="flex-direction:column;cursor:default"><span style="font-size:56px">🤱</span>look after<small class="mut">照顾</small></div></div><div class="row ctr" style="margin-top:14px"><button class="btn gh" id="ls">🔊 Listen</button><button class="btn mi" id="go">Let's play ➜</button></div></div>`);$('#ls').onclick=()=>say('look at. look for. look after.');$('#go').onclick=()=>quiz('Look Words',[
+ {e:'🐱🔎',p:'Mia can not find her cat. She wants to ___ her cat.',s:'Mia can not find her cat. She wants to blank her cat.',o:['look for','look at','look after','look up'],x:'look for = try to find'},
+ {e:'🖼️👀',p:'Please ___ my picture. Do you like it?',s:'Please blank my picture. Do you like it?',o:['look at','look for','look after','look out'],x:'look at = see with your eyes'},
+ {e:'🤒🤱',p:'Tom\u2019s mum is ill. Tom wants to ___ her.',s:'Tom\u2019s mum is ill. Tom wants to blank her.',o:['look after','look at','look for','look out'],x:'look after = take care of'},
+ {e:'🐦🌳',p:'Let\u2019s ___ the birds in the tree!',s:'Let\u2019s blank the birds in the tree!',o:['look at','look after','look for','look up'],x:'look at = watch'},
+ {e:'🔑🔎',p:'Lucy lost her key. She can ___ it in her bag.',s:'Lucy lost her key. She can blank it in her bag.',o:['look for','look at','look after','look in'],x:'look for = search'},
+ {e:'🌱💧',p:'Plants need water. We ___ the plants every day.',s:'Plants need water. We blank the plants every day.',o:['look after','look at','look for','look up'],x:'look after = take care of'},
+ {e:'🌈',p:'Wow! ___ the rainbow!',s:'Wow! blank the rainbow!',o:['Look at','Look for','Look after','Look up'],x:'Look at = see'},
+ {e:'👶💤',p:'Can you ___ my baby sister, please?',s:'Can you blank my baby sister, please?',o:['look after','look at','look for','look out'],x:'look after = take care of'}],home)}
+/* ===== CAKE SHOP ===== */
+const CK=[['lemon','🍋'],['chocolate','🍫'],['banana','🍌'],['strawberry','🍓'],['carrot','🥕'],['cherry','🍒']];
+function cake(){const R=shuf(CK);let i=0;const d=()=>{if(i>=R.length)return cakeEnd();const f=R[i],who=nextKid();
+ body(`<div class="card ctr"><div class="dots">${R.map((_,k)=>`<i class="${k<i?'d':k===i?'on':''}"></i>`).join('')}</div>${whoHtml(who)}<div class="sc" style="min-height:120px"><i>🧑‍🍳</i><div class="big" style="background:#fff;border-radius:24px;padding:10px 18px;font-size:clamp(20px,4vw,30px)">Would you like a cake? 🍰</div></div><p class="big" style="margin:12px 0">👂 Listen! Which cake does the customer want?</p><button class="btn gh" id="ls">🔊 Listen again</button><div class="opts" id="sh" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${shuf(CK).map(c=>`<button class="opt" data-f="${c[0]}" style="flex-direction:column"><span style="font-size:60px">🍰</span><span style="font-size:30px;margin-top:-52px;margin-bottom:12px">${c[1]}</span>${c[0]}</button>`).join('')}</div><div id="fb"></div></div>`);
+ const sentence=`I\u2019d like a ${f[0]} cake, please.`;setTimeout(()=>say(sentence),300);$('#ls').onclick=()=>say(sentence);let lock=false;
+ $$('#sh .opt').forEach(b=>b.onclick=()=>{if(lock)return;const ok=b.dataset.f===f[0];if(!ok){b.classList.add('no');sfx.no();setTimeout(()=>b.classList.remove('no'),500);return}lock=true;b.classList.add('ok');sfx.ok();star(who);
+  $('#fb').innerHTML=`<div class="card" style="background:#fff7d6;margin-top:14px"><div class="big">🗣️ Now YOU say it!</div><p class="big" style="color:var(--pk);font-size:clamp(22px,4.4vw,34px)">Would you like a ${f[0]} cake? <br> Yes, please. I'd like a ${f[0]} cake.</p><div class="row ctr"><button class="btn su" id="sd">🎤 I said it!</button></div></div>`;$('#sd').onclick=()=>{star(who);sfx.pop();i++;d()}})};d()}
+function cakeEnd(){quiz('Cake Count',[
+ {e:'🍰🍋🍫🍌🍓🥕🍒',p:'How many kinds of cake are on the plate?',o:['6','5','7','4'],x:'Lemon, chocolate, banana, strawberry, carrot and cherry. Six!'},
+ {e:'🍰',p:'You want to share your cake. What do you say?',o:['Would you like some cake?','Give me cake!','I eat all cake.','Cake is mine.'],x:'Be kind: "Would you like some cake?"'},
+ {e:'🦷',p:'Too much cake is bad for our ___.',s:'Too much cake is bad for our blank.',o:['teeth','eyes','hands','shoes'],x:'Eat cakes only sometimes!'}],home,{shuffle:false})}
+/* ===== SOUND LAB ===== */
+function snd(){const T=[['three','3️⃣',0],['thumb','👍',0],['thirsty','🥵',0],['thank you','🙏',0],['shoe','👟',1],['sheep','🐑',1],['fish','🐟',1],['wash','🧼',1],['cheese','🧀',2],['chocolate','🍫',2],['chips','🍟',2],['lunch','🍱',2]];const L=['th /θ/','sh /ʃ/','ch /tʃ/'];
+ quiz('Sound Lab',T.map(t=>({e:t[1],p:t[0],o:[L[t[2]],...L.filter((_,k)=>k!==t[2])],x:`${t[0]} starts or ends with ${L[t[2]].split(' ')[0]}`})),home)}
+
+/* ===== FRUIT CUP SHOWDOWN ===== */
+const JC=[
+{c:'Yummy Food',em:'🍎',col:'#ff6fae',q:[
+ ['Which one is a fruit?','🍎',['🍎 apple','🍞 bread','🍚 rice','🍰 cake'],'Apples grow on trees.'],
+ ['Which food is yellow and long?','🍌',['🍌 banana','🍅 tomato','🍇 grapes','🥦 broccoli'],'Monkeys love bananas!'],
+ ['Which drink is the healthiest?','💧',['💧 water','🥤 cola','🧋 milk tea','🍫 hot chocolate'],'Drink lots of water every day.'],
+ ['Which one is a vegetable?','🥗',['🥦 broccoli','🍇 grapes','🍓 strawberry','🍊 orange'],'Broccoli looks like a little tree.'],
+ ['Too many ___ are bad for our teeth.','🦷',['🍬 sweets','🥕 carrots','🥛 milk','🍐 pears'],'Brush your teeth after sweets!']]},
+{c:'Healthy Habits',em:'💪',col:'#22c997',q:[
+ ['When do we brush our teeth?','🪥',['morning and night','never','only on Sundays','once a year'],'Two times a day!'],
+ ['How long do children need to sleep?','😴',['about 10 hours','2 hours','4 hours','20 hours'],'Sleep makes you grow.'],
+ ['Which one is good exercise?','🏊',['🏊 swimming','📺 watching TV','🛋️ lying down','🎮 gaming all day'],'Moving is good for our bodies.'],
+ ['What should we do before we eat?','🧼',['wash our hands','run around','jump on the bed','shout'],'Wash with soap for 20 seconds.'],
+ ['Which day is the healthiest?','🌞',['fruit, water, sleep and play','candy and games all day','no sleep and cola','only chips'],'Healthy days make happy kids.']]},
+{c:'Opposites',em:'🔄',col:'#8b5cf6',q:[
+ ['The opposite of "happy" is ___.','😊',['unhappy','uhappy','nohappy','happyn'],'happy + un = unhappy'],
+ ['The opposite of "big" is ___.','🐘',['small','tall','long','high'],'A mouse is small.'],
+ ['The opposite of "healthy" is ___.','🍟',['unhealthy','unhealthier','dishealthy','nohealthy'],'healthy + un = unhealthy'],
+ ['What does "un" mean in "unkind"?','🤗',['not','very','again','a little'],'unkind = not kind'],
+ ['What do you do to open a tied shoelace?','👟',['untie','retie','intie','notie'],'tie + un = untie']]},
+{c:'Animals',em:'🐼',col:'#38bdf8',q:[
+ ['Which animal says "meow"?','🐱',['🐱 cat','🐶 dog','🐮 cow','🐷 pig'],'Cats purr, too.'],
+ ['Which animal is the tallest?','🦒',['🦒 giraffe','🐘 elephant','🐻 bear','🐴 horse'],'Giraffes have very long necks.'],
+ ['Which animal lives in the sea?','🌊',['🐬 dolphin','🐘 elephant','🦁 lion','🐇 rabbit'],'Dolphins are clever.'],
+ ['Which animal can NOT fly?','🐧',['🐧 penguin','🦅 eagle','🦜 parrot','🐝 bee'],'Penguins swim instead.'],
+ ['A baby cat is called a ___.','🐈',['kitten','puppy','cub','calf'],'Kittens are tiny and cute.']]},
+{c:'Colours & Numbers',em:'🌈',col:'#fb923c',q:[
+ ['What colour is a banana?','🍌',['yellow','blue','purple','black'],'Yellow like the sun.'],
+ ['5 + 4 = ?','➕',['9','8','10','7'],'Five plus four is nine.'],
+ ['Red and blue make ___.','🎨',['purple','green','orange','pink'],'Mix them and see!'],
+ ['How many days are in a week?','📅',['7','5','6','10'],'Monday to Sunday.'],
+ ['7 × 3 = ?','✖️',['21','24','18','27'],'Seven threes are twenty-one.']]}];
+let J=null;
+const mon=n=>(n<0?'\u2212$':'$')+Math.abs(n);
+function jep(){J=null;body(`<div class="card ctr"><h1>🍓 Fruit Cup Showdown</h1><p class="big" style="font-size:24px">Pick a fruit tile. Easy questions are $100. Big questions are $500!</p><span class="emo">🏆</span><div class="jp">${allp().map(i=>`<div>${avatar(S.pl[i].a,44)}<div><b>${esc(nm(i))}</b></div></div>`).join('')}</div><div class="row ctr" style="margin-top:16px"><button class="btn mi" id="go" style="font-size:26px">Start! 🎉</button><button class="btn gh" id="bk">Back</button></div></div>`);$('#bk').onclick=home;$('#go').onclick=()=>{sfx.win();const P=allp(),ks=P.filter(i=>!S.pl[i].t),r=ks.length?ks[Math.random()*ks.length|0]:P[0];const ord=P.slice();while(ord[0]!==r)ord.push(ord.shift());
+ const keys=[];JC.forEach((c,i)=>c.q.forEach((_,j)=>{if(j>0)keys.push(i+'.'+j)}));J={ord,sc:{},t:0,used:{},left:25,al:0,lucky:shuf(keys).slice(0,2)};P.forEach(i=>J.sc[i]=0);jBoard()}}
+function jCards(){return `<div class="jp">${J.ord.map((i,k)=>`<div class="${k===J.t%J.ord.length?'on':''}">${avatar(S.pl[i].a,44)}<div><b>${esc(nm(i))}</b><span>${mon(J.sc[i])}</span></div></div>`).join('')}</div>`}
+function jBoard(){const o=$('#jo');if(o)o.remove();if(J.left<=0)return jEnd();const cur=J.ord[J.t%J.ord.length];chips();
+ body(`<div class="card" style="padding:12px"><div class="ctr" style="margin-bottom:8px"><div class="who">${avatar(S.pl[cur].a,44)}<span>${esc(nm(cur))}, pick a tile! ${PETS[S.pl[cur].a.pet]}</span></div></div><div class="jb">${JC.map(c=>`<div class="jh" style="background:${c.col}"><em>${c.em}</em>${c.c}</div>`).join('')}${[0,1,2,3,4].map(r=>JC.map((c,i)=>{const k=i+'.'+r,u=J.used[k];return `<button class="jt" data-k="${k}" ${u?'disabled':''} style="animation-delay:${(i+r*5)*.03}s">${u?'':'$'+(r+1)*100}</button>`}).join('')).join('')}</div>${jCards()}<div class="row ctr" style="margin-top:8px"><span class="mut">${J.left} tiles left</span><button class="btn gh sm" id="qt">Quit</button></div></div>`);
+ $$('.jt').forEach(b=>b.onclick=()=>{sfx.whoosh();jClue(b.dataset.k)});$('#qt').onclick=()=>{J=null;home()}}
+function jClue(k){const [ci,ri]=k.split('.').map(Number),c=JC[ci],q=c.q[ri],val=(ri+1)*100,P=J.ord[J.t%J.ord.length],lucky=J.lucky.includes(k),teacher=S.pl[P].t,pts=lucky?val*2:val;
+ const o=document.createElement('div');o.id='jo';document.body.appendChild(o);const O=shuf(q[2].map((t,j)=>({t,ok:j===0})));
+ o.innerHTML=`<div class="jc"><div class="row ctr" style="justify-content:space-between"><span class="pill" style="background:${c.col};color:#fff">${c.em} ${c.c}</span><span class="jv">${lucky?'⭐ ':''}$${pts}</span></div>${lucky?'<div class="big" style="color:var(--su);animation:tada .8s infinite">⭐ LUCKY STAR! Double points! ⭐</div>':''}<div class="who" style="margin:8px 0">${avatar(S.pl[P].a,44)}<span>${esc(nm(P))} answers!</span></div><span class="emo" style="font-size:clamp(50px,12vw,90px)">${q[1]}</span><div class="jq">${q[0].replace(/[<>]/g,'')}</div><button class="btn gh sm" id="sy">🔊 Listen</button><div class="opts" id="op"></div><div id="fb"></div></div>`;
+ if(lucky)sfx.lucky();setTimeout(()=>say(q[0]),350);$('#sy').onclick=()=>say(q[0]);let lock=false;
+ O.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=()=>{if(lock)return;lock=true;sfx.tap();const ok=x.ok;b.classList.add(ok?'ok':'no');$$('#op .opt').forEach((e,j)=>{e.disabled=true;if(O[j].ok)e.classList.add('ok')});
+  if(ok){J.sc[P]+=pts;sfx.ok();confetti(40)}else sfx.no();
+  J.used[k]=1;J.left--;
+  let after=null;if(teacher){J.al++;if(J.al%2===0)after='bomb'}else if(Math.random()<.2)after='dud';
+  $('#fb').innerHTML=`<p class="big" style="margin-top:12px;color:${ok?'#0e9971':'#d6407f'}">${ok?'🎉 '+pick(['Yes!','Great job!','Super!'])+' +$'+pts:'Nice try! '+q[3]}</p><p class="mut" style="font-size:20px">${ok?q[3]:''}</p><button class="btn pu" id="nx">Next ➜</button>`;
+  $('#nx').onclick=()=>{if(after==='bomb')jBomb(P,pts);else if(after==='dud')jDud(P);else jNext()}};$('#op').appendChild(b)})}
+function jNext(){J.t++;jBoard()}
+function jBomb(P,pts){const o=$('#jo');const msg=pick(['A sneaky bomb was hiding behind this tile!','Uh-oh! This tile had a bomb inside!','Surprise! A hidden bomb!']);o.innerHTML=`<div class="jc" style="background:#fff7ed"><div class="bomb">💣</div><div class="big" id="bm">Tick... tick... tick...</div></div>`;sfx.tap();setTimeout(()=>beep(300,.1,'square',.1),400);setTimeout(()=>beep(300,.1,'square',.1),800);
+ setTimeout(()=>{sfx.boom();J.sc[P]-=pts;o.innerHTML=`<div class="jc" style="background:#fff7ed"><div class="bomb" style="animation:none;transform:scale(1.2)">💥</div><div class="big" style="color:var(--co)">${msg}</div><div class="jv" style="color:var(--co)">\u2212$${pts}</div><button class="btn pu" id="nx2" style="margin-top:12px">Oh no! Next ➜</button></div>`;$('#nx2').onclick=jNext},1300)}
+function jDud(P){const o=$('#jo');o.innerHTML=`<div class="jc" style="background:#f0fdf4"><div class="bomb">💣</div><div class="big">There was a bomb on this tile...</div></div>`;sfx.tap();setTimeout(()=>{sfx.fizz();o.innerHTML=`<div class="jc" style="background:#f0fdf4"><div class="bomb" style="animation:none">🧯</div><div class="big" style="color:var(--mi)">It was a dud! Phew! 😅</div><button class="btn pu" id="nx2" style="margin-top:12px">Next ➜</button></div>`;$('#nx2').onclick=jNext},1100)}
+function jEnd(){const R=J.ord.slice().sort((a,b)=>J.sc[b]-J.sc[a]),mx=Math.max(1,...R.map(i=>J.sc[i]));sfx.win();confetti(220);const order=[R[1],R[0],R[2]].filter(x=>x!==undefined);
+ body(`<div class="card ctr"><h1>🏆 ${esc(nm(R[0]))} wins!</h1><div class="pod">${order.map(i=>{const r=R.indexOf(i);return `<div style="--h:${Math.max(70,Math.round(190*Math.max(0,J.sc[i])/mx))}px;animation-delay:${(2-r)*.5}s;background:${['linear-gradient(180deg,#fde047,#f59e0b)','linear-gradient(180deg,#e5e7eb,#9ca3af)','linear-gradient(180deg,#fdba74,#c2410c)'][r]}">${avatar(S.pl[i].a,60)}<span style="font-size:14px">${esc(nm(i))}</span><span>${mon(J.sc[i])}</span></div>`}).join('')}</div><div class="jp">${R.map(i=>`<div>${avatar(S.pl[i].a,44)}<div><b>${esc(nm(i))}</b><span>${mon(J.sc[i])}</span></div></div>`).join('')}</div><div class="row ctr" style="margin-top:14px"><button class="btn mi" id="a1">Play again</button><button class="btn gh" id="a2">Back to games</button></div></div>`);$('#a1').onclick=jep;$('#a2').onclick=()=>{J=null;home()}}
+/* ===== start ===== */
+(function(){const d=$('#deco');['🍎','⭐','🍌','🌈','🥕','🍓','💧','🎈'].forEach((e,i)=>{const x=document.createElement('i');x.textContent=e;x.style.left=(i*13+3)+'%';x.style.animationDelay=(-i*1.8)+'s';x.style.animationDuration=(12+i*2)+'s';d.appendChild(x)});$('#logo').onclick=()=>{sfx.tap();home()};
+ document.addEventListener('pointerdown',()=>ac(),{once:true});chips();if(S.go)home();else setup()})();
+
+</script></body></html>
