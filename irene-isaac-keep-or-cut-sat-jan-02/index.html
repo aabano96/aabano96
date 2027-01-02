@@ -214,6 +214,29 @@ const CASES=[
  ['The Old Street','A city can keep an old market street or build a new metro station there. The street is loved, and the metro saves an hour a day for thousands.',['Keep the street','Build the metro','Move the market to a new spot'],'New data: the new spot would cost twice as much and vendors say customers will not follow.'],
  ['The Gap Year','Your friend has a university offer and a chance to work abroad for a year. They ask for your advice.',['Go to university now','Work abroad first','Do both with a delayed start'],'New data: the university will not hold the place, and the job is only for one year.'],
  ['The Museum Basement','A museum has 200,000 objects but space to show 2,000. A donor wants to fund a new wing.',['Show more, less explanation','Show fewer, tell deeper stories','Put everything online'],'New data: online visits are high, but ticket sales are falling.']];
+const LEADERS=[
+ ['黄帝','Yellow Emperor','c. 2600 BC (legend)',-2600,'Legendary ancestor of the Chinese people. Many stories, few records.','黄帝 画像'],
+ ['大禹','Yu the Great','c. 2100 BC (legend)',-2100,'Legendary founder of the Xia dynasty, famous for controlling floods.','大禹 治水 画像'],
+ ['秦始皇','Qin Shi Huang','r. 221-210 BC',-221,'First emperor of a united China. Standardised writing, weights and measures.','秦始皇 画像'],
+ ['刘邦','Liu Bang','r. 202-195 BC',-202,'A farmer\'s son who founded the Han dynasty.','刘邦 汉高祖 画像'],
+ ['汉武帝','Emperor Wu of Han','r. 141-87 BC',-141,'Expanded the empire and sent Zhang Qian west, opening routes of the Silk Road.','汉武帝 画像'],
+ ['曹操','Cao Cao','155-220',155,'Warlord of the Three Kingdoms era and also a poet.','曹操 画像'],
+ ['隋文帝','Emperor Wen of Sui','r. 581-604',581,'Reunited China after hundreds of years of division.','隋文帝 杨坚 画像'],
+ ['唐太宗','Emperor Taizong of Tang','r. 626-649',626,'Led the early Tang, a golden age of trade and culture.','唐太宗 李世民 画像'],
+ ['武则天','Wu Zetian','r. 690-705',690,'The only woman to rule China as emperor in her own name.','武则天 画像'],
+ ['宋太祖','Emperor Taizu of Song','r. 960-976',960,'Founded the Song dynasty and favoured scholars over generals.','宋太祖 赵匡胤 画像'],
+ ['忽必烈','Kublai Khan','r. 1260-1294',1260,'Mongol ruler who founded the Yuan dynasty and ruled from Beijing.','忽必烈 画像'],
+ ['朱元璋','Zhu Yuanzhang','r. 1368-1398',1368,'Born poor, became the founder of the Ming dynasty.','朱元璋 明太祖 画像'],
+ ['永乐帝','Yongle Emperor','r. 1402-1424',1402,'Moved the capital to Beijing, built the Forbidden City, backed the Zheng He voyages.','永乐帝 朱棣 画像'],
+ ['康熙','Kangxi Emperor','r. 1661-1722',1661,'Ruled for 61 years, one of the longest reigns in Chinese history.','康熙帝 画像'],
+ ['慈禧太后','Empress Dowager Cixi','1835-1908',1861,'Held great power in the late Qing court for almost half a century.','慈禧太后 照片'],
+ ['溥仪','Puyi','1906-1967',1908,'The last emperor. He became emperor at age two and abdicated in 1912.','溥仪 照片'],
+ ['孙中山','Sun Yat-sen','1866-1925',1912,'Led the movement that ended imperial rule. First provisional president in 1912.','孙中山 照片'],
+ ['蒋介石','Chiang Kai-shek','1887-1975',1928,'Led the Republic of China government on the mainland, later in Taiwan.','蒋介石 照片'],
+ ['毛泽东','Mao Zedong','1893-1976',1949,'Founding leader of the People\'s Republic of China in 1949.','毛泽东 照片'],
+ ['周恩来','Zhou Enlai','1898-1976',1949,'The first premier of the PRC and a well-known diplomat.','周恩来 照片'],
+ ['邓小平','Deng Xiaoping','1904-1997',1978,'Led the reform and opening-up policy from 1978.','邓小平 照片']];
+const CRIT=['Who changed China the most?','Who would be the best ruler to have dinner with?','Whose decisions still affect daily life today?','Who was best at uniting people?','Who would you most want to ask one question?','Who had the hardest job?'];
 window.onerror=function(m){var d=document.getElementById('m');if(d)d.insertAdjacentHTML('afterbegin','<div class="card" style="background:#ffe4e6"><b>Something went wrong.</b> Please refresh. ('+m+')</div>')};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -241,6 +264,7 @@ const TILES=[
  ['hot','Hot Takes','Agree or disagree, then answer a challenge.','#ec4a5c','bolt','Start here',()=>hot()],
  ['dil','Dilemma Roulette','A dilemma with a twist. Talk for one minute.','#ff9f43','dice','Start here',()=>dilemma()],
  ['k4','Keep 4, Cut 4','Eight things. Keep four. Cut four. Defend it.','#1db97a','check','Keep 4, Cut 4',()=>k4()],
+ ['ldr','Blind Ranking: Leaders','Rank Chinese leaders from ancient to modern. One card at a time.','#c2410c','flag','Keep 4, Cut 4',()=>leaders()],
  ['coin','Ten Coins','Spend ten coins on a week. See what you give up.','#f2a900','coin','Speak out',()=>coins()],
  ['r1','The Jam Experiment','A supermarket, 24 jams and a surprising result.','#6d3df5','book','Read and explore',()=>read('jam',jamX)],
  ['r2','Good Enough or the Best?','Satisficers and maximizers. Which are you?','#ff4f9a','scale','Read and explore',()=>read('sat',satX)],
@@ -358,6 +382,22 @@ function k4(){const keys=Object.keys(TIERS);body(`${BK()}<div class="card"><span
 function pick8(T){let pool=[];if(T==='mix'){Object.keys(TIERS).forEach(k=>TIERS[k].items.forEach(x=>pool.push([...x,k])))}else TIERS[T].items.forEach(x=>pool.push([...x,T]));
  pool=shuf(pool);const out=[],seen={};for(const x of pool){const c=x[3]+':'+x[2];if(!seen[c]&&out.length<8){seen[c]=1;out.push(x)}}for(const x of pool){if(out.length>=8)break;if(!out.includes(x))out.push(x)}return out}
 function pickN(T,n){let pool=[];if(T==='mix'){Object.keys(TIERS).forEach(k=>TIERS[k].items.forEach(x=>pool.push([...x,k])))}else TIERS[T].items.forEach(x=>pool.push([...x,T]));pool=shuf(pool);const out=[],seen={};for(const x of pool){const c=x[3]+':'+x[2];if((seen[c]||0)<Math.ceil(n/5)&&out.length<n){seen[c]=(seen[c]||0)+1;out.push(x)}}for(const x of pool){if(out.length>=n)break;if(!out.includes(x))out.push(x)}return shuf(out)}
+/* leaders blind ranking */
+function leaders(){let C=CRIT[0],duel=false;body(`${BK()}<div class="card"><span class="pill or">Blind Ranking: Chinese Leaders</span><div class="q">Choose a question to rank by.</div><div class="opts">${CRIT.map((c,i)=>`<button class="opt" data-c="${i}"><b>${i+1}</b><span>${esc(c)}</span></button>`).join('')}</div><div class="q" style="margin-top:18px;font-size:22px">Choose how to play.</div><div class="row"><button class="btn" id="m1">Solo</button><button class="btn g" id="m2">Irene then Isaac</button></div><p class="mut" style="margin-top:10px">Eight leaders are dealt one by one from a hidden pool of 21, from ancient legend to modern times. Put each one in a rank from 1 to 8. No going back. Then see the timeline and the ones you never saw.</p></div>`);
+ const mk=()=>$$('.opt[data-c]').forEach(o=>{o.style.borderColor=CRIT[+o.dataset.c]===C?'#6d3df5':'';o.style.background=CRIT[+o.dataset.c]===C?'#f4efff':''});mk();$$('.opt[data-c]').forEach(o=>o.onclick=()=>{C=CRIT[+o.dataset.c];sfx.tap();mk()});
+ $('#m1').onclick=()=>{sfx.pop();lrank(C,false)};$('#m2').onclick=()=>{sfx.pop();lrank(C,true)}}
+function lrank(C,duel){const pool=shuf(LEADERS),deck=pool.slice(0,8),unseen=pool.slice(8);const P=duel?['Irene','Isaac']:['You'];let pi=0;const R=[];
+ const card=(x,big)=>`<div class="ic4" style="cursor:default;${big?'max-width:300px;margin:10px auto;min-height:230px':''}"><span class="pic" style="${big?'height:150px':''}" data-q="${esc(x[5])}">${esc(x[1].charAt(0))}</span><b style="${big?'font-size:21px':''}">${esc(x[1])}</b><small>${esc(x[0])} · ${esc(x[2])}</small>${big?`<p style="font-size:15px;margin-top:4px">${esc(x[4])}</p>`:''}</div>`;
+ const play=()=>{const slot=Array(8).fill(null);let i=0;const ui=()=>{KEEP=i>0;const x=deck[i];
+  body(`${BK()}<div class="card"><div class="row" style="justify-content:space-between"><span class="pill or">Blind Ranking${duel?' · '+P[pi]+"'s turn":''}</span><span class="mut">Card ${i+1} of 8</span></div><div class="twist"><b>Rank by:</b> ${esc(C)} <br><span class="mut">1 is the most. 8 is the least.</span></div><div class="dots">${deck.map((_,k)=>`<i class="${k<i?'d':k===i?'on':''}"></i>`).join('')}</div>${card(x,true)}<p style="text-align:center" class="mut">You do not know who comes next. Pick a rank now. No going back.</p><div class="lad">${slot.map((s,k)=>`<button class="rk" data-s="${k}" ${s?'disabled':''} style="width:100%;text-align:left;${s?'opacity:.85':''}"><span class="n">${k+1}</span><span class="t">${s?esc(s[1])+' <small class="mut">'+esc(s[0])+'</small>':'<span class="mut">empty. Tap to place here</span>'}</span></button>`).join('')}</div></div>`);
+  loadPics();$$('[data-s]').forEach(b=>b.onclick=()=>{const k=+b.dataset.s;if(slot[k])return;slot[k]=x;sfx.ok();i++;if(i>=8){R.push(slot.slice());if(pi<P.length-1){pi++;pass()}else fin()}else ui()})};ui()};
+ const pass=()=>{body(`<div class="card ctr"><span class="pill pk">Pass the screen</span><div class="q" style="margin:14px 0">${esc(P[pi-1])} is done. No peeking.</div><p>Now ${esc(P[pi])} sees the same eight leaders in the same order.</p><button class="btn g" id="go">${esc(P[pi])} is ready</button></div>`);$('#go').onclick=()=>{sfx.pop();play()}};
+ const fin=()=>{confetti(70);sfx.win();doneTile('ldr');once('ldr',2);let tl=false;
+  const show=()=>{KEEP=tl;const rows=R.map((r,j)=>{const L=tl?r.slice().sort((a,b)=>a[3]-b[3]):r;return `<h3 style="margin-top:12px">${duel?esc(P[j])+': ':''}${tl?'Timeline, ancient to modern':'Your ranking'}</h3>${L.map(x=>`<div class="rk"><span class="n">${r.indexOf(x)+1}</span><span class="t">${esc(x[1])} <small class="mut">${esc(x[0])} · ${esc(x[2])}</small></span></div>`).join('')}`}).join('');
+   let extra='';if(duel){const d=deck.map(x=>[x,Math.abs(R[0].indexOf(x)-R[1].indexOf(x))]).sort((a,b)=>b[1]-a[1])[0];extra=d[1]===0?`<div class="exp"><b>Identical rankings!</b> Defend one placement to the other person.</div>`:`<div class="exp"><b>Biggest disagreement:</b> ${esc(d[0][1])} (ranked ${R[0].indexOf(d[0])+1} by ${P[0]}, ${R[1].indexOf(d[0])+1} by ${P[1]}). Argue it for 30 seconds each.</div>`}
+   body(`${BK()}<div class="card"><span class="pill gr">Results</span><h2 style="margin:8px 0">${esc(C)}</h2><div class="row"><button class="btn ${tl?'w':''}" id="t0">By rank</button><button class="btn ${tl?'':'w'}" id="t1">Timeline</button></div>${rows}${extra}<h2 style="margin:16px 0 4px">The 13 you never saw</h2><p class="mut">They were in the pool too. Would any have changed your top three?</p><div class="k4">${unseen.map(x=>card(x,false)).join('')}</div><div class="twist"><b>Speak:</b> Defend your number 1 and your number 8. Which placement do you regret most, and why?</div><div class="row" style="margin-top:12px"><button class="btn g" id="ag">New pool</button><button class="btn w" id="ch">Change question</button></div></div>`);
+   loadPics();$('#t0').onclick=()=>{tl=false;sfx.tap();show()};$('#t1').onclick=()=>{tl=true;sfx.tap();show()};$('#ag').onclick=()=>lrank(C,duel);$('#ch').onclick=leaders};show()};
+ play()}
 /* blind mode */
 function blind(T,duel){const pool=pickN(T,20),deck=pool.slice(0,8),unseen=pool.slice(8);const tw=TWISTS[Math.random()*TWISTS.length|0];const P=duel?['Irene','Isaac']:['You'];let pi=0;const R=[];
  const play=()=>{const place=[];let i=0;const ui=()=>{KEEP=i>0;const kp=place.filter(p=>p===1).length,ct=place.length-kp;
