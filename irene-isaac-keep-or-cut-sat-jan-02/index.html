@@ -345,8 +345,10 @@ function coins(){const N=COINS.map(x=>x[0]);const A=N.map(()=>0);let fc=true;con
    $('#fb').innerHTML=`<div class="exp"><b>Your biggest spend:</b> ${esc(top[0])} (${top[1]}). <b>Got nothing:</b> ${z.length?esc(z.join(', ')):'every area got at least one coin'}.<p style="margin-top:8px;font-weight:800">Say: The opportunity cost of my choice is... Then swap one coin and explain the trade-off.</p></div><button class="btn w sm" id="rs" style="margin-top:10px">Start again</button>`;$('#rs').onclick=()=>{A.fill(0);d()}}};d()}
 /* online images (Wikipedia thumbnails, loaded in the browser) */
 const bing=q=>'https://tse1.mm.bing.net/th?q='+encodeURIComponent(q)+'&w=240&h=240&c=7&rs=1&p=0';
-function imgHtml(x){const q=QMAP[x[1]]||(x[1].replace(/\(.*?\)/g,'')+' photo');return `<span class="pic">${esc(x[1].charAt(0))}<img src="${bing(q)}" alt="${esc(x[1])}" loading="lazy" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('ld')" onerror="this.remove()"></span>`}
-function fetchImgs(){}
+const BH=['tse1','tse2','tse3','tse4'];
+function imgHtml(x){const q=QMAP[x[1]]||(x[1].replace(/\(.*?\)/g,'')+' photo');return `<span class="pic" data-q="${esc(q)}">${esc(x[1].charAt(0))}</span>`}
+function loadPics(){$$('.pic').forEach(p=>{if(p.dataset.ok)return;p.dataset.ok='1';const q=p.dataset.q;let k=0;const tryLoad=()=>{const im=new Image();im.alt=p.parentNode.querySelector('b')?p.parentNode.querySelector('b').textContent:'';im.onload=()=>{if(im.naturalWidth>8){p.textContent='';p.appendChild(im)}};im.onerror=()=>{if(++k<BH.length)tryLoad()};im.src='https://'+BH[k]+'.mm.bing.net/th?q='+encodeURIComponent(q)+'&w=240&h=240&c=7&rs=1&p=0'};tryLoad()})}
+function fetchImgs(){loadPics()}
 /* Keep 4 Cut 4 */
 let KM=null;
 function k4(){const keys=Object.keys(TIERS);body(`${BK()}<div class="card"><span class="pill gr">Keep 4, Cut 4</span><div class="q">Choose a topic.</div><div class="opts">${keys.map(k=>`<button class="opt" data-t="${k}"><b>${ico('list',16)}</b><span>${esc(TIERS[k].name)}</span></button>`).join('')}<button class="opt" data-t="mix"><b>${ico('dice',16)}</b><span>Mix of all topics</span></button></div><div class="q" style="margin-top:18px;font-size:22px">Choose how to play.</div><div class="row"><button class="btn" id="m1">Solo</button><button class="btn g" id="m2">Irene then Isaac</button></div><p class="mut" style="margin-top:10px">Duel mode: one picks, then the other picks the same eight. Then compare and argue.</p></div>`);
